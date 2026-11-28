@@ -6,6 +6,7 @@ export type LegalPage = (typeof LEGAL_PAGES)[number];
 
 type Language = "en" | "tr";
 const UPDATED = "2026-11-28";
+const ISSUES = "https://github.com/caglar-yildiz/Script-prep/issues";
 const EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
 /** Picks the page language from ?lang= first, then the browser's languages. */
@@ -21,8 +22,8 @@ function escape(text: string): string {
 function contactLine(language: Language, email: string): string {
   if (!email) {
     return language === "tr"
-      ? "Bize uygulamanın App Store veya Google Play sayfasındaki geliştirici iletişim bilgilerinden ulaşabilirsin."
-      : "You can reach us through the developer contact details on the app’s App Store or Google Play page.";
+      ? `Bize <a href="${ISSUES}">${ISSUES.replace("https://", "")}</a> adresinden ya da uygulamanın App Store veya Google Play sayfasındaki geliştirici iletişim bilgilerinden ulaşabilirsin.`
+      : `You can reach us at <a href="${ISSUES}">${ISSUES.replace("https://", "")}</a> or through the developer contact details on the app’s App Store or Google Play page.`;
   }
   const link = `<a href="mailto:${escape(email)}">${escape(email)}</a>`;
   return language === "tr" ? `Bize ${link} adresinden yazabilirsin.` : `Write to us at ${link}.`;
@@ -35,7 +36,9 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
       body: (email) => `
 <p>Memo Everything helps you learn lines. This policy explains what the app does with your information. In short: your texts stay on your phone unless you use a feature that needs to send them, we never sell data, and there are no ads or tracking.</p>
 <h2>What stays on your phone</h2>
-<p>The texts and scripts you add, your practice results, your recordings and self-tapes, director’s notes and prepared voices, and your settings are stored only on your device. We cannot see them. Deleting the app deletes them. Self-tapes you save go to your Photos library.</p>
+<p>The texts and scripts you add, your practice results, your recordings and self-tapes, director’s notes and prepared voices, and your settings are stored only on your device. We cannot see them. Deleting the app deletes them. Self-tapes you save go to your Photos library. On Android, if backup is on for your Google account, Android includes your texts and settings in that backup (stored by Google); you can also export your texts to a file yourself.</p>
+<h2>The on-device AI voice</h2>
+<p>If you download the AI voice, its model files come from Hugging Face (huggingface.co); like any download, that server sees your IP address. The AI voice then runs entirely on your phone and your texts are not sent anywhere.</p>
 <h2>Studio voices (Premium)</h2>
 <p>When you choose to prepare studio voices for a script, the script’s text (its title, character names and lines) is sent through our server to Google’s Gemini AI (Gemini API and Vertex AI by Google Cloud). The AI writes director’s notes for each line and produces the spoken audio, which is then saved on your phone. The app asks before sending a script.</p>
 <ul>
@@ -71,7 +74,9 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
       body: (email) => `
 <p>Memo Everything replik ezberlemene yardım eder. Bu politika, uygulamanın bilgilerinle ne yaptığını anlatır. Kısaca: metinlerin, göndermeyi gerektiren bir özelliği kullanmadıkça telefonunda kalır; veri satmayız; reklam ve takip yoktur.</p>
 <h2>Telefonunda kalanlar</h2>
-<p>Eklediğin metinler ve senaryolar, çalışma sonuçların, kayıtların ve self-tape videoların, yönetmen notları ve hazırlanan sesler ile ayarların yalnızca cihazında saklanır. Biz bunları göremeyiz. Uygulamayı silmek bunları da siler. Kaydettiğin self-tape’ler Fotoğraflar arşivine gider.</p>
+<p>Eklediğin metinler ve senaryolar, çalışma sonuçların, kayıtların ve self-tape videoların, yönetmen notları ve hazırlanan sesler ile ayarların yalnızca cihazında saklanır. Biz bunları göremeyiz. Uygulamayı silmek bunları da siler. Kaydettiğin self-tape’ler Fotoğraflar arşivine gider. Android’de Google hesabın için yedekleme açıksa Android, metinlerini ve ayarlarını bu yedeğe ekler (Google tarafından saklanır); metinlerini kendin de bir dosyaya aktarabilirsin.</p>
+<h2>Cihaz üstü yapay zekâ sesi</h2>
+<p>Yapay zekâ sesini indirirsen model dosyaları Hugging Face’ten (huggingface.co) gelir; her indirmede olduğu gibi o sunucu IP adresini görür. Sonrasında yapay zekâ sesi tamamen telefonunda çalışır ve metinlerin hiçbir yere gönderilmez.</p>
 <h2>Stüdyo sesleri (Premium)</h2>
 <p>Bir senaryo için stüdyo seslerini hazırlamayı seçtiğinde, senaryonun metni (başlığı, karakter adları ve replikleri) sunucumuz üzerinden Google’ın Gemini yapay zekâsına (Gemini API ve Google Cloud Vertex AI) gönderilir. Yapay zekâ her replik için yönetmen notu yazar ve sesi üretir; ses telefonuna kaydedilir. Uygulama bir senaryoyu göndermeden önce sana sorar.</p>
 <ul>
