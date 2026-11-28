@@ -12,7 +12,7 @@ on:
     branches: [feature/ios-testflight-release]
     paths:
       - '.github/workflows/ios-testflight.yml'
-      - 'ios/scripts/signing.py'
+      - 'ios/**'
 
 permissions:
   contents: read
