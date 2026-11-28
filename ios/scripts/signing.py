@@ -59,7 +59,7 @@ CAPABILITIES = {"APPLE_ID_AUTH": [{"key": "APPLE_ID_AUTH_APP_CONSENT", "options"
 
 def enable_capabilities(bundle_id):
     present = {c["attributes"]["capabilityType"]
-               for c in call("GET", f"/bundleIds/{bundle_id}/bundleIdCapabilities?limit=200")["data"]}
+               for c in call("GET", f"/bundleIds/{bundle_id}/bundleIdCapabilities")["data"]}
     for capability, settings in CAPABILITIES.items():
         if capability in present:
             continue
