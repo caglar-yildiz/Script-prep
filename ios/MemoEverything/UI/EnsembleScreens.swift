@@ -927,6 +927,6 @@ struct AppleSignInButton: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(L("ensemble_sign_in_apple"))
         .accessibilityAddTraits(.isButton)
-        .accessibilityAction(perform: action)
+        .accessibilityAction(.default) { action() }
     }
 }
