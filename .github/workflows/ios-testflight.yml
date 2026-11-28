@@ -76,6 +76,7 @@ jobs:
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
           security find-identity -v -p codesigning "$KEYCHAIN"
           uuid=$(security cms -D -i "$SIGNING/profile.mobileprovision" | plutil -extract UUID raw -)
+          printf '%s' "$uuid" > "$SIGNING/profile.uuid"
           for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
             mkdir -p "$dir"
             cp "$SIGNING/profile.mobileprovision" "$dir/$uuid.mobileprovision"
@@ -98,7 +99,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os
-          name = open(os.path.join(os.environ["SIGNING"], "profile.name")).read().strip()
+          name = open(os.path.join(os.environ["SIGNING"], "profile.uuid")).read().strip()
           anchor = "        PRODUCT_BUNDLE_IDENTIFIER: com.memoeverything.app\n"
           text = open("project.yml").read()
           assert anchor in text, "project.yml no longer has the bundle id line this step looks for"
@@ -130,7 +131,7 @@ jobs:
         run: |
           set -o pipefail
           printf '%s\n' "$ASC_KEY_P8" > "$SIGNING/AuthKey.p8"
-          name=$(cat "$SIGNING/profile.name")
+          name=$(cat "$SIGNING/profile.uuid")
           cat > build/ExportOptions.plist <<PLIST
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
