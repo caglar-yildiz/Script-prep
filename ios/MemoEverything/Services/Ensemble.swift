@@ -1,3 +1,5 @@
+import AuthenticationServices
+import CryptoKit
 import FirebaseAuth
 import FirebaseCore
 import FirebaseFirestore
@@ -16,7 +18,7 @@ import UIKit
 ///     productions/{id}/recordings/{id}  recorded lines
 final class Ensemble {
     enum Failure: Error {
-        case cancelled, notConfigured, noAccount, collision, network, notFound, denied, unknown
+        case cancelled, notConfigured, noAccount, collision, network, notFound, denied, reauthenticate, unknown
 
         var messageKey: String? {
             switch self {
@@ -26,6 +28,7 @@ final class Ensemble {
             case .network: return "ensemble_error_network"
             case .notFound: return "ensemble_error_not_found"
             case .denied: return "ensemble_error_denied"
+            case .reauthenticate: return "account_delete_sign_in_again"
             case .collision, .unknown: return "ensemble_error_unknown"
             }
         }
@@ -214,11 +217,51 @@ final class Ensemble {
             }
             let credential = GoogleAuthProvider.credential(withIDToken: token,
                                                            accessToken: user.accessToken.tokenString)
-            self.useGoogle(credential, callback)
+            self.useCredential(credential, callback)
         }
     }
 
-    private func useGoogle(_ credential: AuthCredential, _ callback: @escaping Callback<Connection>) {
+    /// Links an Apple account to this device's identity, or signs in with it; works like `connectGoogle`.
+    func connectApple(_ callback: @escaping Callback<Connection>) {
+        guard Ensemble.available else {
+            callback(.failure(.notConfigured))
+            return
+        }
+        let nonce = Self.randomNonce()
+        let request = ASAuthorizationAppleIDProvider().createRequest()
+        request.requestedScopes = [.fullName, .email]
+        request.nonce = Self.sha256(nonce)
+        let delegate = AppleSignIn(nonce: nonce) { result in
+            self.appleSignIn = nil
+            switch result {
+            case .success(let credential):
+                self.useCredential(credential, callback)
+            case .failure(let failure):
+                callback(.failure(failure))
+            }
+        }
+        appleSignIn = delegate
+        let controller = ASAuthorizationController(authorizationRequests: [request])
+        controller.delegate = delegate
+        controller.presentationContextProvider = delegate
+        controller.performRequests()
+    }
+
+    /// Kept alive while the Apple sign-in sheet is open.
+    private var appleSignIn: AppleSignIn?
+
+    private static func randomNonce(length: Int = 32) -> String {
+        let characters = Array("0123456789ABCDEFGHIJKLMNOPQRSTUVXYZabcdefghijklmnopqrstuvwxyz-._")
+        var generator = SystemRandomNumberGenerator()
+        return String((0..<length).map { _ in characters[Int(generator.next() % UInt64(characters.count))] })
+    }
+
+    private static func sha256(_ text: String) -> String {
+        SHA256.hash(data: Data(text.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// Links a credential to this device's identity, or signs in with it when nobody is signed in.
+    private func useCredential(_ credential: AuthCredential, _ callback: @escaping Callback<Connection>) {
         guard let user else {
             signIn(with: credential, callback)
             return
@@ -262,7 +305,70 @@ final class Ensemble {
         }
     }
 
-    /// Signs out of a Google-linked identity; it comes back by signing in with Google again.
+    /// Deletes the user's identity and what it left in groups: the groups they created (with
+    /// everyone's recordings in them), their membership and recordings in groups they joined, and
+    /// the account itself. Fails with `.reauthenticate` when Firebase wants a fresh sign-in first.
+    func deleteAccount(_ callback: @escaping Callback<Void>) {
+        guard let user else {
+            callback(.success(()))
+            return
+        }
+        list { result in
+            switch result {
+            case .failure(let failure):
+                callback(.failure(failure))
+            case .success(let entries):
+                self.removeAll(entries) { failure in
+                    if let failure {
+                        callback(.failure(failure))
+                        return
+                    }
+                    user.delete { error in
+                        if let error {
+                            // 17014 is requiresRecentLogin.
+                            callback(.failure((error as NSError).code == 17014 ? .reauthenticate : Self.failure(error)))
+                            return
+                        }
+                        GIDSignIn.sharedInstance.signOut()
+                        self.saveName("")
+                        callback(.success(()))
+                    }
+                }
+            }
+        }
+    }
+
+    private func removeAll(_ entries: [Entry], _ done: @escaping (Failure?) -> Void) {
+        guard let entry = entries.first else {
+            done(nil)
+            return
+        }
+        let next: Callback<Void> = { result in
+            if case .failure(let failure) = result, failure != .notFound {
+                done(failure)
+            } else {
+                self.removeAll(Array(entries.dropFirst()), done)
+            }
+        }
+        load(entry.id) { result in
+            switch result {
+            case .success(let production):
+                if production.ownerUid == self.uid {
+                    self.delete(production, next)
+                } else {
+                    self.leave(entry.id, next)
+                }
+            case .failure(.notFound), .failure(.denied):
+                // Already gone: only the user's own list still names it.
+                self.forget(entry.id)
+                next(.success(()))
+            case .failure(let failure):
+                done(failure)
+            }
+        }
+    }
+
+    /// Signs out of a linked identity; it comes back by signing in the same way again.
     func signOut() {
         try? auth.signOut()
         GIDSignIn.sharedInstance.signOut()
@@ -761,5 +867,36 @@ final class EnsembleRecordings {
 
     private static func id(_ key: String, _ uid: String, _ part: Int) -> String {
         part == 0 ? key + "_" + uid : key + "_" + uid + "_\(part)"
+    }
+}
+
+/// Answers the Apple sign-in sheet with a Firebase credential.
+private final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate,
+                                 ASAuthorizationControllerPresentationContextProviding {
+    private let nonce: String
+    private let done: (Result<AuthCredential, Ensemble.Failure>) -> Void
+
+    init(nonce: String, done: @escaping (Result<AuthCredential, Ensemble.Failure>) -> Void) {
+        self.nonce = nonce
+        self.done = done
+    }
+
+    func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
+        Ensemble.topViewController()?.view.window ?? ASPresentationAnchor()
+    }
+
+    func authorizationController(controller: ASAuthorizationController,
+                                 didCompleteWithAuthorization authorization: ASAuthorization) {
+        guard let apple = authorization.credential as? ASAuthorizationAppleIDCredential,
+              let data = apple.identityToken, let token = String(data: data, encoding: .utf8) else {
+            done(.failure(.unknown))
+            return
+        }
+        done(.success(OAuthProvider.appleCredential(withIDToken: token, rawNonce: nonce, fullName: apple.fullName)))
+    }
+
+    func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
+        let code = (error as NSError).code
+        done(.failure(code == ASAuthorizationError.canceled.rawValue ? .cancelled : .noAccount))
     }
 }

@@ -1,5 +1,12 @@
 /* Generated from app/src/main/res/values-pt/strings.xml by ios/scripts/convert_resources.py. */
 
+"account_delete" = "Excluir conta";
+"account_delete_body" = "Os grupos que você criou são excluídos para todos, com as gravações. Você sai dos grupos em que entrou e suas gravações neles são excluídas. Não dá para desfazer. Os textos e vozes deste telefone ficam.";
+"account_delete_detail" = "Seu nome, os grupos que você criou e suas gravações";
+"account_delete_sign_in_again" = "Por segurança, entre de novo e depois exclua a conta.";
+"account_delete_title" = "Excluir sua conta?";
+"account_deleted" = "Sua conta foi excluída.";
+"account_deleting" = "Excluindo sua conta…";
 "action_back" = "Voltar";
 "action_close" = "Fechar";
 "action_delete" = "Excluir";
@@ -116,8 +123,8 @@
 "editor_title" = "Editar texto";
 "empty_clipboard" = "Não há texto para colar.";
 "ensemble_account" = "Conta";
-"ensemble_account_device" = "Sua identidade está só neste dispositivo. Se você desinstalar o app ou trocar de celular, perde o acesso aos seus grupos. Vincule sua conta do Google para evitar isso.";
-"ensemble_account_linked" = "Vinculada ao Google: %1$@. Entre com o Google nos seus outros dispositivos para abrir os mesmos grupos.";
+"ensemble_account_device" = "Sua identidade está só neste dispositivo. Se você desinstalar o app ou trocar de celular, perde o acesso aos seus grupos. Vincule sua conta Apple ou Google para evitar isso.";
+"ensemble_account_linked" = "Vinculado a %1$@. Entre do mesmo jeito nos outros dispositivos para abrir os mesmos grupos.";
 "ensemble_account_none" = "Você ainda não começou o ensaio em grupo neste dispositivo. Se usou em outro e vinculou o Google, entre com a mesma conta do Google.";
 "ensemble_account_section" = "Conta do ensaio em grupo";
 "ensemble_add_text" = "Adicionar um texto";
@@ -126,12 +133,12 @@
 "ensemble_copy_code" = "Copiar";
 "ensemble_delete" = "Excluir grupo";
 "ensemble_delete_confirm" = "Excluir “%1$@” para todo o elenco? As gravações de todos os membros serão apagadas.";
-"ensemble_device_note" = "Sua identidade fica neste dispositivo. Para usá-la também em um tablet ou celular novo, vincule sua conta do Google depois.";
+"ensemble_device_note" = "Sua identidade fica neste dispositivo. Para usá-la também num tablet ou celular novo, vincule depois sua conta Apple ou Google.";
 "ensemble_empty" = "Ainda não há grupos. Compartilhe um dos seus textos ou entre com um código de convite.";
 "ensemble_error_config" = "O login com o Google ainda não está configurado para este app.";
 "ensemble_error_denied" = "Você não tem acesso a este grupo.";
 "ensemble_error_network" = "Sem conexão. Verifique sua internet e tente de novo.";
-"ensemble_error_no_account" = "Não foi possível entrar com o Google. Verifique sua conta do Google e tente de novo.";
+"ensemble_error_no_account" = "Não foi possível entrar. Verifique sua conta e tente de novo.";
 "ensemble_error_not_found" = "Nenhum grupo encontrado com este código.";
 "ensemble_error_unknown" = "Algo deu errado. Tente de novo.";
 "ensemble_group_actions" = "Ações do grupo";
@@ -149,8 +156,9 @@
 "ensemble_leave" = "Sair do grupo";
 "ensemble_leave_confirm" = "Sair de “%1$@”? Suas gravações neste grupo serão apagadas.";
 "ensemble_link" = "Vincular conta do Google";
+"ensemble_link_apple" = "Vincular conta Apple";
 "ensemble_link_detail" = "Abra seus grupos também em um tablet ou celular novo";
-"ensemble_linked" = "Conta do Google vinculada. Agora você pode entrar com o Google nos seus outros dispositivos.";
+"ensemble_linked" = "Conta vinculada. Agora você pode entrar do mesmo jeito nos seus outros dispositivos.";
 "ensemble_my_roles" = "Meus papéis";
 "ensemble_name_hint" = "ex.: Ana Souza";
 "ensemble_name_label" = "Seu nome";
@@ -175,13 +183,14 @@
 "ensemble_share_message" = "Entre em “%1$@” no Memo Everything com o código %2$@";
 "ensemble_share_sample" = "Testar com a cena de exemplo";
 "ensemble_sign_in" = "Entrar com o Google";
+"ensemble_sign_in_apple" = "Iniciar sessão com a Apple";
 "ensemble_sign_in_body" = "Digite seu nome para que seu elenco saiba quem você é. Não precisa de conta.";
 "ensemble_sign_in_title" = "Ensaie com seu elenco";
 "ensemble_sign_out" = "Sair";
-"ensemble_sign_out_body" = "Você pode voltar aos seus grupos entrando de novo com o Google.";
+"ensemble_sign_out_body" = "Você volta aos seus grupos entrando de novo do mesmo jeito.";
 "ensemble_start" = "Começar";
 "ensemble_switch_action" = "Mudar";
-"ensemble_switch_body" = "Você entrou em grupos com esta conta do Google em outro dispositivo. Mudar para essa identidade? Os grupos em que você entrou neste dispositivo ficam com a atual.";
+"ensemble_switch_body" = "Você entrou em grupos com esta conta em outro dispositivo. Mudar para essa identidade? Os grupos deste dispositivo ficam com a atual.";
 "ensemble_switch_title" = "Esta conta do Google já tem uma identidade";
 "ensemble_title" = "Ensaio em grupo";
 "ensemble_unnamed" = "Membro sem nome";
@@ -245,6 +254,8 @@
 "language_system" = "Idioma do celular";
 "language_title" = "Idioma do app";
 "language_turkish" = "Türkçe";
+"legal_privacy" = "Política de Privacidade";
+"legal_terms" = "Termos de Uso";
 "licenses_text" = "Voz de IA: Supertonic 3, da Supertone Inc., usado sob a licença OpenRAIL-M. Ao usar a voz de IA, você concorda em não utilizá-la para os usos restritos listados nessa licença, como violar a lei, prejudicar menores, espalhar informações falsas ou prejudiciais, assediar, se passar por pessoas reais sem consentimento ou apresentar voz gerada como humana sem informar que foi gerada por máquina.\n\nsherpa-onnx (k2-fsa), Apache License 2.0.\nONNX Runtime (Microsoft), MIT License.\nFirebase iOS SDK (Google), Apache License 2.0.\nGoogle Sign-In for iOS (Google), Apache License 2.0.";
 "licenses_title" = "Licenças";
 "licenses_value" = "Software de código aberto e modelo de voz";

@@ -636,4 +636,13 @@
     <string name="studio_monthly_limit">Bu ayın stüdyo sesi sınırına ulaşıldı.</string>
     <string name="studio_failed">Stüdyo sesleri hazırlanmaya devam edemedi. Hazırlanan replikler saklandı; biraz sonra tekrar dene.</string>
     <string name="studio_partial">%1$d replik seslendirilemedi; onları diğer sesler okuyacak. Stüdyo seslerini tekrar hazırlarsan sadece onlar yeniden denenir.</string>
+    <string name="account_delete">Hesabı sil</string>
+    <string name="account_delete_detail">Adın, kurduğun gruplar ve kayıtların</string>
+    <string name="account_delete_title">Hesabın silinsin mi?</string>
+    <string name="account_delete_body">Kurduğun gruplar kayıtlarıyla birlikte herkes için silinir. Katıldığın gruplardan çıkarsın ve oradaki kayıtların silinir. Bu işlem geri alınamaz. Bu telefondaki metinler ve sesler kalır.</string>
+    <string name="account_deleting">Hesabın siliniyor…</string>
+    <string name="account_deleted">Hesabın silindi.</string>
+    <string name="account_delete_sign_in_again">Güvenliğin için yeniden giriş yap, sonra hesabı sil.</string>
+    <string name="legal_privacy">Gizlilik Politikası</string>
+    <string name="legal_terms">Kullanım Koşulları</string>
 </resources>

@@ -53,6 +53,22 @@ def forget_earlier_builds():
             print("Revoked the earlier build's certificate " + certificate["id"])
 
 
+# Capabilities the app's entitlements use; the profile only carries those the App ID has.
+CAPABILITIES = {"APPLE_ID_AUTH": [{"key": "APPLE_ID_AUTH_APP_CONSENT", "options": [{"key": "PRIMARY_APP_CONSENT"}]}]}
+
+
+def enable_capabilities(bundle_id):
+    present = {c["attributes"]["capabilityType"]
+               for c in call("GET", f"/bundleIds/{bundle_id}/bundleIdCapabilities?limit=200")["data"]}
+    for capability, settings in CAPABILITIES.items():
+        if capability in present:
+            continue
+        call("POST", "/bundleIdCapabilities", {"data": {"type": "bundleIdCapabilities",
+            "attributes": {"capabilityType": capability, "settings": settings},
+            "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle_id}}}}})
+        print(f"Turned on {capability} for the App ID.")
+
+
 def setup(out):
     os.makedirs(out, exist_ok=True)
     forget_earlier_builds()
@@ -61,6 +77,7 @@ def setup(out):
     found = [b for b in found if b["attributes"]["identifier"] == bundle]
     if not found:
         sys.exit(f"The bundle id {bundle} is not registered: add it under Identifiers on developer.apple.com.")
+    enable_capabilities(found[0]["id"])
     key, csr = f"{out}/key.pem", f"{out}/request.csr"
     subprocess.run(["/usr/bin/openssl", "req", "-new", "-newkey", "rsa:2048", "-nodes", "-keyout", key,
                     "-out", csr, "-subj", "/CN=Memo Everything CI/C=TR"], check=True, capture_output=True)

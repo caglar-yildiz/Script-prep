@@ -650,4 +650,13 @@
     <string name="studio_monthly_limit">Il limite mensile delle voci da studio è stato raggiunto.</string>
     <string name="studio_failed">Non è stato possibile continuare a preparare le voci da studio. Le battute già pronte restano; riprova tra poco.</string>
     <string name="studio_partial">%1$d battute non sono state registrate; le leggono le altre voci. Prepara di nuovo le voci da studio per riprovare solo quelle.</string>
+    <string name="account_delete">Elimina account</string>
+    <string name="account_delete_detail">Il tuo nome, i gruppi che hai creato e le tue registrazioni</string>
+    <string name="account_delete_title">Eliminare il tuo account?</string>
+    <string name="account_delete_body">I gruppi che hai creato vengono eliminati per tutti, con le registrazioni. Lasci i gruppi a cui ti sei unito e le tue registrazioni lì vengono eliminate. Non si può annullare. Testi e voci su questo telefono restano.</string>
+    <string name="account_deleting">Eliminazione dell’account…</string>
+    <string name="account_deleted">Il tuo account è stato eliminato.</string>
+    <string name="account_delete_sign_in_again">Per sicurezza, accedi di nuovo e poi elimina l’account.</string>
+    <string name="legal_privacy">Informativa sulla privacy</string>
+    <string name="legal_terms">Condizioni d’uso</string>
 </resources>

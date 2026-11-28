@@ -650,4 +650,13 @@
     <string name="studio_monthly_limit">Se alcanzó el límite mensual de voces de estudio.</string>
     <string name="studio_failed">No se pudo seguir preparando las voces de estudio. Las frases ya preparadas se guardan; inténtalo de nuevo en un rato.</string>
     <string name="studio_partial">%1$d frases no se pudieron grabar; las leen las otras voces. Prepara de nuevo las voces de estudio para reintentar solo esas.</string>
+    <string name="account_delete">Eliminar cuenta</string>
+    <string name="account_delete_detail">Tu nombre, los grupos que creaste y tus grabaciones</string>
+    <string name="account_delete_title">¿Eliminar tu cuenta?</string>
+    <string name="account_delete_body">Los grupos que creaste se eliminan para todos, con sus grabaciones. Sales de los grupos a los que te uniste y se eliminan tus grabaciones allí. No se puede deshacer. Los textos y voces de este teléfono se quedan.</string>
+    <string name="account_deleting">Eliminando tu cuenta…</string>
+    <string name="account_deleted">Tu cuenta se eliminó.</string>
+    <string name="account_delete_sign_in_again">Por seguridad, vuelve a iniciar sesión y luego elimina la cuenta.</string>
+    <string name="legal_privacy">Política de privacidad</string>
+    <string name="legal_terms">Condiciones de uso</string>
 </resources>

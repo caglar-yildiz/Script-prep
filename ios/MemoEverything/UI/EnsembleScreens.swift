@@ -1,3 +1,4 @@
+import AuthenticationServices
 import AVFoundation
 import MemoCore
 import SwiftUI
@@ -17,12 +18,17 @@ enum EnsembleAccount {
         return L("ensemble_account_device")
     }
 
-    /// Signs in with Google, or links Google to this device's identity. When the Google account
-    /// already has its own identity, asks before switching to it.
-    static func connectGoogle(_ model: AppModel, busy: (() -> Void)? = nil,
-                              changed: @escaping (Ensemble.Connection?) -> Void) {
+    /// The accounts an identity can be linked to, so it opens on other devices too.
+    enum Provider {
+        case apple, google
+    }
+
+    /// Signs in with Apple or Google, or links that account to this device's identity. When the
+    /// account already has its own identity, asks before switching to it.
+    static func connect(_ provider: Provider, _ model: AppModel, busy: (() -> Void)? = nil,
+                        changed: @escaping (Ensemble.Connection?) -> Void) {
         busy?()
-        Ensemble.shared.connectGoogle { result in
+        let answer: Ensemble.Callback<Ensemble.Connection> = { result in
             switch result {
             case .success(let connection):
                 if connection == .linked {
@@ -38,10 +44,33 @@ enum EnsembleAccount {
                 }
             }
         }
+        switch provider {
+        case .apple: Ensemble.shared.connectApple(answer)
+        case .google: Ensemble.shared.connectGoogle(answer)
+        }
     }
 
-    static func connectGoogle(_ model: AppModel, done: @escaping () -> Void) {
-        connectGoogle(model, busy: nil) { _ in done() }
+    static func connect(_ provider: Provider, _ model: AppModel, done: @escaping () -> Void) {
+        connect(provider, model, busy: nil) { _ in done() }
+    }
+
+    /// Asks before deleting the identity with the groups it created and its recordings.
+    static func confirmDelete(_ model: AppModel, done: @escaping () -> Void) {
+        model.alert(L("account_delete_title"), L("account_delete_body"), [
+            DialogButton(label: L("account_delete"), role: .destructive) {
+                model.notifyKey("account_deleting")
+                Ensemble.shared.deleteAccount { result in
+                    switch result {
+                    case .success:
+                        model.notifyKey("account_deleted")
+                    case .failure(let failure):
+                        report(model, failure)
+                    }
+                    done()
+                }
+            },
+            DialogButton(label: L("cancel"), role: .cancel),
+        ])
     }
 
     private static func confirmSwitch(_ model: AppModel, busy: (() -> Void)?,
@@ -354,7 +383,9 @@ struct EnsembleView: View {
                     .padding(.top, 20)
                 Styled(L("ensemble_device_note"), .caption, Palette.textTertiary).padding(.top, 14)
                 SectionLabel(key: "ensemble_returning")
-                MemoButton(L("ensemble_sign_in"), icon: "ic_person", kind: .tonal, fill: true, action: connectGoogle)
+                AppleSignInButton { connect(.apple) }
+                    .padding(.top, 10)
+                MemoButton(L("ensemble_sign_in"), icon: "ic_person", kind: .tonal, fill: true) { connect(.google) }
                     .padding(.top, 10)
                 Styled(L("ensemble_privacy_note"), .caption, Palette.textTertiary).padding(.top, 16)
             }
@@ -393,9 +424,9 @@ struct EnsembleView: View {
         }
     }
 
-    private func connectGoogle() {
+    private func connect(_ provider: EnsembleAccount.Provider) {
         let linking = ensemble.user != nil
-        EnsembleAccount.connectGoogle(model, busy: { state.busy = true }) { connection in
+        EnsembleAccount.connect(provider, model, busy: { state.busy = true }) { connection in
             state.busy = false
             state.signedIn = ensemble.user != nil
             if connection == .signedIn && !linking {
@@ -429,8 +460,12 @@ struct EnsembleView: View {
                 EnsembleAccount.confirmSignOut(model) { accountChanged() }
             })
         } else {
-            buttons.append(DialogButton(label: L("ensemble_link")) { connectGoogle() })
+            buttons.append(DialogButton(label: L("ensemble_link_apple")) { connect(.apple) })
+            buttons.append(DialogButton(label: L("ensemble_link")) { connect(.google) })
         }
+        buttons.append(DialogButton(label: L("account_delete"), role: .destructive) {
+            EnsembleAccount.confirmDelete(model) { accountChanged() }
+        })
         buttons.append(DialogButton(label: L("cancel"), role: .cancel))
         model.alert(ensemble.name.isEmpty ? L("ensemble_account") : ensemble.name, EnsembleAccount.status(ensemble), buttons)
     }
@@ -872,5 +907,26 @@ struct MultiChoiceSheet: View {
         }
         .preferredColorScheme(.dark)
         .presentationDetents([.medium, .large])
+    }
+}
+
+/// Apple's own "Sign in with Apple" button, as its guidelines ask, in the app's dark style.
+struct AppleSignInButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        ZStack {
+            SignInWithAppleButton(.signIn, onRequest: { _ in }, onCompletion: { _ in })
+                .signInWithAppleButtonStyle(.white)
+                .allowsHitTesting(false)
+            // The sign-in itself runs through Ensemble.connectApple, which also links accounts.
+            Color.clear.contentShape(Rectangle()).onTapGesture(perform: action)
+        }
+        .frame(height: 50)
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(L("ensemble_sign_in_apple"))
+        .accessibilityAddTraits(.isButton)
+        .accessibilityAction(perform: action)
     }
 }

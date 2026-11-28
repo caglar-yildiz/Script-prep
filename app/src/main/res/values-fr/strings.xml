@@ -650,4 +650,13 @@
     <string name="studio_monthly_limit">La limite mensuelle des voix studio est atteinte.</string>
     <string name="studio_failed">Impossible de continuer à préparer les voix studio. Les répliques déjà prêtes sont gardées ; réessaie dans un moment.</string>
     <string name="studio_partial">%1$d répliques n’ont pas pu être enregistrées ; les autres voix les lisent. Prépare à nouveau les voix studio pour réessayer seulement celles-là.</string>
+    <string name="account_delete">Supprimer le compte</string>
+    <string name="account_delete_detail">Ton nom, les groupes que tu as créés et tes enregistrements</string>
+    <string name="account_delete_title">Supprimer ton compte ?</string>
+    <string name="account_delete_body">Les groupes que tu as créés sont supprimés pour tout le monde, avec leurs enregistrements. Tu quittes les groupes que tu as rejoints et tes enregistrements y sont supprimés. C’est irréversible. Les textes et voix de ce téléphone restent.</string>
+    <string name="account_deleting">Suppression du compte…</string>
+    <string name="account_deleted">Ton compte a été supprimé.</string>
+    <string name="account_delete_sign_in_again">Par sécurité, reconnecte-toi, puis supprime le compte.</string>
+    <string name="legal_privacy">Politique de confidentialité</string>
+    <string name="legal_terms">Conditions d’utilisation</string>
 </resources>

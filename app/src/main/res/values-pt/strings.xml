@@ -650,4 +650,13 @@
     <string name="studio_monthly_limit">O limite mensal de vozes de estúdio foi atingido.</string>
     <string name="studio_failed">Não foi possível continuar preparando as vozes de estúdio. As falas prontas ficam guardadas; tente de novo daqui a pouco.</string>
     <string name="studio_partial">%1$d falas não puderam ser gravadas; as outras vozes leem essas. Prepare as vozes de estúdio de novo para tentar só essas.</string>
+    <string name="account_delete">Excluir conta</string>
+    <string name="account_delete_detail">Seu nome, os grupos que você criou e suas gravações</string>
+    <string name="account_delete_title">Excluir sua conta?</string>
+    <string name="account_delete_body">Os grupos que você criou são excluídos para todos, com as gravações. Você sai dos grupos em que entrou e suas gravações neles são excluídas. Não dá para desfazer. Os textos e vozes deste telefone ficam.</string>
+    <string name="account_deleting">Excluindo sua conta…</string>
+    <string name="account_deleted">Sua conta foi excluída.</string>
+    <string name="account_delete_sign_in_again">Por segurança, entre de novo e depois exclua a conta.</string>
+    <string name="legal_privacy">Política de Privacidade</string>
+    <string name="legal_terms">Termos de Uso</string>
 </resources>

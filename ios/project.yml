@@ -49,6 +49,11 @@ targets:
         product: FirebaseFirestore
       - package: GoogleSignIn
         product: GoogleSignIn
+    entitlements:
+      path: MemoEverything/MemoEverything.entitlements
+      properties:
+        # Sign in with Apple, offered next to Google sign-in for ensemble rehearsal.
+        com.apple.developer.applesignin: [Default]
     info:
       path: MemoEverything/Info.plist
       properties:

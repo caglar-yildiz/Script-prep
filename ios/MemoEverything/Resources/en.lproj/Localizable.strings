@@ -1,5 +1,12 @@
 /* Generated from app/src/main/res/values/strings.xml by ios/scripts/convert_resources.py. */
 
+"account_delete" = "Delete account";
+"account_delete_body" = "The groups you created are deleted for everyone, with their recordings. You leave the groups you joined and your recordings there are deleted. This can’t be undone. Texts and voices on this phone stay.";
+"account_delete_detail" = "Your name, the groups you created and your recordings";
+"account_delete_sign_in_again" = "For your safety, sign in again, then delete the account.";
+"account_delete_title" = "Delete your account?";
+"account_deleted" = "Your account was deleted.";
+"account_deleting" = "Deleting your account…";
 "action_back" = "Back";
 "action_close" = "Close";
 "action_delete" = "Delete";
@@ -116,8 +123,8 @@
 "editor_title" = "Edit text";
 "empty_clipboard" = "No text to paste.";
 "ensemble_account" = "Account";
-"ensemble_account_device" = "Your identity is only on this device. If you uninstall the app or change phones, you lose access to your groups. Link your Google account to prevent this.";
-"ensemble_account_linked" = "Linked to Google: %1$@. Sign in with Google on your other devices to open the same groups.";
+"ensemble_account_device" = "Your identity is only on this device. If you uninstall the app or change phones, you lose access to your groups. Link your Apple or Google account to prevent this.";
+"ensemble_account_linked" = "Linked to %1$@. Sign in the same way on your other devices to open the same groups.";
 "ensemble_account_none" = "You haven’t started ensemble rehearsal on this device. If you used it on another device and linked Google, sign in with the same Google account.";
 "ensemble_account_section" = "Ensemble rehearsal account";
 "ensemble_add_text" = "Add a text";
@@ -126,12 +133,12 @@
 "ensemble_copy_code" = "Copy";
 "ensemble_delete" = "Delete group";
 "ensemble_delete_confirm" = "Delete “%1$@” for the whole cast? Every member’s recordings are deleted.";
-"ensemble_device_note" = "Your identity is kept on this device. To use it on a tablet or a new phone too, link your Google account later.";
+"ensemble_device_note" = "Your identity is kept on this device. To use it on a tablet or a new phone too, link your Apple or Google account later.";
 "ensemble_empty" = "No groups yet. Share one of your texts or join with an invite code.";
 "ensemble_error_config" = "Google sign-in isn’t set up for this app yet.";
 "ensemble_error_denied" = "You don’t have access to this group.";
 "ensemble_error_network" = "No connection. Check your internet and try again.";
-"ensemble_error_no_account" = "Couldn’t sign in with Google. Check your Google account, then try again.";
+"ensemble_error_no_account" = "Couldn’t sign in. Check your account, then try again.";
 "ensemble_error_not_found" = "No group found with this code.";
 "ensemble_error_unknown" = "Something went wrong. Try again.";
 "ensemble_group_actions" = "Group actions";
@@ -149,8 +156,9 @@
 "ensemble_leave" = "Leave group";
 "ensemble_leave_confirm" = "Leave “%1$@”? Your recordings in this group are deleted.";
 "ensemble_link" = "Link Google account";
+"ensemble_link_apple" = "Link Apple account";
 "ensemble_link_detail" = "Open your groups on a tablet or a new phone too";
-"ensemble_linked" = "Google account linked. You can now sign in with Google on your other devices.";
+"ensemble_linked" = "Account linked. You can now sign in the same way on your other devices.";
 "ensemble_my_roles" = "My roles";
 "ensemble_name_hint" = "e.g. Alex Morgan";
 "ensemble_name_label" = "Your name";
@@ -175,13 +183,14 @@
 "ensemble_share_message" = "Join “%1$@” in Memo Everything with the code %2$@";
 "ensemble_share_sample" = "Try with the sample scene";
 "ensemble_sign_in" = "Sign in with Google";
+"ensemble_sign_in_apple" = "Sign in with Apple";
 "ensemble_sign_in_body" = "Type your name so your cast knows who you are. No account needed.";
 "ensemble_sign_in_title" = "Rehearse with your cast";
 "ensemble_sign_out" = "Sign out";
-"ensemble_sign_out_body" = "You can come back to your groups by signing in with Google again.";
+"ensemble_sign_out_body" = "You can come back to your groups by signing in the same way again.";
 "ensemble_start" = "Start";
 "ensemble_switch_action" = "Switch";
-"ensemble_switch_body" = "You joined groups with this Google account on another device. Switch to that identity? Groups you joined on this device stay with the current one.";
+"ensemble_switch_body" = "You joined groups with this account on another device. Switch to that identity? Groups you joined on this device stay with the current one.";
 "ensemble_switch_title" = "This Google account already has an identity";
 "ensemble_title" = "Ensemble rehearsal";
 "ensemble_unnamed" = "Unnamed member";
@@ -245,6 +254,8 @@
 "language_system" = "Phone language";
 "language_title" = "App language";
 "language_turkish" = "Türkçe";
+"legal_privacy" = "Privacy Policy";
+"legal_terms" = "Terms of Use";
 "licenses_text" = "AI voice: Supertonic 3 by Supertone Inc., used under the OpenRAIL-M license. By using the AI voice you agree not to use it for the restricted uses listed in that license, including breaking the law, harming minors, spreading false or harmful information, harassment, impersonating real people without their consent, or presenting generated speech as human-made without saying it is machine generated.\n\nsherpa-onnx (k2-fsa), Apache License 2.0.\nONNX Runtime (Microsoft), MIT License.\nFirebase iOS SDK (Google), Apache License 2.0.\nGoogle Sign-In for iOS (Google), Apache License 2.0.";
 "licenses_title" = "Licenses";
 "licenses_value" = "Open-source software and voice model";

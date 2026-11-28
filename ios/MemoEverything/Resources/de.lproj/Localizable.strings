@@ -1,5 +1,12 @@
 /* Generated from app/src/main/res/values-de/strings.xml by ios/scripts/convert_resources.py. */
 
+"account_delete" = "Konto löschen";
+"account_delete_body" = "Deine Gruppen werden mit ihren Aufnahmen für alle gelöscht. Du verlässt die Gruppen, denen du beigetreten bist, und deine Aufnahmen dort werden gelöscht. Das lässt sich nicht rückgängig machen. Texte und Stimmen auf diesem Telefon bleiben.";
+"account_delete_detail" = "Dein Name, deine Gruppen und deine Aufnahmen";
+"account_delete_sign_in_again" = "Melde dich zur Sicherheit erneut an und lösche dann das Konto.";
+"account_delete_title" = "Konto löschen?";
+"account_deleted" = "Dein Konto wurde gelöscht.";
+"account_deleting" = "Konto wird gelöscht…";
 "action_back" = "Zurück";
 "action_close" = "Schließen";
 "action_delete" = "Löschen";
@@ -116,8 +123,8 @@
 "editor_title" = "Text bearbeiten";
 "empty_clipboard" = "Kein Text zum Einfügen.";
 "ensemble_account" = "Konto";
-"ensemble_account_device" = "Deine Identität gibt es nur auf diesem Gerät. Wenn du die App deinstallierst oder das Telefon wechselst, verlierst du den Zugang zu deinen Gruppen. Verknüpfe dein Google-Konto, um das zu verhindern.";
-"ensemble_account_linked" = "Mit Google verknüpft: %1$@. Melde dich auf deinen anderen Geräten mit Google an, um dieselben Gruppen zu öffnen.";
+"ensemble_account_device" = "Deine Identität ist nur auf diesem Gerät. Wenn du die App löschst oder das Telefon wechselst, verlierst du den Zugang zu deinen Gruppen. Verknüpfe deinen Apple- oder Google-Account, um das zu verhindern.";
+"ensemble_account_linked" = "Verknüpft mit %1$@. Melde dich auf deinen anderen Geräten genauso an, um dieselben Gruppen zu öffnen.";
 "ensemble_account_none" = "Du hast auf diesem Gerät noch keine Ensembleprobe begonnen. Wenn du sie auf einem anderen Gerät genutzt und Google verknüpft hast, melde dich mit demselben Google-Konto an.";
 "ensemble_account_section" = "Konto für Ensembleproben";
 "ensemble_add_text" = "Text hinzufügen";
@@ -126,12 +133,12 @@
 "ensemble_copy_code" = "Kopieren";
 "ensemble_delete" = "Gruppe löschen";
 "ensemble_delete_confirm" = "„%1$@“ für das ganze Ensemble löschen? Die Aufnahmen aller Mitglieder werden gelöscht.";
-"ensemble_device_note" = "Deine Identität wird auf diesem Gerät gespeichert. Um sie auch auf einem Tablet oder neuen Telefon zu nutzen, verknüpfe später dein Google-Konto.";
+"ensemble_device_note" = "Deine Identität bleibt auf diesem Gerät. Um sie auch auf einem Tablet oder neuen Telefon zu nutzen, verknüpfe später deinen Apple- oder Google-Account.";
 "ensemble_empty" = "Noch keine Gruppen. Teile einen deiner Texte oder tritt mit einem Einladungscode bei.";
 "ensemble_error_config" = "Die Google-Anmeldung ist für diese App noch nicht eingerichtet.";
 "ensemble_error_denied" = "Du hast keinen Zugriff auf diese Gruppe.";
 "ensemble_error_network" = "Keine Verbindung. Prüfe dein Internet und versuche es erneut.";
-"ensemble_error_no_account" = "Die Anmeldung mit Google hat nicht geklappt. Prüfe dein Google-Konto und versuche es erneut.";
+"ensemble_error_no_account" = "Anmeldung fehlgeschlagen. Prüfe dein Konto und versuche es erneut.";
 "ensemble_error_not_found" = "Keine Gruppe mit diesem Code gefunden.";
 "ensemble_error_unknown" = "Etwas ist schiefgelaufen. Versuche es erneut.";
 "ensemble_group_actions" = "Gruppenaktionen";
@@ -149,8 +156,9 @@
 "ensemble_leave" = "Gruppe verlassen";
 "ensemble_leave_confirm" = "„%1$@“ verlassen? Deine Aufnahmen in dieser Gruppe werden gelöscht.";
 "ensemble_link" = "Google-Konto verknüpfen";
+"ensemble_link_apple" = "Apple-Account verknüpfen";
 "ensemble_link_detail" = "Öffne deine Gruppen auch auf einem Tablet oder neuen Telefon";
-"ensemble_linked" = "Google-Konto verknüpft. Du kannst dich jetzt auf deinen anderen Geräten mit Google anmelden.";
+"ensemble_linked" = "Konto verknüpft. Du kannst dich jetzt auf deinen anderen Geräten genauso anmelden.";
 "ensemble_my_roles" = "Meine Rollen";
 "ensemble_name_hint" = "z. B. Anna Schmidt";
 "ensemble_name_label" = "Dein Name";
@@ -175,13 +183,14 @@
 "ensemble_share_message" = "Tritt „%1$@“ in Memo Everything mit dem Code %2$@ bei";
 "ensemble_share_sample" = "Mit der Beispielszene ausprobieren";
 "ensemble_sign_in" = "Mit Google anmelden";
+"ensemble_sign_in_apple" = "Mit Apple anmelden";
 "ensemble_sign_in_body" = "Gib deinen Namen ein, damit dein Ensemble weiß, wer du bist. Kein Konto nötig.";
 "ensemble_sign_in_title" = "Mit deinem Ensemble proben";
 "ensemble_sign_out" = "Abmelden";
-"ensemble_sign_out_body" = "Du kommst zu deinen Gruppen zurück, indem du dich wieder mit Google anmeldest.";
+"ensemble_sign_out_body" = "Du kommst zu deinen Gruppen zurück, wenn du dich wieder genauso anmeldest.";
 "ensemble_start" = "Los geht’s";
 "ensemble_switch_action" = "Wechseln";
-"ensemble_switch_body" = "Du bist mit diesem Google-Konto auf einem anderen Gerät Gruppen beigetreten. Zu dieser Identität wechseln? Gruppen, denen du auf diesem Gerät beigetreten bist, bleiben bei der aktuellen.";
+"ensemble_switch_body" = "Du bist mit diesem Konto auf einem anderen Gerät Gruppen beigetreten. Zu dieser Identität wechseln? Die Gruppen auf diesem Gerät bleiben bei der aktuellen.";
 "ensemble_switch_title" = "Dieses Google-Konto hat bereits eine Identität";
 "ensemble_title" = "Ensembleprobe";
 "ensemble_unnamed" = "Unbenanntes Mitglied";
@@ -245,6 +254,8 @@
 "language_system" = "Sprache des Telefons";
 "language_title" = "App-Sprache";
 "language_turkish" = "Türkçe";
+"legal_privacy" = "Datenschutzerklärung";
+"legal_terms" = "Nutzungsbedingungen";
 "licenses_text" = "KI-Stimme: Supertonic 3 von Supertone Inc., verwendet unter der OpenRAIL-M-Lizenz. Mit der Nutzung der KI-Stimme verpflichtest du dich, sie nicht für die in dieser Lizenz genannten eingeschränkten Zwecke zu verwenden, darunter Gesetzesverstöße, die Schädigung Minderjähriger, die Verbreitung falscher oder schädlicher Informationen, Belästigung, das Nachahmen realer Personen ohne deren Zustimmung oder das Ausgeben erzeugter Sprache als menschlich, ohne auf die maschinelle Erzeugung hinzuweisen.\n\nsherpa-onnx (k2-fsa), Apache License 2.0.\nONNX Runtime (Microsoft), MIT License.\nFirebase iOS SDK (Google), Apache License 2.0.\nGoogle Sign-In for iOS (Google), Apache License 2.0.";
 "licenses_title" = "Lizenzen";
 "licenses_value" = "Open-Source-Software und Stimmmodell";

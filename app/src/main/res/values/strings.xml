@@ -644,4 +644,13 @@
     <string name="studio_monthly_limit">This month’s studio voice limit is reached.</string>
     <string name="studio_failed">Couldn’t go on preparing the studio voices. The lines already prepared are kept; try again in a little while.</string>
     <string name="studio_partial">%1$d lines couldn’t be voiced; the other voices read them. Prepare the studio voices again to retry just those.</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_detail">Your name, the groups you created and your recordings</string>
+    <string name="account_delete_title">Delete your account?</string>
+    <string name="account_delete_body">The groups you created are deleted for everyone, with their recordings. You leave the groups you joined and your recordings there are deleted. This can’t be undone. Texts and voices on this phone stay.</string>
+    <string name="account_deleting">Deleting your account…</string>
+    <string name="account_deleted">Your account was deleted.</string>
+    <string name="account_delete_sign_in_again">For your safety, sign in again, then delete the account.</string>
+    <string name="legal_privacy">Privacy Policy</string>
+    <string name="legal_terms">Terms of Use</string>
 </resources>
