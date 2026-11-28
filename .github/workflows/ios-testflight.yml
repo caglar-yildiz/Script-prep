@@ -1,7 +1,7 @@
 name: iOS TestFlight
 
 # Builds a signed iPhone app and sends it to App Store Connect, where it shows up in TestFlight.
-# Needs the repository secrets APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8
+# Needs the repository secrets ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8
 # (an App Store Connect team API key with the App Manager role), and optionally
 # GOOGLE_SERVICE_INFO_PLIST (the Firebase project file, for ensemble rehearsal).
 # The build number is this workflow's run number; the version comes from ios/project.yml.
@@ -31,7 +31,6 @@ jobs:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
-      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
       BUILD_NUMBER: ${{ github.run_number }}
     steps:
       - uses: actions/checkout@v5
@@ -43,7 +42,7 @@ jobs:
           echo "SIGNING=$RUNNER_TEMP/signing" >> "$GITHUB_ENV"
           echo "KEYCHAIN=$RUNNER_TEMP/signing.keychain-db" >> "$GITHUB_ENV"
           missing=""
-          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+          for name in ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
             [ -n "${!name}" ] || missing="$missing $name"
           done
           if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing"; exit 1; fi
@@ -77,6 +76,9 @@ jobs:
           security find-identity -v -p codesigning "$KEYCHAIN"
           uuid=$(security cms -D -i "$SIGNING/profile.mobileprovision" | plutil -extract UUID raw -)
           printf '%s' "$uuid" > "$SIGNING/profile.uuid"
+          # The team comes from Apple's own profile, so it always matches the certificate.
+          team=$(security cms -D -i "$SIGNING/profile.mobileprovision" | plutil -extract TeamIdentifier.0 raw -)
+          echo "TEAM_ID=$team" >> "$GITHUB_ENV"
           for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
             mkdir -p "$dir"
             cp "$SIGNING/profile.mobileprovision" "$dir/$uuid.mobileprovision"
@@ -105,7 +107,7 @@ jobs:
           assert anchor in text, "project.yml no longer has the bundle id line this step looks for"
           extra = "".join(f"        {k}: \"{v}\"\n" for k, v in [
               ("CODE_SIGN_STYLE", "Manual"),
-              ("DEVELOPMENT_TEAM", os.environ["APPLE_TEAM_ID"]),
+              ("DEVELOPMENT_TEAM", os.environ["TEAM_ID"]),
               ("CODE_SIGN_IDENTITY", "Apple Distribution"),
               ("PROVISIONING_PROFILE_SPECIFIER", name),
               ("CURRENT_PROJECT_VERSION", os.environ["BUILD_NUMBER"]),
@@ -139,7 +141,7 @@ jobs:
           <dict>
             <key>method</key><string>app-store-connect</string>
             <key>destination</key><string>upload</string>
-            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>teamID</key><string>$TEAM_ID</string>
             <key>signingStyle</key><string>manual</string>
             <key>signingCertificate</key><string>Apple Distribution</string>
             <key>provisioningProfiles</key>
