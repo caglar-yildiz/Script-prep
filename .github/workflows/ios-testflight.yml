@@ -1,0 +1,169 @@
+name: iOS TestFlight
+
+# Builds a signed iPhone app and sends it to App Store Connect, where it shows up in TestFlight.
+# Needs the repository secrets APPLE_TEAM_ID, ASC_KEY_ID, ASC_ISSUER_ID and ASC_KEY_P8
+# (an App Store Connect team API key with the App Manager role), and optionally
+# GOOGLE_SERVICE_INFO_PLIST (the Firebase project file, for ensemble rehearsal).
+# The build number is this workflow's run number; the version comes from ios/project.yml.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [feature/ios-testflight-release]
+    paths:
+      - '.github/workflows/ios-testflight.yml'
+      - 'ios/scripts/signing.py'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-testflight
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    name: Build and send to TestFlight
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      BUNDLE_ID: com.memoeverything.app
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Check the secrets are there
+        run: |
+          echo "SIGNING=$RUNNER_TEMP/signing" >> "$GITHUB_ENV"
+          echo "KEYCHAIN=$RUNNER_TEMP/signing.keychain-db" >> "$GITHUB_ENV"
+          missing=""
+          for name in APPLE_TEAM_ID ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing"; exit 1; fi
+
+      - name: Use the newest Xcode
+        run: |
+          xcode=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$xcode"
+          xcodebuild -version
+
+      - name: Make a certificate and a profile for this build
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" ios/scripts/signing.py setup "$SIGNING"
+
+      - name: Put them in a build keychain
+        run: |
+          password=$(openssl rand -hex 16)
+          /usr/bin/openssl x509 -inform DER -in "$SIGNING/certificate.cer" -out "$SIGNING/certificate.pem"
+          /usr/bin/openssl pkcs12 -export -inkey "$SIGNING/key.pem" -in "$SIGNING/certificate.pem" \
+            -out "$SIGNING/identity.p12" -passout "pass:$password"
+          security create-keychain -p "$password" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$password" "$KEYCHAIN"
+          curl -fsSL -o "$SIGNING/wwdr.cer" https://www.apple.com/certificateauthority/AppleWWDRCAG3.cer
+          security import "$SIGNING/wwdr.cer" -k "$KEYCHAIN" || true
+          security import "$SIGNING/identity.p12" -k "$KEYCHAIN" -P "$password" -T /usr/bin/codesign -T /usr/bin/security
+          security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$password" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          security find-identity -v -p codesigning "$KEYCHAIN"
+          uuid=$(security cms -D -i "$SIGNING/profile.mobileprovision" | plutil -extract UUID raw -)
+          for dir in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+            mkdir -p "$dir"
+            cp "$SIGNING/profile.mobileprovision" "$dir/$uuid.mobileprovision"
+          done
+
+      - name: Add the Firebase project file
+        env:
+          GOOGLE_SERVICE_INFO_PLIST: ${{ secrets.GOOGLE_SERVICE_INFO_PLIST }}
+        run: |
+          if [ -z "$GOOGLE_SERVICE_INFO_PLIST" ]; then
+            echo "No GOOGLE_SERVICE_INFO_PLIST secret: this build has no ensemble rehearsal."
+            exit 0
+          fi
+          printf '%s' "$GOOGLE_SERVICE_INFO_PLIST" > ios/GoogleService-Info.plist
+          reversed=$(plutil -extract REVERSED_CLIENT_ID raw ios/GoogleService-Info.plist)
+          sed -i '' "s|com.googleusercontent.apps.not-configured|$reversed|" ios/project.yml
+
+      - name: Generate the Xcode project with App Store signing
+        working-directory: ios
+        run: |
+          python3 - <<'PY'
+          import os
+          name = open(os.path.join(os.environ["SIGNING"], "profile.name")).read().strip()
+          anchor = "        PRODUCT_BUNDLE_IDENTIFIER: com.memoeverything.app\n"
+          text = open("project.yml").read()
+          assert anchor in text, "project.yml no longer has the bundle id line this step looks for"
+          extra = "".join(f"        {k}: \"{v}\"\n" for k, v in [
+              ("CODE_SIGN_STYLE", "Manual"),
+              ("DEVELOPMENT_TEAM", os.environ["APPLE_TEAM_ID"]),
+              ("CODE_SIGN_IDENTITY", "Apple Distribution"),
+              ("PROVISIONING_PROFILE_SPECIFIER", name),
+              ("CURRENT_PROJECT_VERSION", os.environ["BUILD_NUMBER"]),
+          ])
+          open("project.yml", "w").write(text.replace(anchor, anchor + extra))
+          PY
+          brew install xcodegen
+          xcodegen generate
+
+      - name: Archive
+        working-directory: ios
+        run: |
+          set -o pipefail
+          xcodebuild archive -project MemoEverything.xcodeproj -scheme MemoEverything \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath build/MemoEverything.xcarchive \
+            -skipPackagePluginValidation -skipMacroValidation \
+            OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN" | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
+          grep -q "ARCHIVE SUCCEEDED" archive.log
+
+      - name: Send to App Store Connect
+        working-directory: ios
+        run: |
+          set -o pipefail
+          printf '%s\n' "$ASC_KEY_P8" > "$SIGNING/AuthKey.p8"
+          name=$(cat "$SIGNING/profile.name")
+          cat > build/ExportOptions.plist <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>teamID</key><string>$APPLE_TEAM_ID</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key>
+            <dict><key>$BUNDLE_ID</key><string>$name</string></dict>
+            <key>uploadSymbols</key><true/>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict>
+          </plist>
+          PLIST
+          xcodebuild -exportArchive -archivePath build/MemoEverything.xcarchive \
+            -exportPath build/export -exportOptionsPlist build/ExportOptions.plist \
+            -authenticationKeyPath "$SIGNING/AuthKey.p8" \
+            -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID" 2>&1 | tee export.log
+          echo "### Sent build $BUILD_NUMBER to App Store Connect" >> "$GITHUB_STEP_SUMMARY"
+          echo "It shows up under the app's TestFlight tab once Apple has processed it (usually 10–30 minutes)." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Remove the build keychain and signing key
+        if: always()
+        run: |
+          security delete-keychain "$KEYCHAIN" 2>/dev/null || true
+          rm -rf "$SIGNING"
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: testflight-logs
+          path: ios/*.log
+          retention-days: 7
