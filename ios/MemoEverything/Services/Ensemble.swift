@@ -227,18 +227,27 @@ final class Ensemble {
             callback(.failure(.notConfigured))
             return
         }
-        let nonce = Self.randomNonce()
-        let request = ASAuthorizationAppleIDProvider().createRequest()
-        request.requestedScopes = [.fullName, .email]
-        request.nonce = Self.sha256(nonce)
-        let delegate = AppleSignIn(nonce: nonce) { result in
-            self.appleSignIn = nil
+        askApple(scopes: [.fullName, .email]) { result in
             switch result {
-            case .success(let credential):
-                self.useCredential(credential, callback)
+            case .success(let answer):
+                self.useCredential(answer.credential, callback)
             case .failure(let failure):
                 callback(.failure(failure))
             }
+        }
+    }
+
+    /// Shows Apple's sign-in sheet and answers with a Firebase credential and the one-time code
+    /// Apple gives with it (needed to revoke the sign-in when the account is deleted).
+    private func askApple(scopes: [ASAuthorization.Scope],
+                          _ done: @escaping (Result<AppleAnswer, Failure>) -> Void) {
+        let nonce = Self.randomNonce()
+        let request = ASAuthorizationAppleIDProvider().createRequest()
+        request.requestedScopes = scopes
+        request.nonce = Self.sha256(nonce)
+        let delegate = AppleSignIn(nonce: nonce) { result in
+            self.appleSignIn = nil
+            done(result)
         }
         appleSignIn = delegate
         let controller = ASAuthorizationController(authorizationRequests: [request])
@@ -313,6 +322,32 @@ final class Ensemble {
             callback(.success(()))
             return
         }
+        guard user.providerData.contains(where: { $0.providerID == "apple.com" }) else {
+            removeAccount(user, callback)
+            return
+        }
+        // Apple asks apps to revoke Sign in with Apple when the account goes: confirm with Apple
+        // once more, which also gives Firebase the fresh sign-in it wants before deleting.
+        askApple(scopes: []) { result in
+            switch result {
+            case .failure(let failure):
+                callback(.failure(failure))
+            case .success(let answer):
+                user.reauthenticate(with: answer.credential) { _, error in
+                    if let error {
+                        callback(.failure(Self.failure(error)))
+                        return
+                    }
+                    self.auth.revokeToken(withAuthorizationCode: answer.code) { _ in
+                        // Deleting goes on even if Apple could not be reached: the account is gone either way.
+                        self.removeAccount(user, callback)
+                    }
+                }
+            }
+        }
+    }
+
+    private func removeAccount(_ user: User, _ callback: @escaping Callback<Void>) {
         list { result in
             switch result {
             case .failure(let failure):
@@ -870,13 +905,19 @@ final class EnsembleRecordings {
     }
 }
 
+/// What Apple's sign-in sheet gave: a Firebase credential and Apple's one-time authorization code.
+struct AppleAnswer {
+    let credential: AuthCredential
+    let code: String
+}
+
 /// Answers the Apple sign-in sheet with a Firebase credential.
 private final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate,
                                  ASAuthorizationControllerPresentationContextProviding {
     private let nonce: String
-    private let done: (Result<AuthCredential, Ensemble.Failure>) -> Void
+    private let done: (Result<AppleAnswer, Ensemble.Failure>) -> Void
 
-    init(nonce: String, done: @escaping (Result<AuthCredential, Ensemble.Failure>) -> Void) {
+    init(nonce: String, done: @escaping (Result<AppleAnswer, Ensemble.Failure>) -> Void) {
         self.nonce = nonce
         self.done = done
     }
@@ -888,11 +929,14 @@ private final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate,
     func authorizationController(controller: ASAuthorizationController,
                                  didCompleteWithAuthorization authorization: ASAuthorization) {
         guard let apple = authorization.credential as? ASAuthorizationAppleIDCredential,
-              let data = apple.identityToken, let token = String(data: data, encoding: .utf8) else {
+              let data = apple.identityToken, let token = String(data: data, encoding: .utf8),
+              let codeData = apple.authorizationCode, let code = String(data: codeData, encoding: .utf8) else {
             done(.failure(.unknown))
             return
         }
-        done(.success(OAuthProvider.appleCredential(withIDToken: token, rawNonce: nonce, fullName: apple.fullName)))
+        done(.success(AppleAnswer(credential: OAuthProvider.appleCredential(withIDToken: token, rawNonce: nonce,
+                                                                             fullName: apple.fullName),
+                                  code: code)))
     }
 
     func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {
