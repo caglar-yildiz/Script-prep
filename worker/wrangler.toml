@@ -14,7 +14,7 @@ ENFORCE_PURCHASES = "false"
 ANDROID_PACKAGE = "com.memoeverything.app"
 IOS_BUNDLE = "com.memoeverything.app"
 # Shown on /privacy, /terms and /support (the pages the App Store and Google Play link to).
-SUPPORT_EMAIL = ""
+SUPPORT_EMAIL = "cayildiz01@gmail.com"
 # Each calendar month (UTC) a user may prepare studio voices for this many scripts...
 # While testing there is no practical limit; the planned allowance is "2".
 MONTHLY_SCRIPTS = "1000"

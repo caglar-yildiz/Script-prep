@@ -9,9 +9,9 @@ name: Studio voice worker
 #                          role; the Worker voices lines through Google Cloud with it. Invited in the
 #                          Play Console (Users and permissions) with "View financial data" and
 #                          "Manage orders and subscriptions", it also checks Google Play purchases.
-# For App Store purchases, once an In-App Purchase key exists in App Store Connect, add the secrets
-# APPSTORE_KEY_ID, APPSTORE_ISSUER_ID and APPSTORE_PRIVATE_KEY (the .p8 file's text) and list them
-# below under env and secrets.
+#   APPSTORE_KEY_ID, APPSTORE_PRIVATE_KEY  App Store Connect In-App Purchase key (the .p8 file's text),
+#                          for checking App Store purchases; the issuer is APPSTORE_ISSUER_ID, or the
+#                          same account's ASC_ISSUER_ID (also used by the TestFlight build).
 
 on:
   push:
@@ -52,6 +52,9 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
+          APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
+          APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID || secrets.ASC_ISSUER_ID }}
+          APPSTORE_PRIVATE_KEY: ${{ secrets.APPSTORE_PRIVATE_KEY }}
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -60,3 +63,6 @@ jobs:
           secrets: |
             GEMINI_API_KEY
             GCP_SERVICE_ACCOUNT_JSON
+            APPSTORE_KEY_ID
+            APPSTORE_ISSUER_ID
+            APPSTORE_PRIVATE_KEY
