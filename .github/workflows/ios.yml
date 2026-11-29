@@ -65,16 +65,21 @@ jobs:
           app=$(find ~/Library/Developer/Xcode/DerivedData -path '*Debug-iphonesimulator/MemoEverything.app' -type d | head -1)
           device=$(xcrun simctl list devices available -j | python3 -c 'import json,sys
           d=json.load(sys.stdin)["devices"]
-          print(next(x["udid"] for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")))')
+          phones=[x for k,v in d.items() if "iOS" in k for x in v if x["name"].startswith("iPhone")]
+          # The App Store wants 6.9-inch screenshots: a Pro Max when the runner has one.
+          print(next((x["udid"] for x in reversed(phones) if "Pro Max" in x["name"]), phones[-1]["udid"]))')
           xcrun simctl boot "$device"
           xcrun simctl bootstatus "$device"
           xcrun simctl install "$device" "$app"
-          mkdir -p screenshots
-          for screen in home categories editor setup rehearsal settings premium; do
-            xcrun simctl terminate "$device" com.memoeverything.app || true
-            xcrun simctl launch "$device" com.memoeverything.app -AppleLanguages "(tr)" -demo "$screen"
-            sleep 6
-            xcrun simctl io "$device" screenshot "screenshots/$screen.png"
+          xcrun simctl status_bar "$device" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 || true
+          for language in en tr; do
+            mkdir -p "screenshots/$language"
+            for screen in home categories editor setup rehearsal settings premium; do
+              xcrun simctl terminate "$device" com.memoeverything.app || true
+              xcrun simctl launch "$device" com.memoeverything.app -AppleLanguages "($language)" -demo "$screen"
+              sleep 6
+              xcrun simctl io "$device" screenshot "screenshots/$language/$screen.png"
+            done
           done
 
       - uses: actions/upload-artifact@v4
