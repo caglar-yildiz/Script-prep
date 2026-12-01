@@ -661,4 +661,11 @@
     <string name="account_delete_sign_in_again">Par sécurité, reconnecte-toi, puis supprime le compte.</string>
     <string name="legal_privacy">Politique de confidentialité</string>
     <string name="legal_terms">Conditions d’utilisation</string>
+    <string name="sections_your_role">Ton rôle : %s</string>
+    <string name="scene_role_absent">Tu n’es pas dans cette scène</string>
+    <plurals name="scene_role_lines">
+        <item quantity="one">dont %d à toi</item>
+        <item quantity="many">dont %d à toi</item>
+        <item quantity="other">dont %d à toi</item>
+    </plurals>
 </resources>

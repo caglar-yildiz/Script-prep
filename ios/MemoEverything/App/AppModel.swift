@@ -194,6 +194,8 @@ final class AppModel: ObservableObject {
 
     @Published var importing = false
     @Published var importStatus: String?
+    /// How far the import is, 0 to 1, or nil while unknown.
+    @Published var importProgress: Double?
     private var importCancel = CancelFlag()
     var importCancelled: Bool {
         importCancel.isCancelled
@@ -760,6 +762,7 @@ final class AppModel: ObservableObject {
     private func beginImport() {
         importing = true
         importStatus = nil
+        importProgress = nil
         importCancel = CancelFlag()
     }
 
@@ -788,12 +791,14 @@ final class AppModel: ObservableObject {
         let result = try PdfScriptReader.read(source, first: first, last: last, lengthLimit: Self.maxScriptLength,
                                               progress: { done, total in
                                                   DispatchQueue.main.async {
-                                                      self.showImportStatus(L("importing_scanned", done + 1, total))
+                                                      self.showImportStatus(L("importing_scanned", done + 1, total),
+                                                                          progress: Self.readingShare * Double(done) / Double(max(1, total)))
                                                   }
                                               },
                                               tidying: { done, total in
                                                   DispatchQueue.main.async {
-                                                      self.showImportStatus(L("importing_tidying", done, total))
+                                                      self.showImportStatus(L("importing_tidying", done, total),
+                                                          progress: Self.readingShare + (1 - Self.readingShare) * Double(done) / Double(max(1, total)))
                                                   }
                                               }, cancel: importCancel, review: importReview)
         deliverImport(result, pdf: url, category: selectedCategory, narrator: narrator)
@@ -891,15 +896,22 @@ final class AppModel: ObservableObject {
         importStatus = L("import_cancelling")
     }
 
-    private func showImportStatus(_ status: String) {
+    /// The share of the import bar for reading scanned pages; Gemini's tidying takes the rest.
+    private static let readingShare = 0.6
+
+    private func showImportStatus(_ status: String, progress: Double? = nil) {
         if !importCancelled {
             importStatus = status
+            if let progress {
+                importProgress = progress
+            }
         }
     }
 
     private func finishImport() {
         importing = false
         importStatus = nil
+        importProgress = nil
     }
 
     private func failImport(_ message: String) {
@@ -946,12 +958,14 @@ final class AppModel: ObservableObject {
             let result = try PhotoOcr.read(photos, title: title, lengthLimit: Self.maxScriptLength,
                                            progress: { done, total in
                                                DispatchQueue.main.async {
-                                                   self.showImportStatus(L("importing_photo", done + 1, total))
+                                                   self.showImportStatus(L("importing_photo", done + 1, total),
+                                                                       progress: Self.readingShare * Double(done) / Double(max(1, total)))
                                                }
                                            },
                                            tidying: { done, total in
                                                DispatchQueue.main.async {
-                                                   self.showImportStatus(L("importing_tidying", done, total))
+                                                   self.showImportStatus(L("importing_tidying", done, total),
+                                                          progress: Self.readingShare + (1 - Self.readingShare) * Double(done) / Double(max(1, total)))
                                                }
                                            }, cancel: cancel, review: self.importReview)
             self.deliverImport(result, pdf: nil, category: selectedCategory, narrator: narrator)
@@ -1214,6 +1228,16 @@ final class AppModel: ObservableObject {
     }
 
     // MARK: - Setup
+
+    /// The role whose scenes the scene list marks; it is also the role practised next.
+    func chooseSectionsRole() {
+        guard let full = fullScene else {
+            return
+        }
+        choose(L("choose_practice_role"), full.roles, selected: role.flatMap(full.roles.firstIndex(of:))) { index in
+            self.role = full.roles[index]
+        }
+    }
 
     func showRoleOptions() {
         choose(L("choose_practice_role"), scene.roles, selected: role.flatMap(scene.roles.firstIndex(of:))) { index in

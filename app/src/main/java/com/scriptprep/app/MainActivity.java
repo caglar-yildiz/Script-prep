@@ -179,6 +179,9 @@ public final class MainActivity extends Activity {
     /** Progress shown while scanned PDF pages are read; null while the file itself is read. */
     private String importStatus;
     private TextView importLabel;
+    /** How far the import is, 0 to 1, or below 0 while unknown. */
+    private float importFraction = -1;
+    private ProgressBar importBar;
     /** Page photos taken with the camera for the import in progress, in order. */
     private final ArrayList<Uri> takenPhotos = new ArrayList<>();
     /** Where the camera app is writing the next page photo. */
@@ -535,6 +538,7 @@ public final class MainActivity extends Activity {
         String narrator = getString(R.string.solo_role);
         importing = true;
         importStatus = null;
+        importFraction = -1;
         importCancelled = false;
         render();
         runImport(pdf, () -> {
@@ -596,17 +600,23 @@ public final class MainActivity extends Activity {
         });
     }
 
+    /** The share of the import bar for reading scanned pages; tidying them takes the rest. */
+    private static final float READING_SHARE = 0.6f;
+
     /** Shows which page is being read, then how far Gemini has tidied the text. */
     private PdfOcr.Progress importProgress(int reading) {
         return new PdfOcr.Progress() {
+            // Reading the pages fills the first part of the bar, Gemini's tidying the rest.
             @Override
             public void page(int done, int total) {
-                main.post(() -> showImportStatus(getString(reading, done + 1, total)));
+                main.post(() -> showImportStatus(getString(reading, done + 1, total),
+                    READING_SHARE * done / Math.max(1, total)));
             }
 
             @Override
             public void tidying(int done, int total) {
-                main.post(() -> showImportStatus(getString(R.string.importing_tidying, done, total)));
+                main.post(() -> showImportStatus(getString(R.string.importing_tidying, done, total),
+                    READING_SHARE + (1 - READING_SHARE) * done / Math.max(1, total)));
             }
         };
     }
@@ -773,12 +783,24 @@ public final class MainActivity extends Activity {
     }
 
     private void showImportStatus(String status) {
+        showImportStatus(status, importFraction);
+    }
+
+    /** Shows what the import is doing and how far it is ({@code fraction} below 0 while unknown). */
+    private void showImportStatus(String status, float fraction) {
         if (importCancelled) {
             return;
         }
         importStatus = status;
+        importFraction = fraction;
         if (importing && importLabel != null) {
             importLabel.setText(status);
+        }
+        if (importing && importBar != null) {
+            importBar.setIndeterminate(fraction < 0);
+            if (fraction >= 0) {
+                importBar.setProgress(Math.round(fraction * 1000), true);
+            }
         }
     }
 
@@ -786,6 +808,8 @@ public final class MainActivity extends Activity {
         importing = false;
         importStatus = null;
         importLabel = null;
+        importBar = null;
+        importFraction = -1;
         if (!isDestroyed() && screen == Screen.SOURCE) {
             render();
         }
@@ -1854,17 +1878,31 @@ public final class MainActivity extends Activity {
 
         if (importing) {
             LinearLayout loading = ui.card(SURFACE, null);
-            loading.setOrientation(LinearLayout.HORIZONTAL);
-            loading.setGravity(Gravity.CENTER_VERTICAL);
             loading.setPadding(ui.dp(18), ui.dp(20), ui.dp(18), ui.dp(20));
+            LinearLayout status = horizontal();
+            status.setGravity(Gravity.CENTER_VERTICAL);
             ProgressBar spinner = new ProgressBar(this);
             spinner.setIndeterminateTintList(ColorStateList.valueOf(ACCENT));
-            loading.addView(spinner, new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
+            status.addView(spinner, new LinearLayout.LayoutParams(ui.dp(28), ui.dp(28)));
             TextView label = ui.text(importStatus == null ? getString(R.string.importing) : importStatus,
                 Type.SUBTITLE, TEXT);
             importLabel = label;
             label.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
-            loading.addView(label, weighted(16, ui));
+            status.addView(label, weighted(16, ui));
+            loading.addView(status, Ui.matchWidth());
+            // Reading scanned pages and tidying them can take minutes: a bar shows how far it is.
+            ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+            bar.setMax(1000);
+            bar.setProgressTintList(ColorStateList.valueOf(ACCENT));
+            bar.setProgressBackgroundTintList(ColorStateList.valueOf(SURFACE_HIGHEST));
+            bar.setIndeterminateTintList(ColorStateList.valueOf(ACCENT));
+            bar.setIndeterminate(importFraction < 0);
+            bar.setProgress(Math.round(Math.max(0, importFraction) * 1000));
+            importBar = bar;
+            LinearLayout.LayoutParams barParams = new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT,
+                ui.dp(6));
+            barParams.topMargin = ui.dp(16);
+            loading.addView(bar, barParams);
             content.addView(loading, ui.spaced(24));
             if (!importCancelled) {
                 LinearLayout cancel = ui.button(getString(android.R.string.cancel), R.drawable.ic_close,
@@ -1982,6 +2020,7 @@ public final class MainActivity extends Activity {
         takenPhotos.clear();
         importing = true;
         importStatus = null;
+        importFraction = -1;
         importCancelled = false;
         if (screen != Screen.SOURCE) {
             show(Screen.SOURCE);
@@ -2722,6 +2761,19 @@ public final class MainActivity extends Activity {
         whole.addView(ui.icon(R.drawable.ic_chevron_right, ON_ACCENT_CONTAINER, 22));
         content.addView(whole, ui.spaced(24));
 
+        // With a role chosen, the scenes it is in stand out and the others step back.
+        boolean marked = category.hasRoles() && role != null && fullScene.roles.contains(role);
+        if (category.hasRoles() && fullScene.roles.size() > 1) {
+            LinearLayout chip = ui.chip(marked ? getString(R.string.sections_your_role, role)
+                : getString(R.string.choose_practice_role), R.drawable.ic_person, ON_ACCENT_CONTAINER, ACCENT_CONTAINER);
+            chip.setBackground(ui.ripple(ui.shape(ACCENT_CONTAINER, 999), 0x22FFFFFF));
+            chip.setOnClickListener(view -> chooseSectionsRole());
+            chip.setClickable(true);
+            chip.setFocusable(true);
+            chip.setContentDescription(getString(R.string.choose_practice_role));
+            content.addView(chip, ui.wrapSpaced(14));
+        }
+
         sectionLabel(R.string.sections_label);
         LinearLayout list = ui.card(SURFACE, null);
         list.setPadding(0, ui.dp(4), 0, ui.dp(4));
@@ -2730,8 +2782,18 @@ public final class MainActivity extends Activity {
             Scene.Section section = fullScene.sections.get(i);
             String title = section.title.isEmpty() ? getString(R.string.untitled_scene, i + 1) : section.title;
             int count = section.end - section.start;
-            list.addView(sectionRow(i + 1, title, getResources().getQuantityString(R.plurals.line_count, count, count),
-                view -> selectSection(index)), Ui.matchWidth());
+            String detail = getResources().getQuantityString(R.plurals.line_count, count, count);
+            int mine = -1;
+            if (marked) {
+                mine = 0;
+                for (int line = section.start; line < section.end; line++) {
+                    mine += role.equals(fullScene.lines.get(line).role) ? 1 : 0;
+                }
+                detail += " · " + (mine > 0 ? getResources().getQuantityString(R.plurals.scene_role_lines, mine, mine)
+                    : getString(R.string.scene_role_absent));
+            }
+            LinearLayout row = sectionRow(i + 1, title, detail, view -> selectSection(index), mine);
+            list.addView(row, Ui.matchWidth());
             if (i < fullScene.sections.size() - 1) {
                 list.addView(ui.divider(68));
             }
@@ -2739,7 +2801,24 @@ public final class MainActivity extends Activity {
         content.addView(list, ui.spaced(10));
     }
 
-    private LinearLayout sectionRow(int number, String title, String detail, View.OnClickListener action) {
+    /** The role whose scenes the list marks; it is also the role practised next. */
+    private void chooseSectionsRole() {
+        String[] choices = fullScene.roles.toArray(new String[0]);
+        new AlertDialog.Builder(this).setTitle(R.string.choose_practice_role)
+            .setSingleChoiceItems(choices, fullScene.roles.indexOf(role), (dialog, index) -> {
+                role = choices[index];
+                dialog.dismiss();
+                render();
+            })
+            .setNegativeButton(android.R.string.cancel, null).show();
+    }
+
+    /**
+     * A scene in the list. {@code mine} is how many of its lines are the chosen role's: the number
+     * is in the accent colour when there are some, and the row steps back when there are none; below
+     * 0 no role is marked.
+     */
+    private LinearLayout sectionRow(int number, String title, String detail, View.OnClickListener action, int mine) {
         LinearLayout row = horizontal();
         row.setMinimumHeight(ui.dp(64));
         row.setPadding(ui.dp(16), ui.dp(12), ui.dp(12), ui.dp(12));
@@ -2747,9 +2826,11 @@ public final class MainActivity extends Activity {
         row.setOnClickListener(action);
         row.setClickable(true);
         row.setFocusable(true);
-        TextView badge = ui.text(String.format(Locale.ROOT, "%02d", number), Type.LABEL, TEXT_SECONDARY);
+        boolean in = mine > 0;
+        TextView badge = ui.text(String.format(Locale.ROOT, "%02d", number), Type.LABEL,
+            in ? ON_ACCENT_CONTAINER : TEXT_SECONDARY);
         badge.setGravity(Gravity.CENTER);
-        badge.setBackground(ui.shape(SURFACE_HIGHEST, 12));
+        badge.setBackground(in ? ui.outlined(ACCENT_CONTAINER, 12, ACCENT) : ui.shape(SURFACE_HIGHEST, 12));
         row.addView(badge, new LinearLayout.LayoutParams(ui.dp(38), ui.dp(38)));
         LinearLayout labels = new LinearLayout(this);
         labels.setOrientation(LinearLayout.VERTICAL);
@@ -2757,9 +2838,12 @@ public final class MainActivity extends Activity {
         name.setMaxLines(2);
         name.setEllipsize(TextUtils.TruncateAt.END);
         labels.addView(name);
-        labels.addView(ui.text(detail, Type.CAPTION, TEXT_TERTIARY));
+        labels.addView(ui.text(detail, Type.CAPTION, in ? ACCENT : TEXT_TERTIARY));
         row.addView(labels, weighted(14, ui));
         row.addView(ui.icon(R.drawable.ic_chevron_right, TEXT_TERTIARY, 22));
+        if (mine == 0) {
+            row.setAlpha(0.5f);
+        }
         return row;
     }
 

@@ -242,6 +242,22 @@
 			<string>%d taranmış sayfa metin tanıma ile okundu. Provadan önce karakter adlarını ve replikleri kontrol et.</string>
 		</dict>
 	</dict>
+	<key>scene_role_lines</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d tanesi senin</string>
+			<key>other</key>
+			<string>%d tanesi senin</string>
+		</dict>
+	</dict>
 	<key>studio_blocked</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

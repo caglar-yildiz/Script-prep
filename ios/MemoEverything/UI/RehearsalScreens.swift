@@ -27,10 +27,21 @@ struct SectionsScreen: View {
             }
             .padding(.top, 24)
 
+            // With a role chosen, the scenes it is in stand out and the others step back.
+            if model.category.hasRoles && full.roles.count > 1 {
+                Button(action: model.chooseSectionsRole) {
+                    Chip(label: marked(full) ? L("sections_your_role", model.role ?? "") : L("choose_practice_role"),
+                         icon: "ic_person", foreground: Palette.onAccentContainer, background: Palette.accentContainer)
+                }
+                .buttonStyle(.plain)
+                .accessibilityHint(L("choose_practice_role"))
+                .padding(.top, 14)
+            }
+
             SectionLabel(key: "sections_label")
             RowGroup {
                 ForEach(Array(full.sections.enumerated()), id: \.offset) { index, section in
-                    sectionRow(index, section)
+                    sectionRow(index, section, mine: marked(full) ? linesOfRole(full, section) : -1)
                     if index < full.sections.count - 1 {
                         RowDivider(inset: 68)
                     }
@@ -40,22 +51,41 @@ struct SectionsScreen: View {
         })
     }
 
-    private func sectionRow(_ index: Int, _ section: ScriptScene.Section) -> some View {
+    private func marked(_ full: ScriptScene) -> Bool {
+        model.category.hasRoles && model.role.map { full.roles.contains($0) } == true
+    }
+
+    private func linesOfRole(_ full: ScriptScene, _ section: ScriptScene.Section) -> Int {
+        full.lines[section.start..<section.end].filter { $0.role == model.role }.count
+    }
+
+    /// A scene in the list. `mine` is how many of its lines are the chosen role's: the number is in
+    /// the accent colour when there are some, and the row steps back when there are none; below 0 no
+    /// role is marked.
+    private func sectionRow(_ index: Int, _ section: ScriptScene.Section, mine: Int) -> some View {
         let count = section.end - section.start
+        let isIn = mine > 0
+        var detail = P("line_count", count)
+        if mine >= 0 {
+            detail += " · " + (isIn ? P("scene_role_lines", mine) : L("scene_role_absent"))
+        }
         return Button(action: { model.selectSection(index) }) {
             HStack(spacing: 0) {
                 Text(String(format: "%02d", index + 1))
                     .font(.system(size: 14, weight: .medium))
-                    .foregroundColor(Palette.textSecondary)
+                    .foregroundColor(isIn ? Palette.onAccentContainer : Palette.textSecondary)
                     .frame(width: 38, height: 38)
-                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Palette.surfaceHighest))
+                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .fill(isIn ? Palette.accentContainer : Palette.surfaceHighest))
+                    .overlay(RoundedRectangle(cornerRadius: 12, style: .continuous)
+                        .strokeBorder(isIn ? Palette.accent : Color.clear, lineWidth: 1))
                 VStack(alignment: .leading, spacing: 0) {
                     Text(section.title.isEmpty ? L("untitled_scene", index + 1) : section.title)
                         .font(.system(size: 16, weight: .medium))
                         .foregroundColor(Palette.text)
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
-                    Styled(P("line_count", count), .caption, Palette.textTertiary)
+                    Styled(detail, .caption, isIn ? Palette.accent : Palette.textTertiary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, 14)
@@ -64,6 +94,7 @@ struct SectionsScreen: View {
             .padding(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 12))
             .frame(minHeight: 64)
             .contentShape(Rectangle())
+            .opacity(mine == 0 ? 0.5 : 1)
         }
         .buttonStyle(PressStyle(shape: ErasedShape(Rectangle()), tint: Color.white.opacity(0.12)))
     }

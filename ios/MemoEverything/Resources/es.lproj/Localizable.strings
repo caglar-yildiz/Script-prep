@@ -438,6 +438,7 @@
 "sample_script" = "LUCÍA: (susurrando) ¡Mateo! ¿Estás despierto? El telón sube en diez minutos.\nMATEO: (adormilado) ¿Diez minutos? Solo estaba descansando los ojos.\nLUCÍA: (emocionada) Me lo acaba de decir la directora. ¡Se han agotado todas las entradas!\nMATEO: (levantándose de un salto) ¿Agotadas? ¿Todas las butacas?\nLUCÍA: Todas las butacas. Hasta el palco.\nMATEO: (en pánico) ¿Y dónde está mi sombrero? ¡No puedo salir sin mi sombrero!\nLUCÍA: (sarcástica) Ah, claro. Toda la obra depende de tu sombrero.\nMATEO: (gritando) ¡Pues sí! ¡El segundo acto trata del sombrero!\nLUCÍA: (tranquila) Mateo. Respira. Lo llevas puesto.\nMATEO: (en voz baja, avergonzado) …Ah.\n(Las luces parpadean. Los dos se quedan inmóviles.)\nLUCÍA: (susurrando) ¿Has oído eso? Hay alguien en el escenario.\nMATEO: (susurrando, con miedo) Seguro que es el regidor… ¿verdad?\nLUCÍA: (riendo) Es el gato. El gato del teatro ha vuelto a subir al escenario.\nMATEO: (con ternura) Lucía… gracias. Antes de cada estreno me pongo así de nervioso.\nLUCÍA: (con calidez) Lo sé. Por eso siempre vengo a despertarte. Venga, ve, te están esperando.";
 "sample_title" = "Escena de ejemplo";
 "saved" = "Guardado";
+"scene_role_absent" = "No sales en esta escena";
 "scene_title" = "Escena";
 "script_hint" = "LUCÍA: ¿Estás listo?\nMATEO: Dame un minuto más.";
 "script_label" = "Texto";
@@ -449,6 +450,7 @@
 "script_title_label" = "Título";
 "scripts_tab" = "Textos";
 "sections_label" = "Escenas";
+"sections_your_role" = "Tu papel: %@";
 "selftape_title" = "Ensayo con cámara";
 "settings_about" = "Acerca de";
 "settings_general" = "General";

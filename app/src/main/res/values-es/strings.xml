@@ -661,4 +661,11 @@
     <string name="account_delete_sign_in_again">Por seguridad, vuelve a iniciar sesión y luego elimina la cuenta.</string>
     <string name="legal_privacy">Política de privacidad</string>
     <string name="legal_terms">Condiciones de uso</string>
+    <string name="sections_your_role">Tu papel: %s</string>
+    <string name="scene_role_absent">No sales en esta escena</string>
+    <plurals name="scene_role_lines">
+        <item quantity="one">%d es tuya</item>
+        <item quantity="many">%d son tuyas</item>
+        <item quantity="other">%d son tuyas</item>
+    </plurals>
 </resources>

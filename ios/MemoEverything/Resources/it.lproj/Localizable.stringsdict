@@ -264,6 +264,24 @@
 			<string>%d pagine scansionate sono state lette con il riconoscimento del testo. Controlla i nomi dei personaggi e le battute prima di provare.</string>
 		</dict>
 	</dict>
+	<key>scene_role_lines</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d è tua</string>
+			<key>many</key>
+			<string>%d sono tue</string>
+			<key>other</key>
+			<string>%d sono tue</string>
+		</dict>
+	</dict>
 	<key>studio_blocked</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

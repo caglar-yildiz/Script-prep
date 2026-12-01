@@ -264,6 +264,24 @@
 			<string>%d pages numérisées ont été lues par reconnaissance de texte. Vérifie les noms des personnages et les répliques avant de répéter.</string>
 		</dict>
 	</dict>
+	<key>scene_role_lines</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>dont %d à toi</string>
+			<key>many</key>
+			<string>dont %d à toi</string>
+			<key>other</key>
+			<string>dont %d à toi</string>
+		</dict>
+	</dict>
 	<key>studio_blocked</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>

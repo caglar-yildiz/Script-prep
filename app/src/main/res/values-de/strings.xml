@@ -647,4 +647,10 @@
     <string name="account_delete_sign_in_again">Melde dich zur Sicherheit erneut an und lösche dann das Konto.</string>
     <string name="legal_privacy">Datenschutzerklärung</string>
     <string name="legal_terms">Nutzungsbedingungen</string>
+    <string name="sections_your_role">Deine Rolle: %s</string>
+    <string name="scene_role_absent">Du bist in dieser Szene nicht dabei</string>
+    <plurals name="scene_role_lines">
+        <item quantity="one">%d davon deine</item>
+        <item quantity="other">%d davon deine</item>
+    </plurals>
 </resources>
