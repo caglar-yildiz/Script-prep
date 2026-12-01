@@ -1,7 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 import { AllowanceState, decide, Decision } from "./allowance";
 
-export type QuotaKind = "directed" | "spoken";
+export type QuotaKind = "directed" | "spoken" | "scanned";
 
 export interface QuotaResult {
   allowed: boolean;
@@ -14,7 +14,7 @@ export function monthKey(now = new Date()): string {
   return now.toISOString().slice(0, 7);
 }
 
-/** One per user: how many lines they had directed and voiced this month. */
+/** One per user: how many lines they had directed and voiced, and scanned pages read, this month. */
 export class Quota extends DurableObject {
   async check(kind: QuotaKind, amount: number, limit: number): Promise<QuotaResult> {
     const used = (await this.ctx.storage.get<number>(`${monthKey()}:${kind}`)) ?? 0;
@@ -81,6 +81,7 @@ export class Quota extends DurableObject {
     return {
       directed: (await this.ctx.storage.get<number>(`${month}:directed`)) ?? 0,
       spoken: (await this.ctx.storage.get<number>(`${month}:spoken`)) ?? 0,
+      scanned: (await this.ctx.storage.get<number>(`${month}:scanned`)) ?? 0,
       scripts: ((await this.ctx.storage.get<string[]>(`${month}:scripts`)) ?? []).length,
     };
   }

@@ -162,8 +162,8 @@ final class PdfScriptReader extends PDFTextStripper {
                 pageNumbers.add(firstPage - 1 + index);
             }
             try {
-                PdfOcr.read(source.file, pageNumbers, progress, cancelled, review,
-                    (pageIndex, rows) -> reader.useRecognized(pageIndex - firstPage + 1, rows));
+                PdfOcr.read(source.file, pageNumbers, progress, cancelled, review, new ScanReader(context),
+                    (pageIndex, rows, play) -> reader.useRecognized(pageIndex - firstPage + 1, rows, play));
             } catch (ScriptImport.CancelledException stopped) {
                 throw stopped;
             } catch (IOException | RuntimeException | LinkageError | OutOfMemoryError error) {
@@ -192,11 +192,17 @@ final class PdfScriptReader extends PDFTextStripper {
     }
 
     /**
-     * Puts recognised rows in place of the page at {@code index}. Returns false, and drops the
-     * pages after it, once the text so far reaches the limit, so no more pages are recognised.
+     * Puts recognised rows in place of the page at {@code index}; a page that is not part of the
+     * play is left out. Returns false, and drops the pages after it, once the text so far reaches
+     * the limit, so no more pages are recognised.
      */
-    private boolean useRecognized(int index, List<String> recognized) {
+    private boolean useRecognized(int index, List<String> recognized, boolean play) {
         if (index < 0 || index >= pages.size()) {
+            return true;
+        }
+        if (!play) {
+            pages.set(index, new ArrayList<>());
+            scannedPages++;
             return true;
         }
         List<Row> rows = new ArrayList<>();

@@ -8,16 +8,19 @@
  *   POST /v1/revise  one line and how the actor wants it -> that line's new direction
  *   POST /v1/speak   one noted line -> Gemini's answer: candidates with base64 WAV (Google Cloud) or
  *                                      PCM (older voices), or an interaction whose steps hold WAV
+ *   POST /v1/transcribe one scanned page (JPEG) -> whether it is part of the play, and its script rows
  *   GET  /v1/usage                  -> this month's counts and limits
  */
 import { ANALYSIS_SCHEMA, analyzePrompt, MAX_PLAY_CHARS, normalizeAnalysis, parseAnalyzeRequest } from "./analysis";
 import { AuthError, verifyIdToken } from "./auth";
 import { CAST_SCHEMA, castPrompt, DIRECTION_SCHEMA, directorPrompt, normalizeCast, normalizeDirections, parseDirectRequest, RequestError, scriptOf } from "./director";
-import { answerText, audioAnswer, DIRECTOR_MODELS, generate, interact, LEGACY_VOICE_MODELS, UpstreamError, VERTEX_VOICE_MODELS,
+import { answerText, audioAnswer, DIRECTOR_MODELS, TRANSCRIBE_MODELS, generate, interact, LEGACY_VOICE_MODELS, UpstreamError, VERTEX_VOICE_MODELS,
   vertexGenerate, VOICE_MODELS } from "./gemini";
 import { Quota, QuotaKind } from "./quota";
 import { parseReviseRequest, revisedDirection, revisePrompt } from "./revise";
 import { legacyPrompt, parseSpeakRequest, SpeakRequest, VoiceInput, voiceInput } from "./speak";
+import { base64, MAX_PAGE_BYTES, normalizeTranscription, parseTranscribeRequest, TRANSCRIPTION_SCHEMA,
+  transcribePrompt } from "./transcribe";
 import { accessToken, parseServiceAccount } from "./vertex";
 import { APPLE_PREMIUM, AppleKey, Checked, checkAppleTransaction, checkPlayProduct, checkPlaySubscription,
   EXTRA_SCRIPT } from "./store";
@@ -31,6 +34,7 @@ export interface Env {
   FIREBASE_PROJECT_ID: string;
   MONTHLY_DIRECTED_LINES: string;
   MONTHLY_SPOKEN_LINES: string;
+  MONTHLY_SCANNED_PAGES: string;
   MONTHLY_SCRIPTS: string;
   /** "true" once the store products exist: only paying users get studio voices. */
   ENFORCE_PURCHASES?: string;
@@ -73,7 +77,8 @@ async function readBody(request: Request): Promise<unknown> {
 }
 
 function limitFor(env: Env, kind: QuotaKind): number {
-  return Number(kind === "directed" ? env.MONTHLY_DIRECTED_LINES : env.MONTHLY_SPOKEN_LINES) || 0;
+  return Number(kind === "directed" ? env.MONTHLY_DIRECTED_LINES : kind === "spoken" ? env.MONTHLY_SPOKEN_LINES
+    : env.MONTHLY_SCANNED_PAGES) || 0;
 }
 
 /**
@@ -241,6 +246,37 @@ async function revise(request: Request, env: Env, quota: DurableObjectStub<Quota
   return json({ line });
 }
 
+/**
+ * One scanned page read by Gemini, for importing a scanned PDF or photos. It needs no Premium (the
+ * apps read scans on the phone when this is refused) but counts against a monthly page allowance.
+ */
+async function transcribe(request: Request, env: Env, quota: DurableObjectStub<Quota>): Promise<Response> {
+  if (Number(request.headers.get("content-length") ?? "0") > MAX_PAGE_BYTES) {
+    throw new RequestError("The page image is too large");
+  }
+  const type = (request.headers.get("content-type") ?? "").split(";")[0].trim();
+  const page = parseTranscribeRequest(type, request.headers.get("x-memo-roles"), await request.arrayBuffer());
+  const limit = limitFor(env, "scanned");
+  if (!(await quota.check("scanned", 1, limit)).allowed) {
+    return problem(429, "monthly_limit", "Monthly limit for reading scanned pages reached", 86_400);
+  }
+  const response = await generate(TRANSCRIBE_MODELS, {
+    contents: [{ parts: [{ inline_data: { mime_type: type, data: base64(page.image) } },
+      { text: transcribePrompt(page) }] }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: TRANSCRIPTION_SCHEMA, temperature: 0,
+      // Thinking made the page slower and no better: names came out in other spellings.
+      thinkingConfig: { thinkingBudget: 0 } },
+  }, env.GEMINI_API_KEY);
+  let transcription;
+  try {
+    transcription = normalizeTranscription(JSON.parse(await answerText(response)));
+  } catch (error) {
+    throw error instanceof UpstreamError ? error : new UpstreamError("The page could not be read", 502);
+  }
+  await quota.add("scanned", 1);
+  return json(transcription);
+}
+
 /** The characters' genders only; cheap, so it counts against no allowance. */
 async function cast(request: Request, env: Env): Promise<Response> {
   const scene = parseDirectRequest(await readBody(request));
@@ -333,7 +369,7 @@ export default {
       return json({ ok: true });
     }
     const routes: Record<string, string> = { "/v1/entitlement": "POST", "/v1/analyze": "POST", "/v1/cast": "POST", "/v1/revise": "POST", "/v1/direct": "POST", "/v1/speak": "POST",
-      "/v1/usage": "GET" };
+      "/v1/transcribe": "POST", "/v1/usage": "GET" };
     const method = routes[url.pathname];
     if (!method) {
       return problem(404, "not_found", "Unknown path");
@@ -351,7 +387,7 @@ export default {
       if (url.pathname === "/v1/usage") {
         const used = await quota.usage();
         return json({ used, limits: { directed: limitFor(env, "directed"), spoken: limitFor(env, "spoken"),
-          scripts: Number(env.MONTHLY_SCRIPTS) || 0 } });
+          scanned: limitFor(env, "scanned"), scripts: Number(env.MONTHLY_SCRIPTS) || 0 } });
       }
       if (url.pathname === "/v1/analyze") {
         return await analyze(request, env, quota);
@@ -361,6 +397,9 @@ export default {
       }
       if (url.pathname === "/v1/revise") {
         return await revise(request, env, quota);
+      }
+      if (url.pathname === "/v1/transcribe") {
+        return await transcribe(request, env, quota);
       }
       if (url.pathname === "/v1/cast") {
         return await cast(request, env);
