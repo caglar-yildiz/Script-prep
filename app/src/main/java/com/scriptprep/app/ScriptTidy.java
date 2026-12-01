@@ -61,6 +61,25 @@ final class ScriptTidy {
         }
     }
 
+    /** The pages, and why some could not be tidied (null when all were). */
+    static final class Outcome {
+        final List<Page> pages;
+        final String failure;
+
+        Outcome(List<Page> pages, String failure) {
+            this.pages = pages;
+            this.failure = failure;
+        }
+
+        int tidied() {
+            int count = 0;
+            for (Page page : pages) {
+                count += page.tidied ? 1 : 0;
+            }
+            return count;
+        }
+    }
+
     /** The service refused or cannot be reached; the remaining pages keep the phone's reading. */
     private static final class Unavailable extends IOException {
         Unavailable(String message) {
@@ -76,8 +95,9 @@ final class ScriptTidy {
      * the phone, so a speech that goes on across the break is still seen as one. Throws only when
      * the user stops the import.
      */
-    static List<Page> tidy(Context context, List<List<String>> pages, Progress progress, BooleanSupplier cancelled)
+    static Outcome tidy(Context context, List<List<String>> pages, Progress progress, BooleanSupplier cancelled)
         throws ScriptImport.CancelledException {
+        String[] failure = {null};
         List<Page> result = new ArrayList<>();
         for (List<String> rows : pages) {
             result.add(new Page(true, rows, false));
@@ -111,7 +131,7 @@ final class ScriptTidy {
                         body = request(pages, batches.get(next)[0], batches.get(next)[1], roles);
                     } catch (JSONException error) {
                         Log.w(TAG, "Could not write the pages to tidy", error);
-                        return result;
+                        return new Outcome(result, "JSON " + error.getMessage());
                     }
                     sent.add(requests.submit(() -> post(studio, body)));
                 }
@@ -137,18 +157,24 @@ final class ScriptTidy {
                     }
                 } catch (ExecutionException failed) {
                     Log.w(TAG, "Could not tidy scanned pages", failed.getCause());
+                    Throwable cause = failed.getCause() == null ? failed : failed.getCause();
+                    failure[0] = cause instanceof IOException && cause.getMessage() != null ? cause.getMessage()
+                        : cause.getClass().getSimpleName() + (cause.getMessage() == null ? "" : ": " + cause.getMessage());
                     if (failed.getCause() instanceof Unavailable) {
                         // Offline or the month's pages are used up: no more pages are sent.
                         available = false;
                     }
                 } catch (JSONException error) {
                     Log.w(TAG, "Unexpected tidied pages", error);
+                    failure[0] = "JSON " + error.getMessage();
                 }
             }
             if (progress != null) {
                 progress.pages(pages.size(), pages.size());
             }
-            return result;
+            Outcome outcome = new Outcome(result, null);
+            return outcome.tidied() < pages.size() ? new Outcome(result, failure[0] == null
+                ? "Not sent: " + (available ? "?" : "stopped after a refusal") : failure[0]) : outcome;
         } finally {
             requests.shutdownNow();
         }
@@ -214,11 +240,13 @@ final class ScriptTidy {
     private static JSONObject post(StudioVoices studio, JSONObject body) throws IOException, JSONException {
         byte[] bytes = body.toString().getBytes(StandardCharsets.UTF_8);
         IOException last = null;
-        for (int attempt = 0; attempt < 3; attempt++) {
+        for (int attempt = 0; attempt < 2; attempt++) {
             HttpURLConnection connection = (HttpURLConnection) new URL(StudioVoices.WORKER + "/v1/tidy")
                 .openConnection();
             connection.setConnectTimeout(15_000);
-            connection.setReadTimeout(150_000);
+            // The Worker may try several models in turn before it answers; leaving earlier would only
+            // send the same pages again.
+            connection.setReadTimeout(300_000);
             connection.setRequestMethod("POST");
             connection.setDoOutput(true);
             connection.setFixedLengthStreamingMode(bytes.length);
@@ -232,17 +260,26 @@ final class ScriptTidy {
                 if (code == 200) {
                     return new JSONObject(new String(readAll(connection.getInputStream()), StandardCharsets.UTF_8));
                 }
+                String answer = "";
+                if (connection.getErrorStream() != null) {
+                    answer = new String(readAll(connection.getErrorStream()), StandardCharsets.UTF_8);
+                }
+                String reason = "HTTP " + code + " " + answer.replaceAll("\\s+", " ").trim();
+                if (reason.length() > 200) {
+                    reason = reason.substring(0, 200);
+                }
                 if (code == 400 || code == 402 || code == 404 || code == 429) {
                     // The month's pages are used up, or the Worker does not tidy pages.
-                    throw new Unavailable("Refused: " + code);
+                    throw new Unavailable(reason);
                 }
-                last = new IOException("Answer " + code);
+                last = new IOException(reason);
             } catch (java.net.UnknownHostException offline) {
-                throw new Unavailable("Offline");
+                throw new Unavailable("Offline: " + offline.getMessage());
             } catch (Unavailable refused) {
                 throw refused;
             } catch (IOException error) {
-                last = error;
+                last = new IOException(error.getClass().getSimpleName()
+                    + (error.getMessage() == null ? "" : ": " + error.getMessage()), error);
             } finally {
                 connection.disconnect();
             }

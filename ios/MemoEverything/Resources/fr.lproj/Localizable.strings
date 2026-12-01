@@ -521,6 +521,7 @@
 "text_cleared" = "Texte effacé";
 "text_deleted" = "« %1$@ » supprimé";
 "text_language" = "Langue du texte";
+"tidy_partial" = "L’IA n’a mis en forme que %1$d pages sur %2$d : elle était injoignable pour les autres, qui restent telles que le téléphone les a lues, couverture et préface comprises. Importe à nouveau plus tard pour toutes les mettre en forme.";
 "tone_high" = "Aigu";
 "tone_low" = "Grave";
 "tone_normal" = "Normal";

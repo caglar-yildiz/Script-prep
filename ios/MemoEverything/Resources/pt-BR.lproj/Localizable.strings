@@ -521,6 +521,7 @@
 "text_cleared" = "Texto apagado";
 "text_deleted" = "“%1$@” excluído";
 "text_language" = "Idioma do texto";
+"tidy_partial" = "A IA organizou só %1$d de %2$d páginas: não foi possível alcançá-la para o resto, que ficou como o telefone leu, capa e prefácio incluídos. Importe de novo mais tarde para organizar todas.";
 "tone_high" = "Agudo";
 "tone_low" = "Grave";
 "tone_normal" = "Normal";

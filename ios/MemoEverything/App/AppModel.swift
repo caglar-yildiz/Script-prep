@@ -871,6 +871,18 @@ final class AppModel: ObservableObject {
             }
             notice += P(result.photos ? "photo_pages_notice" : "scanned_pages_notice", result.scannedPages)
         }
+        if result.tidiedPages < result.tidyPages {
+            if !notice.isEmpty {
+                notice += "\n\n"
+            }
+            notice += L("tidy_partial", result.tidiedPages, result.tidyPages)
+            #if DEBUG
+            if let failure = result.tidyFailure {
+                // Test builds say why, so a failure can be traced.
+                notice += "\n\n(\(failure))"
+            }
+            #endif
+        }
         return notice
     }
 

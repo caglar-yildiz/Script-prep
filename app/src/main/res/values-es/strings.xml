@@ -124,6 +124,7 @@
     <string name="importing">Importando tu texto…</string>
     <string name="importing_scanned">Leyendo la página escaneada %1$d de %2$d…</string>
     <string name="importing_tidying">La IA está ordenando el texto: %1$d de %2$d páginas…</string>
+    <string name="tidy_partial">La IA solo ordenó %1$d de %2$d páginas: no pudo alcanzarse para el resto, que quedan como las leyó el teléfono, portada y prólogo incluidos. Vuelve a importar más tarde para ordenarlas todas.</string>
     <string name="ocr_review_start">Revisar</string>
     <string name="ocr_review_done">Revisión terminada.</string>
     <string name="ocr_review_page">Página %1$d</string>

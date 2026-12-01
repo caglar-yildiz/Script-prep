@@ -242,7 +242,7 @@
 "importing" = "Importing your text…";
 "importing_photo" = "Reading photo %1$d of %2$d…";
 "importing_scanned" = "Reading scanned page %1$d of %2$d…";
-"importing_tidying" = "Tidying the text with AI: %1$d of %2$d pages…";
+"importing_tidying" = "Tidying the text with AI: %1$d of %2$d…";
 "invalid_scene" = "No speaking character found. Put a colon or dash after each character name.";
 "keep_editing" = "Keep editing";
 "language_detected" = "Text language detected: %1$@";
@@ -521,6 +521,7 @@
 "text_cleared" = "Text cleared";
 "text_deleted" = "“%1$@” deleted";
 "text_language" = "Text language";
+"tidy_partial" = "Pages tidied by AI: %1$d of %2$d. It could not be reached for the rest, so they are as the phone read them, covers and prefaces included. Import again later to tidy them all.";
 "tone_high" = "Bright";
 "tone_low" = "Deep";
 "tone_normal" = "Normal";

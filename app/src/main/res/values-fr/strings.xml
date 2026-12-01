@@ -124,6 +124,7 @@
     <string name="importing">Importation de ton texte…</string>
     <string name="importing_scanned">Lecture de la page numérisée %1$d sur %2$d…</string>
     <string name="importing_tidying">L’IA met le texte en forme : %1$d sur %2$d pages…</string>
+    <string name="tidy_partial">L’IA n’a mis en forme que %1$d pages sur %2$d : elle était injoignable pour les autres, qui restent telles que le téléphone les a lues, couverture et préface comprises. Importe à nouveau plus tard pour toutes les mettre en forme.</string>
     <string name="ocr_review_start">Vérifier</string>
     <string name="ocr_review_done">Vérification terminée.</string>
     <string name="ocr_review_page">Page %1$d</string>

@@ -4,8 +4,13 @@ const BASE = "https://generativelanguage.googleapis.com/v1beta/";
 const VERTEX = "https://aiplatform.googleapis.com/v1/projects/";
 
 export const DIRECTOR_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
-/** Tidying scanned text: Flash gave every line of a Turkish book spread to the right role. */
-export const TIDY_MODELS = ["gemini-flash-latest", "gemini-3.8-flash"];
+/**
+ * Tidying scanned text: Flash gave every line of a Turkish book spread to the right role. Each model
+ * has a daily quota of its own on the Gemini API, so more of them keep a long play going.
+ */
+export const TIDY_MODELS = ["gemini-flash-latest", "gemini-3.8-flash", "gemini-3.5-flash"];
+/** The same through Google Cloud, which has no daily request cap; tried first. */
+export const VERTEX_TIDY_MODELS = ["gemini-3.8-flash", "gemini-2.5-flash"];
 export const VOICE_MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"];
 /**
  * The same voices through Google Cloud (Vertex AI), billed to the Cloud account. They have no daily

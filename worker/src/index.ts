@@ -14,7 +14,7 @@
 import { ANALYSIS_SCHEMA, analyzePrompt, MAX_PLAY_CHARS, normalizeAnalysis, parseAnalyzeRequest } from "./analysis";
 import { AuthError, verifyIdToken } from "./auth";
 import { CAST_SCHEMA, castPrompt, DIRECTION_SCHEMA, directorPrompt, normalizeCast, normalizeDirections, parseDirectRequest, RequestError, scriptOf } from "./director";
-import { answerText, audioAnswer, DIRECTOR_MODELS, TIDY_MODELS, generate, interact, LEGACY_VOICE_MODELS, UpstreamError, VERTEX_VOICE_MODELS,
+import { answerText, audioAnswer, DIRECTOR_MODELS, TIDY_MODELS, VERTEX_TIDY_MODELS, generate, interact, LEGACY_VOICE_MODELS, UpstreamError, VERTEX_VOICE_MODELS,
   vertexGenerate, VOICE_MODELS } from "./gemini";
 import { LEGAL_PAGES, LegalPage, legalPage, pageLanguage } from "./legal";
 import { Quota, QuotaKind } from "./quota";
@@ -258,12 +258,12 @@ async function tidy(request: Request, env: Env, quota: DurableObjectStub<Quota>)
   if (!(await quota.check("scanned", pages.pages.length, limit)).allowed) {
     return problem(429, "monthly_limit", "Monthly limit for tidying scanned pages reached", 86_400);
   }
-  const response = await generate(TIDY_MODELS, {
-    contents: [{ parts: [{ text: TIDY_PROMPT }, { text: tidyDocument(pages) }] }],
+  const response = await tidyAnswer(env, {
+    contents: [{ role: "user", parts: [{ text: TIDY_PROMPT }, { text: tidyDocument(pages) }] }],
     generationConfig: { responseMimeType: "application/json", responseSchema: TIDY_SCHEMA, temperature: 0,
       // Thinking made the answer slower and no better.
       thinkingConfig: { thinkingBudget: 0 } },
-  }, env.GEMINI_API_KEY);
+  });
   let tidied;
   try {
     tidied = normalizeTidy(pages, JSON.parse(await answerText(response)));
@@ -272,6 +272,25 @@ async function tidy(request: Request, env: Env, quota: DurableObjectStub<Quota>)
   }
   await quota.add("scanned", pages.pages.length);
   return json({ pages: tidied });
+}
+
+/**
+ * A long play is a dozen or more requests in a few minutes, more than the Gemini API's free daily
+ * quota lets through on a busy day. Google Cloud has no daily cap, so it comes first; each of its
+ * models is tried in turn, then the Gemini API's.
+ */
+async function tidyAnswer(env: Env, body: unknown): Promise<Response> {
+  const account = parseServiceAccount(env.GCP_SERVICE_ACCOUNT_JSON);
+  if (account) {
+    for (const model of VERTEX_TIDY_MODELS) {
+      try {
+        return await vertexGenerate([model], body, account.project_id, await accessToken(account));
+      } catch (error) {
+        console.error(`Google Cloud ${model} could not tidy pages`, error);
+      }
+    }
+  }
+  return generate(TIDY_MODELS, body, env.GEMINI_API_KEY);
 }
 
 /** The characters' genders only; cheap, so it counts against no allowance. */

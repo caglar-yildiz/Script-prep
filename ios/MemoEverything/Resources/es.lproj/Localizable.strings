@@ -521,6 +521,7 @@
 "text_cleared" = "Texto borrado";
 "text_deleted" = "«%1$@» eliminado";
 "text_language" = "Idioma del texto";
+"tidy_partial" = "La IA solo ordenó %1$d de %2$d páginas: no pudo alcanzarse para el resto, que quedan como las leyó el teléfono, portada y prólogo incluidos. Vuelve a importar más tarde para ordenarlas todas.";
 "tone_high" = "Aguda";
 "tone_low" = "Grave";
 "tone_normal" = "Normal";

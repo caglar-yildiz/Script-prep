@@ -5,6 +5,11 @@ main = "src/index.ts"
 compatibility_date = "2026-11-01"
 workers_dev = true
 
+# Keeps the Worker's logs (console.error with the model's answer when a request fails) in the
+# Cloudflare dashboard: Workers & Pages > memo-studio > Logs.
+[observability]
+enabled = true
+
 [vars]
 FIREBASE_PROJECT_ID = "memo-70a45"
 # Only Premium users get studio voices, with extra scripts bought one at a time ("memo_premium*"

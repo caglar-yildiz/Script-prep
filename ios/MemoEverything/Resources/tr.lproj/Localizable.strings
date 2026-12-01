@@ -521,6 +521,7 @@
 "text_cleared" = "Metin temizlendi";
 "text_deleted" = "“%1$@” silindi";
 "text_language" = "Metin dili";
+"tidy_partial" = "Yapay zekâ %2$d sayfanın yalnızca %1$d tanesini düzenleyebildi: kalanlara ulaşamadığı için onlar telefonun okuduğu gibi, kapak ve önsöz dahil geldi. Hepsini düzenletmek için daha sonra yeniden içe aktar.";
 "tone_high" = "İnce";
 "tone_low" = "Kalın";
 "tone_normal" = "Normal";

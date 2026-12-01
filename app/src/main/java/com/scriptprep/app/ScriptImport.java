@@ -31,6 +31,11 @@ final class ScriptImport {
         final boolean photos;
         /** Converted from Word, Fountain or Final Draft, so worth a look at the detected roles. */
         final boolean converted;
+        /** Scanned pages Gemini tidied, of {@link #tidyPages} it was asked to tidy. */
+        int tidiedPages;
+        int tidyPages;
+        /** Why some pages could not be tidied, or null; shown in debuggable builds. */
+        String tidyFailure;
 
         Result(ScriptLibrary.Script script, int scannedPages, int firstPage, int lastPage,
             int requestedLastPage) {
@@ -63,7 +68,11 @@ final class ScriptImport {
     static Result readPhotos(Context context, List<Uri> photos, String title, int lengthLimit,
         PdfOcr.Progress progress, BooleanSupplier cancelled, OcrReview review) throws IOException {
         PhotoOcr.Result read = PhotoOcr.read(context, photos, lengthLimit, progress, cancelled, review);
-        return new Result(new ScriptLibrary.Script(null, title, read.text), read.pages, 0, 0, 0, true);
+        Result result = new Result(new ScriptLibrary.Script(null, title, read.text), read.pages, 0, 0, 0, true);
+        result.tidiedPages = read.tidied;
+        result.tidyPages = read.pages;
+        result.tidyFailure = read.tidyFailure;
+        return result;
     }
 
     /** A picked PDF, copied and counted, waiting for the pages to read. */
@@ -148,8 +157,12 @@ final class ScriptImport {
             if (firstPage > 1 || lastPage < pdf.source.pageCount) {
                 title = (title.isEmpty() ? "" : title + " ") + "(" + text.firstPage + "–" + text.lastPage + ")";
             }
-            return new Result(new ScriptLibrary.Script(null, title, text.text), text.scannedPages,
+            Result result = new Result(new ScriptLibrary.Script(null, title, text.text), text.scannedPages,
                 text.firstPage, text.lastPage, text.requestedLastPage);
+            result.tidiedPages = text.tidiedPages;
+            result.tidyPages = text.tidyPages;
+            result.tidyFailure = text.tidyFailure;
+            return result;
         } finally {
             pdf.source.close();
         }
