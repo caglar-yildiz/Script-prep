@@ -11,6 +11,12 @@ export const MAX_TIDY_PAGES = 12;
 const MAX_TIDY_CHARS = 60_000;
 const MAX_ROLES = 80;
 const MAX_CONTEXT_ROWS = 12;
+/**
+ * How much of the text read must come back, and how much more may: running heads, page numbers and
+ * specks go, so a little less comes back; much less means pages were dropped or cut short.
+ */
+const MIN_KEPT = 0.8;
+const MAX_ADDED = 1.25;
 
 export interface TidyPage {
   page: number;
@@ -32,6 +38,8 @@ export interface TidiedPage {
   rows: string[];
   /** The answer for this page could not be trusted, so the rows are the app's own. */
   kept?: boolean;
+  /** Why it was kept. */
+  reason?: string;
 }
 
 export const TIDY_SCHEMA = {
@@ -110,8 +118,10 @@ function letters(rows: string[]): number {
 }
 
 /**
- * Gemini's pages in the order asked. A page missing from the answer, or one whose play text is far
- * shorter or longer than what was read, keeps the app's own rows: nothing is lost or made up.
+ * Gemini's pages in the order asked. A speech cut by a page break is joined onto one page, so text
+ * moves between pages; what is checked is that, over all the play pages of the request together,
+ * about as much text came back as was read. When it did not (text lost or made up), every play
+ * page keeps the app's own rows. A page missing from a trusted answer had its text moved next door.
  */
 export function normalizeTidy(request: TidyRequest, answer: unknown): TidiedPage[] {
   const pages = (answer as { pages?: unknown })?.pages;
@@ -124,23 +134,31 @@ export function normalizeTidy(request: TidyRequest, answer: unknown): TidiedPage
       byPage.set(page.page, page);
     }
   }
-  return request.pages.map((asked) => {
-    const kept = { page: asked.page, play: true, rows: asked.rows, kept: true };
-    const found = byPage.get(asked.page);
-    if (!found || (found.kind !== "play" && found.kind !== "other")) {
-      return kept;
-    }
-    if (found.kind === "other") {
+  const found: (TidiedPage | null)[] = request.pages.map((asked) => {
+    const page = byPage.get(asked.page);
+    if (page?.kind === "other") {
       return { page: asked.page, play: false, rows: [] };
     }
-    const rows = strings(found.rows, 2000, 20_000)
+    if (page?.kind !== "play") {
+      return null;
+    }
+    const rows = strings(page.rows, 2000, 20_000)
       // The book's dash after a name ("ORGON. — Text") sometimes comes along: "ORGON: — Text".
       .map((row) => row.replace(/^(\p{Lu}[^:()*]{0,39}?)\.?\s*:\s*[-‒–—−]+\s*/u, "$1: "));
-    const before = letters(asked.rows);
-    const after = letters(rows);
-    if (before >= 40 && (after < before * 0.5 || after > before * 1.5)) {
-      return kept;
-    }
     return { page: asked.page, play: true, rows };
+  });
+  const before = letters(request.pages.filter((_, i) => found[i]?.play !== false).flatMap((page) => page.rows));
+  const after = letters(found.flatMap((page) => (page?.play ? page.rows : [])));
+  const trusted = before < 40 || (after >= before * MIN_KEPT && after <= before * MAX_ADDED);
+  return request.pages.map((asked, i) => {
+    const page = found[i];
+    if (page && !page.play) {
+      return page;
+    }
+    if (!trusted) {
+      return { page: asked.page, play: true, rows: asked.rows, kept: true,
+        reason: `${after} of ${before} letters came back` };
+    }
+    return page ?? { page: asked.page, play: true, rows: [] };
   });
 }

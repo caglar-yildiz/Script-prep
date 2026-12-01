@@ -391,19 +391,42 @@ describe("tidying scanned text", () => {
     expect(() => parseTidyRequest({ pages: [{ page: 1, rows: [] }, { page: 1, rows: [] }] })).toThrow(RequestError);
   });
 
-  it("drops pages that are not the play and keeps the app's rows where the answer cannot be trusted", () => {
+  it("drops pages that are not the play and tidies the rest", () => {
     const pages = normalizeTidy(request, { pages: [
       { page: 1, kind: "other", rows: ["ANKARA 1944"] },
       { page: 2, kind: "play", rows: ["ORGON: — Vallahi deli olacağım.  Bunu da gör."] },
-      { page: 3, kind: "play", rows: ["MADAM PERNELLE: Aman."] },
+      { page: 3, kind: "play", rows: [request.pages[2].rows[0].replace(". — ", ": ")] },
     ] });
     expect(pages).toEqual([
       { page: 1, play: false, rows: [] },
       { page: 2, play: true, rows: ["ORGON: Vallahi deli olacağım. Bunu da gör."] },
-      { page: 3, play: true, rows: request.pages[2].rows, kept: true },
+      { page: 3, play: true, rows: ["MADAM PERNELLE: Aman Yarabbi, insan kısmı da zevahire bakıp aldanıyor; ayol her görülene."] },
     ]);
-    expect(normalizeTidy(request, { pages: [] })[1]).toEqual({ page: 2, play: true, rows: request.pages[1].rows, kept: true });
     expect(() => normalizeTidy(request, {})).toThrow();
+  });
+
+  it("takes a speech moved onto the page before it", () => {
+    const pages = normalizeTidy(request, { pages: [
+      { page: 1, kind: "other", rows: [] },
+      { page: 2, kind: "play", rows: ["ORGON: Vallahi deli olacağım. Bunu da gör. MADAM PERNELLE: Aman Yarabbi, insan kısmı da zevahire bakıp aldanıyor; ayol her görülene."] },
+    ] });
+    expect(pages[2]).toEqual({ page: 3, play: true, rows: [] });
+    expect(pages[1].kept).toBeUndefined();
+  });
+
+  it("keeps the app's rows when text was lost or made up", () => {
+    const lost = normalizeTidy(request, { pages: [
+      { page: 1, kind: "other", rows: [] },
+      { page: 2, kind: "play", rows: ["ORGON: Vallahi deli olacağım. Bunu da gör."] },
+    ] });
+    expect(lost[1]).toMatchObject({ page: 2, rows: request.pages[1].rows, kept: true });
+    expect(lost[2]).toMatchObject({ page: 3, rows: request.pages[2].rows, kept: true });
+    expect(lost[0]).toEqual({ page: 1, play: false, rows: [] });
+    const added = normalizeTidy(request, { pages: [
+      { page: 2, kind: "play", rows: ["ORGON: Vallahi deli olacağım. Bunu da gör.", "x".repeat(200)] },
+      { page: 3, kind: "play", rows: request.pages[2].rows },
+    ] });
+    expect(added[1].kept).toBe(true);
   });
 });
 

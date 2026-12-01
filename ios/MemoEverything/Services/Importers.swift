@@ -850,8 +850,12 @@ enum ScriptTidy {
                 }
                 lock.lock()
                 for page in answer {
+                    if let number = page["page"] as? Int, page["kept"] as? Bool == true {
+                        failure = "Kept page \(number): \(page["reason"] as? String ?? "?")"
+                        continue
+                    }
                     guard let number = page["page"] as? Int, batch.contains(number - 1),
-                          page["kept"] as? Bool != true, let play = page["play"] as? Bool,
+                          let play = page["play"] as? Bool,
                           let rows = page["rows"] as? [String] else {
                         continue
                     }
