@@ -758,6 +758,10 @@ public final class MainActivity extends Activity {
                 notice.append("\n\n");
             }
             notice.append(getString(R.string.tidy_partial, result.tidiedPages, result.tidyPages));
+            if (result.tidyFailure != null && Premium.canSwitchForTesting(this)) {
+                // Test builds say why, so a failure can be traced.
+                notice.append("\n\n(").append(result.tidyFailure).append(')');
+            }
         }
         return notice.toString();
     }

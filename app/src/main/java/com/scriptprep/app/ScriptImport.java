@@ -34,6 +34,8 @@ final class ScriptImport {
         /** Scanned pages Gemini tidied, of {@link #tidyPages} it was asked to tidy. */
         int tidiedPages;
         int tidyPages;
+        /** Why some pages could not be tidied, or null; shown in debuggable builds. */
+        String tidyFailure;
 
         Result(ScriptLibrary.Script script, int scannedPages, int firstPage, int lastPage,
             int requestedLastPage) {
@@ -69,6 +71,7 @@ final class ScriptImport {
         Result result = new Result(new ScriptLibrary.Script(null, title, read.text), read.pages, 0, 0, 0, true);
         result.tidiedPages = read.tidied;
         result.tidyPages = read.pages;
+        result.tidyFailure = read.tidyFailure;
         return result;
     }
 
@@ -158,6 +161,7 @@ final class ScriptImport {
                 text.firstPage, text.lastPage, text.requestedLastPage);
             result.tidiedPages = text.tidiedPages;
             result.tidyPages = text.tidyPages;
+            result.tidyFailure = text.tidyFailure;
             return result;
         } finally {
             pdf.source.close();

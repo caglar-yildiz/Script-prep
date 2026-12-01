@@ -876,6 +876,12 @@ final class AppModel: ObservableObject {
                 notice += "\n\n"
             }
             notice += L("tidy_partial", result.tidiedPages, result.tidyPages)
+            #if DEBUG
+            if let failure = result.tidyFailure {
+                // Test builds say why, so a failure can be traced.
+                notice += "\n\n(\(failure))"
+            }
+            #endif
         }
         return notice
     }

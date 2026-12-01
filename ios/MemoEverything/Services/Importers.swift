@@ -20,6 +20,8 @@ struct ImportResult {
     /// Scanned pages Gemini tidied, of `tidyPages` it was asked to tidy.
     var tidiedPages = 0
     var tidyPages = 0
+    /// Why some pages could not be tidied, or nil; shown in debug builds.
+    var tidyFailure: String?
 
     /// The text limit was reached before the last page asked for.
     var cutShort: Bool {
@@ -252,9 +254,12 @@ enum PdfScriptReader {
         }
         var tidiedPages = 0
         var tidyPages = 0
+        var tidyFailure: String?
         if scannedPages > 0 {
             // Gemini tidies the text read: covers and prefaces go, what recognition broke is repaired.
-            let tidied = try ScriptTidy.tidy(pages.map { $0.map(\.formatted) }, progress: tidying, cancel: cancel)
+            let outcome = try ScriptTidy.tidy(pages.map { $0.map(\.formatted) }, progress: tidying, cancel: cancel)
+            let tidied = outcome.pages
+            tidyFailure = outcome.failure
             tidyPages = tidied.count
             tidiedPages = tidied.filter(\.tidied).count
             for (index, page) in tidied.enumerated() where page.tidied && index < pages.count {
@@ -273,6 +278,7 @@ enum PdfScriptReader {
                                   lastPage: first + max(1, included) - 1, requestedLastPage: last)
         result.tidiedPages = tidiedPages
         result.tidyPages = tidyPages
+        result.tidyFailure = tidyFailure
         return result
     }
 
@@ -638,7 +644,8 @@ enum PhotoOcr {
         }
         var text = ""
         var letters = false
-        let tidied = try ScriptTidy.tidy(read, progress: tidying, cancel: cancel)
+        let outcome = try ScriptTidy.tidy(read, progress: tidying, cancel: cancel)
+        let tidied = outcome.pages
         for page in tidied where page.play {
             for row in page.rows {
                 text += row + "\n"
@@ -656,6 +663,7 @@ enum PhotoOcr {
                                   firstPage: 0, lastPage: 0, requestedLastPage: 0, photos: true)
         result.tidiedPages = tidied.filter(\.tidied).count
         result.tidyPages = tidied.count
+        result.tidyFailure = outcome.failure
         return result
     }
 
@@ -762,12 +770,13 @@ enum ScriptTidy {
 
     private enum Failure: Error {
         /// Offline or the month's pages are used up: no more pages are sent.
-        case unavailable
-        case failed
+        case unavailable(String)
+        case failed(String)
     }
 
     /// Tidies the pages; the answer has one entry per page. Throws only when the import is stopped.
-    static func tidy(_ pages: [[String]], progress: @escaping (Int, Int) -> Void, cancel: CancelFlag) throws -> [Page] {
+    static func tidy(_ pages: [[String]], progress: @escaping (Int, Int) -> Void,
+                     cancel: CancelFlag) throws -> (pages: [Page], failure: String?) {
         let read = pages.map { $0.filter { !JText.trim($0).isEmpty } }
         var batches: [Range<Int>] = []
         var start = 0
@@ -788,6 +797,7 @@ enum ScriptTidy {
         var result = pages.map { Page(play: true, rows: $0, tidied: false) }
         let lock = NSLock()
         var available = true
+        var failure: String?
         var done = 0
         let slots = DispatchSemaphore(value: inFlight)
         let group = DispatchGroup()
@@ -821,12 +831,21 @@ enum ScriptTidy {
                 let answer: [[String: Any]]
                 do {
                     answer = try post(body)
-                } catch Failure.unavailable {
+                } catch Failure.unavailable(let reason) {
                     lock.lock()
                     available = false
+                    failure = reason
+                    lock.unlock()
+                    return
+                } catch Failure.failed(let reason) {
+                    lock.lock()
+                    failure = reason
                     lock.unlock()
                     return
                 } catch {
+                    lock.lock()
+                    failure = String(describing: error)
+                    lock.unlock()
                     return
                 }
                 lock.lock()
@@ -848,34 +867,38 @@ enum ScriptTidy {
         try cancel.check()
         lock.lock()
         defer { lock.unlock() }
-        return result
+        let untidied = result.contains { !$0.tidied }
+        return (result, untidied ? (failure ?? (available ? "Not sent" : "Not sent: stopped after a refusal")) : nil)
     }
 
     private static func post(_ body: [String: Any]) throws -> [[String: Any]] {
         let data = try JSONSerialization.data(withJSONObject: body)
-        for attempt in 0..<3 {
-            var request = URLRequest(url: StudioVoices.worker.appendingPathComponent("v1/tidy"), timeoutInterval: 150)
+        var last = "No answer"
+        for attempt in 0..<2 {
+            // The Worker may try several models in turn before it answers.
+            var request = URLRequest(url: StudioVoices.worker.appendingPathComponent("v1/tidy"), timeoutInterval: 300)
             request.httpMethod = "POST"
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             guard let token = try? StudioVoices.shared.workerToken(fresh: attempt > 0) else {
-                throw Failure.unavailable
+                throw Failure.unavailable("Not signed in")
             }
             request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
             request.httpBody = data
             let (answer, status, offline) = send(request)
             if offline {
-                throw Failure.unavailable
+                throw Failure.unavailable("Offline")
             }
             if status == 200, let json = try? JSONSerialization.jsonObject(with: answer) as? [String: Any],
                let pages = json["pages"] as? [[String: Any]] {
                 return pages
             }
+            last = String(("HTTP \(status) " + String(decoding: answer, as: UTF8.self)).prefix(200))
             if [400, 402, 404, 429].contains(status) {
-                throw Failure.unavailable
+                throw Failure.unavailable(last)
             }
             Thread.sleep(forTimeInterval: 2 * pow(2, Double(attempt)))
         }
-        throw Failure.failed
+        throw Failure.failed(last)
     }
 
     /// A blocking request; `offline` when the Worker could not be reached.

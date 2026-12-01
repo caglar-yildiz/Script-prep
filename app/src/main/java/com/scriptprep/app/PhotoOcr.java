@@ -38,11 +38,14 @@ final class PhotoOcr {
         final int pages;
         /** Photos Gemini tidied; fewer than {@link #pages} when it could not be reached for all. */
         final int tidied;
+        /** Why some photos could not be tidied, or null. */
+        final String tidyFailure;
 
-        Result(String text, int pages, int tidied) {
+        Result(String text, int pages, int tidied, String tidyFailure) {
             this.text = text;
             this.pages = pages;
             this.tidied = tidied;
+            this.tidyFailure = tidyFailure;
         }
     }
 
@@ -79,8 +82,9 @@ final class PhotoOcr {
         } finally {
             recognizer.close();
         }
-        List<ScriptTidy.Page> tidied = ScriptTidy.tidy(context, read,
+        ScriptTidy.Outcome outcome = ScriptTidy.tidy(context, read,
             progress == null ? null : progress::tidying, cancelled);
+        List<ScriptTidy.Page> tidied = outcome.pages;
         StringBuilder text = new StringBuilder();
         boolean letters = false;
         for (ScriptTidy.Page page : tidied) {
@@ -99,7 +103,8 @@ final class PhotoOcr {
         if (text.length() > characterLimit) {
             throw new ScriptImport.LengthLimitException();
         }
-        return new Result(OcrText.unifyRoles(text.toString().trim()), read.size(), ScriptTidy.tidiedCount(tidied));
+        return new Result(OcrText.unifyRoles(text.toString().trim()), read.size(), outcome.tidied(),
+            outcome.failure);
     }
 
     private static List<String> readPhoto(ContentResolver resolver, Uri photo, TextRecognizer recognizer,

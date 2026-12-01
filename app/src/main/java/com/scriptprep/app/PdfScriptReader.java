@@ -51,6 +51,7 @@ final class PdfScriptReader extends PDFTextStripper {
     private int scannedPages;
     private int tidiedPages;
     private int tidyPages;
+    private String tidyFailure;
     private int includedPages;
     private BooleanSupplier cancelled;
 
@@ -86,6 +87,8 @@ final class PdfScriptReader extends PDFTextStripper {
         /** Pages Gemini tidied and pages it was asked to; both 0 when no page was scanned. */
         final int tidiedPages;
         final int tidyPages;
+        /** Why some pages could not be tidied, or null. */
+        String tidyFailure;
 
         Result(String text, int scannedPages, int firstPage, int lastPage, int requestedLastPage, int tidiedPages,
             int tidyPages) {
@@ -183,8 +186,10 @@ final class PdfScriptReader extends PDFTextStripper {
             reader.tidy(context, progress, cancelled);
         }
         String text = reader.scriptText();
-        return new Result(text, reader.scannedPages, firstPage,
+        Result result = new Result(text, reader.scannedPages, firstPage,
             firstPage + Math.max(1, reader.includedPages) - 1, lastPage, reader.tidiedPages, reader.tidyPages);
+        result.tidyFailure = reader.tidyFailure;
+        return result;
     }
 
     /** Pages whose text layer is missing or nearly empty, so their text is only in the image. */
@@ -248,10 +253,12 @@ final class PdfScriptReader extends PDFTextStripper {
             }
             texts.add(text);
         }
-        List<ScriptTidy.Page> tidied = ScriptTidy.tidy(context, texts,
+        ScriptTidy.Outcome outcome = ScriptTidy.tidy(context, texts,
             progress == null ? null : progress::tidying, cancelled);
+        List<ScriptTidy.Page> tidied = outcome.pages;
         tidyPages = texts.size();
-        tidiedPages = ScriptTidy.tidiedCount(tidied);
+        tidiedPages = outcome.tidied();
+        tidyFailure = outcome.failure;
         for (int i = 0; i < tidied.size() && i < pages.size(); i++) {
             ScriptTidy.Page page = tidied.get(i);
             if (!page.tidied) {
