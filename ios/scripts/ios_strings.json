@@ -72,13 +72,13 @@
     "it": "Testi e impostazioni sono inclusi nel backup di iCloud o del computer del tuo iPhone. Per una copia tutta tua, esportali in un file."
   },
   "ensemble_error_no_account": {
-    "en": "Couldn’t sign in with Google. Check your Google account, then try again.",
-    "tr": "Google ile oturum açılamadı. Google hesabını kontrol edip tekrar dene.",
-    "es": "No se pudo iniciar sesión con Google. Revisa tu cuenta de Google e inténtalo de nuevo.",
-    "de": "Die Anmeldung mit Google hat nicht geklappt. Prüfe dein Google-Konto und versuche es erneut.",
-    "fr": "Impossible de se connecter avec Google. Vérifie ton compte Google, puis réessaie.",
-    "pt": "Não foi possível entrar com o Google. Verifique sua conta do Google e tente de novo.",
-    "it": "Impossibile accedere con Google. Controlla il tuo account Google, poi riprova."
+    "en": "Couldn’t sign in. Check your account, then try again.",
+    "tr": "Giriş yapılamadı. Hesabını kontrol edip tekrar dene.",
+    "es": "No se pudo iniciar sesión. Revisa tu cuenta e inténtalo de nuevo.",
+    "de": "Anmeldung fehlgeschlagen. Prüfe dein Konto und versuche es erneut.",
+    "fr": "Connexion impossible. Vérifie ton compte, puis réessaie.",
+    "pt": "Não foi possível entrar. Verifique sua conta e tente de novo.",
+    "it": "Accesso non riuscito. Controlla il tuo account e riprova."
   },
   "photo_camera_missing": {
     "en": "No camera is available on this device.",
@@ -115,5 +115,77 @@
     "fr": "Autorise Memo Everything à ajouter des vidéos à Photos dans les Réglages.",
     "pt": "Permita nos Ajustes que o Memo Everything adicione vídeos ao app Fotos.",
     "it": "Consenti a Memo Everything di aggiungere video a Foto nelle Impostazioni."
+  },
+  "ensemble_sign_in_apple": {
+    "en": "Sign in with Apple",
+    "tr": "Apple ile giriş yap",
+    "es": "Iniciar sesión con Apple",
+    "de": "Mit Apple anmelden",
+    "fr": "Se connecter avec Apple",
+    "pt": "Iniciar sessão com a Apple",
+    "it": "Accedi con Apple"
+  },
+  "ensemble_link_apple": {
+    "en": "Link Apple account",
+    "tr": "Apple hesabını bağla",
+    "es": "Vincular cuenta de Apple",
+    "de": "Apple-Account verknüpfen",
+    "fr": "Associer le compte Apple",
+    "pt": "Vincular conta Apple",
+    "it": "Collega account Apple"
+  },
+  "ensemble_linked": {
+    "en": "Account linked. You can now sign in the same way on your other devices.",
+    "tr": "Hesap bağlandı. Artık diğer cihazlarında da aynı şekilde giriş yapabilirsin.",
+    "es": "Cuenta vinculada. Ahora puedes iniciar sesión igual en tus otros dispositivos.",
+    "de": "Konto verknüpft. Du kannst dich jetzt auf deinen anderen Geräten genauso anmelden.",
+    "fr": "Compte associé. Tu peux maintenant te connecter de la même façon sur tes autres appareils.",
+    "pt": "Conta vinculada. Agora você pode entrar do mesmo jeito nos seus outros dispositivos.",
+    "it": "Account collegato. Ora puoi accedere allo stesso modo sugli altri dispositivi."
+  },
+  "ensemble_account_device": {
+    "en": "Your identity is only on this device. If you uninstall the app or change phones, you lose access to your groups. Link your Apple or Google account to prevent this.",
+    "tr": "Kimliğin sadece bu cihazda. Uygulamayı silersen ya da telefon değiştirirsen gruplarına erişemezsin. Bunu önlemek için Apple ya da Google hesabını bağla.",
+    "es": "Tu identidad solo está en este dispositivo. Si desinstalas la app o cambias de teléfono, pierdes el acceso a tus grupos. Vincula tu cuenta de Apple o Google para evitarlo.",
+    "de": "Deine Identität ist nur auf diesem Gerät. Wenn du die App löschst oder das Telefon wechselst, verlierst du den Zugang zu deinen Gruppen. Verknüpfe deinen Apple- oder Google-Account, um das zu verhindern.",
+    "fr": "Ton identité n’existe que sur cet appareil. Si tu désinstalles l’app ou changes de téléphone, tu perds l’accès à tes groupes. Associe ton compte Apple ou Google pour l’éviter.",
+    "pt": "Sua identidade está só neste dispositivo. Se você desinstalar o app ou trocar de celular, perde o acesso aos seus grupos. Vincule sua conta Apple ou Google para evitar isso.",
+    "it": "La tua identità è solo su questo dispositivo. Se disinstalli l’app o cambi telefono, perdi l’accesso ai tuoi gruppi. Collega il tuo account Apple o Google per evitarlo."
+  },
+  "ensemble_device_note": {
+    "en": "Your identity is kept on this device. To use it on a tablet or a new phone too, link your Apple or Google account later.",
+    "tr": "Kimliğin bu cihazda tutulur. Tablette ya da yeni bir telefonda da kullanmak için daha sonra Apple ya da Google hesabını bağla.",
+    "es": "Tu identidad se guarda en este dispositivo. Para usarla también en una tableta o un teléfono nuevo, vincula luego tu cuenta de Apple o Google.",
+    "de": "Deine Identität bleibt auf diesem Gerät. Um sie auch auf einem Tablet oder neuen Telefon zu nutzen, verknüpfe später deinen Apple- oder Google-Account.",
+    "fr": "Ton identité est gardée sur cet appareil. Pour l’utiliser aussi sur une tablette ou un nouveau téléphone, associe plus tard ton compte Apple ou Google.",
+    "pt": "Sua identidade fica neste dispositivo. Para usá-la também num tablet ou celular novo, vincule depois sua conta Apple ou Google.",
+    "it": "La tua identità resta su questo dispositivo. Per usarla anche su un tablet o un nuovo telefono, collega più tardi il tuo account Apple o Google."
+  },
+  "ensemble_account_linked": {
+    "en": "Linked to %1$@. Sign in the same way on your other devices to open the same groups.",
+    "tr": "%1$@ hesabına bağlı. Aynı gruplara ulaşmak için diğer cihazlarında da aynı şekilde giriş yap.",
+    "es": "Vinculado a %1$@. Inicia sesión igual en tus otros dispositivos para abrir los mismos grupos.",
+    "de": "Verknüpft mit %1$@. Melde dich auf deinen anderen Geräten genauso an, um dieselben Gruppen zu öffnen.",
+    "fr": "Associé à %1$@. Connecte-toi de la même façon sur tes autres appareils pour ouvrir les mêmes groupes.",
+    "pt": "Vinculado a %1$@. Entre do mesmo jeito nos outros dispositivos para abrir os mesmos grupos.",
+    "it": "Collegato a %1$@. Accedi allo stesso modo sugli altri dispositivi per aprire gli stessi gruppi."
+  },
+  "ensemble_sign_out_body": {
+    "en": "You can come back to your groups by signing in the same way again.",
+    "tr": "Aynı şekilde yeniden giriş yaparak gruplarına dönebilirsin.",
+    "es": "Puedes volver a tus grupos iniciando sesión de nuevo de la misma forma.",
+    "de": "Du kommst zu deinen Gruppen zurück, wenn du dich wieder genauso anmeldest.",
+    "fr": "Tu retrouveras tes groupes en te reconnectant de la même façon.",
+    "pt": "Você volta aos seus grupos entrando de novo do mesmo jeito.",
+    "it": "Puoi tornare ai tuoi gruppi accedendo di nuovo allo stesso modo."
+  },
+  "ensemble_switch_body": {
+    "en": "You joined groups with this account on another device. Switch to that identity? Groups you joined on this device stay with the current one.",
+    "tr": "Bu hesapla başka bir cihazda gruplara katılmışsın. O kimliğe geçilsin mi? Bu cihazda katıldığın gruplar mevcut kimlikte kalır.",
+    "es": "Te uniste a grupos con esta cuenta en otro dispositivo. ¿Cambiar a esa identidad? Los grupos de este dispositivo se quedan con la actual.",
+    "de": "Du bist mit diesem Konto auf einem anderen Gerät Gruppen beigetreten. Zu dieser Identität wechseln? Die Gruppen auf diesem Gerät bleiben bei der aktuellen.",
+    "fr": "Tu as rejoint des groupes avec ce compte sur un autre appareil. Passer à cette identité ? Les groupes de cet appareil restent avec l’actuelle.",
+    "pt": "Você entrou em grupos com esta conta em outro dispositivo. Mudar para essa identidade? Os grupos deste dispositivo ficam com a atual.",
+    "it": "Ti sei unito a gruppi con questo account su un altro dispositivo. Passare a quell’identità? I gruppi di questo dispositivo restano con quella attuale."
   }
 }

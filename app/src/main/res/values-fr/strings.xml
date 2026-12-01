@@ -555,6 +555,13 @@
     <string name="voice_engine_ai_detail">Une voix naturelle qui fonctionne sur ce téléphone, hors ligne</string>
     <string name="voice_engine_studio_detail">Des voix jouées et expressives préparées par un metteur en scène IA</string>
     <string name="studio_allowance">Les voix studio peuvent être préparées pour 2 textes par mois.</string>
+    <plurals name="studio_blocked">
+        <item quantity="one">%d réplique n’a pas pu être enregistrée ; la raison est dans les notes du metteur en scène</item>
+        <item quantity="other">%d répliques n’ont pas pu être enregistrées ; la raison est dans les notes du metteur en scène</item>
+    </plurals>
+    <string name="studio_failed_lasting">Pas de voix : le service n’a pas donné de réponse utilisable pour cette réplique, deux fois. Réessaie ou corrige-la.</string>
+    <string name="studio_failed_network">Pas encore de voix : la connexion a coupé. Préparer à nouveau la réessaie.</string>
+    <string name="studio_retry">Réessayer</string>
     <string name="extra_title">Texte supplémentaire</string>
     <string name="extra_message">Les textes de ce mois sont utilisés. Ajoute ce texte pour %1$s : acheté une fois, il reste toujours préparable.</string>
     <string name="extra_buy">Acheter</string>
@@ -566,6 +573,9 @@
     <string name="studio_stopping">Arrêt en cours… (%1$d répliques prêtes sur %2$d)</string>
     <string name="studio_notification_title">Préparation des voix studio</string>
     <string name="studio_notification_done">Les voix studio sont prêtes. Ouvre l’app pour répéter.</string>
+    <string name="rehearsal_notification_channel">Répétition</string>
+    <string name="rehearsal_notification_title">Répétition en cours</string>
+    <string name="rehearsal_notification_stop">Arrêter</string>
     <string name="studio_script_limit">Tu as utilisé les 2 textes de ce mois pour les voix studio. Les textes préparés restent jouables ; les nouveaux s’ouvrent le mois prochain.</string>
     <string name="cast_intro_studio">Choisis une voix studio pour chaque personnage. Le metteur en scène règle le rythme et le ton de chaque réplique. Touche lecture pour les écouter.</string>
     <string name="cast_check_title">Vérifie d’abord les voix</string>
@@ -640,4 +650,13 @@
     <string name="studio_monthly_limit">La limite mensuelle des voix studio est atteinte.</string>
     <string name="studio_failed">Impossible de continuer à préparer les voix studio. Les répliques déjà prêtes sont gardées ; réessaie dans un moment.</string>
     <string name="studio_partial">%1$d répliques n’ont pas pu être enregistrées ; les autres voix les lisent. Prépare à nouveau les voix studio pour réessayer seulement celles-là.</string>
+    <string name="account_delete">Supprimer le compte</string>
+    <string name="account_delete_detail">Ton nom, les groupes que tu as créés et tes enregistrements</string>
+    <string name="account_delete_title">Supprimer ton compte ?</string>
+    <string name="account_delete_body">Les groupes que tu as créés sont supprimés pour tout le monde, avec leurs enregistrements. Tu quittes les groupes que tu as rejoints et tes enregistrements y sont supprimés. C’est irréversible. Les textes et voix de ce téléphone restent.</string>
+    <string name="account_deleting">Suppression du compte…</string>
+    <string name="account_deleted">Ton compte a été supprimé.</string>
+    <string name="account_delete_sign_in_again">Par sécurité, reconnecte-toi, puis supprime le compte.</string>
+    <string name="legal_privacy">Politique de confidentialité</string>
+    <string name="legal_terms">Conditions d’utilisation</string>
 </resources>

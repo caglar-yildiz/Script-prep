@@ -18,3 +18,4 @@ ios/MemoCore/.build/
 worker/node_modules/
 worker/.wrangler/
 worker/listen/
+ios/MemoEverything/MemoEverything.entitlements

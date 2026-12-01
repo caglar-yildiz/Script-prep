@@ -1,5 +1,12 @@
 /* Generated from app/src/main/res/values-tr/strings.xml by ios/scripts/convert_resources.py. */
 
+"account_delete" = "Hesabı sil";
+"account_delete_body" = "Kurduğun gruplar kayıtlarıyla birlikte herkes için silinir. Katıldığın gruplardan çıkarsın ve oradaki kayıtların silinir. Bu işlem geri alınamaz. Bu telefondaki metinler ve sesler kalır.";
+"account_delete_detail" = "Adın, kurduğun gruplar ve kayıtların";
+"account_delete_sign_in_again" = "Güvenliğin için yeniden giriş yap, sonra hesabı sil.";
+"account_delete_title" = "Hesabın silinsin mi?";
+"account_deleted" = "Hesabın silindi.";
+"account_deleting" = "Hesabın siliniyor…";
 "action_back" = "Geri";
 "action_close" = "Kapat";
 "action_delete" = "Sil";
@@ -116,8 +123,8 @@
 "editor_title" = "Metni düzenle";
 "empty_clipboard" = "Yapıştırılacak metin yok.";
 "ensemble_account" = "Hesap";
-"ensemble_account_device" = "Kimliğin yalnızca bu cihazda. Uygulamayı silersen ya da telefon değiştirirsen gruplarına ulaşamazsın. Bunu önlemek için Google hesabını bağla.";
-"ensemble_account_linked" = "Google’a bağlı: %1$@. Diğer cihazlarında Google ile giriş yaparak aynı gruplara ulaşırsın.";
+"ensemble_account_device" = "Kimliğin sadece bu cihazda. Uygulamayı silersen ya da telefon değiştirirsen gruplarına erişemezsin. Bunu önlemek için Apple ya da Google hesabını bağla.";
+"ensemble_account_linked" = "%1$@ hesabına bağlı. Aynı gruplara ulaşmak için diğer cihazlarında da aynı şekilde giriş yap.";
 "ensemble_account_none" = "Bu cihazda ekip provasına henüz başlamadın. Başka bir cihazda kullanıp Google hesabını bağladıysan aynı Google hesabıyla giriş yap.";
 "ensemble_account_section" = "Ekip provası hesabı";
 "ensemble_add_text" = "Metin ekle";
@@ -126,12 +133,12 @@
 "ensemble_copy_code" = "Kopyala";
 "ensemble_delete" = "Grubu sil";
 "ensemble_delete_confirm" = "“%1$@” bütün ekip için silinsin mi? Tüm üyelerin kayıtları silinir.";
-"ensemble_device_note" = "Kimliğin bu cihazda tutulur. Tablette ya da yeni telefonda da kullanmak için daha sonra Google hesabını bağlayabilirsin.";
+"ensemble_device_note" = "Kimliğin bu cihazda tutulur. Tablette ya da yeni bir telefonda da kullanmak için daha sonra Apple ya da Google hesabını bağla.";
 "ensemble_empty" = "Henüz grup yok. Metinlerinden birini paylaş ya da davet koduyla katıl.";
 "ensemble_error_config" = "Google ile giriş bu uygulama için henüz ayarlanmadı.";
 "ensemble_error_denied" = "Bu gruba erişimin yok.";
 "ensemble_error_network" = "Bağlantı yok. İnternetini kontrol edip tekrar dene.";
-"ensemble_error_no_account" = "Google ile oturum açılamadı. Google hesabını kontrol edip tekrar dene.";
+"ensemble_error_no_account" = "Giriş yapılamadı. Hesabını kontrol edip tekrar dene.";
 "ensemble_error_not_found" = "Bu koda ait grup bulunamadı.";
 "ensemble_error_unknown" = "Bir sorun oluştu. Tekrar dene.";
 "ensemble_group_actions" = "Grup işlemleri";
@@ -149,8 +156,9 @@
 "ensemble_leave" = "Gruptan ayrıl";
 "ensemble_leave_confirm" = "“%1$@” grubundan ayrılsın mı? Bu gruptaki kayıtların silinir.";
 "ensemble_link" = "Google hesabını bağla";
+"ensemble_link_apple" = "Apple hesabını bağla";
 "ensemble_link_detail" = "Gruplarına tablette ve yeni telefonda da ulaş";
-"ensemble_linked" = "Google hesabın bağlandı. Artık diğer cihazlarında da Google ile giriş yapabilirsin.";
+"ensemble_linked" = "Hesap bağlandı. Artık diğer cihazlarında da aynı şekilde giriş yapabilirsin.";
 "ensemble_my_roles" = "Rollerim";
 "ensemble_name_hint" = "ör. Ayşe Yılmaz";
 "ensemble_name_label" = "Adın";
@@ -175,13 +183,14 @@
 "ensemble_share_message" = "Memo Everything’de “%1$@” grubuna %2$@ koduyla katıl";
 "ensemble_share_sample" = "Örnek sahneyle dene";
 "ensemble_sign_in" = "Google ile giriş yap";
+"ensemble_sign_in_apple" = "Apple ile giriş yap";
 "ensemble_sign_in_body" = "Adını yaz, ekibin seni bu adla görsün. Hesap açman gerekmez.";
 "ensemble_sign_in_title" = "Ekibinle prova et";
 "ensemble_sign_out" = "Çıkış yap";
-"ensemble_sign_out_body" = "Google ile yeniden giriş yaparak gruplarına dönebilirsin.";
+"ensemble_sign_out_body" = "Aynı şekilde yeniden giriş yaparak gruplarına dönebilirsin.";
 "ensemble_start" = "Başla";
 "ensemble_switch_action" = "Geç";
-"ensemble_switch_body" = "Bu Google hesabıyla başka bir cihazda gruplara katılmışsın. O kimliğe geçilsin mi? Bu cihazda katıldığın gruplar şimdiki kimlikte kalır.";
+"ensemble_switch_body" = "Bu hesapla başka bir cihazda gruplara katılmışsın. O kimliğe geçilsin mi? Bu cihazda katıldığın gruplar mevcut kimlikte kalır.";
 "ensemble_switch_title" = "Bu Google hesabının zaten bir kimliği var";
 "ensemble_title" = "Ekip provası";
 "ensemble_unnamed" = "Adsız üye";
@@ -245,6 +254,8 @@
 "language_system" = "Telefon dili";
 "language_title" = "Uygulama dili";
 "language_turkish" = "Türkçe";
+"legal_privacy" = "Gizlilik Politikası";
+"legal_terms" = "Kullanım Koşulları";
 "licenses_text" = "Yapay zekâ sesi: Supertone Inc. tarafından geliştirilen Supertonic 3, OpenRAIL-M lisansıyla kullanılır. Yapay zekâ sesini kullanarak onu bu lisansta sayılan kısıtlı amaçlar için kullanmamayı kabul edersin: yasaları çiğnemek, reşit olmayanlara zarar vermek, yanlış veya zararlı bilgi yaymak, taciz etmek, gerçek kişileri izinsiz taklit etmek ya da üretilen sesi makine üretimi olduğunu belirtmeden insan sesi gibi sunmak bunlara dahildir.\n\nsherpa-onnx (k2-fsa), Apache Lisansı 2.0.\nONNX Runtime (Microsoft), MIT Lisansı.\nFirebase iOS SDK (Google), Apache License 2.0.\nGoogle Sign-In for iOS (Google), Apache License 2.0.";
 "licenses_title" = "Lisanslar";
 "licenses_value" = "Açık kaynak yazılımlar ve ses modeli";
@@ -409,6 +420,9 @@
 "record_upload_failed" = "Yüklenemedi. Kayıt bu telefonda duruyor; internete bağlanınca gönderilecek.";
 "record_uploading" = "Yükleniyor…";
 "record_your_line" = "Sen · %1$@ · %2$d/%3$d";
+"rehearsal_notification_channel" = "Prova";
+"rehearsal_notification_stop" = "Durdur";
+"rehearsal_notification_title" = "Prova sürüyor";
 "restart" = "Baştan prova yap";
 "results_clean" = "Bu sefer hiç takılmadın. Tebrikler!";
 "results_practice" = "Bu replikleri çalış (%1$d)";
@@ -469,6 +483,8 @@
 "studio_allowance" = "Her ay 2 senaryo için stüdyo sesi hazırlanabilir.";
 "studio_daily_limit" = "Bugünkü stüdyo sesi sınırına ulaşıldı. Hazırlanan replikler saklandı; yarın devam et.";
 "studio_failed" = "Stüdyo sesleri hazırlanmaya devam edemedi. Hazırlanan replikler saklandı; biraz sonra tekrar dene.";
+"studio_failed_lasting" = "Seslendirilemedi: ses servisi bu replik için iki kez kullanılabilir bir cevap vermedi. Tekrar dene ya da düzelt.";
+"studio_failed_network" = "Henüz seslendirilmedi: bağlantı koptu. Tekrar hazırlayınca denenir.";
 "studio_monthly_limit" = "Bu ayın stüdyo sesi sınırına ulaşıldı.";
 "studio_none" = "Hazırlanmadı · o zamana kadar diğer sesler okur";
 "studio_notification_done" = "Stüdyo sesleri hazır. Prova için uygulamayı aç.";
@@ -481,6 +497,7 @@
 "studio_privacy" = "Sesleri hazırlamak için replikler Google Gemini’ye gönderilir. Her replik bir kez hazırlanır, sonra bu telefonda kalır.";
 "studio_progress" = "Hazırlanıyor… %2$d replikten %1$d tanesi hazır";
 "studio_ready" = "%2$d replikten %1$d tanesi hazır";
+"studio_retry" = "Tekrar dene";
 "studio_sample" = "Bu örnek sahnede stüdyo seslerini dinleyin. Premium, kendi metinleriniz için de hazırlar.";
 "studio_script_limit" = "Bu ayki 2 senaryoluk stüdyo sesi hakkını kullandın. Hazırlanan senaryolar çalmaya devam eder; yenileri gelecek ay açılır.";
 "studio_start" = "Hazırla";

@@ -9,7 +9,7 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    MARKETING_VERSION: "0.3.0"
+    MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
     ENABLE_USER_SCRIPT_SANDBOXING: NO
 packages:
@@ -49,10 +49,17 @@ targets:
         product: FirebaseFirestore
       - package: GoogleSignIn
         product: GoogleSignIn
+    entitlements:
+      path: MemoEverything/MemoEverything.entitlements
+      properties:
+        # Sign in with Apple, offered next to Google sign-in for ensemble rehearsal.
+        com.apple.developer.applesignin: [Default]
     info:
       path: MemoEverything/Info.plist
       properties:
         CFBundleDisplayName: Memo Everything
+        # A rehearsal keeps playing and listening while the user is in another app.
+        UIBackgroundModes: [audio]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
@@ -87,7 +94,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.memoeverything.app
-        TARGETED_DEVICE_FAMILY: "1,2"
+        TARGETED_DEVICE_FAMILY: "1"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GOOGLE_REVERSED_CLIENT_ID: com.googleusercontent.apps.not-configured

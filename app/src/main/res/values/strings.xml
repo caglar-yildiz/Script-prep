@@ -549,6 +549,13 @@
     <string name="voice_engine_ai_detail">A natural voice that runs on this phone, offline</string>
     <string name="voice_engine_studio_detail">Acted, expressive voices prepared by an AI director</string>
     <string name="studio_allowance">Studio voices can be prepared for 2 scripts a month.</string>
+    <plurals name="studio_blocked">
+        <item quantity="one">%d line couldn’t be voiced; see why in Director’s notes</item>
+        <item quantity="other">%d lines couldn’t be voiced; see why in Director’s notes</item>
+    </plurals>
+    <string name="studio_failed_lasting">Not voiced: the voice gave no usable answer for this line, twice. Try again, or fix it.</string>
+    <string name="studio_failed_network">Not voiced yet: the connection dropped. Preparing again tries it.</string>
+    <string name="studio_retry">Try again</string>
     <string name="extra_title">Extra script</string>
     <string name="extra_message">This month’s scripts are used. Add this script for %1$s: you buy it once and it stays ready to prepare.</string>
     <string name="extra_buy">Buy</string>
@@ -560,6 +567,9 @@
     <string name="studio_stopping">Stopping… (%1$d of %2$d lines ready)</string>
     <string name="studio_notification_title">Preparing studio voices</string>
     <string name="studio_notification_done">Studio voices are ready. Open the app to rehearse.</string>
+    <string name="rehearsal_notification_channel">Rehearsal</string>
+    <string name="rehearsal_notification_title">Rehearsal in progress</string>
+    <string name="rehearsal_notification_stop">Stop</string>
     <string name="studio_script_limit">You have used this month’s 2 scripts for studio voices. Scripts already prepared keep playing; new ones open next month.</string>
     <string name="cast_intro_studio">Pick a studio voice for each character. The director sets each line’s pace and mood. Tap play to hear them.</string>
     <string name="cast_check_title">Check the voices first</string>
@@ -634,4 +644,13 @@
     <string name="studio_monthly_limit">This month’s studio voice limit is reached.</string>
     <string name="studio_failed">Couldn’t go on preparing the studio voices. The lines already prepared are kept; try again in a little while.</string>
     <string name="studio_partial">%1$d lines couldn’t be voiced; the other voices read them. Prepare the studio voices again to retry just those.</string>
+    <string name="account_delete">Delete account</string>
+    <string name="account_delete_detail">Your name, the groups you created and your recordings</string>
+    <string name="account_delete_title">Delete your account?</string>
+    <string name="account_delete_body">The groups you created are deleted for everyone, with their recordings. You leave the groups you joined and your recordings there are deleted. This can’t be undone. Texts and voices on this phone stay.</string>
+    <string name="account_deleting">Deleting your account…</string>
+    <string name="account_deleted">Your account was deleted.</string>
+    <string name="account_delete_sign_in_again">For your safety, sign in again, then delete the account.</string>
+    <string name="legal_privacy">Privacy Policy</string>
+    <string name="legal_terms">Terms of Use</string>
 </resources>

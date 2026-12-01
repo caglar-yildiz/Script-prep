@@ -1,5 +1,12 @@
 /* Generated from app/src/main/res/values-fr/strings.xml by ios/scripts/convert_resources.py. */
 
+"account_delete" = "Supprimer le compte";
+"account_delete_body" = "Les groupes que tu as créés sont supprimés pour tout le monde, avec leurs enregistrements. Tu quittes les groupes que tu as rejoints et tes enregistrements y sont supprimés. C’est irréversible. Les textes et voix de ce téléphone restent.";
+"account_delete_detail" = "Ton nom, les groupes que tu as créés et tes enregistrements";
+"account_delete_sign_in_again" = "Par sécurité, reconnecte-toi, puis supprime le compte.";
+"account_delete_title" = "Supprimer ton compte ?";
+"account_deleted" = "Ton compte a été supprimé.";
+"account_deleting" = "Suppression du compte…";
 "action_back" = "Retour";
 "action_close" = "Fermer";
 "action_delete" = "Supprimer";
@@ -116,8 +123,8 @@
 "editor_title" = "Modifier le texte";
 "empty_clipboard" = "Aucun texte à coller.";
 "ensemble_account" = "Compte";
-"ensemble_account_device" = "Ton identité n’existe que sur cet appareil. Si tu désinstalles l’app ou changes de téléphone, tu perds l’accès à tes groupes. Associe ton compte Google pour l’éviter.";
-"ensemble_account_linked" = "Associé à Google : %1$@. Connecte-toi avec Google sur tes autres appareils pour ouvrir les mêmes groupes.";
+"ensemble_account_device" = "Ton identité n’existe que sur cet appareil. Si tu désinstalles l’app ou changes de téléphone, tu perds l’accès à tes groupes. Associe ton compte Apple ou Google pour l’éviter.";
+"ensemble_account_linked" = "Associé à %1$@. Connecte-toi de la même façon sur tes autres appareils pour ouvrir les mêmes groupes.";
 "ensemble_account_none" = "Tu n’as pas encore commencé la répétition en troupe sur cet appareil. Si tu l’as utilisée ailleurs et associé Google, connecte-toi avec le même compte Google.";
 "ensemble_account_section" = "Compte de répétition en troupe";
 "ensemble_add_text" = "Ajouter un texte";
@@ -126,12 +133,12 @@
 "ensemble_copy_code" = "Copier";
 "ensemble_delete" = "Supprimer le groupe";
 "ensemble_delete_confirm" = "Supprimer « %1$@ » pour toute la troupe ? Les enregistrements de tous les membres seront supprimés.";
-"ensemble_device_note" = "Ton identité est conservée sur cet appareil. Pour l’utiliser aussi sur une tablette ou un nouveau téléphone, associe plus tard ton compte Google.";
+"ensemble_device_note" = "Ton identité est gardée sur cet appareil. Pour l’utiliser aussi sur une tablette ou un nouveau téléphone, associe plus tard ton compte Apple ou Google.";
 "ensemble_empty" = "Aucun groupe pour l’instant. Partage un de tes textes ou rejoins un groupe avec un code d’invitation.";
 "ensemble_error_config" = "La connexion Google n’est pas encore configurée pour cette app.";
 "ensemble_error_denied" = "Tu n’as pas accès à ce groupe.";
 "ensemble_error_network" = "Pas de connexion. Vérifie ton internet et réessaie.";
-"ensemble_error_no_account" = "Impossible de se connecter avec Google. Vérifie ton compte Google, puis réessaie.";
+"ensemble_error_no_account" = "Connexion impossible. Vérifie ton compte, puis réessaie.";
 "ensemble_error_not_found" = "Aucun groupe trouvé avec ce code.";
 "ensemble_error_unknown" = "Un problème est survenu. Réessaie.";
 "ensemble_group_actions" = "Actions du groupe";
@@ -149,8 +156,9 @@
 "ensemble_leave" = "Quitter le groupe";
 "ensemble_leave_confirm" = "Quitter « %1$@ » ? Tes enregistrements dans ce groupe seront supprimés.";
 "ensemble_link" = "Associer un compte Google";
+"ensemble_link_apple" = "Associer le compte Apple";
 "ensemble_link_detail" = "Ouvre tes groupes aussi sur une tablette ou un nouveau téléphone";
-"ensemble_linked" = "Compte Google associé. Tu peux maintenant te connecter avec Google sur tes autres appareils.";
+"ensemble_linked" = "Compte associé. Tu peux maintenant te connecter de la même façon sur tes autres appareils.";
 "ensemble_my_roles" = "Mes rôles";
 "ensemble_name_hint" = "ex. : Camille Martin";
 "ensemble_name_label" = "Ton nom";
@@ -175,13 +183,14 @@
 "ensemble_share_message" = "Rejoins « %1$@ » dans Memo Everything avec le code %2$@";
 "ensemble_share_sample" = "Essayer avec la scène d’exemple";
 "ensemble_sign_in" = "Se connecter avec Google";
+"ensemble_sign_in_apple" = "Se connecter avec Apple";
 "ensemble_sign_in_body" = "Écris ton nom pour que ta troupe sache qui tu es. Aucun compte nécessaire.";
 "ensemble_sign_in_title" = "Répète avec ta troupe";
 "ensemble_sign_out" = "Se déconnecter";
-"ensemble_sign_out_body" = "Tu peux retrouver tes groupes en te reconnectant avec Google.";
+"ensemble_sign_out_body" = "Tu retrouveras tes groupes en te reconnectant de la même façon.";
 "ensemble_start" = "Commencer";
 "ensemble_switch_action" = "Changer";
-"ensemble_switch_body" = "Tu as rejoint des groupes avec ce compte Google sur un autre appareil. Passer à cette identité ? Les groupes rejoints sur cet appareil restent avec l’identité actuelle.";
+"ensemble_switch_body" = "Tu as rejoint des groupes avec ce compte sur un autre appareil. Passer à cette identité ? Les groupes de cet appareil restent avec l’actuelle.";
 "ensemble_switch_title" = "Ce compte Google a déjà une identité";
 "ensemble_title" = "Répétition en troupe";
 "ensemble_unnamed" = "Membre sans nom";
@@ -245,6 +254,8 @@
 "language_system" = "Langue du téléphone";
 "language_title" = "Langue de l’app";
 "language_turkish" = "Türkçe";
+"legal_privacy" = "Politique de confidentialité";
+"legal_terms" = "Conditions d’utilisation";
 "licenses_text" = "Voix IA : Supertonic 3 de Supertone Inc., utilisé sous licence OpenRAIL-M. En utilisant la voix IA, tu t’engages à ne pas l’employer pour les usages restreints énumérés dans cette licence, notamment enfreindre la loi, nuire à des mineurs, diffuser des informations fausses ou nuisibles, harceler, usurper l’identité de personnes réelles sans leur consentement ou présenter une voix générée comme humaine sans indiquer qu’elle est générée par une machine.\n\nsherpa-onnx (k2-fsa), Apache License 2.0.\nONNX Runtime (Microsoft), MIT License.\nFirebase iOS SDK (Google), Apache License 2.0.\nGoogle Sign-In for iOS (Google), Apache License 2.0.";
 "licenses_title" = "Licences";
 "licenses_value" = "Logiciels open source et modèle de voix";
@@ -409,6 +420,9 @@
 "record_upload_failed" = "Envoi impossible. La prise est gardée sur ce téléphone et sera envoyée quand tu seras de nouveau en ligne.";
 "record_uploading" = "Envoi…";
 "record_your_line" = "Toi · %1$@ · %2$d/%3$d";
+"rehearsal_notification_channel" = "Répétition";
+"rehearsal_notification_stop" = "Arrêter";
+"rehearsal_notification_title" = "Répétition en cours";
 "restart" = "Recommencer";
 "results_clean" = "Aucun accroc cette fois. Bravo !";
 "results_practice" = "Travailler ces répliques (%1$d)";
@@ -469,6 +483,8 @@
 "studio_allowance" = "Les voix studio peuvent être préparées pour 2 textes par mois.";
 "studio_daily_limit" = "La limite quotidienne des voix studio est atteinte. Les répliques préparées sont gardées ; continue demain.";
 "studio_failed" = "Impossible de continuer à préparer les voix studio. Les répliques déjà prêtes sont gardées ; réessaie dans un moment.";
+"studio_failed_lasting" = "Pas de voix : le service n’a pas donné de réponse utilisable pour cette réplique, deux fois. Réessaie ou corrige-la.";
+"studio_failed_network" = "Pas encore de voix : la connexion a coupé. Préparer à nouveau la réessaie.";
 "studio_monthly_limit" = "La limite mensuelle des voix studio est atteinte.";
 "studio_none" = "Non préparées · les autres voix lisent en attendant";
 "studio_notification_done" = "Les voix studio sont prêtes. Ouvre l’app pour répéter.";
@@ -481,6 +497,7 @@
 "studio_privacy" = "Les répliques sont envoyées à Google Gemini pour préparer les voix. Chaque réplique est préparée une fois puis reste sur ce téléphone.";
 "studio_progress" = "Préparation… %1$d répliques prêtes sur %2$d";
 "studio_ready" = "%1$d répliques prêtes sur %2$d";
+"studio_retry" = "Réessayer";
 "studio_sample" = "Écoutez les voix studio dans cette scène d’exemple. Premium les prépare pour vos textes.";
 "studio_script_limit" = "Tu as utilisé les 2 textes de ce mois pour les voix studio. Les textes préparés restent jouables ; les nouveaux s’ouvrent le mois prochain.";
 "studio_start" = "Préparer";

@@ -258,9 +258,17 @@ final class AppModel: ObservableObject {
 
     func onBackground() {
         visible = false
-        cancelSpeech()
-        stopListening()
+        // A rehearsal keeps playing and listening in the background (audio background mode).
+        if screen != .rehearsal {
+            cancelSpeech()
+            stopListening()
+        }
         updateIdleTimer()
+    }
+
+    /// Whether the rehearsal runs: on screen, or in the background on the rehearsal screen.
+    var rehearsalActive: Bool {
+        visible || screen == .rehearsal
     }
 
     func refreshPremium() {
@@ -1787,6 +1795,18 @@ final class AppModel: ObservableObject {
         studioScene.lines.count
     }
 
+    /// Lines preparing no longer tries: their answer could not be used twice; the actor decides.
+    var studioBlocked: Int {
+        studio.running ? 0 : studio.blockedCount(studioScene, language, casting: studioCasting())
+    }
+
+    /// Lets preparing try one line again, and prepares.
+    func retryStudioLine(_ line: ScriptScene.Line) {
+        studio.retry(line, language)
+        show(.setup)
+        prepareStudio()
+    }
+
     var studioReady: Int {
         guard fullScene != nil else {
             return 0
@@ -2201,7 +2221,7 @@ final class AppModel: ObservableObject {
     }
 
     func playCurrent() {
-        guard visible, screen == .rehearsal, position < scene.lines.count else {
+        guard rehearsalActive, screen == .rehearsal, position < scene.lines.count else {
             return
         }
         let line = scene.lines[position]
@@ -2361,7 +2381,7 @@ final class AppModel: ObservableObject {
 
     /// Beeps when the rehearsal reaches one of the actor's own lines.
     private func cueTurn() -> Bool {
-        guard mode == .practice, visible, screen == .rehearsal, isMyTurn, turnCueOn else {
+        guard mode == .practice, rehearsalActive, screen == .rehearsal, isMyTurn, turnCueOn else {
             return false
         }
         turnCue.play(millis: Self.turnCueMillis)
@@ -2507,7 +2527,7 @@ final class AppModel: ObservableObject {
     }
 
     func listenIfNeeded() {
-        guard handsFreeEnabled, visible, screen == .rehearsal, isMyTurn else {
+        guard handsFreeEnabled, rehearsalActive, screen == .rehearsal, isMyTurn else {
             return
         }
         heardSoFar = ""
@@ -2523,7 +2543,7 @@ final class AppModel: ObservableObject {
     }
 
     fileprivate func listenerStale(_ target: Int) -> Bool {
-        target != position || screen != .rehearsal || !handsFreeEnabled || !visible
+        target != position || screen != .rehearsal || !handsFreeEnabled || !rehearsalActive
     }
 
     fileprivate func onListening(_ target: Int) {
