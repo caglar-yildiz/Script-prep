@@ -72,7 +72,10 @@ export function normalizeTranscription(answer: unknown): { play: boolean; rows: 
     return { play: false, rows: [] };
   }
   const rows = value.rows.filter((row): row is string => typeof row === "string")
-    .map((row) => row.replace(/\s+/g, " ").trim()).filter((row) => row.length > 0);
+    .map((row) => row.replace(/\s+/g, " ").trim())
+    // The book's dash after a name ("ORGON. — Text") sometimes comes along: "ORGON: — Text".
+    .map((row) => row.replace(/^(\p{Lu}[^:()*]{0,39}?)\.?\s*:\s*[-‒–—−]+\s*/u, "$1: "))
+    .filter((row) => row.length > 0);
   return { play: true, rows };
 }
 

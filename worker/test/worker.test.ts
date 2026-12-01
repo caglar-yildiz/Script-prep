@@ -382,6 +382,9 @@ describe("reading a scanned page", () => {
   it("keeps a play page's rows and drops a page that is not the play", () => {
     expect(normalizeTranscription({ kind: "play", rows: ["SAHNE III", " ORGON:  Ne? ", "", 3] }))
       .toEqual({ play: true, rows: ["SAHNE III", "ORGON: Ne?"] });
+    expect(normalizeTranscription({ kind: "play", rows: ["ORGON: — Vallahi deli olacağım.", "M. LOYAL. : – Günaydın.",
+      "(Kapı çalınır: — biri gelir.)"] })).toEqual({ play: true,
+      rows: ["ORGON: Vallahi deli olacağım.", "M. LOYAL: Günaydın.", "(Kapı çalınır: — biri gelir.)"] });
     expect(normalizeTranscription({ kind: "other", rows: ["ANKARA 1944 MAARİF MATBAASI"] }))
       .toEqual({ play: false, rows: [] });
     expect(() => normalizeTranscription({ rows: [] })).toThrow();
