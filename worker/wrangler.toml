@@ -7,22 +7,22 @@ workers_dev = true
 
 [vars]
 FIREBASE_PROJECT_ID = "memo-70a45"
-# Once the store products exist ("memo_premium" subscription and the one-time "memo_extra_script"
-# on both stores), set ENFORCE_PURCHASES = "true" and MONTHLY_SCRIPTS = "2": then only Premium
-# users get studio voices, with extra scripts bought one at a time.
-ENFORCE_PURCHASES = "false"
+# Only Premium users get studio voices, with extra scripts bought one at a time ("memo_premium*"
+# subscriptions and the one-time "memo_extra_script" on both stores). "false" lets anyone signed in
+# use them, for testing.
+ENFORCE_PURCHASES = "true"
 ANDROID_PACKAGE = "com.memoeverything.app"
 IOS_BUNDLE = "com.memoeverything.app"
-# Each calendar month (UTC) a user may prepare studio voices for this many scripts...
-# While testing there is no practical limit; the planned allowance is "2".
-MONTHLY_SCRIPTS = "1000"
-# ...and, as a cost guard, direct and voice at most this many lines in all.
-# Raised while testing; planned: 3000 directed and 2000 spoken.
-MONTHLY_DIRECTED_LINES = "50000"
-MONTHLY_SPOKEN_LINES = "30000"
-# Scanned pages read by Gemini when a scanned PDF or photos are imported; past this the apps read
-# them on the phone. A long play is 60-150 pages.
-MONTHLY_SCANNED_PAGES = "1500"
+# Shown on /privacy, /terms and /support (the pages the App Store and Google Play link to).
+SUPPORT_EMAIL = "cayildiz01@gmail.com"
+# Each calendar month (UTC) Premium opens studio voices for this many scripts...
+MONTHLY_SCRIPTS = "2"
+# ...and, as a cost guard, directs and voices at most this many lines in all.
+MONTHLY_DIRECTED_LINES = "3000"
+MONTHLY_SPOKEN_LINES = "2000"
+# Scanned pages read by Gemini when a scanned PDF or photos are imported, for anyone signed in;
+# past this the apps read them on the phone. A long play is 60-150 pages.
+MONTHLY_SCANNED_PAGES = "600"
 
 # One small SQLite-backed Durable Object per user keeps the monthly counts (free plan).
 [[durable_objects.bindings]]

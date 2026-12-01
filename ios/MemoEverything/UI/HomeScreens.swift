@@ -309,6 +309,10 @@ struct SettingsScreen: View {
                 ListRow(icon: "ic_info", title: L("settings_version"), value: model.appVersion, action: nil)
                 RowDivider()
                 ListRow(icon: "ic_book", title: L("licenses_title"), value: L("licenses_value"), action: model.showLicenses)
+                RowDivider()
+                ListRow(icon: "ic_lock", title: L("legal_privacy"), value: nil, action: { Legal.open(Legal.privacy) })
+                RowDivider()
+                ListRow(icon: "ic_file", title: L("legal_terms"), value: nil, action: { Legal.open(Legal.terms) })
             }
             .padding(.top, 10)
         }
@@ -394,8 +398,12 @@ struct EnsembleAccountSection: View {
                     ListRow(icon: "ic_people", title: L("ensemble_title"), value: L("ensemble_home_detail"),
                             action: { model.openEnsemble() })
                     RowDivider()
+                    ListRow(icon: "ic_person", title: L("ensemble_sign_in_apple"), value: L("ensemble_returning"), action: {
+                        EnsembleAccount.connect(.apple, model) { refresh += 1 }
+                    })
+                    RowDivider()
                     ListRow(icon: "ic_person", title: L("ensemble_sign_in"), value: L("ensemble_returning"), action: {
-                        EnsembleAccount.connectGoogle(model) { refresh += 1 }
+                        EnsembleAccount.connect(.google, model) { refresh += 1 }
                     })
                 } else {
                     let name = ensemble.name
@@ -409,10 +417,18 @@ struct EnsembleAccountSection: View {
                             EnsembleAccount.confirmSignOut(model) { refresh += 1 }
                         })
                     } else {
+                        ListRow(icon: "ic_people", title: L("ensemble_link_apple"), value: L("ensemble_link_detail"), action: {
+                            EnsembleAccount.connect(.apple, model) { refresh += 1 }
+                        })
+                        RowDivider()
                         ListRow(icon: "ic_people", title: L("ensemble_link"), value: L("ensemble_link_detail"), action: {
-                            EnsembleAccount.connectGoogle(model) { refresh += 1 }
+                            EnsembleAccount.connect(.google, model) { refresh += 1 }
                         })
                     }
+                    RowDivider()
+                    ListRow(icon: "ic_delete", title: L("account_delete"), value: L("account_delete_detail"), action: {
+                        EnsembleAccount.confirmDelete(model) { refresh += 1 }
+                    })
                 }
             }
             .padding(.top, 10)
@@ -544,6 +560,10 @@ struct PremiumScreen: View {
         }
         .padding(.top, 6)
         Styled(L("billing_terms"), .caption, Palette.textTertiary).padding(.horizontal, 4).padding(.top, 2)
+        HStack(spacing: 4) {
+            MemoButton(L("legal_privacy"), kind: .text) { Legal.open(Legal.privacy) }
+            MemoButton(L("legal_terms"), kind: .text) { Legal.open(Legal.terms) }
+        }
     }
 
     private func planCard(_ plan: Billing.Plan, _ name: String, highlight: Bool) -> some View {

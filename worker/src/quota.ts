@@ -22,10 +22,23 @@ export class Quota extends DurableObject {
   }
 
   async add(kind: QuotaKind, amount: number): Promise<number> {
+    await this.forgetOldMonths();
     const key = `${monthKey()}:${kind}`;
     const used = ((await this.ctx.storage.get<number>(key)) ?? 0) + amount;
     await this.ctx.storage.put(key, used);
     return used;
+  }
+
+  /**
+   * Deletes the monthly counts and script lists older than 13 months, as the privacy policy says.
+   * Month keys ("2026-11:spoken") sort before the lasting ones ("credits", "kept", ...).
+   */
+  private async forgetOldMonths(now = new Date()): Promise<void> {
+    const end = monthKey(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 13, 1)));
+    const old = await this.ctx.storage.list({ end, limit: 128 });
+    if (old.size > 0) {
+      await this.ctx.storage.delete([...old.keys()]);
+    }
   }
 
   private async allowance(): Promise<AllowanceState> {

@@ -1,0 +1,236 @@
+# Putting Memo Everything on the App Store
+
+Everything you fill in on App Store Connect for the iPhone app: what goes where, and the store texts in all 7 languages, ready to paste.
+
+## 0. What is already done
+
+- Business: Paid Apps agreement, bank account, tax form and the DSA trader declaration.
+- The App ID `com.memoeverything.app` and the app record (SKU `memo-everything`).
+- The App Store Connect API key in the GitHub secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8`.
+- **Builds:** GitHub → Actions → *iOS TestFlight* → *Run workflow*. Each run builds a signed app and sends it to App Store Connect; the build number is the run number. After 10–30 minutes it appears under **TestFlight**.
+- **Ensemble rehearsal** works in the build only once the Firebase file is a secret: Firebase console → Project settings → your iOS app (`com.memoeverything.app`) → download `GoogleService-Info.plist` → open it in a text editor → copy everything → GitHub secret **`GOOGLE_SERVICE_INFO_PLIST`**. For Sign in with Apple: Firebase console → Authentication → Sign-in method → **Apple** → Enable (no other fields needed for the iPhone app).
+
+## 1. TestFlight testers
+
+App Store Connect → your app → **TestFlight**:
+- **Internal testing** (people on your App Store Connect team, up to 100): the build is available right away.
+- **External testing** (anyone with an e-mail address or a public link, up to 10,000): the first build of each version needs a short Beta App Review (usually under a day). Fill in *Test Information* (what to test, a contact e-mail).
+
+Testers install **TestFlight** from the App Store and accept the invite.
+
+## 2. In-app purchases
+
+The app looks for exactly these product IDs.
+
+**Subscriptions** (App Store Connect → your app → *Monetization → Subscriptions*):
+1. Create a subscription group: Reference name `Memo Premium`.
+2. In it, create two subscriptions:
+
+| Reference name | Product ID | Duration | Price (Türkiye) |
+|---|---|---|---|
+| Premium Monthly | `memo_premium_monthly` | 1 month | 149,99 TL |
+| Premium Yearly | `memo_premium_yearly` | 1 year | 1.199,99 TL |
+
+   Apple only allows prices from its price list; pick the nearest TL price and let Apple fill in the other countries.
+3. Each needs a display name and description (localization), and a **review screenshot** (a screenshot of the Premium screen) for the reviewer.
+4. Optional: an introductory offer (e.g. a 7-day free trial). The app shows it automatically.
+
+**Extra script** (*Monetization → In-App Purchases*):
+
+| Type | Reference name | Product ID | Price |
+|---|---|---|---|
+| **Consumable** | Extra Script | `memo_extra_script` | 49,99 TL |
+
+Display name: "Extra studio voices script". Description: "Prepare studio voices for one more script this month."
+
+The **first** in-app purchases must be submitted **together with an app version**: on the version page, in the *In-App Purchases and Subscriptions* section, add all three before *Add for Review*.
+
+## 3. App information
+
+| Field | Value |
+|---|---|
+| Category | Primary: **Education**; secondary: **Entertainment** |
+| Content rights | "Does not contain, show or access third-party content" → **No** (the user brings their own texts) |
+| Age rating | See section 5 |
+| Privacy Policy URL | `https://memo-studio.cayildiz01.workers.dev/privacy` |
+| Terms of Use (EULA) | Use Apple's standard EULA (default). Our own terms are linked from the app and the description. |
+| Support URL | `https://memo-studio.cayildiz01.workers.dev/support` |
+| Marketing URL | (empty) |
+| Copyright | `2026 Çağlar Yıldız` |
+
+The privacy/terms/support pages are deployed with the Worker from `main`, so merge before submitting.
+
+## 4. App Privacy (the "nutrition label")
+
+App Store Connect → your app → **App Privacy** → *Get Started*. "Do you or your third-party partners collect data from this app?" → **Yes**. Then tick:
+
+| Data type | Used for | Linked to the user? | Tracking? |
+|---|---|---|---|
+| Contact Info → **Name** (the name typed for ensemble groups) | App Functionality | Yes | No |
+| Contact Info → **Email Address** (only when an Apple/Google account is linked) | App Functionality | Yes | No |
+| User Content → **Audio Data** (lines recorded for a group) | App Functionality | Yes | No |
+| User Content → **Other User Content** (texts shared with a group; scripts sent for studio voices) | App Functionality | Yes | No |
+| Identifiers → **User ID** (anonymous Firebase id) | App Functionality | Yes | No |
+| Purchases → **Purchase History** (purchase ids checked by our server) | App Functionality | Yes | No |
+
+Scanned PDF pages and page photos are sent through the Worker to Gemini to be read, but only for that request: the Worker stores neither the image nor the text (only a monthly page count per anonymous id, covered by **User ID**). Apple does not count data processed only in real time and not retained as collected, so no **Photos or Videos** row is needed; say so in the review notes if asked.
+
+Everything else: not collected. "Used for tracking": **No** for all. No IDFA, no App Tracking Transparency prompt.
+
+## 5. Age rating questionnaire
+
+Answer **None / No** to all violence, sexual content, profanity, drugs, gambling, horror and medical questions. Then:
+- Unrestricted web access: **No**
+- User-generated content / messaging: **Yes** — texts and recordings are shared, but only inside invite-only groups. (Apple may rate the app 13+ for this, which is fine for the audience.)
+- Contests, loot boxes, gambling: **No**
+
+## 6. App Review information
+
+- **Sign-in required:** No (leave the demo account empty).
+- **Contact:** your name, phone and e-mail (only Apple sees these).
+- **Notes** (paste):
+
+> Memo Everything helps actors and students learn their lines. No account is needed.
+>
+> To try it: tap + to add a text (or use the sample scene), choose your role, and start rehearsing; the other characters' lines are read aloud.
+>
+> Premium (auto-renewable subscription, memo_premium_monthly / memo_premium_yearly) unlocks hands-free cues, video practice and "studio voices": the script is sent to Google's Gemini AI through our server to prepare director's notes and natural voices for each line. The app asks for consent before a script is sent. The bundled sample scene ("Open sample scene" on the home screen) plays studio voices without a purchase.
+>
+> memo_extra_script is a consumable: one more studio voices script beyond the monthly allowance.
+>
+> Ensemble rehearsal (optional) lets a cast share a text through an invite code. Users start anonymously; they can link Sign in with Apple or Google, and delete their account in Settings → Delete account.
+
+## 7. Screenshots
+
+Required: **iPhone 6.9"** (1320 × 2868 portrait), 3–10 images. Apple scales them down for the smaller iPhones. The *iOS app* workflow in GitHub Actions takes screenshots of the main screens in the simulator (artifact `screenshots`); good candidates: home, rehearsal, studio voices/director's notes, Premium. You can add a caption frame later.
+
+## 8. Version page texts
+
+Name ≤ 30 characters, subtitle ≤ 30, promotional text ≤ 170, keywords ≤ 100 (comma-separated, no spaces needed), description ≤ 4000.
+
+### English (U.S.) — primary
+
+- **Name:** Memo Everything
+- **Subtitle:** Learn lines with a full cast
+- **Promotional text:** Studio voices are here: an AI director reads every line of your script with the right feeling, in natural voices for each character.
+- **Keywords:** lines,script,actor,rehearse,memorize,theatre,audition,monologue,self tape,drama,acting,cue,play
+- **Description:**
+
+```
+Memo Everything is your scene partner. Add a script, pick your role, and rehearse: the app reads everyone else's lines out loud and waits for yours.
+
+REHEARSE YOUR WAY
+• Paste text, open a PDF, or photograph script pages
+• Pick your role and hear the other characters read their lines
+• Hide your lines word by word until you know them by heart
+• Practice results show which lines still need work
+
+STUDIO VOICES (PREMIUM)
+• An AI director reads the whole play first: the story, the characters and their relationships
+• Every line gets a note on how to play it — anger, a whisper, a laugh, a pause
+• Natural, distinct voices for each character, male and female, in 7 languages
+• Don't like a line? Ask for it angrier, softer, slower, or in your own words
+
+HANDS-FREE
+• Hands-free cues: the next line plays as soon as you finish yours
+• Keeps rehearsing with the screen off or in another app
+
+ENSEMBLE REHEARSAL
+• Share a script with your cast with an invite code
+• Everyone records their own lines; rehearse with your real partners' voices
+
+SELF-TAPES
+• Record a self-tape with a teleprompter and save it to Photos
+
+Works in English, Turkish, Spanish, German, French, Portuguese and Italian.
+
+Premium is an auto-renewable subscription (monthly or yearly). Payment is charged to your Apple ID; it renews automatically unless cancelled at least 24 hours before the end of the period. Manage or cancel it in your Apple ID settings.
+Terms of Use: https://memo-studio.cayildiz01.workers.dev/terms
+Privacy Policy: https://memo-studio.cayildiz01.workers.dev/privacy
+```
+
+### Türkçe
+
+- **Ad:** Memo Everything
+- **Alt başlık:** Tüm kadroyla replik ezberle
+- **Tanıtım metni:** Stüdyo sesleri geldi: yapay zekâ yönetmen senaryondaki her repliği doğru duyguyla, her karaktere özel doğal seslerle okur.
+- **Anahtar kelimeler:** replik,ezber,senaryo,oyuncu,tiyatro,prova,seçme,monolog,self tape,drama,oyunculuk,metin
+- **Açıklama:**
+
+```
+Memo Everything sahne partnerin. Senaryonu ekle, rolünü seç ve prova et: uygulama diğer herkesin repliklerini sesli okur, seninkini bekler.
+
+İSTEDİĞİN GİBİ PROVA
+• Metni yapıştır, PDF aç ya da senaryo sayfalarının fotoğrafını çek
+• Rolünü seç, diğer karakterlerin repliklerini dinle
+• Repliklerini kelime kelime gizleyerek ezberle
+• Çalışma sonuçları hangi repliklerin daha çalışılması gerektiğini gösterir
+
+STÜDYO SESLERİ (PREMIUM)
+• Yapay zekâ yönetmen önce tüm oyunu okur: hikâyeyi, karakterleri ve aralarındaki ilişkileri
+• Her replik için nasıl oynanacağına dair not: öfke, fısıltı, kahkaha, duraksama
+• Her karaktere özel, doğal kadın ve erkek sesleri, 7 dilde
+• Bir replik içine sinmedi mi? Daha öfkeli, daha yumuşak, daha yavaş ya da kendi sözlerinle iste
+
+ELLER SERBEST
+• Eller serbest ipuçları: sen bitirince sıradaki replik kendiliğinden gelir
+• Ekran kapalıyken ya da başka bir uygulamadayken de prova devam eder
+
+EKİP PROVASI
+• Senaryoyu davet koduyla kadronla paylaş
+• Herkes kendi repliklerini kaydeder; gerçek partnerlerinin sesiyle prova edersin
+
+SELF-TAPE
+• Teleprompter ile self-tape kaydet, Fotoğraflar'a kaydet
+
+Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, Portekizce ve İtalyanca.
+
+Premium otomatik yenilenen bir aboneliktir (aylık ya da yıllık). Ödeme Apple Kimliği hesabından alınır; dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir. Apple Kimliği ayarlarından yönetebilir ya da iptal edebilirsin.
+Kullanım Koşulları: https://memo-studio.cayildiz01.workers.dev/terms?lang=tr
+Gizlilik Politikası: https://memo-studio.cayildiz01.workers.dev/privacy?lang=tr
+```
+
+### Español (México and Spain)
+
+- **Subtítulo:** Aprende tu texto con elenco
+- **Texto promocional:** Llegan las voces de estudio: un director con IA lee cada línea de tu guion con la emoción justa y voces naturales para cada personaje.
+- **Palabras clave:** guion,actor,ensayar,memorizar,teatro,casting,monólogo,self tape,drama,actuación,texto,obra
+- **Descripción:** Translate the English one; the first paragraph: "Memo Everything es tu compañero de escena. Añade un guion, elige tu papel y ensaya: la app lee en voz alta las líneas de los demás y espera las tuyas."
+
+### Deutsch
+
+- **Untertitel:** Text lernen mit dem Ensemble
+- **Werbetext:** Neu: Studiostimmen. Eine KI-Regie liest jede Zeile deines Skripts mit dem richtigen Gefühl – mit natürlichen Stimmen für jede Figur.
+- **Schlüsselwörter:** text lernen,skript,schauspiel,probe,theater,casting,monolog,self tape,drama,rolle,stichwort
+- **Beschreibung:** first paragraph: "Memo Everything ist dein Szenenpartner. Füge ein Skript hinzu, wähle deine Rolle und probe: Die App liest die Zeilen der anderen laut vor und wartet auf deine."
+
+### Français
+
+- **Sous-titre :** Apprends ton texte en troupe
+- **Texte promotionnel :** Voici les voix studio : un metteur en scène IA lit chaque réplique de ton script avec la bonne émotion et une voix naturelle par personnage.
+- **Mots-clés :** texte,script,comédien,répéter,mémoriser,théâtre,casting,monologue,self tape,réplique,rôle
+- **Description :** first paragraph: "Memo Everything est ton partenaire de scène. Ajoute un script, choisis ton rôle et répète : l'app lit à voix haute les répliques des autres et attend les tiennes."
+
+### Português (Brasil)
+
+- **Subtítulo:** Decore falas com todo elenco
+- **Texto promocional:** Chegaram as vozes de estúdio: um diretor com IA lê cada fala do seu roteiro com a emoção certa e vozes naturais para cada personagem.
+- **Palavras-chave:** falas,roteiro,ator,ensaiar,decorar,teatro,teste,monólogo,self tape,drama,atuação,texto
+- **Descrição:** first paragraph: "Memo Everything é seu parceiro de cena. Adicione um roteiro, escolha seu papel e ensaie: o app lê em voz alta as falas dos outros e espera as suas."
+
+### Italiano
+
+- **Sottotitolo:** Impara la parte con il cast
+- **Testo promozionale:** Arrivano le voci da studio: un regista IA legge ogni battuta del copione con l'emozione giusta e voci naturali per ogni personaggio.
+- **Parole chiave:** battute,copione,attore,provare,memorizzare,teatro,provino,monologo,self tape,recitazione
+- **Descrizione:** first paragraph: "Memo Everything è il tuo partner di scena. Aggiungi un copione, scegli il tuo ruolo e prova: l'app legge ad alta voce le battute degli altri e aspetta le tue."
+
+For Spanish, German, French, Portuguese and Italian, the full description is the English one translated with the same sections; ask Claude for the full text of any language when you add it.
+
+## 9. Before you press "Add for Review"
+
+- [ ] The Worker on `main` has `ENFORCE_PURCHASES = "true"`, `MONTHLY_SCRIPTS = "2"` and the App Store purchase key (`APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`, `APPSTORE_PRIVATE_KEY` GitHub secrets).
+- [ ] `SUPPORT_EMAIL` in `worker/wrangler.toml` is set, and the privacy/terms/support pages open.
+- [ ] Firebase: Apple sign-in enabled; `GOOGLE_SERVICE_INFO_PLIST` secret added.
+- [ ] A TestFlight build tested on a real iPhone: rehearsal, studio voices, a sandbox purchase, restore, sign in with Apple, delete account.
+- [ ] Subscriptions and the extra script added to the version; screenshots, texts, privacy answers and age rating done.

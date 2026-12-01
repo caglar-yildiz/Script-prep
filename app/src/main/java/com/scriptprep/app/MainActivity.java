@@ -258,6 +258,14 @@ public final class MainActivity extends Activity {
         neural.setProgressListener(this::updateDownloadProgress);
         billing = new Billing(this, preferences);
         billing.setListener(this::onBillingChanged);
+        // The rehearsal notification's Stop: end the rehearsal and its sound and listening.
+        RehearsalService.onStop = () -> main.post(() -> {
+            cancelSpeech();
+            stopListening();
+            if (screen == Screen.REHEARSAL && !isDestroyed()) {
+                render();
+            }
+        });
         billing.setExtraListener(this::onExtraPaid);
         drawBehindSystemBars();
         if (state != null) {
@@ -392,10 +400,13 @@ public final class MainActivity extends Activity {
     @Override
     protected void onStop() {
         visible = false;
-        cancelSpeech();
-        stopListening();
-        if (screen == Screen.REHEARSAL) {
-            render();
+        // A rehearsal goes on in the background while its service runs; anything else stops.
+        if (!rehearsalActive()) {
+            cancelSpeech();
+            stopListening();
+            if (screen == Screen.REHEARSAL) {
+                render();
+            }
         }
         super.onStop();
     }
@@ -409,7 +420,9 @@ public final class MainActivity extends Activity {
         billing.end();
         if (isFinishing()) {
             neural.unload();
+            RehearsalService.stop(this);
         }
+        RehearsalService.onStop = null;
         if (handsFree != null) {
             handsFree.destroy();
         }
@@ -833,7 +846,7 @@ public final class MainActivity extends Activity {
     }
 
     private void playCurrent() {
-        if (!visible || screen != Screen.REHEARSAL || position >= scene.lines.size()) {
+        if (!rehearsalActive() || screen != Screen.REHEARSAL || position >= scene.lines.size()) {
             return;
         }
         Scene.Line line = scene.lines.get(position);
@@ -966,7 +979,7 @@ public final class MainActivity extends Activity {
 
     /** Beeps when the rehearsal reaches one of the actor's own lines. */
     private boolean cueTurn() {
-        if (mode != Mode.PRACTICE || !visible || screen != Screen.REHEARSAL || !isMyTurn()
+        if (mode != Mode.PRACTICE || !rehearsalActive() || screen != Screen.REHEARSAL || !isMyTurn()
             || !preferences.getBoolean(TURN_CUE_PREFERENCE, true)) {
             return false;
         }
@@ -1000,6 +1013,27 @@ public final class MainActivity extends Activity {
             castCheck = false;
         }
         screen = target;
+        // The rehearsal keeps going while the user is in another app (see RehearsalService).
+        if (target == Screen.REHEARSAL) {
+            RehearsalService.start(this, scriptTitle);
+        } else {
+            RehearsalService.stop(this);
+        }
+        render();
+    }
+
+    /**
+     * Whether the rehearsal runs: on screen, or in the background while the rehearsal service
+     * keeps the app alive (another app, the screen off).
+     */
+    private boolean rehearsalActive() {
+        return visible || (screen == Screen.REHEARSAL && RehearsalService.isRunning());
+    }
+
+    /** Turning the phone redraws the screen; the rehearsal is not interrupted. */
+    @Override
+    public void onConfigurationChanged(android.content.res.Configuration config) {
+        super.onConfigurationChanged(config);
         render();
     }
 
@@ -4511,15 +4545,29 @@ public final class MainActivity extends Activity {
             extras.addView(ui.divider(70));
         }
         boolean idle = !preparing && !waiting;
-        if (idle && done > 0) {
-            extras.addView(ui.listRow(R.drawable.ic_list, getString(R.string.notes_title),
-                getString(R.string.notes_value), view -> show(Screen.NOTES)), Ui.matchWidth());
+        // Lines whose answer could not be used twice wait for the actor (Director's notes) instead
+        // of being tried again by every Prepare.
+        int blocked = idle ? studio.blockedCount(voiced, language, studioCasting()) : 0;
+        if (idle && (done > 0 || blocked > 0)) {
+            String notesValue = blocked > 0
+                ? getResources().getQuantityString(R.plurals.studio_blocked, blocked, blocked)
+                : getString(R.string.notes_value);
+            extras.addView(ui.listRow(R.drawable.ic_list, getString(R.string.notes_title), notesValue,
+                view -> show(Screen.NOTES)), Ui.matchWidth());
             extras.addView(ui.divider(70));
         }
-        if (idle && done < total) {
+        if (idle && done + blocked < total) {
             String detail = done == 0 ? getString(R.string.studio_none) : getString(R.string.studio_ready, done, total);
-            extras.addView(ui.listRow(R.drawable.ic_star, getString(R.string.studio_prepare),
-                detail + "\n" + getString(R.string.studio_allowance), view -> startStudio()), Ui.matchWidth());
+            LinearLayout box = new LinearLayout(this);
+            box.setOrientation(LinearLayout.VERTICAL);
+            box.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(16));
+            box.addView(ui.text(detail, Type.BODY, TEXT_SECONDARY));
+            box.addView(ui.text(getString(R.string.studio_allowance), Type.CAPTION, TEXT_TERTIARY), ui.spaced(4));
+            LinearLayout prepare = ui.button(getString(R.string.studio_prepare), R.drawable.ic_star, Kind.PRIMARY,
+                view -> startStudio());
+            prepare.setMinimumHeight(ui.dp(52));
+            box.addView(prepare, ui.spaced(12));
+            extras.addView(box, Ui.matchWidth());
             extras.addView(ui.divider(70));
         }
     }
@@ -4550,6 +4598,16 @@ public final class MainActivity extends Activity {
             if (premium() && studioAudio(line) != null) {
                 card.addView(ui.button(getString(R.string.fix_action), R.drawable.ic_edit, Kind.TEXT, view -> openFix(line)),
                     ui.wrapSpaced(4));
+            }
+            Boolean failed = studio.failure(line, language);
+            if (failed != null && studioAudio(line) == null) {
+                card.addView(ui.text(getString(failed ? R.string.studio_failed_lasting : R.string.studio_failed_network),
+                    Type.CAPTION, ACCENT), ui.spaced(8));
+                card.addView(ui.button(getString(R.string.studio_retry), R.drawable.ic_replay, Kind.TEXT, view -> {
+                    studio.retry(line, language);
+                    show(Screen.SETUP);
+                    prepareStudio();
+                }), ui.wrapSpaced(4));
             }
             content.addView(card, ui.spaced(10));
         }
@@ -5377,7 +5435,7 @@ public final class MainActivity extends Activity {
     }
 
     private void listenIfNeeded() {
-        if (!handsFreeEnabled() || !visible || screen != Screen.REHEARSAL || !isMyTurn()) {
+        if (!handsFreeEnabled() || !rehearsalActive() || screen != Screen.REHEARSAL || !isMyTurn()) {
             return;
         }
         heardSoFar = "";
@@ -5393,7 +5451,7 @@ public final class MainActivity extends Activity {
         int target = position;
         handsFree.start(new HandsFree.Listener() {
             private boolean stale() {
-                return target != position || screen != Screen.REHEARSAL || !handsFreeEnabled() || !visible;
+                return target != position || screen != Screen.REHEARSAL || !handsFreeEnabled() || !rehearsalActive();
             }
 
             @Override

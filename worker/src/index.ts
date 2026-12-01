@@ -16,6 +16,7 @@ import { AuthError, verifyIdToken } from "./auth";
 import { CAST_SCHEMA, castPrompt, DIRECTION_SCHEMA, directorPrompt, normalizeCast, normalizeDirections, parseDirectRequest, RequestError, scriptOf } from "./director";
 import { answerText, audioAnswer, DIRECTOR_MODELS, TRANSCRIBE_MODELS, generate, interact, LEGACY_VOICE_MODELS, UpstreamError, VERTEX_VOICE_MODELS,
   vertexGenerate, VOICE_MODELS } from "./gemini";
+import { LEGAL_PAGES, LegalPage, legalPage, pageLanguage } from "./legal";
 import { Quota, QuotaKind } from "./quota";
 import { parseReviseRequest, revisedDirection, revisePrompt } from "./revise";
 import { legacyPrompt, parseSpeakRequest, SpeakRequest, VoiceInput, voiceInput } from "./speak";
@@ -45,6 +46,8 @@ export interface Env {
   APPSTORE_ISSUER_ID?: string;
   APPSTORE_PRIVATE_KEY?: string;
   QUOTA: DurableObjectNamespace<Quota>;
+  /** The support address shown on the privacy, terms and support pages. */
+  SUPPORT_EMAIL?: string;
 }
 
 const MAX_BODY_BYTES = 256 * 1024;
@@ -367,6 +370,10 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/" || url.pathname === "/health") {
       return json({ ok: true });
+    }
+    if ((LEGAL_PAGES as readonly string[]).includes(url.pathname) && request.method === "GET") {
+      return legalPage(url.pathname as LegalPage, pageLanguage(url, request.headers.get("accept-language")),
+        env.SUPPORT_EMAIL ?? "");
     }
     const routes: Record<string, string> = { "/v1/entitlement": "POST", "/v1/analyze": "POST", "/v1/cast": "POST", "/v1/revise": "POST", "/v1/direct": "POST", "/v1/speak": "POST",
       "/v1/transcribe": "POST", "/v1/usage": "GET" };

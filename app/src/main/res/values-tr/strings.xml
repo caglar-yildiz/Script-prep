@@ -541,6 +541,13 @@
     <string name="voice_engine_ai_detail">Bu telefonda çalışan doğal ses, internetsiz</string>
     <string name="voice_engine_studio_detail">Yapay zekâ yönetmenin hazırladığı, oynanmış ve duygulu sesler</string>
     <string name="studio_allowance">Her ay 2 senaryo için stüdyo sesi hazırlanabilir.</string>
+    <plurals name="studio_blocked">
+        <item quantity="one">%d replik seslendirilemedi; nedeni Yönetmen notlarında</item>
+        <item quantity="other">%d replik seslendirilemedi; nedeni Yönetmen notlarında</item>
+    </plurals>
+    <string name="studio_failed_lasting">Seslendirilemedi: ses servisi bu replik için iki kez kullanılabilir bir cevap vermedi. Tekrar dene ya da düzelt.</string>
+    <string name="studio_failed_network">Henüz seslendirilmedi: bağlantı koptu. Tekrar hazırlayınca denenir.</string>
+    <string name="studio_retry">Tekrar dene</string>
     <string name="extra_title">Ek senaryo</string>
     <string name="extra_message">Bu ayki senaryo hakkını kullandın. Bu senaryoyu %1$s karşılığında ekleyebilirsin: bir kez alınır ve bu senaryo hep hazırlanabilir kalır.</string>
     <string name="extra_buy">Satın al</string>
@@ -552,6 +559,9 @@
     <string name="studio_stopping">Durduruluyor… (%2$d replikten %1$d tanesi hazır)</string>
     <string name="studio_notification_title">Stüdyo sesleri hazırlanıyor</string>
     <string name="studio_notification_done">Stüdyo sesleri hazır. Prova için uygulamayı aç.</string>
+    <string name="rehearsal_notification_channel">Prova</string>
+    <string name="rehearsal_notification_title">Prova sürüyor</string>
+    <string name="rehearsal_notification_stop">Durdur</string>
     <string name="studio_script_limit">Bu ayki 2 senaryoluk stüdyo sesi hakkını kullandın. Hazırlanan senaryolar çalmaya devam eder; yenileri gelecek ay açılır.</string>
     <string name="cast_intro_studio">Her karakter için bir stüdyo sesi seç. Her repliğin hızını ve duygusunu yönetmen belirler. Dinlemek için oynat düğmesine dokun.</string>
     <string name="cast_check_title">Önce sesleri kontrol et</string>
@@ -626,4 +636,13 @@
     <string name="studio_monthly_limit">Bu ayın stüdyo sesi sınırına ulaşıldı.</string>
     <string name="studio_failed">Stüdyo sesleri hazırlanmaya devam edemedi. Hazırlanan replikler saklandı; biraz sonra tekrar dene.</string>
     <string name="studio_partial">%1$d replik seslendirilemedi; onları diğer sesler okuyacak. Stüdyo seslerini tekrar hazırlarsan sadece onlar yeniden denenir.</string>
+    <string name="account_delete">Hesabı sil</string>
+    <string name="account_delete_detail">Adın, kurduğun gruplar ve kayıtların</string>
+    <string name="account_delete_title">Hesabın silinsin mi?</string>
+    <string name="account_delete_body">Kurduğun gruplar kayıtlarıyla birlikte herkes için silinir. Katıldığın gruplardan çıkarsın ve oradaki kayıtların silinir. Bu işlem geri alınamaz. Bu telefondaki metinler ve sesler kalır.</string>
+    <string name="account_deleting">Hesabın siliniyor…</string>
+    <string name="account_deleted">Hesabın silindi.</string>
+    <string name="account_delete_sign_in_again">Güvenliğin için yeniden giriş yap, sonra hesabı sil.</string>
+    <string name="legal_privacy">Gizlilik Politikası</string>
+    <string name="legal_terms">Kullanım Koşulları</string>
 </resources>

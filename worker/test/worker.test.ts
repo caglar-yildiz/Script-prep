@@ -392,3 +392,18 @@ describe("reading a scanned page", () => {
     expect(base64(big.buffer)).toBe(btoa("A".repeat(200_000)));
   });
 });
+
+describe("legal pages", () => {
+  it("answers in Turkish when asked, otherwise in English", async () => {
+    const { legalPage, pageLanguage } = await import("../src/legal");
+    expect(pageLanguage(new URL("https://x/privacy?lang=tr"), null)).toBe("tr");
+    expect(pageLanguage(new URL("https://x/privacy"), "tr-TR,tr;q=0.9")).toBe("tr");
+    expect(pageLanguage(new URL("https://x/privacy?lang=de"), "tr")).toBe("en");
+    const page = await legalPage("/privacy", "en", "help@example.com").text();
+    expect(page).toContain("Privacy Policy");
+    expect(page).toContain("mailto:help@example.com");
+    const terms = await legalPage("/terms", "tr", "").text();
+    expect(terms).toContain("Kullanım Koşulları");
+    expect(terms).toContain("stdeula");
+  });
+});

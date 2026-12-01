@@ -555,6 +555,13 @@
     <string name="voice_engine_ai_detail">Una voce naturale che funziona su questo telefono, offline</string>
     <string name="voice_engine_studio_detail">Voci recitate ed espressive preparate da un regista IA</string>
     <string name="studio_allowance">Le voci da studio si possono preparare per 2 copioni al mese.</string>
+    <plurals name="studio_blocked">
+        <item quantity="one">%d battuta non è stata registrata; il motivo è nelle note del regista</item>
+        <item quantity="other">%d battute non sono state registrate; il motivo è nelle note del regista</item>
+    </plurals>
+    <string name="studio_failed_lasting">Senza voce: il servizio non ha dato una risposta utilizzabile per questa battuta, due volte. Riprova o correggila.</string>
+    <string name="studio_failed_network">Non ancora registrata: la connessione è caduta. Preparando di nuovo si riprova.</string>
+    <string name="studio_retry">Riprova</string>
     <string name="extra_title">Copione extra</string>
     <string name="extra_message">Hai usato i copioni di questo mese. Aggiungi questo copione per %1$s: si compra una volta e resta sempre preparabile.</string>
     <string name="extra_buy">Acquista</string>
@@ -566,6 +573,9 @@
     <string name="studio_stopping">Arresto in corso… (%1$d battute pronte su %2$d)</string>
     <string name="studio_notification_title">Preparazione delle voci da studio</string>
     <string name="studio_notification_done">Le voci da studio sono pronte. Apri l’app per provare.</string>
+    <string name="rehearsal_notification_channel">Prova</string>
+    <string name="rehearsal_notification_title">Prova in corso</string>
+    <string name="rehearsal_notification_stop">Ferma</string>
     <string name="studio_script_limit">Hai usato i 2 copioni di questo mese per le voci da studio. I copioni preparati continuano a suonare; i nuovi si aprono il mese prossimo.</string>
     <string name="cast_intro_studio">Scegli una voce da studio per ogni personaggio. Il regista decide ritmo e tono di ogni battuta. Tocca riproduci per ascoltarle.</string>
     <string name="cast_check_title">Controlla prima le voci</string>
@@ -640,4 +650,13 @@
     <string name="studio_monthly_limit">Il limite mensile delle voci da studio è stato raggiunto.</string>
     <string name="studio_failed">Non è stato possibile continuare a preparare le voci da studio. Le battute già pronte restano; riprova tra poco.</string>
     <string name="studio_partial">%1$d battute non sono state registrate; le leggono le altre voci. Prepara di nuovo le voci da studio per riprovare solo quelle.</string>
+    <string name="account_delete">Elimina account</string>
+    <string name="account_delete_detail">Il tuo nome, i gruppi che hai creato e le tue registrazioni</string>
+    <string name="account_delete_title">Eliminare il tuo account?</string>
+    <string name="account_delete_body">I gruppi che hai creato vengono eliminati per tutti, con le registrazioni. Lasci i gruppi a cui ti sei unito e le tue registrazioni lì vengono eliminate. Non si può annullare. Testi e voci su questo telefono restano.</string>
+    <string name="account_deleting">Eliminazione dell’account…</string>
+    <string name="account_deleted">Il tuo account è stato eliminato.</string>
+    <string name="account_delete_sign_in_again">Per sicurezza, accedi di nuovo e poi elimina l’account.</string>
+    <string name="legal_privacy">Informativa sulla privacy</string>
+    <string name="legal_terms">Condizioni d’uso</string>
 </resources>
