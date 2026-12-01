@@ -145,7 +145,11 @@ final class ScriptTidy {
                     for (int i = 0; i < tidied.length(); i++) {
                         JSONObject page = tidied.getJSONObject(i);
                         int index = page.getInt("page") - 1;
-                        if (index < start || index >= end || page.optBoolean("kept")) {
+                        if (index < start || index >= end) {
+                            continue;
+                        }
+                        if (page.optBoolean("kept")) {
+                            failure[0] = "Kept page " + (index + 1) + ": " + page.optString("reason", "?");
                             continue;
                         }
                         List<String> rows = strings(page.getJSONArray("rows"));
