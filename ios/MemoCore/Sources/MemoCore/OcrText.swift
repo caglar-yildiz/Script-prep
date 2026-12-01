@@ -6,6 +6,10 @@ import Foundation
 public enum OcrText {
     /// Specks read as punctuation in the margin before a line.
     private static let leadingNoise = JRegex("^(?:[,.;:'`´’‘©®•·|~^_°*¨]+\\s*)+")
+    /// Quotes and specks read before a role cue: "“ELMİRE. — Text", "„ORGON. — Text".
+    private static let leadingQuoteNoise = JRegex("^(?:[\"“”„«»‹›'`´’‘©®•·|~^_°*¨]+\\s*)+")
+    /// Specks read as punctuation after a heading: "SAHNE IV,".
+    private static let trailingPunctuation = JRegex("[\\s,.;:]+$")
     private static let leadingDashNoise = JRegex("^[-‒–—−]\\s+(?=\\p{Ll})")
     /// "ORGON. — Text", "MADAM PERNELLE, — Text", "ORGON.— Text", "M. LOYAL. —. Text".
     private static let dashCue = JRegex(
@@ -254,7 +258,9 @@ public enum OcrText {
             return row
         }
 
-        if let heading = numberedHeading.matches(row) {
+        // A heading with a speck after it would otherwise be read as the start of a cast list.
+        let bare = trailingPunctuation.replaceFirst(row, "")
+        if let heading = numberedHeading.matches(bare) {
             let number = heading.string(2)
             if misreadNumber.isMatch(number) || (hasOne.isMatch(number) && hasRoman.isMatch(number)) {
                 let fixed = heading.string(1) + " "
@@ -263,12 +269,13 @@ public enum OcrText {
                     return fixed
                 }
             }
-            if ScriptScene.isHeading(row) {
-                return row
+            if ScriptScene.isHeading(bare) {
+                return bare
             }
         }
 
-        if let cue = dashCue.matches(row) {
+        // A quote before a cue is a speck; a quote before ordinary text is kept.
+        if let cue = dashCue.matches(row) ?? dashCue.matches(leadingQuoteNoise.replaceFirst(row, "")) {
             let name = JText.trim(whitespace.replaceAll(cue.string(1), " "))
             if ScriptScene.isRoleName(name) && name == JText.upperTurkish(name) && !ScriptScene.isHeading(name) {
                 return name + ": " + JText.trim(cue.string(2))

@@ -21,6 +21,10 @@ final class OcrText {
     private static final Locale TURKISH = Locale.forLanguageTag("tr-TR");
     /** Specks read as punctuation in the margin before a line. */
     private static final Pattern LEADING_NOISE = Pattern.compile("^(?:[,.;:'`´’‘©®•·|~^_°*¨]+\\s*)+");
+    /** Quotes and specks read before a role cue: "“ELMİRE. — Text", "„ORGON. — Text". */
+    private static final Pattern LEADING_QUOTE_NOISE = Pattern.compile("^(?:[\"“”„«»‹›'`´’‘©®•·|~^_°*¨]+\\s*)+");
+    /** Specks read as punctuation after a heading: "SAHNE IV,". */
+    private static final Pattern TRAILING_PUNCTUATION = Pattern.compile("[\\s,.;:]+$");
     private static final Pattern LEADING_DASH_NOISE = Pattern.compile("^[-‒–—−]\\s+(?=\\p{Ll})");
     /** "ORGON. — Text", "MADAM PERNELLE, — Text", "ORGON.— Text", "M. LOYAL. —. Text". */
     private static final Pattern DASH_CUE = Pattern.compile(
@@ -279,7 +283,9 @@ final class OcrText {
             return row;
         }
 
-        Matcher heading = NUMBERED_HEADING.matcher(row);
+        // A heading with a speck after it would otherwise be read as the start of a cast list.
+        String bare = TRAILING_PUNCTUATION.matcher(row).replaceFirst("");
+        Matcher heading = NUMBERED_HEADING.matcher(bare);
         if (heading.matches()) {
             String number = heading.group(2);
             if (number.matches(".*[lH|!].*") || number.matches(".*1.*") && number.matches(".*[IVX].*")) {
@@ -289,12 +295,19 @@ final class OcrText {
                     return fixed;
                 }
             }
-            if (Scene.isHeading(row)) {
-                return row;
+            if (Scene.isHeading(bare)) {
+                return bare;
             }
         }
 
         Matcher cue = DASH_CUE.matcher(row);
+        if (!cue.matches()) {
+            // A quote before a cue is a speck; a quote before ordinary text is kept.
+            Matcher unquoted = DASH_CUE.matcher(LEADING_QUOTE_NOISE.matcher(row).replaceFirst(""));
+            if (unquoted.matches()) {
+                cue = unquoted;
+            }
+        }
         if (cue.matches()) {
             String name = cue.group(1).replaceAll("\\s+", " ").trim();
             if (Scene.isRoleName(name) && name.equals(name.toUpperCase(TURKISH))

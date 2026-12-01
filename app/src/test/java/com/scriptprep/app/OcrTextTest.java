@@ -81,6 +81,20 @@ public class OcrTextTest {
     }
 
     @Test
+    public void readsACueAfterAQuoteSpeck() {
+        assertEquals("ELMİRE: Elinde böyle silâhlar olduğunu", OcrText.cleanRow("© “ELMİRE. — Elinde böyle silâhlar olduğunu"));
+        assertEquals("«Doğrulara daima düşman olurlar.»", OcrText.cleanRow("«Doğrulara daima düşman olurlar.»"));
+    }
+
+    @Test
+    public void keepsASceneHeadingWithASpeckOutOfTheCastList() {
+        assertEquals(Arrays.asList("ORGON: Tam da misafir kabul edecek haldeyim ya.", "SAHNE IV",
+                "*M. LOYAL, MADAM PERNELLE, ORGON.*", "M. LOYAL: Günaydın."),
+            OcrText.clean(Arrays.asList("ORGON. — Tam da misafir kabul edecek haldeyim ya.", "SAHNE IV,",
+                "M. LOYAL, MADAM PERNELLE, ORGON.", "M. LOYAL. — Günaydın.")));
+    }
+
+    @Test
     public void turnsACastListIntoANote() {
         assertEquals(Arrays.asList("SAHNE III", "*AYŞE, MEHMET, DOKTOR, KOMŞU.*", "AYŞE: Buyurun."),
             OcrText.clean(Arrays.asList("SAHNE III", "AYŞE, MEHMET,", "DOKTOR;,; KOMŞU.", "AYŞE. — Buyurun.")));

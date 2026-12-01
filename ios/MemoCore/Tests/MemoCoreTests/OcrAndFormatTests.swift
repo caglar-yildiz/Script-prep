@@ -62,6 +62,18 @@ final class OcrTextTests: XCTestCase {
         XCTAssertEqual("SAHNE IV", OcrText.cleanRow("SAHNE IV"))
     }
 
+    func testReadsACueAfterAQuoteSpeck() {
+        XCTAssertEqual("ELMİRE: Elinde böyle silâhlar olduğunu", OcrText.cleanRow("© “ELMİRE. — Elinde böyle silâhlar olduğunu"))
+        XCTAssertEqual("«Doğrulara daima düşman olurlar.»", OcrText.cleanRow("«Doğrulara daima düşman olurlar.»"))
+    }
+
+    func testKeepsASceneHeadingWithASpeckOutOfTheCastList() {
+        XCTAssertEqual(["ORGON: Tam da misafir kabul edecek haldeyim ya.", "SAHNE IV",
+                        "*M. LOYAL, MADAM PERNELLE, ORGON.*", "M. LOYAL: Günaydın."],
+                       OcrText.clean(["ORGON. — Tam da misafir kabul edecek haldeyim ya.", "SAHNE IV,",
+                                      "M. LOYAL, MADAM PERNELLE, ORGON.", "M. LOYAL. — Günaydın."]))
+    }
+
     func testTurnsACastListIntoANote() {
         XCTAssertEqual(["SAHNE III", "*AYŞE, MEHMET, DOKTOR, KOMŞU.*", "AYŞE: Buyurun."],
                        OcrText.clean(["SAHNE III", "AYŞE, MEHMET,", "DOKTOR;,; KOMŞU.", "AYŞE. — Buyurun."]))
