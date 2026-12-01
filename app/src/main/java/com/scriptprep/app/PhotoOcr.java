@@ -44,61 +44,59 @@ final class PhotoOcr {
     }
 
     /**
-     * Reads the photos in order. When the text grows past the limit, it stops after the last
-     * whole photo that fits.
+     * Reads the photos in order, then has Gemini tidy the text (see {@link ScriptTidy}). When the
+     * text grows past the limit, it stops after the last whole photo that fits.
      */
     static Result read(Context context, List<Uri> photos, int characterLimit, PdfOcr.Progress progress,
         BooleanSupplier cancelled, OcrReview review) throws IOException {
-        StringBuilder text = new StringBuilder();
-        int pages = 0;
-        boolean letters = false;
+        List<List<String>> read = new ArrayList<>();
+        int length = 0;
         TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
-        ScanReader scan = new ScanReader(context);
-        boolean gemini = true;
-        java.util.Set<String> roles = new java.util.LinkedHashSet<>();
         try {
             for (int i = 0; i < photos.size(); i++) {
                 ScriptImport.check(cancelled);
                 if (progress != null) {
                     progress.page(i, photos.size());
                 }
-                List<String> rows = null;
-                if (gemini) {
-                    try {
-                        ScanReader.Page page = scan.read(jpeg(context.getContentResolver(), photos.get(i)), roles);
-                        rows = page.play ? page.rows : new ArrayList<>();
-                        roles.addAll(ScanReader.rolesOf(page.rows));
-                    } catch (ScanReader.UnavailableException offline) {
-                        gemini = false;
-                    } catch (IOException failed) {
-                        // This photo is read on the phone; the next one goes to Gemini again.
-                    }
-                    ScriptImport.check(cancelled);
-                }
-                if (rows == null) {
-                    rows = readPhoto(context.getContentResolver(), photos.get(i), recognizer, review, i + 1);
-                }
-                int before = text.length();
+                List<String> rows = readPhoto(context.getContentResolver(), photos.get(i), recognizer,
+                    review, i + 1);
+                int size = 1;
                 for (String row : rows) {
-                    text.append(row).append('\n');
-                    letters |= row.codePoints().anyMatch(Character::isLetter);
+                    size += row.length() + 1;
                 }
-                text.append('\n');
-                if (text.length() > characterLimit) {
-                    if (pages == 0) {
+                if (length + size > characterLimit) {
+                    if (read.isEmpty()) {
                         throw new ScriptImport.LengthLimitException();
                     }
-                    text.setLength(before);
                     break;
                 }
-                pages++;
+                length += size;
+                read.add(rows);
             }
         } finally {
             recognizer.close();
         }
+        List<ScriptTidy.Page> tidied = ScriptTidy.tidy(context, read,
+            progress == null ? null : progress::tidying, cancelled);
+        StringBuilder text = new StringBuilder();
+        boolean letters = false;
+        for (ScriptTidy.Page page : tidied) {
+            if (!page.play) {
+                continue;
+            }
+            for (String row : page.rows) {
+                text.append(row).append('\n');
+                letters |= row.codePoints().anyMatch(Character::isLetter);
+            }
+            text.append('\n');
+        }
         if (!letters) {
             throw new PdfScriptReader.NoTextException();
         }
+        if (text.length() > characterLimit) {
+            throw new ScriptImport.LengthLimitException();
+        }
+        int pages = read.size();
         return new Result(OcrText.unifyRoles(text.toString().trim()), pages);
     }
 
@@ -124,31 +122,6 @@ final class PhotoOcr {
             throw new IOException(error);
         } catch (InterruptedException error) {
             Thread.currentThread().interrupt();
-            throw new IOException(error);
-        } finally {
-            bitmap.recycle();
-        }
-    }
-
-    /** The photo as a JPEG for Gemini, upright and no larger than it needs to be. */
-    private static byte[] jpeg(ContentResolver resolver, Uri photo) throws IOException {
-        Bitmap bitmap = decodeUpright(resolver, photo);
-        try {
-            int longest = Math.max(bitmap.getWidth(), bitmap.getHeight());
-            if (longest > ScanReader.MAX_SIDE) {
-                float scale = ScanReader.MAX_SIDE / (float) longest;
-                Bitmap smaller = Bitmap.createScaledBitmap(bitmap, Math.round(bitmap.getWidth() * scale),
-                    Math.round(bitmap.getHeight() * scale), true);
-                try {
-                    return ScanReader.jpeg(smaller);
-                } finally {
-                    if (smaller != bitmap) {
-                        smaller.recycle();
-                    }
-                }
-            }
-            return ScanReader.jpeg(bitmap);
-        } catch (OutOfMemoryError error) {
             throw new IOException(error);
         } finally {
             bitmap.recycle();

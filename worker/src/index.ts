@@ -8,20 +8,19 @@
  *   POST /v1/revise  one line and how the actor wants it -> that line's new direction
  *   POST /v1/speak   one noted line -> Gemini's answer: candidates with base64 WAV (Google Cloud) or
  *                                      PCM (older voices), or an interaction whose steps hold WAV
- *   POST /v1/transcribe one scanned page (JPEG) -> whether it is part of the play, and its script rows
+ *   POST /v1/tidy    text read from scanned pages -> which pages are the play, and their script rows
  *   GET  /v1/usage                  -> this month's counts and limits
  */
 import { ANALYSIS_SCHEMA, analyzePrompt, MAX_PLAY_CHARS, normalizeAnalysis, parseAnalyzeRequest } from "./analysis";
 import { AuthError, verifyIdToken } from "./auth";
 import { CAST_SCHEMA, castPrompt, DIRECTION_SCHEMA, directorPrompt, normalizeCast, normalizeDirections, parseDirectRequest, RequestError, scriptOf } from "./director";
-import { answerText, audioAnswer, DIRECTOR_MODELS, TRANSCRIBE_MODELS, generate, interact, LEGACY_VOICE_MODELS, UpstreamError, VERTEX_VOICE_MODELS,
+import { answerText, audioAnswer, DIRECTOR_MODELS, TIDY_MODELS, generate, interact, LEGACY_VOICE_MODELS, UpstreamError, VERTEX_VOICE_MODELS,
   vertexGenerate, VOICE_MODELS } from "./gemini";
 import { LEGAL_PAGES, LegalPage, legalPage, pageLanguage } from "./legal";
 import { Quota, QuotaKind } from "./quota";
 import { parseReviseRequest, revisedDirection, revisePrompt } from "./revise";
 import { legacyPrompt, parseSpeakRequest, SpeakRequest, VoiceInput, voiceInput } from "./speak";
-import { base64, MAX_PAGE_BYTES, normalizeTranscription, parseTranscribeRequest, TRANSCRIPTION_SCHEMA,
-  transcribePrompt } from "./transcribe";
+import { normalizeTidy, parseTidyRequest, TIDY_PROMPT, TIDY_SCHEMA, tidyDocument } from "./tidy";
 import { accessToken, parseServiceAccount } from "./vertex";
 import { APPLE_PREMIUM, AppleKey, Checked, checkAppleTransaction, checkPlayProduct, checkPlaySubscription,
   EXTRA_SCRIPT } from "./store";
@@ -250,34 +249,29 @@ async function revise(request: Request, env: Env, quota: DurableObjectStub<Quota
 }
 
 /**
- * One scanned page read by Gemini, for importing a scanned PDF or photos. It needs no Premium (the
- * apps read scans on the phone when this is refused) but counts against a monthly page allowance.
+ * Text the apps read from scanned pages, tidied by Gemini. It needs no Premium (the apps keep their
+ * own reading when this is refused) but counts the pages against a monthly allowance.
  */
-async function transcribe(request: Request, env: Env, quota: DurableObjectStub<Quota>): Promise<Response> {
-  if (Number(request.headers.get("content-length") ?? "0") > MAX_PAGE_BYTES) {
-    throw new RequestError("The page image is too large");
-  }
-  const type = (request.headers.get("content-type") ?? "").split(";")[0].trim();
-  const page = parseTranscribeRequest(type, request.headers.get("x-memo-roles"), await request.arrayBuffer());
+async function tidy(request: Request, env: Env, quota: DurableObjectStub<Quota>): Promise<Response> {
+  const pages = parseTidyRequest(await readBody(request));
   const limit = limitFor(env, "scanned");
-  if (!(await quota.check("scanned", 1, limit)).allowed) {
-    return problem(429, "monthly_limit", "Monthly limit for reading scanned pages reached", 86_400);
+  if (!(await quota.check("scanned", pages.pages.length, limit)).allowed) {
+    return problem(429, "monthly_limit", "Monthly limit for tidying scanned pages reached", 86_400);
   }
-  const response = await generate(TRANSCRIBE_MODELS, {
-    contents: [{ parts: [{ inline_data: { mime_type: type, data: base64(page.image) } },
-      { text: transcribePrompt(page) }] }],
-    generationConfig: { responseMimeType: "application/json", responseSchema: TRANSCRIPTION_SCHEMA, temperature: 0,
-      // Thinking made the page slower and no better: names came out in other spellings.
+  const response = await generate(TIDY_MODELS, {
+    contents: [{ parts: [{ text: TIDY_PROMPT }, { text: tidyDocument(pages) }] }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: TIDY_SCHEMA, temperature: 0,
+      // Thinking made the answer slower and no better.
       thinkingConfig: { thinkingBudget: 0 } },
   }, env.GEMINI_API_KEY);
-  let transcription;
+  let tidied;
   try {
-    transcription = normalizeTranscription(JSON.parse(await answerText(response)));
+    tidied = normalizeTidy(pages, JSON.parse(await answerText(response)));
   } catch (error) {
-    throw error instanceof UpstreamError ? error : new UpstreamError("The page could not be read", 502);
+    throw error instanceof UpstreamError ? error : new UpstreamError("The pages could not be tidied", 502);
   }
-  await quota.add("scanned", 1);
-  return json(transcription);
+  await quota.add("scanned", pages.pages.length);
+  return json({ pages: tidied });
 }
 
 /** The characters' genders only; cheap, so it counts against no allowance. */
@@ -376,7 +370,7 @@ export default {
         env.SUPPORT_EMAIL ?? "");
     }
     const routes: Record<string, string> = { "/v1/entitlement": "POST", "/v1/analyze": "POST", "/v1/cast": "POST", "/v1/revise": "POST", "/v1/direct": "POST", "/v1/speak": "POST",
-      "/v1/transcribe": "POST", "/v1/usage": "GET" };
+      "/v1/tidy": "POST", "/v1/usage": "GET" };
     const method = routes[url.pathname];
     if (!method) {
       return problem(404, "not_found", "Unknown path");
@@ -405,8 +399,8 @@ export default {
       if (url.pathname === "/v1/revise") {
         return await revise(request, env, quota);
       }
-      if (url.pathname === "/v1/transcribe") {
-        return await transcribe(request, env, quota);
+      if (url.pathname === "/v1/tidy") {
+        return await tidy(request, env, quota);
       }
       if (url.pathname === "/v1/cast") {
         return await cast(request, env);

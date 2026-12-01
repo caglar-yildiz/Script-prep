@@ -16,24 +16,13 @@ import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 import java.util.function.BooleanSupplier;
+import java.util.concurrent.ExecutionException;
 
 /**
- * Reads scanned PDF pages: with Gemini through the studio Worker when it can be reached (see
- * {@link ScanReader}), else with on-device text recognition (ML Kit, Latin script: Turkish,
- * English, Spanish, German, French, Portuguese and Italian).
+ * Reads scanned PDF pages with on-device text recognition (ML Kit, Latin script: Turkish,
+ * English, Spanish, German, French, Portuguese and Italian). Page images never leave the phone.
  */
 final class PdfOcr {
     /** Longest side of a rendered page; about 210 dpi for A4, enough for book print. */
@@ -42,75 +31,33 @@ final class PdfOcr {
 
     interface Progress {
         void page(int done, int total);
+
+        /** Gemini is tidying the text read; {@code done} of {@code total} pages so far. */
+        default void tidying(int done, int total) {}
     }
 
-    /**
-     * Receives each page's rows as soon as it is read; returning false stops reading. {@code play}
-     * is false for a page Gemini found is not part of the play (a cover, preface or notes).
-     */
+    /** Receives each page's rows as soon as it is read; returning false stops reading. */
     interface PageSink {
-        boolean page(int index, List<String> rows, boolean play);
+        boolean page(int index, List<String> rows);
     }
-
-    /** Pages sent to Gemini at once; each takes 10–30 seconds. */
-    private static final int IN_FLIGHT = 3;
 
     private PdfOcr() {}
 
-    /**
-     * Reads the given pages (zero-based) in order and hands each page's script rows to {@code sink}:
-     * with Gemini when {@code scan} is given and can be reached, else on the phone.
-     */
+    /** Reads the given pages (zero-based) in order and hands each page's script rows to {@code sink}. */
     static void read(File pdf, List<Integer> pages, Progress progress, BooleanSupplier cancelled,
-        OcrReview review, ScanReader scan, PageSink sink) throws IOException {
+        OcrReview review, PageSink sink) throws IOException {
         TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
-        ExecutorService pool = scan == null ? null : Executors.newFixedThreadPool(IN_FLIGHT);
-        Map<Integer, Future<ScanReader.Page>> sent = new HashMap<>();
-        Set<String> roles = Collections.synchronizedSet(new LinkedHashSet<>());
         try (ParcelFileDescriptor descriptor =
                  ParcelFileDescriptor.open(pdf, ParcelFileDescriptor.MODE_READ_ONLY);
              PdfRenderer renderer = new PdfRenderer(descriptor)) {
             int done = 0;
-            int next = 0;
-            for (int k = 0; k < pages.size(); k++) {
+            for (int index : pages) {
                 ScriptImport.check(cancelled);
                 if (progress != null) {
                     progress.page(done, pages.size());
                 }
-                int index = pages.get(k);
-                for (; pool != null && next < pages.size() && next < k + IN_FLIGHT; next++) {
-                    int page = pages.get(next);
-                    if (page < renderer.getPageCount()) {
-                        byte[] jpeg = jpeg(renderer, page);
-                        List<String> known = new ArrayList<>(roles);
-                        sent.put(next, pool.submit(() -> scan.read(jpeg, known)));
-                    }
-                }
-                if (index >= renderer.getPageCount()) {
-                    done++;
-                    continue;
-                }
-                ScanReader.Page read = null;
-                Future<ScanReader.Page> answer = sent.remove(k);
-                if (answer != null) {
-                    try {
-                        read = await(answer, cancelled);
-                    } catch (ExecutionException failed) {
-                        if (failed.getCause() instanceof ScanReader.UnavailableException) {
-                            // Offline or the month's pages are used up: the rest is read on the phone.
-                            pool.shutdownNow();
-                            pool = null;
-                        }
-                    }
-                }
-                boolean keep;
-                if (read != null) {
-                    roles.addAll(ScanReader.rolesOf(read.rows));
-                    keep = sink.page(index, read.rows, read.play);
-                } else {
-                    keep = sink.page(index, readPage(renderer, index, recognizer, review), true);
-                }
-                if (!keep) {
+                if (index < renderer.getPageCount()
+                    && !sink.page(index, readPage(renderer, index, recognizer, review))) {
                     break;
                 }
                 done++;
@@ -119,40 +66,7 @@ final class PdfOcr {
             // PdfRenderer refuses password-protected files.
             throw new IOException(error);
         } finally {
-            if (pool != null) {
-                pool.shutdownNow();
-            }
             recognizer.close();
-        }
-    }
-
-    /** Waits for Gemini's answer while the user can still stop the import. */
-    private static ScanReader.Page await(Future<ScanReader.Page> answer, BooleanSupplier cancelled)
-        throws IOException, ExecutionException {
-        while (true) {
-            ScriptImport.check(cancelled);
-            try {
-                return answer.get(300, TimeUnit.MILLISECONDS);
-            } catch (TimeoutException waiting) {
-                // Ask again after checking whether the import was stopped.
-            } catch (InterruptedException error) {
-                Thread.currentThread().interrupt();
-                throw new IOException(error);
-            }
-        }
-    }
-
-    private static byte[] jpeg(PdfRenderer renderer, int index) throws IOException {
-        Bitmap bitmap;
-        try {
-            bitmap = render(renderer, index, ScanReader.MAX_SIDE);
-        } catch (OutOfMemoryError error) {
-            throw new IOException(error);
-        }
-        try {
-            return ScanReader.jpeg(bitmap);
-        } finally {
-            bitmap.recycle();
         }
     }
 

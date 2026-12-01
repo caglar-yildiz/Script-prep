@@ -790,6 +790,11 @@ final class AppModel: ObservableObject {
                                                   DispatchQueue.main.async {
                                                       self.showImportStatus(L("importing_scanned", done + 1, total))
                                                   }
+                                              },
+                                              tidying: { done, total in
+                                                  DispatchQueue.main.async {
+                                                      self.showImportStatus(L("importing_tidying", done, total))
+                                                  }
                                               }, cancel: importCancel, review: importReview)
         deliverImport(result, pdf: url, category: selectedCategory, narrator: narrator)
     }
@@ -930,6 +935,11 @@ final class AppModel: ObservableObject {
                                            progress: { done, total in
                                                DispatchQueue.main.async {
                                                    self.showImportStatus(L("importing_photo", done + 1, total))
+                                               }
+                                           },
+                                           tidying: { done, total in
+                                               DispatchQueue.main.async {
+                                                   self.showImportStatus(L("importing_tidying", done, total))
                                                }
                                            }, cancel: cancel, review: self.importReview)
             self.deliverImport(result, pdf: nil, category: selectedCategory, narrator: narrator)

@@ -596,12 +596,26 @@ public final class MainActivity extends Activity {
         });
     }
 
+    /** Shows which page is being read, then how far Gemini has tidied the text. */
+    private PdfOcr.Progress importProgress(int reading) {
+        return new PdfOcr.Progress() {
+            @Override
+            public void page(int done, int total) {
+                main.post(() -> showImportStatus(getString(reading, done + 1, total)));
+            }
+
+            @Override
+            public void tidying(int done, int total) {
+                main.post(() -> showImportStatus(getString(R.string.importing_tidying, done, total)));
+            }
+        };
+    }
+
     /** Runs on the import thread. */
     private void readPdfPages(Uri uri, ScriptImport.PdfFile file, int first, int last,
         TextCategory selectedCategory, String narrator) throws IOException {
         ScriptImport.Result result = ScriptImport.readPdf(getApplicationContext(), file, first, last,
-            MAX_SCRIPT_LENGTH, (done, total) -> main.post(() -> showImportStatus(
-                getString(R.string.importing_scanned, done + 1, total))), () -> importCancelled, importReview);
+            MAX_SCRIPT_LENGTH, importProgress(R.string.importing_scanned), () -> importCancelled, importReview);
         deliverImport(result, uri, selectedCategory, narrator);
     }
 
@@ -1967,8 +1981,7 @@ public final class MainActivity extends Activity {
         runImport(R.string.photo_import_failed, () -> {
             try {
                 ScriptImport.Result result = ScriptImport.readPhotos(getApplicationContext(), photos, title,
-                    MAX_SCRIPT_LENGTH, (done, total) -> main.post(() -> showImportStatus(
-                        getString(R.string.importing_photo, done + 1, total))), () -> importCancelled,
+                    MAX_SCRIPT_LENGTH, importProgress(R.string.importing_photo), () -> importCancelled,
                     importReview);
                 deliverImport(result, null, selectedCategory, narrator);
             } finally {

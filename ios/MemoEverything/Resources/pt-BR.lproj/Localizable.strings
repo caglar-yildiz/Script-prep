@@ -242,6 +242,7 @@
 "importing" = "Importando seu texto…";
 "importing_photo" = "Lendo a foto %1$d de %2$d…";
 "importing_scanned" = "Lendo a página digitalizada %1$d de %2$d…";
+"importing_tidying" = "A IA está organizando o texto: %1$d de %2$d páginas…";
 "invalid_scene" = "Nenhum personagem com fala foi encontrado. Coloque dois-pontos ou travessão depois de cada nome.";
 "keep_editing" = "Continuar editando";
 "language_detected" = "Idioma do texto detectado: %1$@";
