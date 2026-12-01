@@ -242,6 +242,7 @@
 "importing" = "Metnin içe aktarılıyor…";
 "importing_photo" = "Fotoğraf okunuyor: %1$d / %2$d…";
 "importing_scanned" = "Taranmış sayfa okunuyor: %1$d / %2$d…";
+"importing_tidying" = "Yapay zekâ metni düzenliyor: %1$d / %2$d sayfa…";
 "invalid_scene" = "Konuşan bir karakter bulunamadı. Karakter adından sonra iki nokta veya tire ekle.";
 "keep_editing" = "Düzenlemeye devam et";
 "language_detected" = "Metin dili algılandı: %1$@";

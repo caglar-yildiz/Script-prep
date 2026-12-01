@@ -242,6 +242,7 @@
 "importing" = "Dein Text wird importiert…";
 "importing_photo" = "Foto %1$d von %2$d wird gelesen…";
 "importing_scanned" = "Gescannte Seite %1$d von %2$d wird gelesen…";
+"importing_tidying" = "KI überarbeitet den Text: %1$d von %2$d Seiten…";
 "invalid_scene" = "Keine sprechende Figur gefunden. Setze nach jedem Figurennamen einen Doppelpunkt oder Gedankenstrich.";
 "keep_editing" = "Weiter bearbeiten";
 "language_detected" = "Textsprache erkannt: %1$@";

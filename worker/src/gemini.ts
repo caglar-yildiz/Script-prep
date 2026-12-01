@@ -4,8 +4,8 @@ const BASE = "https://generativelanguage.googleapis.com/v1beta/";
 const VERTEX = "https://aiplatform.googleapis.com/v1/projects/";
 
 export const DIRECTOR_MODELS = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest"];
-/** Reading scanned pages: Flash read a Turkish book spread with no wrong role; Flash-Lite lost headings. */
-export const TRANSCRIBE_MODELS = ["gemini-flash-latest", "gemini-3.8-flash"];
+/** Tidying scanned text: Flash gave every line of a Turkish book spread to the right role. */
+export const TIDY_MODELS = ["gemini-flash-latest", "gemini-3.8-flash"];
 export const VOICE_MODELS = ["gemini-3.8-flash-lite-tts", "gemini-3.8-flash-tts"];
 /**
  * The same voices through Google Cloud (Vertex AI), billed to the Cloud account. They have no daily

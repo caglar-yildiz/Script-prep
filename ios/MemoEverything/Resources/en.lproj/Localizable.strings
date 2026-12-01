@@ -242,6 +242,7 @@
 "importing" = "Importing your text…";
 "importing_photo" = "Reading photo %1$d of %2$d…";
 "importing_scanned" = "Reading scanned page %1$d of %2$d…";
+"importing_tidying" = "Tidying the text with AI: %1$d of %2$d pages…";
 "invalid_scene" = "No speaking character found. Put a colon or dash after each character name.";
 "keep_editing" = "Keep editing";
 "language_detected" = "Text language detected: %1$@";

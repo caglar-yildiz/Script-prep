@@ -162,14 +162,17 @@ final class PdfScriptReader extends PDFTextStripper {
                 pageNumbers.add(firstPage - 1 + index);
             }
             try {
-                PdfOcr.read(source.file, pageNumbers, progress, cancelled, review, new ScanReader(context),
-                    (pageIndex, rows, play) -> reader.useRecognized(pageIndex - firstPage + 1, rows, play));
+                PdfOcr.read(source.file, pageNumbers, progress, cancelled, review,
+                    (pageIndex, rows) -> reader.useRecognized(pageIndex - firstPage + 1, rows));
             } catch (ScriptImport.CancelledException stopped) {
                 throw stopped;
             } catch (IOException | RuntimeException | LinkageError | OutOfMemoryError error) {
                 // Keep whatever the text layer had; with nothing at all this ends in NoTextException.
                 Log.w("ScriptPrep", "Could not read scanned pages", error);
             }
+        }
+        if (reader.scannedPages > 0) {
+            reader.tidy(context, progress, cancelled);
         }
         String text = reader.scriptText();
         return new Result(text, reader.scannedPages, firstPage,
@@ -192,17 +195,11 @@ final class PdfScriptReader extends PDFTextStripper {
     }
 
     /**
-     * Puts recognised rows in place of the page at {@code index}; a page that is not part of the
-     * play is left out. Returns false, and drops the pages after it, once the text so far reaches
-     * the limit, so no more pages are recognised.
+     * Puts recognised rows in place of the page at {@code index}. Returns false, and drops the
+     * pages after it, once the text so far reaches the limit, so no more pages are recognised.
      */
-    private boolean useRecognized(int index, List<String> recognized, boolean play) {
+    private boolean useRecognized(int index, List<String> recognized) {
         if (index < 0 || index >= pages.size()) {
-            return true;
-        }
-        if (!play) {
-            pages.set(index, new ArrayList<>());
-            scannedPages++;
             return true;
         }
         List<Row> rows = new ArrayList<>();
@@ -227,6 +224,38 @@ final class PdfScriptReader extends PDFTextStripper {
             return false;
         }
         return true;
+    }
+
+    /**
+     * Has Gemini tidy every page's text once scanned pages were read: covers and prefaces are left
+     * out, and what recognition broke is repaired. Pages it could not tidy keep their rows.
+     */
+    private void tidy(Context context, PdfOcr.Progress progress, BooleanSupplier cancelled)
+        throws ScriptImport.CancelledException {
+        List<List<String>> texts = new ArrayList<>();
+        for (List<Row> rows : pages) {
+            List<String> text = new ArrayList<>();
+            for (Row row : rows) {
+                text.add(row.formatted);
+            }
+            texts.add(text);
+        }
+        List<ScriptTidy.Page> tidied = ScriptTidy.tidy(context, texts,
+            progress == null ? null : progress::tidying, cancelled);
+        for (int i = 0; i < tidied.size() && i < pages.size(); i++) {
+            ScriptTidy.Page page = tidied.get(i);
+            if (!page.tidied) {
+                continue;
+            }
+            List<Row> rows = new ArrayList<>();
+            if (page.play) {
+                for (String text : page.rows) {
+                    boolean note = text.length() > 2 && text.startsWith("*") && text.endsWith("*");
+                    rows.add(new Row(note ? text.substring(1, text.length() - 1) : text, text));
+                }
+            }
+            pages.set(i, rows);
+        }
     }
 
     @Override

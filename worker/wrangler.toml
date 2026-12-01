@@ -20,8 +20,8 @@ MONTHLY_SCRIPTS = "2"
 # ...and, as a cost guard, directs and voices at most this many lines in all.
 MONTHLY_DIRECTED_LINES = "3000"
 MONTHLY_SPOKEN_LINES = "2000"
-# Scanned pages read by Gemini when a scanned PDF or photos are imported, for anyone signed in;
-# past this the apps read them on the phone. A long play is 60-150 pages.
+# Scanned pages whose text Gemini tidies when a scanned PDF or photos are imported, for anyone
+# signed in; past this the apps keep their own reading. A long play is 60-150 pages.
 MONTHLY_SCANNED_PAGES = "600"
 
 # One small SQLite-backed Durable Object per user keeps the monthly counts (free plan).
