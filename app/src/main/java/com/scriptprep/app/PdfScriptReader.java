@@ -49,6 +49,8 @@ final class PdfScriptReader extends PDFTextStripper {
     private List<Row> page;
     private int characters;
     private int scannedPages;
+    private int tidiedPages;
+    private int tidyPages;
     private int includedPages;
     private BooleanSupplier cancelled;
 
@@ -81,8 +83,14 @@ final class PdfScriptReader extends PDFTextStripper {
         final int lastPage;
         /** The last page asked for; later than {@link #lastPage} when the text limit was reached. */
         final int requestedLastPage;
+        /** Pages Gemini tidied and pages it was asked to; both 0 when no page was scanned. */
+        final int tidiedPages;
+        final int tidyPages;
 
-        Result(String text, int scannedPages, int firstPage, int lastPage, int requestedLastPage) {
+        Result(String text, int scannedPages, int firstPage, int lastPage, int requestedLastPage, int tidiedPages,
+            int tidyPages) {
+            this.tidiedPages = tidiedPages;
+            this.tidyPages = tidyPages;
             this.text = text;
             this.scannedPages = scannedPages;
             this.firstPage = firstPage;
@@ -176,7 +184,7 @@ final class PdfScriptReader extends PDFTextStripper {
         }
         String text = reader.scriptText();
         return new Result(text, reader.scannedPages, firstPage,
-            firstPage + Math.max(1, reader.includedPages) - 1, lastPage);
+            firstPage + Math.max(1, reader.includedPages) - 1, lastPage, reader.tidiedPages, reader.tidyPages);
     }
 
     /** Pages whose text layer is missing or nearly empty, so their text is only in the image. */
@@ -242,6 +250,8 @@ final class PdfScriptReader extends PDFTextStripper {
         }
         List<ScriptTidy.Page> tidied = ScriptTidy.tidy(context, texts,
             progress == null ? null : progress::tidying, cancelled);
+        tidyPages = texts.size();
+        tidiedPages = ScriptTidy.tidiedCount(tidied);
         for (int i = 0; i < tidied.size() && i < pages.size(); i++) {
             ScriptTidy.Page page = tidied.get(i);
             if (!page.tidied) {

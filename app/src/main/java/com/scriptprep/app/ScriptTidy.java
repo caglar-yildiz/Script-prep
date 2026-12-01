@@ -154,6 +154,15 @@ final class ScriptTidy {
         }
     }
 
+    /** How many pages Gemini tidied. */
+    static int tidiedCount(List<Page> pages) {
+        int count = 0;
+        for (Page page : pages) {
+            count += page.tidied ? 1 : 0;
+        }
+        return count;
+    }
+
     private static int length(List<String> rows) {
         int length = 0;
         for (String row : rows) {

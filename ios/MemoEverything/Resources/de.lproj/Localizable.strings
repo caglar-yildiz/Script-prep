@@ -521,6 +521,7 @@
 "text_cleared" = "Text geleert";
 "text_deleted" = "„%1$@“ gelöscht";
 "text_language" = "Textsprache";
+"tidy_partial" = "Die KI hat nur %1$d von %2$d Seiten überarbeitet: Für die übrigen war sie nicht erreichbar, sie stehen so da, wie das Telefon sie gelesen hat, samt Titelblatt und Vorwort. Importiere später erneut, um alle zu überarbeiten.";
 "tone_high" = "Hell";
 "tone_low" = "Tief";
 "tone_normal" = "Normal";

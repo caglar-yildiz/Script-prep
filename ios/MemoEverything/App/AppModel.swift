@@ -871,6 +871,12 @@ final class AppModel: ObservableObject {
             }
             notice += P(result.photos ? "photo_pages_notice" : "scanned_pages_notice", result.scannedPages)
         }
+        if result.tidiedPages < result.tidyPages {
+            if !notice.isEmpty {
+                notice += "\n\n"
+            }
+            notice += L("tidy_partial", result.tidiedPages, result.tidyPages)
+        }
         return notice
     }
 

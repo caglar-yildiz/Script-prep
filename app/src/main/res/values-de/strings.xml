@@ -124,6 +124,7 @@
     <string name="importing">Dein Text wird importiert…</string>
     <string name="importing_scanned">Gescannte Seite %1$d von %2$d wird gelesen…</string>
     <string name="importing_tidying">KI überarbeitet den Text: %1$d von %2$d Seiten…</string>
+    <string name="tidy_partial">Die KI hat nur %1$d von %2$d Seiten überarbeitet: Für die übrigen war sie nicht erreichbar, sie stehen so da, wie das Telefon sie gelesen hat, samt Titelblatt und Vorwort. Importiere später erneut, um alle zu überarbeiten.</string>
     <string name="ocr_review_start">Prüfen</string>
     <string name="ocr_review_done">Prüfung abgeschlossen.</string>
     <string name="ocr_review_page">Seite %1$d</string>

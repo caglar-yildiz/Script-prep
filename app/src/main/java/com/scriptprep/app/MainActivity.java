@@ -753,6 +753,12 @@ public final class MainActivity extends Activity {
             notice.append(getResources().getQuantityString(result.photos ? R.plurals.photo_pages_notice
                 : R.plurals.scanned_pages_notice, result.scannedPages, result.scannedPages));
         }
+        if (result.tidiedPages < result.tidyPages) {
+            if (notice.length() > 0) {
+                notice.append("\n\n");
+            }
+            notice.append(getString(R.string.tidy_partial, result.tidiedPages, result.tidyPages));
+        }
         return notice.toString();
     }
 

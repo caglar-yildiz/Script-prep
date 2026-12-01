@@ -17,6 +17,9 @@ struct ImportResult {
     var photos = false
     /// Converted from Word, Fountain or Final Draft, so worth a look at the detected roles.
     var converted = false
+    /// Scanned pages Gemini tidied, of `tidyPages` it was asked to tidy.
+    var tidiedPages = 0
+    var tidyPages = 0
 
     /// The text limit was reached before the last page asked for.
     var cutShort: Bool {
@@ -247,9 +250,13 @@ enum PdfScriptReader {
                 }
             }
         }
+        var tidiedPages = 0
+        var tidyPages = 0
         if scannedPages > 0 {
             // Gemini tidies the text read: covers and prefaces go, what recognition broke is repaired.
             let tidied = try ScriptTidy.tidy(pages.map { $0.map(\.formatted) }, progress: tidying, cancel: cancel)
+            tidyPages = tidied.count
+            tidiedPages = tidied.filter(\.tidied).count
             for (index, page) in tidied.enumerated() where page.tidied && index < pages.count {
                 pages[index] = page.play ? page.rows.map { text in
                     let note = JText.length(text) > 2 && text.hasPrefix("*") && text.hasSuffix("*")
@@ -262,8 +269,11 @@ enum PdfScriptReader {
         if first > 1 || last < source.pageCount {
             title = (title.isEmpty ? "" : title + " ") + "(\(first)–\(first + max(1, included) - 1))"
         }
-        return ImportResult(title: title, text: text, scannedPages: scannedPages, firstPage: first,
-                            lastPage: first + max(1, included) - 1, requestedLastPage: last)
+        var result = ImportResult(title: title, text: text, scannedPages: scannedPages, firstPage: first,
+                                  lastPage: first + max(1, included) - 1, requestedLastPage: last)
+        result.tidiedPages = tidiedPages
+        result.tidyPages = tidyPages
+        return result
     }
 
     // MARK: Text layer
@@ -628,7 +638,8 @@ enum PhotoOcr {
         }
         var text = ""
         var letters = false
-        for page in try ScriptTidy.tidy(read, progress: tidying, cancel: cancel) where page.play {
+        let tidied = try ScriptTidy.tidy(read, progress: tidying, cancel: cancel)
+        for page in tidied where page.play {
             for row in page.rows {
                 text += row + "\n"
                 letters = letters || JText.hasLetter(row)
@@ -641,8 +652,11 @@ enum PhotoOcr {
         if JText.length(text) > lengthLimit {
             throw ImportError.lengthLimit
         }
-        return ImportResult(title: title, text: OcrText.unifyRoles(JText.trim(text)), scannedPages: read.count,
-                            firstPage: 0, lastPage: 0, requestedLastPage: 0, photos: true)
+        var result = ImportResult(title: title, text: OcrText.unifyRoles(JText.trim(text)), scannedPages: read.count,
+                                  firstPage: 0, lastPage: 0, requestedLastPage: 0, photos: true)
+        result.tidiedPages = tidied.filter(\.tidied).count
+        result.tidyPages = tidied.count
+        return result
     }
 
     /// The photo scaled down to a size recognition handles well, turned the way it was taken.

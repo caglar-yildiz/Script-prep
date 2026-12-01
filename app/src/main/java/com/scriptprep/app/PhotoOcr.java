@@ -36,10 +36,13 @@ final class PhotoOcr {
     static final class Result {
         final String text;
         final int pages;
+        /** Photos Gemini tidied; fewer than {@link #pages} when it could not be reached for all. */
+        final int tidied;
 
-        Result(String text, int pages) {
+        Result(String text, int pages, int tidied) {
             this.text = text;
             this.pages = pages;
+            this.tidied = tidied;
         }
     }
 
@@ -96,8 +99,7 @@ final class PhotoOcr {
         if (text.length() > characterLimit) {
             throw new ScriptImport.LengthLimitException();
         }
-        int pages = read.size();
-        return new Result(OcrText.unifyRoles(text.toString().trim()), pages);
+        return new Result(OcrText.unifyRoles(text.toString().trim()), read.size(), ScriptTidy.tidiedCount(tidied));
     }
 
     private static List<String> readPhoto(ContentResolver resolver, Uri photo, TextRecognizer recognizer,

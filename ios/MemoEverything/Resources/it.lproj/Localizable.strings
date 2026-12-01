@@ -521,6 +521,7 @@
 "text_cleared" = "Testo cancellato";
 "text_deleted" = "“%1$@” eliminato";
 "text_language" = "Lingua del testo";
+"tidy_partial" = "L’IA ha sistemato solo %1$d pagine su %2$d: per le altre non era raggiungibile, quindi restano come le ha lette il telefono, copertina e prefazione comprese. Importa di nuovo più tardi per sistemarle tutte.";
 "tone_high" = "Acuto";
 "tone_low" = "Grave";
 "tone_normal" = "Normale";
