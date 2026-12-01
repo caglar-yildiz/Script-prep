@@ -7,6 +7,7 @@ import { castPrompt, directorPrompt, normalizeCast, normalizeDirections, parseDi
 import { audioAnswer, generate, UpstreamError } from "../src/gemini";
 import { parseReviseRequest, revisedDirection, revisePrompt } from "../src/revise";
 import { legacyPrompt, parseSpeakRequest, voiceInput } from "../src/speak";
+import { base64, normalizeTranscription, parseTranscribeRequest, transcribePrompt } from "../src/transcribe";
 import { accessToken, forgetToken, parseServiceAccount, signedAssertion } from "../src/vertex";
 
 const PROJECT = "memo-70a45";
@@ -360,6 +361,35 @@ describe("store checks", () => {
     const other = `x.${btoa(JSON.stringify({ ...info, bundleId: "other" })).replace(/=+$/, "")}.y`;
     await expect(checkAppleTransaction(key, "2000", async () => new Response(JSON.stringify({ signedTransactionInfo: other }))))
       .rejects.toThrow("another app");
+  });
+});
+
+describe("reading a scanned page", () => {
+  const image = new Uint8Array([0xff, 0xd8, 0xff, 0xe0]).buffer;
+
+  it("takes a page image and the names read so far", () => {
+    const page = parseTranscribeRequest("image/jpeg", encodeURIComponent("ORGON\nCLÉANTE\n\nORGON"), image);
+    expect(page.roles).toEqual(["ORGON", "CLÉANTE"]);
+    expect(transcribePrompt(page)).toContain("written this way: ORGON, CLÉANTE.");
+    expect(transcribePrompt({ image, roles: [] })).not.toContain("earlier pages, written");
+  });
+
+  it("refuses what is not a page image", () => {
+    expect(() => parseTranscribeRequest("application/pdf", null, image)).toThrow(RequestError);
+    expect(() => parseTranscribeRequest("image/jpeg", null, new ArrayBuffer(0))).toThrow(RequestError);
+  });
+
+  it("keeps a play page's rows and drops a page that is not the play", () => {
+    expect(normalizeTranscription({ kind: "play", rows: ["SAHNE III", " ORGON:  Ne? ", "", 3] }))
+      .toEqual({ play: true, rows: ["SAHNE III", "ORGON: Ne?"] });
+    expect(normalizeTranscription({ kind: "other", rows: ["ANKARA 1944 MAARİF MATBAASI"] }))
+      .toEqual({ play: false, rows: [] });
+    expect(() => normalizeTranscription({ rows: [] })).toThrow();
+  });
+
+  it("encodes a page larger than one call's argument limit", () => {
+    const big = new Uint8Array(200_000).fill(65);
+    expect(base64(big.buffer)).toBe(btoa("A".repeat(200_000)));
   });
 });
 

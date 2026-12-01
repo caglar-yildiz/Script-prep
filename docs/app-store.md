@@ -73,6 +73,8 @@ App Store Connect → your app → **App Privacy** → *Get Started*. "Do you or
 | Identifiers → **User ID** (anonymous Firebase id) | App Functionality | Yes | No |
 | Purchases → **Purchase History** (purchase ids checked by our server) | App Functionality | Yes | No |
 
+Scanned PDF pages and page photos are sent through the Worker to Gemini to be read, but only for that request: the Worker stores neither the image nor the text (only a monthly page count per anonymous id, covered by **User ID**). Apple does not count data processed only in real time and not retained as collected, so no **Photos or Videos** row is needed; say so in the review notes if asked.
+
 Everything else: not collected. "Used for tracking": **No** for all. No IDFA, no App Tracking Transparency prompt.
 
 ## 5. Age rating questionnaire

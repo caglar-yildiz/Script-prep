@@ -223,13 +223,30 @@ enum PdfScriptReader {
         }
         if !scanned.isEmpty {
             var done = 0
+            var gemini = true
+            var roles: [String] = []
             for index in scanned {
                 try cancel.check()
                 progress(done, scanned.count)
                 guard let page = document.page(at: first - 1 + index) else {
                     continue
                 }
-                let rows = try autoreleasepool { try Ocr.read(page: page, number: first + index, review: review) }
+                let image = try autoreleasepool { try Ocr.render(page) }
+                let rows: [String]
+                if gemini, let read = try ScanReader.attempt(image, roles: roles, gemini: &gemini) {
+                    roles.append(contentsOf: ScanReader.rolesOf(read.rows).filter { !roles.contains($0) })
+                    guard read.play else {
+                        // A cover, preface or notes: not part of the play.
+                        pages[index] = []
+                        scannedPages += 1
+                        done += 1
+                        continue
+                    }
+                    rows = read.rows
+                } else {
+                    rows = try autoreleasepool { try Ocr.recognize(image, number: first + index, review: review) }
+                }
+                try cancel.check()
                 done += 1
                 let letters = rows.reduce(0) { $0 + JText.letterCount($1) }
                 if letters > 0 {
@@ -517,14 +534,19 @@ enum PdfScriptReader {
 
 // MARK: - Text recognition
 
-/// Reads scanned pages and photos with Apple's on-device text recognition (Vision). Page images
-/// never leave the phone.
+/// Reads scanned pages and photos with Apple's on-device text recognition (Vision), when Gemini
+/// (see `ScanReader`) cannot be reached.
 enum Ocr {
     /// Longest side of a rendered page; about 210 dpi for A4, enough for book print.
     private static let maxSide: CGFloat = 2500
     private static let maxScale: CGFloat = 300 / 72
 
     static func read(page: PDFPage, number: Int, review: OcrReview?) throws -> [String] {
+        try recognize(try render(page), number: number, review: review)
+    }
+
+    /// The page as an image, dark text on white.
+    static func render(_ page: PDFPage) throws -> CGImage {
         let box = page.bounds(for: .mediaBox)
         let rotated = page.rotation % 180 != 0
         let size = rotated ? CGSize(width: box.height, height: box.width) : box.size
@@ -546,7 +568,7 @@ enum Ocr {
         guard let cgImage = image.cgImage else {
             throw ImportError.unreadable("Cannot render the page")
         }
-        return try recognize(cgImage, number: number, review: review)
+        return cgImage
     }
 
     /// Script rows read from one image; unsure lines are kept for review.
@@ -585,7 +607,7 @@ enum Ocr {
     }
 }
 
-/// Reads script pages from photos; photos never leave the phone.
+/// Reads script pages from photos: with Gemini when it can be reached, else on the phone.
 enum PhotoOcr {
     /// Most photos read in one import.
     static let maxPhotos = 60
@@ -597,13 +619,22 @@ enum PhotoOcr {
         var text = ""
         var pages = 0
         var letters = false
+        var gemini = true
+        var roles: [String] = []
         for (i, photo) in photos.enumerated() {
             try cancel.check()
             progress(i, photos.count)
             guard let image = autoreleasepool(invoking: { upright(photo) }) else {
                 throw ImportError.unreadable("Not an image")
             }
-            let rows = try Ocr.recognize(image, number: i + 1, review: review)
+            let rows: [String]
+            if gemini, let read = try ScanReader.attempt(image, roles: roles, gemini: &gemini) {
+                roles.append(contentsOf: ScanReader.rolesOf(read.rows).filter { !roles.contains($0) })
+                rows = read.play ? read.rows : []
+            } else {
+                rows = try Ocr.recognize(image, number: i + 1, review: review)
+            }
+            try cancel.check()
             let before = text
             for row in rows {
                 text += row + "\n"
@@ -701,5 +732,117 @@ final class OcrReview {
         lock.lock()
         defer { lock.unlock() }
         return collected
+    }
+}
+
+// MARK: - Gemini
+
+/// Reads a scanned page with Gemini through the studio Worker. Gemini tells the play from covers,
+/// prefaces and notes, and writes the page's rows in the script format, so a scanned book imports
+/// with its real characters only. When it cannot be reached the page is read on the phone instead.
+enum ScanReader {
+    struct Page {
+        /// False for a page that is not part of the play: a cover, preface, notes or contents.
+        let play: Bool
+        let rows: [String]
+    }
+
+    enum Failure: Error {
+        /// Offline or the month's pages are used up: no more pages are sent in this import.
+        case unavailable
+        case failed
+    }
+
+    /// About 200 dpi for an A4 page: enough for book print, small enough to send quickly.
+    private static let maxSide: CGFloat = 2000
+
+    /// Gemini's reading of the image, or nil when this page is to be read on the phone. Sets
+    /// `gemini` to false when no more pages should be sent.
+    static func attempt(_ image: CGImage, roles: [String], gemini: inout Bool) throws -> Page? {
+        guard let jpeg = jpeg(image) else {
+            return nil
+        }
+        do {
+            return try read(jpeg, roles: roles)
+        } catch Failure.unavailable {
+            gemini = false
+            return nil
+        } catch {
+            return nil
+        }
+    }
+
+    static func read(_ jpeg: Data, roles: [String]) throws -> Page {
+        let names = roles.joined(separator: "\n").addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? ""
+        for attempt in 0..<3 {
+            var request = URLRequest(url: StudioVoices.worker.appendingPathComponent("v1/transcribe"),
+                                     timeoutInterval: 120)
+            request.httpMethod = "POST"
+            request.setValue("image/jpeg", forHTTPHeaderField: "Content-Type")
+            request.setValue(names, forHTTPHeaderField: "X-Memo-Roles")
+            guard let token = try? StudioVoices.shared.workerToken(fresh: attempt > 0) else {
+                throw Failure.unavailable
+            }
+            request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")
+            request.httpBody = jpeg
+            let (data, status, offline) = send(request)
+            if offline {
+                throw Failure.unavailable
+            }
+            if status == 200, let answer = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+               let play = answer["play"] as? Bool, let rows = answer["rows"] as? [String] {
+                return Page(play: play, rows: rows.map(JText.trim).filter { !$0.isEmpty })
+            }
+            if [400, 402, 404, 429].contains(status) {
+                throw Failure.unavailable
+            }
+            Thread.sleep(forTimeInterval: 1.5 * pow(2, Double(attempt)))
+        }
+        throw Failure.failed
+    }
+
+    /// The role names a page's rows start with, as "ROLE: text" writes them.
+    static func rolesOf(_ rows: [String]) -> [String] {
+        var roles: [String] = []
+        for row in rows where !row.hasPrefix("*") && !row.hasPrefix("(") {
+            guard let colon = row.range(of: ": ") else {
+                continue
+            }
+            let name = JText.trim(String(row[..<colon.lowerBound]))
+            if name.count > 1, name.count <= 40, ScriptScene.isRoleName(name), !roles.contains(name) {
+                roles.append(name)
+            }
+        }
+        return roles
+    }
+
+    private static func jpeg(_ image: CGImage) -> Data? {
+        let longest = CGFloat(max(image.width, image.height))
+        let scale = min(1, maxSide / max(1, longest))
+        let size = CGSize(width: (CGFloat(image.width) * scale).rounded(), height: (CGFloat(image.height) * scale).rounded())
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = 1
+        format.opaque = true
+        let scaled = UIGraphicsImageRenderer(size: size, format: format).image { _ in
+            UIImage(cgImage: image).draw(in: CGRect(origin: .zero, size: size))
+        }
+        return scaled.jpegData(compressionQuality: 0.8)
+    }
+
+    /// A blocking request for the import thread; `offline` when the Worker could not be reached.
+    private static func send(_ request: URLRequest) -> (Data, Int, Bool) {
+        let semaphore = DispatchSemaphore(value: 0)
+        var result = (Data(), 0, false)
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            if let error = error as? URLError,
+               [.notConnectedToInternet, .cannotFindHost, .dataNotAllowed].contains(error.code) {
+                result = (Data(), 0, true)
+            } else {
+                result = (data ?? Data(), (response as? HTTPURLResponse)?.statusCode ?? 0, false)
+            }
+            semaphore.signal()
+        }.resume()
+        semaphore.wait()
+        return result
     }
 }

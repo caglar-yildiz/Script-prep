@@ -1313,6 +1313,11 @@ final class StudioVoices {
         throw last != null ? last : new IOException("No answer");
     }
 
+    /** The same signed-in identity for other Worker calls, such as reading scanned pages. */
+    String workerToken(boolean fresh) throws IOException {
+        return idToken(fresh);
+    }
+
     /**
      * A Firebase ID token for an identity of its own, kept with a refresh token. It is separate
      * from ensemble rehearsal, which asks the user's name before signing in.

@@ -5,7 +5,7 @@ export const LEGAL_PAGES = ["/privacy", "/terms", "/support"] as const;
 export type LegalPage = (typeof LEGAL_PAGES)[number];
 
 type Language = "en" | "tr";
-const UPDATED = "2026-11-28";
+const UPDATED = "2026-12-01";
 const ISSUES = "https://github.com/caglar-yildiz/Script-prep/issues";
 const EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
@@ -46,6 +46,8 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <li>To enforce monthly allowances, our server keeps, per anonymous user id: how many lines were prepared each month and a one-way fingerprint (hash) of each script prepared, which cannot be turned back into the text. Monthly records are deleted after 13 months. The fingerprints of scripts you unlocked, your Premium end date and the store’s purchase identifiers for extra scripts are kept so those scripts stay unlocked.</li>
 <li>Google processes the text as our service provider under its paid API terms, which do not allow Google to use it to train its models.</li>
 </ul>
+<h2>Scanned pages and page photos</h2>
+<p>When you import a scanned PDF (pages without a text layer) or photos of script pages, each page image is sent through our server to Google’s Gemini AI, which reads the text and tells the play from covers, prefaces and notes. Our server does not store the images or the text; it keeps only how many pages each anonymous user id had read that month, to enforce a monthly limit, and deletes those counts after 13 months. Google processes the images as our service provider under its paid API terms, which do not allow Google to use them to train its models. Without an internet connection, or past the monthly limit, the pages are read on your phone instead (Apple’s Vision or Google’s ML Kit) and are not sent anywhere. Photos taken for an import are deleted once they are read.</p>
 <h2>Your anonymous id</h2>
 <p>Studio voices and ensemble rehearsal use Firebase Authentication (Google) to give your app an anonymous id, so allowances and groups belong to you. It is not linked to your name, email or phone unless you link an Apple or Google account for ensemble rehearsal.</p>
 <h2>Ensemble rehearsal</h2>
@@ -53,7 +55,7 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <h2>Purchases</h2>
 <p>Subscriptions and extra scripts are sold by Apple (App Store) or Google (Google Play). We never see your payment details. The app sends us the store’s purchase identifier so our server can confirm the purchase with Apple or Google.</p>
 <h2>Microphone, speech recognition, camera and photos</h2>
-<p>The microphone is used when you record lines or use hands-free cues. Hands-free cues use your phone’s speech recognition, which Apple or Google may process on the device or on their servers under their own terms. The camera is used for self-tapes and photographing script pages. These stay on your phone unless you share a recording with your group.</p>
+<p>The microphone is used when you record lines or use hands-free cues. Hands-free cues use your phone’s speech recognition, which Apple or Google may process on the device or on their servers under their own terms. The camera is used for self-tapes and photographing script pages. Recordings and self-tapes stay on your phone unless you share a recording with your group; page photos are read as described under “Scanned pages and page photos”.</p>
 <h2>What we don’t do</h2>
 <p>No advertising, no tracking across apps or websites, no analytics SDKs, and no selling or sharing of personal data with data brokers.</p>
 <h2>Deleting your data</h2>
@@ -84,6 +86,8 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <li>Aylık hakları uygulayabilmek için sunucumuz anonim kullanıcı kimliğine bağlı olarak şunları tutar: her ay kaç replik hazırlandığı ve hazırlanan her senaryonun metne geri çevrilemeyen tek yönlü parmak izi (hash). Aylık kayıtlar 13 ay sonra silinir. Açtığın senaryoların parmak izleri, Premium bitiş tarihin ve ek senaryo satın alımlarının mağaza kimlikleri, o senaryolar açık kalsın diye saklanır.</li>
 <li>Google metni hizmet sağlayıcımız olarak, ücretli API koşulları altında işler; bu koşullar Google’ın metni modellerini eğitmek için kullanmasına izin vermez.</li>
 </ul>
+<h2>Taranmış sayfalar ve sayfa fotoğrafları</h2>
+<p>Taranmış bir PDF (metin katmanı olmayan sayfalar) ya da senaryo sayfası fotoğrafları aktardığında her sayfa görüntüsü sunucumuz üzerinden Google’ın Gemini yapay zekâsına gönderilir; Gemini metni okur ve oyunu kapak, önsöz ve notlardan ayırır. Sunucumuz görüntüleri ve metni saklamaz; aylık sınırı uygulayabilmek için yalnızca anonim kullanıcı kimliği başına o ay kaç sayfa okutulduğunu tutar ve bu sayıları 13 ay sonra siler. Google görüntüleri hizmet sağlayıcımız olarak, ücretli API koşulları altında işler; bu koşullar Google’ın onları modellerini eğitmek için kullanmasına izin vermez. İnternet yoksa ya da aylık sınır dolduysa sayfalar telefonunda okunur (Apple’ın Vision’ı ya da Google’ın ML Kit’i) ve hiçbir yere gönderilmez. Aktarma için çekilen fotoğraflar okunduktan sonra silinir.</p>
 <h2>Anonim kimliğin</h2>
 <p>Stüdyo sesleri ve ekip provası, haklarının ve grupların sana ait olması için Firebase Authentication (Google) ile uygulamana anonim bir kimlik verir. Ekip provası için bir Apple ya da Google hesabı bağlamadıkça bu kimlik adınla, e-postanla ya da telefonunla ilişkilendirilmez.</p>
 <h2>Ekip provası</h2>
@@ -91,7 +95,7 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <h2>Satın alımlar</h2>
 <p>Abonelikler ve ek senaryolar Apple (App Store) veya Google (Google Play) tarafından satılır. Ödeme bilgilerini hiçbir zaman görmeyiz. Uygulama, sunucumuzun satın alımı Apple ya da Google ile doğrulayabilmesi için mağazanın satın alma kimliğini bize gönderir.</p>
 <h2>Mikrofon, konuşma tanıma, kamera ve fotoğraflar</h2>
-<p>Mikrofon, replik kaydederken ve eller serbest ipuçlarında kullanılır. Eller serbest ipuçları telefonunun konuşma tanıma özelliğini kullanır; Apple veya Google bunu kendi koşulları altında cihazda ya da sunucularında işleyebilir. Kamera self-tape ve senaryo sayfası fotoğrafı için kullanılır. Bir kaydı grubunla paylaşmadıkça bunlar telefonunda kalır.</p>
+<p>Mikrofon, replik kaydederken ve eller serbest ipuçlarında kullanılır. Eller serbest ipuçları telefonunun konuşma tanıma özelliğini kullanır; Apple veya Google bunu kendi koşulları altında cihazda ya da sunucularında işleyebilir. Kamera self-tape ve senaryo sayfası fotoğrafı için kullanılır. Kayıtlar ve self-tape’ler, bir kaydı grubunla paylaşmadıkça telefonunda kalır; sayfa fotoğrafları “Taranmış sayfalar ve sayfa fotoğrafları” bölümünde anlatıldığı gibi okunur.</p>
 <h2>Yapmadıklarımız</h2>
 <p>Reklam yok, uygulamalar ya da siteler arası takip yok, analiz SDK’sı yok; kişisel veriler veri simsarlarına satılmaz ya da paylaşılmaz.</p>
 <h2>Verilerini silmek</h2>

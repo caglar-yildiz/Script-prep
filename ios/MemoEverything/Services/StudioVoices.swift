@@ -933,6 +933,11 @@ final class StudioVoices: ObservableObject {
         throw last
     }
 
+    /// The same signed-in identity for other Worker calls, such as reading scanned pages.
+    func workerToken(fresh: Bool) throws -> String {
+        try token(fresh: fresh)
+    }
+
     /// A Firebase ID token for an identity of its own, kept with a refresh token. It is separate from
     /// ensemble rehearsal, which asks the user's name before signing in.
     private func token(fresh: Bool) throws -> String {

@@ -53,14 +53,31 @@ final class PhotoOcr {
         int pages = 0;
         boolean letters = false;
         TextRecognizer recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        ScanReader scan = new ScanReader(context);
+        boolean gemini = true;
+        java.util.Set<String> roles = new java.util.LinkedHashSet<>();
         try {
             for (int i = 0; i < photos.size(); i++) {
                 ScriptImport.check(cancelled);
                 if (progress != null) {
                     progress.page(i, photos.size());
                 }
-                List<String> rows = readPhoto(context.getContentResolver(), photos.get(i), recognizer,
-                    review, i + 1);
+                List<String> rows = null;
+                if (gemini) {
+                    try {
+                        ScanReader.Page page = scan.read(jpeg(context.getContentResolver(), photos.get(i)), roles);
+                        rows = page.play ? page.rows : new ArrayList<>();
+                        roles.addAll(ScanReader.rolesOf(page.rows));
+                    } catch (ScanReader.UnavailableException offline) {
+                        gemini = false;
+                    } catch (IOException failed) {
+                        // This photo is read on the phone; the next one goes to Gemini again.
+                    }
+                    ScriptImport.check(cancelled);
+                }
+                if (rows == null) {
+                    rows = readPhoto(context.getContentResolver(), photos.get(i), recognizer, review, i + 1);
+                }
                 int before = text.length();
                 for (String row : rows) {
                     text.append(row).append('\n');
@@ -107,6 +124,31 @@ final class PhotoOcr {
             throw new IOException(error);
         } catch (InterruptedException error) {
             Thread.currentThread().interrupt();
+            throw new IOException(error);
+        } finally {
+            bitmap.recycle();
+        }
+    }
+
+    /** The photo as a JPEG for Gemini, upright and no larger than it needs to be. */
+    private static byte[] jpeg(ContentResolver resolver, Uri photo) throws IOException {
+        Bitmap bitmap = decodeUpright(resolver, photo);
+        try {
+            int longest = Math.max(bitmap.getWidth(), bitmap.getHeight());
+            if (longest > ScanReader.MAX_SIDE) {
+                float scale = ScanReader.MAX_SIDE / (float) longest;
+                Bitmap smaller = Bitmap.createScaledBitmap(bitmap, Math.round(bitmap.getWidth() * scale),
+                    Math.round(bitmap.getHeight() * scale), true);
+                try {
+                    return ScanReader.jpeg(smaller);
+                } finally {
+                    if (smaller != bitmap) {
+                        smaller.recycle();
+                    }
+                }
+            }
+            return ScanReader.jpeg(bitmap);
+        } catch (OutOfMemoryError error) {
             throw new IOException(error);
         } finally {
             bitmap.recycle();
