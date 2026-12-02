@@ -175,7 +175,7 @@ def main():
         for sub in subs:
             a = sub["attributes"]
             say(f"  - {a.get('productId')} ({a.get('name')}, {a.get('subscriptionPeriod')}): {a.get('state')}")
-            if a.get("state") == "MISSING_METADATA":
+            if a.get("state") != "APPROVED":
                 product_parts(f"/v1/subscriptions/{sub['id']}", "subscriptionLocalizations",
                               lambda s=sub: count(f"/v1/subscriptions/{s['id']}/prices?limit=1"),
                               "subscriptionAvailability", "/v1/subscriptionAvailabilities")
@@ -185,7 +185,7 @@ def main():
         for item in items:
             a = item["attributes"]
             say(f"- {a.get('productId')} ({a.get('name')}, {a.get('inAppPurchaseType')}): {a.get('state')}")
-            if a.get("state") == "MISSING_METADATA":
+            if a.get("state") != "APPROVED":
                 product_parts(f"/v2/inAppPurchases/{item['id']}", "inAppPurchaseLocalizations",
                               lambda i=item: iap_prices(i["id"]),
                               "inAppPurchaseAvailability", "/v1/inAppPurchaseAvailabilities")
