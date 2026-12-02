@@ -237,6 +237,9 @@
 "heard" = "Sentito: “%1$@”";
 "import_cancelling" = "Interruzione…";
 "import_failed" = "Impossibile leggere il file. Scegli un file TXT in UTF-8, Word (DOCX), Fountain o Final Draft (FDX).";
+"import_notification_channel" = "Importazioni";
+"import_notification_done" = "Il tuo testo è pronto. Tocca per controllare scene e ruoli.";
+"import_notification_title" = "Importazione di un testo";
 "import_too_long" = "Il file è troppo grande. I PDF possono avere fino a 100 MB e 1.000 pagine; i file di testo fino a 150.000 caratteri.";
 "imported_title" = "Testo importato";
 "importing" = "Importazione del testo…";

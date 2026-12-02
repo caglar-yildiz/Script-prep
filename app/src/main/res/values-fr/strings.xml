@@ -668,4 +668,7 @@
         <item quantity="many">dont %d à toi</item>
         <item quantity="other">dont %d à toi</item>
     </plurals>
+    <string name="import_notification_channel">Imports</string>
+    <string name="import_notification_title">Import d’un texte</string>
+    <string name="import_notification_done">Ton texte est prêt. Touche pour vérifier les scènes et les rôles.</string>
 </resources>

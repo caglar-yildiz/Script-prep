@@ -237,6 +237,9 @@
 "heard" = "Duyulan: “%1$@”";
 "import_cancelling" = "Durduruluyor…";
 "import_failed" = "Dosya okunamadı. UTF-8 TXT, Word (DOCX), Fountain ya da Final Draft (FDX) dosyası seç.";
+"import_notification_channel" = "İçe aktarmalar";
+"import_notification_done" = "Metnin hazır. Sahneleri ve rolleri kontrol etmek için dokun.";
+"import_notification_title" = "Metin içe aktarılıyor";
 "import_too_long" = "Dosya çok büyük. PDF en fazla 100 MB ve 1.000 sayfa, metin dosyası en fazla 150.000 karakter olabilir.";
 "imported_title" = "İçe aktarılan metin";
 "importing" = "Metnin içe aktarılıyor…";

@@ -355,6 +355,7 @@ public final class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         visible = true;
+        ImportService.clearResult(this);
         // Subscriptions can change outside the app, for example a cancellation in Google Play.
         billing.connect();
         if (screen == Screen.REHEARSAL) {
@@ -547,7 +548,7 @@ public final class MainActivity extends Activity {
                     null, selectedCategory, narrator);
                 return;
             }
-            ScriptImport.PdfFile file = ScriptImport.openPdf(getApplicationContext(), uri, () -> importCancelled);
+            ScriptImport.PdfFile file = ScriptImport.openPdf(getApplicationContext(), uri, this::isImportStopped);
             int pages = file.source.pageCount;
             if (firstPage > 0) {
                 readPdfPages(uri, file, Math.min(firstPage, pages), Math.min(lastPage, pages),
@@ -582,7 +583,14 @@ public final class MainActivity extends Activity {
         runImport(pdf ? R.string.pdf_import_failed : R.string.import_failed, step);
     }
 
+    /** The user stopped the import here or from its notification. */
+    private boolean isImportStopped() {
+        return importCancelled || ImportService.stopRequested();
+    }
+
     private void runImport(int failure, ImportStep step) {
+        // Keeps the import going while the user is in another app or the screen is off.
+        ImportService.start(this, importStatus == null ? getString(R.string.importing) : importStatus);
         imports.execute(() -> {
             try {
                 step.run();
@@ -625,7 +633,7 @@ public final class MainActivity extends Activity {
     private void readPdfPages(Uri uri, ScriptImport.PdfFile file, int first, int last,
         TextCategory selectedCategory, String narrator) throws IOException {
         ScriptImport.Result result = ScriptImport.readPdf(getApplicationContext(), file, first, last,
-            MAX_SCRIPT_LENGTH, importProgress(R.string.importing_scanned), () -> importCancelled, importReview);
+            MAX_SCRIPT_LENGTH, importProgress(R.string.importing_scanned), this::isImportStopped, importReview);
         deliverImport(result, uri, selectedCategory, narrator);
     }
 
@@ -730,8 +738,11 @@ public final class MainActivity extends Activity {
             }
         }
         main.post(() -> {
-            boolean wanted = !importCancelled;
+            boolean wanted = !isImportStopped();
             finishImport();
+            if (wanted && !visible) {
+                ImportService.finish(this, getString(R.string.import_notification_done));
+            }
             if (wanted && !isDestroyed() && screen == Screen.SOURCE && category == selectedCategory) {
                 reviewItems = unsure;
                 reviewIndex = 0;
@@ -796,6 +807,9 @@ public final class MainActivity extends Activity {
         if (importing && importLabel != null) {
             importLabel.setText(status);
         }
+        if (importing) {
+            ImportService.update(this, status, fraction);
+        }
         if (importing && importBar != null) {
             importBar.setIndeterminate(fraction < 0);
             if (fraction >= 0) {
@@ -805,6 +819,7 @@ public final class MainActivity extends Activity {
     }
 
     private void finishImport() {
+        ImportService.finish(this, null);
         importing = false;
         importStatus = null;
         importLabel = null;
@@ -817,7 +832,11 @@ public final class MainActivity extends Activity {
 
     private void failImport(int message) {
         finishImport();
-        notifyUser(message);
+        if (visible) {
+            notifyUser(message);
+        } else {
+            ImportService.finish(this, getString(message));
+        }
     }
 
     // ---------------------------------------------------------------- Speech
@@ -2030,7 +2049,7 @@ public final class MainActivity extends Activity {
         runImport(R.string.photo_import_failed, () -> {
             try {
                 ScriptImport.Result result = ScriptImport.readPhotos(getApplicationContext(), photos, title,
-                    MAX_SCRIPT_LENGTH, importProgress(R.string.importing_photo), () -> importCancelled,
+                    MAX_SCRIPT_LENGTH, importProgress(R.string.importing_photo), this::isImportStopped,
                     importReview);
                 deliverImport(result, null, selectedCategory, narrator);
             } finally {

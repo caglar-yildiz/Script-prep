@@ -237,6 +237,9 @@
 "heard" = "Escuchado: «%1$@»";
 "import_cancelling" = "Deteniendo…";
 "import_failed" = "No se pudo leer el archivo. Elige un archivo TXT en UTF-8, Word (DOCX), Fountain o Final Draft (FDX).";
+"import_notification_channel" = "Importaciones";
+"import_notification_done" = "Tu texto está listo. Toca para revisar las escenas y los papeles.";
+"import_notification_title" = "Importando un texto";
 "import_too_long" = "El archivo es demasiado grande. Los PDF pueden tener hasta 100 MB y 1000 páginas; los archivos de texto, hasta 150.000 caracteres.";
 "imported_title" = "Texto importado";
 "importing" = "Importando tu texto…";

@@ -661,4 +661,7 @@
         <item quantity="one">%d of them yours</item>
         <item quantity="other">%d of them yours</item>
     </plurals>
+    <string name="import_notification_channel">Imports</string>
+    <string name="import_notification_title">Importing a text</string>
+    <string name="import_notification_done">Your text is ready. Tap to check the scenes and roles.</string>
 </resources>

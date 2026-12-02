@@ -668,4 +668,7 @@
         <item quantity="many">%d são suas</item>
         <item quantity="other">%d são suas</item>
     </plurals>
+    <string name="import_notification_channel">Importações</string>
+    <string name="import_notification_title">Importando um texto</string>
+    <string name="import_notification_done">Seu texto está pronto. Toque para conferir as cenas e os papéis.</string>
 </resources>

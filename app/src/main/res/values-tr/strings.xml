@@ -653,4 +653,7 @@
         <item quantity="one">%d tanesi senin</item>
         <item quantity="other">%d tanesi senin</item>
     </plurals>
+    <string name="import_notification_channel">İçe aktarmalar</string>
+    <string name="import_notification_title">Metin içe aktarılıyor</string>
+    <string name="import_notification_done">Metnin hazır. Sahneleri ve rolleri kontrol etmek için dokun.</string>
 </resources>

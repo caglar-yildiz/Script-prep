@@ -653,4 +653,7 @@
         <item quantity="one">%d davon deine</item>
         <item quantity="other">%d davon deine</item>
     </plurals>
+    <string name="import_notification_channel">Importe</string>
+    <string name="import_notification_title">Text wird importiert</string>
+    <string name="import_notification_done">Dein Text ist fertig. Tippe, um Szenen und Rollen zu prüfen.</string>
 </resources>

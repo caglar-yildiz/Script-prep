@@ -764,6 +764,8 @@ final class AppModel: ObservableObject {
         importStatus = nil
         importProgress = nil
         importCancel = CancelFlag()
+        // Keeps the import going when the user switches to another app.
+        ImportBackground.shared.begin(title: L("import_notification_title"), subtitle: L("importing"))
     }
 
     private func runImport(failure: String, _ step: @escaping () throws -> Void) {
@@ -905,10 +907,12 @@ final class AppModel: ObservableObject {
             if let progress {
                 importProgress = progress
             }
+            ImportBackground.shared.update(status, progress: progress)
         }
     }
 
     private func finishImport() {
+        ImportBackground.shared.end(success: !importCancelled)
         importing = false
         importStatus = nil
         importProgress = nil

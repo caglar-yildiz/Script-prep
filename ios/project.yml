@@ -60,6 +60,8 @@ targets:
         CFBundleDisplayName: Memo Everything
         # A rehearsal keeps playing and listening while the user is in another app.
         UIBackgroundModes: [audio]
+        # An import of scanned pages keeps going in the background (iOS 26 continued processing).
+        BGTaskSchedulerPermittedIdentifiers: ["$(PRODUCT_BUNDLE_IDENTIFIER).import.*"]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleDevelopmentRegion: en
