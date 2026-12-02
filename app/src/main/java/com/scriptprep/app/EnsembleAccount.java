@@ -15,7 +15,7 @@ import com.google.firebase.auth.FirebaseUser;
 
 /**
  * The ensemble account actions shared by Settings and the ensemble screen: linking or signing in
- * with Google, changing the name and signing out.
+ * with Google, changing the name, signing out and deleting the account.
  */
 final class EnsembleAccount {
     interface Listener {
@@ -143,9 +143,36 @@ final class EnsembleAccount {
             .show();
     }
 
+    /** Asks before deleting the identity with the groups it created and its recordings. */
+    static void confirmDelete(Activity activity, Ensemble ensemble, Listener listener) {
+        new AlertDialog.Builder(activity)
+            .setTitle(R.string.account_delete_title)
+            .setMessage(R.string.account_delete_body)
+            .setPositiveButton(R.string.account_delete, (dialog, which) -> {
+                listener.busy();
+                Toast.makeText(activity, R.string.account_deleting, Toast.LENGTH_SHORT).show();
+                ensemble.deleteAccount(activity, new Ensemble.Callback<>() {
+                    @Override
+                    public void done(Void value) {
+                        Toast.makeText(activity, R.string.account_deleted, Toast.LENGTH_LONG).show();
+                        listener.changed(null);
+                    }
+
+                    @Override
+                    public void failed(Ensemble.Failure failure) {
+                        listener.changed(null);
+                        report(activity, failure);
+                    }
+                });
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
     static void report(Context context, Ensemble.Failure failure) {
         int message = switch (failure) {
             case CANCELLED -> 0;
+            case SIGN_IN_AGAIN -> R.string.account_delete_sign_in_again;
             case NOT_CONFIGURED -> R.string.ensemble_error_config;
             case NO_ACCOUNT -> R.string.ensemble_error_no_account;
             case NETWORK -> R.string.ensemble_error_network;

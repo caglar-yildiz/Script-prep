@@ -229,7 +229,7 @@ For Spanish, German, French, Portuguese and Italian, the full description is the
 
 ## 9. Before you press "Add for Review"
 
-- [ ] The Worker on `main` has `ENFORCE_PURCHASES = "true"`, `MONTHLY_SCRIPTS = "2"` and the App Store purchase key (`APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`, `APPSTORE_PRIVATE_KEY` GitHub secrets).
+- [ ] The Worker on `main` has `ENFORCE_PURCHASES = "true"`, `MONTHLY_SCRIPTS = "2"` and the App Store purchase key (`APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`, `APPSTORE_PRIVATE_KEY` GitHub secrets). Make the key in App Store Connect → **Users and Access → Integrations → In-App Purchase** → *Generate In-App Purchase Key*; its Key ID goes in `APPSTORE_KEY_ID` and the downloaded `.p8` file's text in `APPSTORE_PRIVATE_KEY`, then run the *Studio voice worker* workflow. Without them the Worker answers `store_unavailable` and a Premium buyer cannot open studio voices — the reviewer would see that.
 - [ ] `SUPPORT_EMAIL` in `worker/wrangler.toml` is set, and the privacy/terms/support pages open.
 - [ ] Firebase: Apple sign-in enabled; `GOOGLE_SERVICE_INFO_PLIST` secret added.
 - [ ] A TestFlight build tested on a real iPhone: rehearsal, studio voices, a sandbox purchase, restore, sign in with Apple, delete account.

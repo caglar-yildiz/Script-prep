@@ -1482,7 +1482,7 @@ public final class MainActivity extends Activity {
         content.addView(card, ui.spaced(10));
     }
 
-    /** Settings: the ensemble identity, Google linking and sign-in, name and sign-out. */
+    /** Settings: the ensemble identity, Google linking and sign-in, name, sign-out and deletion. */
     private void renderEnsembleAccount() {
         if (!Ensemble.available(this)) {
             return;
@@ -1525,6 +1525,10 @@ public final class MainActivity extends Activity {
                     getString(R.string.ensemble_link_detail), view -> EnsembleAccount.connectGoogle(this, ensemble, redraw)),
                     Ui.matchWidth());
             }
+            account.addView(ui.divider(70));
+            account.addView(ui.listRow(R.drawable.ic_delete, getString(R.string.account_delete),
+                getString(R.string.account_delete_detail), view -> EnsembleAccount.confirmDelete(this, ensemble, redraw)),
+                Ui.matchWidth());
         }
         content.addView(account, ui.spaced(10));
     }

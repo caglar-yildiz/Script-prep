@@ -44,6 +44,7 @@ Play Console'da **Play App Signing** açık kalsın (varsayılan): Google asıl 
 1. **Uygulama oluştur**: ad *Memo Everything*, varsayılan dil İngilizce (ya da Türkçe), Uygulama, Ücretsiz.
 2. **Test ve yayın → Dahili test** → yeni sürüm → AAB'yi yükle. Paket adı ilk yüklemeyle `com.memoeverything.app` olarak kalıcı hale gelir.
 3. Kendini dahili test kullanıcısı olarak ekle ve test bağlantısıyla uygulamayı Play'den kur.
+4. **Google ile bağlanma için imza parmak izleri:** Play'den kurulan uygulamayı Google imzalar; Firebase yalnızca depodaki debug anahtarını tanıyor. **Test ve yayın → Uygulama bütünlüğü → Uygulama imzalama** sayfasından *Uygulama imzalama anahtarı sertifikası* ve *Yükleme anahtarı sertifikası*nın SHA-1 ve SHA-256 değerlerini kopyala → Firebase konsolu → Proje ayarları → Android uygulaması (`com.memoeverything.app`) → **Parmak izi ekle**. Sonra `google-services.json` dosyasını yeniden indirip `app/` altındakinin yerine koy. Bu yapılmazsa Play sürümünde ekip provasındaki **Google hesabını bağla** çalışmaz.
 
 ## 4. Abonelik ürünü
 
@@ -60,14 +61,34 @@ Abonelik ancak Billing iznine sahip bir AAB yüklendikten sonra oluşturulabilir
 
 Kimlikler kodla birebir aynı olmalı (`Billing.java`). İstersen bir temel plana **ücretsiz deneme** teklifi ekle (ör. 7 gün); uygulama bunu kendisi algılar ve "7 gün ücretsiz deneme" yazar. Fiyatları ülkelere göre Play Console belirler; sen temel fiyatı gir.
 
+**Ek metin** (stüdyo sesleri için aylık hakkın üstüne bir metin daha): **Para kazanma → Ürünler → Uygulama içi ürünler → Ürün oluştur**
+
+| Alan | Değer |
+| --- | --- |
+| Ürün kimliği | `memo_extra_script` |
+| Ad | Extra studio voices script / Ek stüdyo sesleri metni |
+| Açıklama | Prepare studio voices for one more script this month. |
+| Fiyat | 49,99 TL (App Store ile aynı) |
+
+Uygulama bu ürünü satın alındıktan sonra tüketir (`Billing.consume`), yani tekrar tekrar alınabilir.
+
 **Test:** Ayarlar → **Lisans testi** → kendi Gmail adresini ekle. Bu hesapla yapılan satın almalar ücretlendirilmez; test abonelikleri dakikalar içinde yenilenir/biter.
 
-> Not: Abonelik durumu şimdilik cihazda doğrulanıyor (sunucu yok). İleride bir sunucuyla Google Play Developer API üzerinden doğrulama eklemek, sahte satın alma riskini azaltır.
+**Sunucu doğrulaması:** Stüdyo sesleri açılmadan önce Worker satın almayı Google Play Developer API ile doğrular (`ENFORCE_PURCHASES = "true"`). Bunun için `GCP_SERVICE_ACCOUNT_JSON` secret'ındaki hizmet hesabı:
+
+1. Google Cloud'da hizmet hesabının projesinde **Google Play Android Developer API** etkin olmalı.
+2. Play Console → **Kullanıcılar ve izinler** → **Yeni kullanıcıları davet et** → hizmet hesabının e-posta adresi → uygulama izinleri: **Finansal verileri görüntüle** ve **Siparişleri ve abonelikleri yönet**.
+
+Davet edilmemişse Premium alan Android kullanıcısı stüdyo seslerini açamaz (Worker 503 `store_unavailable` ya da Google'ın reddini döner).
 
 ## 5. Mağaza sayfası ve politikalar
 
-- **Gizlilik politikası URL'si** zorunlu (mikrofon/kamera izni): `https://caglar-yildiz.github.io/Script-prep/`. Kaynağı `docs/index.html`. Yayınlamak için: GitHub → depo → Settings → Pages → *Deploy from a branch* → `main` / `docs` → Save (birkaç dakika sürer).
-- **Uygulama erişimi**: giriş gerekmez. Ekip provası hesap istemiyor (ad yazılıyor, anonim kimlik); Google hesabı bağlamak isteğe bağlı. İnceleme için bir davet kodu verilebilir.
+- **Gizlilik politikası URL'si** zorunlu (mikrofon/kamera izni): `https://memo-studio.cayildiz01.workers.dev/privacy`. Worker ile `main`'den yayınlanır (`worker/src/legal.ts`); eski `https://caglar-yildiz.github.io/Script-prep/` adresi buraya yönlendirir.
+- **Uygulama erişimi**: giriş gerekmez. Ekip provası hesap istemiyor (ad yazılıyor, anonim kimlik); Google hesabı bağlamak isteğe bağlı. İnceleme için bir davet kodu verilebilir. Premium özellikleri inceleyici satın alma yapmadan görmek isterse: ana ekrandaki örnek sahne stüdyo seslerini satın almadan çalar.
+- **Hesap silme** (Data safety formu soruyor): uygulama içinde **Ayarlar → Hesabı sil**; web bağlantısı `https://memo-studio.cayildiz01.workers.dev/delete-account` (uygulama olmadan silme isteği, silinen ve saklanan veriler).
+- **Ön plan hizmeti izinleri** (Uygulama içeriği → *Ön plan hizmetleri*): her tür için kısa açıklama ve özelliği gösteren bir video bağlantısı (ör. liste dışı YouTube) istenir.
+  - `mediaPlayback` + `microphone` (`RehearsalService`): ekran kapalıyken ya da başka uygulamaya geçildiğinde prova partner repliklerini okumaya ve sesle ilerlemede oyuncuyu dinlemeye devam eder. Kullanıcı provayı kendisi başlatır, bildirimden durdurabilir.
+  - `dataSync` (`StudioService`): kullanıcının başlattığı stüdyo sesleri hazırlığı, uygulamadan çıkınca da sunucudan replik seslerini indirmeye devam eder; bildirimde ilerleme ve Durdur var.
 - **Reklamlar**: yok.
 - **İçerik derecelendirmesi** anketi: şiddet/kumar vb. yok → genelde "Herkes/3+" çıkar.
 - **Hedef kitle**: 13+ (uygulama çocuklara yönelik değil).
@@ -75,9 +96,11 @@ Kimlikler kodla birebir aynı olmalı (`Billing.java`). İstersen bir temel plan
   - Toplanan/paylaşılan veri: yalnızca **ekip provası** kullanılırsa, Firebase'de (Google) kullanıcının yazdığı ad, anonim kullanıcı kimliği, Google hesabı bağlanırsa e-posta (hesap yönetimi, uygulama işlevi), paylaşılan metin (diğer kullanıcı içeriği) ve replik ses kayıtları (ses kayıtları, uygulama işlevi). Hepsi isteğe bağlı; satılmıyor, reklam için kullanılmıyor.
   - Ses: konuşma tanıma için cihazın Google hizmeti kullanılıyor; uygulama bu sesi saklamıyor veya göndermiyor. Ekip provasında kaydedilen replikler ise grup üyeleri dinlesin diye Firebase'e yükleniyor.
   - Fotoğraf/video: yalnızca cihazda saklanıyor.
+  - Stüdyo sesleri (Premium): kullanıcı hazırlığı başlattığında (ekranda Gemini'ye gönderildiği yazıyor) metin, yönetmen notları ve replik sesleri hazırlansın diye Worker üzerinden Google Gemini'ye gönderiliyor (**Diğer kullanıcı içeriği**, uygulama işlevi; metin sunucuda saklanmıyor, yalnızca anonim kimlik başına aylık sayılar ve geri çevrilemeyen metin parmak izi tutuluyor). Bu kimlik **Kullanıcı kimlikleri** altında (uygulama işlevi) bildirilmeli.
+  - Satın alma doğrulaması: mağazanın satın alma kimliği Worker'a gönderilip Google Play ile doğrulanıyor (**Satın alma geçmişi**, uygulama işlevi).
   - Taranmış PDF ve sayfa fotoğrafları: metin ML Kit ile cihazda okunuyor, görüntüler gönderilmiyor. Okunan metin düzenlenmek için sunucumuz (Cloudflare Worker) üzerinden Google Gemini'ye gönderiliyor (**Diğer kullanıcı içeriği**, uygulama işlevi; aktarımda şifreli, sunucuda saklanmıyor, yalnızca anonim kimlik başına aylık sayfa sayısı tutuluyor). ML Kit Google'a tanılama/performans verisi gönderebilir. Formu doldurmadan önce Google'ın [ML Kit Data safety rehberine](https://developers.google.com/ml-kit/android-data-disclosure) bak ve oradaki "App info and performance" yanıtlarını ekle.
   - Satın alma geçmişi: Google Play Billing üzerinden; Play'in kendi işlediği veriler.
-  - Veriler aktarım sırasında şifreleniyor: evet (HTTPS). Kullanıcı verileri silebilir: evet (uygulama içinden).
+  - Veriler aktarım sırasında şifreleniyor: evet (HTTPS). Kullanıcı verilerin silinmesini isteyebilir: evet (uygulamada Ayarlar → Hesabı sil, web'de `/delete-account`).
   - Yedekleme: metinler ve ayarlar Android'in kendi yedeğine (Google hesabı) giriyor; bu, geliştiricinin veri toplaması sayılmaz. Kullanıcı ayrıca dosyaya dışa aktarabiliyor.
 - **Görseller**: uygulama simgesi 512×512, öne çıkan görsel 1024×500, en az 2 telefon ekran görüntüsü (her dil için ayrı yüklenebilir).
 
@@ -107,9 +130,10 @@ Add your script as a PDF or TXT, paste it or type it. The app finds the characte
 • Hide your lines, show only the first word or the first letters
 • Reveal a line when you get stuck and go back to the cue
 • Works in Turkish, English, Spanish, German, French, Portuguese and Italian
-• Your texts stay on your phone
+• No account needed, no ads
 
 Premium
+• Studio voices: an AI director gives every line the right feeling, with a natural voice for each character
 • Natural AI voices generated on your phone, with a different voice for each character
 • Hands-free cues: the next line starts when you finish speaking
 • Detailed results: see where you stumbled and practise just those lines
@@ -133,9 +157,10 @@ Metnini PDF ya da TXT olarak ekle, yapıştır veya yaz. Uygulama karakterleri v
 • Repliğini gizle, yalnızca ilk kelimeyi ya da ilk harfleri göster
 • Takıldığında repliği aç, ipucu repliğine geri dön
 • Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, Portekizce ve İtalyanca
-• Metinlerin telefonunda kalır
+• Hesap gerekmez, reklam yok
 
 Premium
+• Stüdyo sesleri: yapay zekâ yönetmen her repliği doğru duyguyla, her karaktere özel doğal sesle okur
 • Telefonunda üretilen doğal yapay zekâ sesleri, her karaktere ayrı ses
 • Sesle ilerleme: repliğini bitirince sıradaki replik başlar
 • Ayrıntılı sonuçlar: takıldığın yerleri gör, yalnızca onları çalış
@@ -159,9 +184,10 @@ Añade tu guion en PDF o TXT, pégalo o escríbelo. La app detecta los personaje
 • Oculta tus réplicas o muestra solo la primera palabra o las iniciales
 • Muestra la réplica cuando te trabes y vuelve al pie
 • En turco, inglés, español, alemán, francés, portugués e italiano
-• Tus textos se quedan en tu teléfono
+• Sin cuenta y sin anuncios
 
 Premium
+• Voces de estudio: un director con IA da a cada réplica la emoción justa, con una voz natural para cada personaje
 • Voces IA naturales generadas en tu teléfono, una distinta para cada personaje
 • Avance por voz: la siguiente réplica empieza cuando terminas de hablar
 • Resultados detallados: ve dónde te trabaste y ensaya solo esas réplicas
@@ -185,9 +211,10 @@ Füge dein Skript als PDF oder TXT hinzu, kopiere es hinein oder tippe es ab. Di
 • Blende deine Repliken aus oder zeige nur das erste Wort oder die Anfangsbuchstaben
 • Zeige die Replik, wenn du hängst, und geh zum Stichwort zurück
 • Auf Türkisch, Englisch, Spanisch, Deutsch, Französisch, Portugiesisch und Italienisch
-• Deine Texte bleiben auf deinem Telefon
+• Kein Konto nötig, keine Werbung
 
 Premium
+• Studiostimmen: Eine KI-Regie gibt jeder Replik das richtige Gefühl, mit einer natürlichen Stimme für jede Figur
 • Natürliche KI-Stimmen direkt auf deinem Telefon, für jede Figur eine eigene
 • Weiter per Stimme: Die nächste Replik startet, wenn du fertig gesprochen hast
 • Detaillierte Ergebnisse: Sieh, wo du gehangen hast, und übe nur diese Repliken
@@ -211,9 +238,10 @@ Ajoute ton texte en PDF ou TXT, colle-le ou tape-le. L'app repère les personnag
 • Masque tes répliques ou affiche seulement le premier mot ou les premières lettres
 • Affiche la réplique quand tu bloques et reviens à la réplique d'appel
 • En turc, anglais, espagnol, allemand, français, portugais et italien
-• Tes textes restent sur ton téléphone
+• Sans compte, sans publicité
 
 Premium
+• Voix studio : un metteur en scène IA donne à chaque réplique la bonne émotion, avec une voix naturelle par personnage
 • Voix IA naturelles générées sur ton téléphone, une voix différente par personnage
 • Avance à la voix : la réplique suivante démarre quand tu as fini de parler
 • Résultats détaillés : vois où tu as bloqué et travaille seulement ces répliques
@@ -237,9 +265,10 @@ Adicione seu roteiro em PDF ou TXT, cole ou digite. O app encontra os personagen
 • Oculte suas falas ou mostre só a primeira palavra ou as iniciais
 • Mostre a fala quando travar e volte para a deixa
 • Em turco, inglês, espanhol, alemão, francês, português e italiano
-• Seus textos ficam no seu celular
+• Sem conta e sem anúncios
 
 Premium
+• Vozes de estúdio: um diretor com IA dá a cada fala a emoção certa, com uma voz natural para cada personagem
 • Vozes naturais de IA geradas no seu celular, uma diferente para cada personagem
 • Avanço por voz: a próxima fala começa quando você termina de falar
 • Resultados detalhados: veja onde travou e pratique só essas falas
@@ -263,9 +292,10 @@ Aggiungi il copione in PDF o TXT, incollalo o scrivilo. L'app riconosce personag
 • Nascondi le tue battute o mostra solo la prima parola o le iniziali
 • Mostra la battuta quando ti blocchi e torna all'attacco
 • In turco, inglese, spagnolo, tedesco, francese, portoghese e italiano
-• I tuoi testi restano sul telefono
+• Nessun account, nessuna pubblicità
 
 Premium
+• Voci da studio: un regista IA dà a ogni battuta l'emozione giusta, con una voce naturale per ogni personaggio
 • Voci IA naturali generate sul telefono, una diversa per ogni personaggio
 • Avanzamento a voce: la battuta successiva parte quando finisci di parlare
 • Risultati dettagliati: scopri dove ti sei bloccato e ripassa solo quelle battute

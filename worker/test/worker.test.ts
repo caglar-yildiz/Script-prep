@@ -443,4 +443,16 @@ describe("legal pages", () => {
     expect(terms).toContain("Kullanım Koşulları");
     expect(terms).toContain("stdeula");
   });
+
+  it("explains how to delete an account, with or without the app", async () => {
+    const { LEGAL_PAGES, legalPage } = await import("../src/legal");
+    expect(LEGAL_PAGES).toContain("/delete-account");
+    const page = await legalPage("/delete-account", "en", "help@example.com").text();
+    expect(page).toContain("Delete your account");
+    expect(page).toContain("mailto:help@example.com");
+    expect(page).toContain("What is deleted");
+    const turkish = await legalPage("/delete-account", "tr", "").text();
+    expect(turkish).toContain("Hesabını sil");
+    expect(turkish).toContain("Hesabı sil");
+  });
 });
