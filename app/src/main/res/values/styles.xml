@@ -16,6 +16,12 @@
         <item name="android:popupMenuStyle">@style/Widget.ScriptPrep.PopupMenu</item>
     </style>
 
+    <!-- MainActivity's launch screen on Android 7–11: the badge on the app background. onCreate
+         switches back to Theme.ScriptPrep, and Splash goes on from the same badge. -->
+    <style name="Theme.ScriptPrep.Launch">
+        <item name="android:windowBackground">@drawable/splash_background</item>
+    </style>
+
     <style name="Theme.ScriptPrep.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
         <item name="android:windowBackground">@drawable/dialog_background</item>
         <item name="android:colorAccent">@color/memo_accent</item>

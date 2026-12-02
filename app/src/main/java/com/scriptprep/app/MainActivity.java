@@ -247,6 +247,8 @@ public final class MainActivity extends Activity {
 
     @Override
     protected void onCreate(Bundle state) {
+        // The manifest theme only draws the launch screen; the app itself has a plain background.
+        setTheme(R.style.Theme_ScriptPrep);
         super.onCreate(state);
         AppLanguage.migrateLegacyChoice(this);
         ui = new Ui(this);
@@ -308,6 +310,9 @@ public final class MainActivity extends Activity {
             }
         }
         render();
+        if (Splash.wanted(state, getIntent())) {
+            Splash.show(this, ui);
+        }
         speech = new TextToSpeech(this, status -> main.post(() -> prepareSpeech(status)));
         if (state == null) {
             openFromIntent(getIntent());

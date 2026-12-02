@@ -69,8 +69,11 @@ targets:
         # Studio voices sign in to Firebase (project memo-70a45) through its public web API key.
         MemoFirebaseApiKey: AIzaSyDC-kyKN691FfPJZJKs452cbogFvBM_g6M
         LSRequiresIPhoneOS: true
+        # The badge on the app background, where SplashView goes on (splash_badge is generated
+        # from the Android drawable of the same name).
         UILaunchScreen:
           UIColorName: LaunchBackground
+          UIImageName: splash_badge
         UIApplicationSupportsIndirectInputEvents: true
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad:
