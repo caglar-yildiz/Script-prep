@@ -89,6 +89,7 @@ Davet edilmemişse Premium alan Android kullanıcısı stüdyo seslerini açamaz
 - **Ön plan hizmeti izinleri** (Uygulama içeriği → *Ön plan hizmetleri*): her tür için kısa açıklama ve özelliği gösteren bir video bağlantısı (ör. liste dışı YouTube) istenir.
   - `mediaPlayback` + `microphone` (`RehearsalService`): ekran kapalıyken ya da başka uygulamaya geçildiğinde prova partner repliklerini okumaya ve sesle ilerlemede oyuncuyu dinlemeye devam eder. Kullanıcı provayı kendisi başlatır, bildirimden durdurabilir.
   - `dataSync` (`StudioService`): kullanıcının başlattığı stüdyo sesleri hazırlığı, uygulamadan çıkınca da sunucudan replik seslerini indirmeye devam eder; bildirimde ilerleme ve Durdur var.
+  - `dataSync` (`ImportService`): kullanıcının başlattığı uzun bir içe aktarma (taranmış PDF ya da fotoğraflar), başka uygulamaya geçilince de sayfaları okumaya ve düzeltmeye devam eder; bildirimde ilerleme ve Durdur var.
 - **Reklamlar**: yok.
 - **İçerik derecelendirmesi** anketi: şiddet/kumar vb. yok → genelde "Herkes/3+" çıkar.
 - **Hedef kitle**: 13+ (uygulama çocuklara yönelik değil).
