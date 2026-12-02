@@ -7,7 +7,8 @@ Everything you fill in on App Store Connect for the iPhone app: what goes where,
 - Business: Paid Apps agreement, bank account, tax form and the DSA trader declaration.
 - The App ID `com.memoeverything.app` and the app record (SKU `memo-everything`).
 - The App Store Connect API key in the GitHub secrets `ASC_KEY_ID`, `ASC_ISSUER_ID` and `ASC_KEY_P8`.
-- **Builds:** GitHub → Actions → *iOS TestFlight* → *Run workflow*. Each run builds a signed app and sends it to App Store Connect; the build number is the run number. After 10–30 minutes it appears under **TestFlight**.
+- **Builds:** GitHub → Actions → *iOS TestFlight* → *Run workflow* (on `main`). Each run builds a signed app and sends it to App Store Connect; the build number is the run number. After 10–30 minutes it appears under **TestFlight**.
+- **A build that never shows up:** "Upload succeeded" in the workflow only means Apple received it. If Apple's processing then refuses it, the build is not listed anywhere and the reason comes only by e-mail to the Account Holder ("… has one or more issues", with ITMS codes). Builds 6–8 (November 2026) went this way, most likely because the app had no privacy manifest (ITMS-91053); `ios/MemoEverything/PrivacyInfo.xcprivacy` now declares the required reason APIs.
 - **Ensemble rehearsal** works in the build only once the Firebase file is a secret: Firebase console → Project settings → your iOS app (`com.memoeverything.app`) → download `GoogleService-Info.plist` → open it in a text editor → copy everything → GitHub secret **`GOOGLE_SERVICE_INFO_PLIST`**. For Sign in with Apple: Firebase console → Authentication → Sign-in method → **Apple** → Enable (no other fields needed for the iPhone app).
 
 ## 1. TestFlight testers

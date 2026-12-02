@@ -58,6 +58,12 @@ jobs:
             CODE_SIGNING_ALLOWED=NO build | tee build.log | grep -E "error:|warning: unre|BUILD (SUCCEEDED|FAILED)" || true
           grep -q "BUILD SUCCEEDED" build.log
 
+      - name: Check the privacy manifest is in the app
+        # App Store Connect drops a build whose app has no privacy manifest for the APIs it uses.
+        run: |
+          app=$(find ~/Library/Developer/Xcode/DerivedData -path '*Debug-iphonesimulator/MemoEverything.app' -type d | head -1)
+          plutil -lint "$app/PrivacyInfo.xcprivacy"
+
       - name: Take screenshots in the simulator
         working-directory: ios
         run: |

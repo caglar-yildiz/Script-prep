@@ -31,6 +31,11 @@ targets:
     platform: iOS
     sources:
       - path: MemoEverything
+        excludes:
+          - PrivacyInfo.xcprivacy
+      # The privacy manifest must be copied into the app; listed on its own so it always is.
+      - path: MemoEverything/PrivacyInfo.xcprivacy
+        buildPhase: resources
     postBuildScripts:
       # The Firebase project for ensemble rehearsal (see ios/README.md) is optional: copied when present.
       - name: Copy the Firebase project file

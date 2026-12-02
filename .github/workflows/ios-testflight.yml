@@ -6,13 +6,9 @@ name: iOS TestFlight
 # GOOGLE_SERVICE_INFO_PLIST (the Firebase project file, for ensemble rehearsal).
 # The build number is this workflow's run number; the version comes from ios/project.yml.
 
+# Run it by hand from the Actions tab (on main) when a build should go to testers.
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/ios-testflight-release]
-    paths:
-      - '.github/workflows/ios-testflight.yml'
-      - 'ios/**'
 
 permissions:
   contents: read
@@ -127,6 +123,23 @@ jobs:
             -skipPackagePluginValidation -skipMacroValidation \
             OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN" | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
           grep -q "ARCHIVE SUCCEEDED" archive.log
+
+      - name: Check the privacy manifests
+        # Apple accepts the upload but drops the build while processing it (and only says so by
+        # e-mail, ITMS-91053) when a binary uses required reason APIs without a privacy manifest.
+        working-directory: ios
+        run: |
+          app=build/MemoEverything.xcarchive/Products/Applications/MemoEverything.app
+          plutil -lint "$app/PrivacyInfo.xcprivacy"
+          for framework in "$app"/Frameworks/*.framework; do
+            [ -e "$framework" ] || continue
+            name=$(basename "$framework" .framework)
+            if [ -n "$(find "$framework" -name PrivacyInfo.xcprivacy -print -quit)" ]; then
+              echo "$name: has a privacy manifest"
+            else
+              echo "::warning::$name.framework is embedded without a privacy manifest ($(file -b "$framework/$name" | cut -c1-60))"
+            fi
+          done
 
       - name: Send to App Store Connect
         working-directory: ios
