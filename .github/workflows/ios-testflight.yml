@@ -124,6 +124,47 @@ jobs:
             OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN" | tee archive.log | grep -E "error:|ARCHIVE (SUCCEEDED|FAILED)" || true
           grep -q "ARCHIVE SUCCEEDED" archive.log
 
+      - name: Leave out framework copies the app does not load
+        # sherpa-onnx and ONNX Runtime come as static frameworks: their code is linked into the app,
+        # yet Xcode also copies the frameworks into Frameworks/. App Store Connect refused builds 6-10
+        # for that copy of onnxruntime.framework (ITMS-90208: "does not support the minimum OS
+        # Version specified in the Info.plist"). A framework nothing loads is removed; one that is
+        # loaded gets its Info.plist minimum OS raised to its binary's. Then everything is re-signed.
+        working-directory: ios
+        run: |
+          set -euo pipefail
+          app=build/MemoEverything.xcarchive/Products/Applications/MemoEverything.app
+          identity=$(security find-identity -v -p codesigning "$KEYCHAIN" | awk 'NR==1 {print $2}')
+          loaded=$(for binary in "$app/MemoEverything" "$app"/Frameworks/*.framework/*; do
+            [ -f "$binary" ] && otool -L "$binary" 2>/dev/null | awk 'NR>1 {print $1}'; done | sort -u)
+          changed=no
+          for framework in "$app"/Frameworks/*.framework; do
+            [ -e "$framework" ] || continue
+            name=$(basename "$framework" .framework)
+            binary="$framework/$name"
+            plist_min=$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$framework/Info.plist" 2>/dev/null || echo none)
+            binary_min=$(vtool -show-build "$binary" 2>/dev/null | awk '/minos/ {print $2; exit}' || true)
+            echo "$name: $(file -b "$binary" | cut -c1-90); Info.plist minimum $plist_min, binary minimum ${binary_min:-unknown}"
+            if ! grep -q "/$name.framework/$name\$" <<<"$loaded"; then
+              echo "::notice::Removed $name.framework: the app links it statically and never loads this copy"
+              rm -rf "$framework"
+              changed=yes
+            elif [ -n "$binary_min" ] && [ "$plist_min" != "$binary_min" ]; then
+              /usr/libexec/PlistBuddy -c "Set :MinimumOSVersion $binary_min" "$framework/Info.plist" \
+                || /usr/libexec/PlistBuddy -c "Add :MinimumOSVersion string $binary_min" "$framework/Info.plist"
+              codesign --force --sign "$identity" --keychain "$KEYCHAIN" --preserve-metadata=identifier,flags "$framework"
+              echo "::notice::Set $name.framework's minimum OS to $binary_min, as its binary"
+              changed=yes
+            fi
+          done
+          if [ "$changed" = yes ]; then
+            codesign -d --entitlements - --xml "$app" > "$SIGNING/entitlements.plist"
+            codesign --force --sign "$identity" --keychain "$KEYCHAIN" \
+              --entitlements "$SIGNING/entitlements.plist" "$app"
+          fi
+          codesign --verify --deep --strict "$app"
+          echo "Frameworks left: $(ls "$app/Frameworks" 2>/dev/null | tr '\n' ' ')"
+
       - name: Check the privacy manifests
         # Apple accepts the upload but drops the build while processing it (and only says so by
         # e-mail, ITMS-91053) when a binary uses required reason APIs without a privacy manifest.
