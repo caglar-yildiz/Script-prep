@@ -19,3 +19,6 @@ worker/node_modules/
 worker/.wrangler/
 worker/listen/
 ios/MemoEverything/MemoEverything.entitlements
+
+# Python bytecode from running the scripts locally
+__pycache__/
