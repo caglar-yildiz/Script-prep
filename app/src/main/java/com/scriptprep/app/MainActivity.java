@@ -364,6 +364,9 @@ public final class MainActivity extends Activity {
         // Subscriptions can change outside the app, for example a cancellation in Google Play.
         billing.connect();
         if (screen == Screen.REHEARSAL) {
+            // Back on the rehearsal after Android recreated the app, or after the notification's
+            // Stop: the service has to run again for the rehearsal to go on in the background.
+            RehearsalService.start(this, scriptTitle);
             main.post(this::listenIfNeeded);
         }
     }
@@ -1092,6 +1095,16 @@ public final class MainActivity extends Activity {
             RehearsalService.stop(this);
         }
         render();
+    }
+
+    /**
+     * Opens the rehearsal at a line. Its service starts first, so the rehearsal goes on when the user
+     * switches to another app or turns the screen off.
+     */
+    private void beginRehearsal(int line) {
+        screen = Screen.REHEARSAL;
+        RehearsalService.start(this, scriptTitle);
+        moveTo(line, true);
     }
 
     /**
@@ -3025,8 +3038,7 @@ public final class MainActivity extends Activity {
         LinearLayout start = ui.button(getString(startLabel), R.drawable.ic_play, Kind.PRIMARY, view -> {
             ensureRole();
             resetReport();
-            screen = Screen.REHEARSAL;
-            moveTo(0, true);
+            beginRehearsal(0);
         });
         start.setMinimumHeight(ui.dp(56));
         actions.addView(start, Ui.matchWidth());
@@ -3664,8 +3676,7 @@ public final class MainActivity extends Activity {
             }
             ensureRole();
             resetReport();
-            screen = Screen.REHEARSAL;
-            moveTo(line, true);
+            beginRehearsal(line);
         });
         card.setBackground(ui.ripple(ui.outlined(ACCENT_CONTAINER, 20, 0x80F4A98A), 0x22FFFFFF));
         card.setOrientation(LinearLayout.HORIZONTAL);
@@ -5557,6 +5568,10 @@ public final class MainActivity extends Activity {
         }
         if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
             preferences.edit().putBoolean(HANDS_FREE_PREFERENCE, true).apply();
+            if (screen == Screen.REHEARSAL) {
+                // The running service may lack the microphone, which it gets only with the permission.
+                RehearsalService.start(this, scriptTitle);
+            }
             render();
             listenIfNeeded();
         } else {

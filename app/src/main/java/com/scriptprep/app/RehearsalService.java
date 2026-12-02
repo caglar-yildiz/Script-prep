@@ -31,6 +31,8 @@ public final class RehearsalService extends Service {
     /** Set by the activity: stops the rehearsal when the notification's Stop is tapped. */
     static volatile Runnable onStop;
     private static volatile boolean running;
+    /** Whether the rehearsal screen still wants it; false once the user left before it started. */
+    private static volatile boolean wanted;
 
     static boolean isRunning() {
         return running;
@@ -38,6 +40,7 @@ public final class RehearsalService extends Service {
 
     /** Starts it while the app is on screen, as Android lets the microphone be used from there. */
     static void start(Context context, String title) {
+        wanted = true;
         try {
             Intent intent = new Intent(context, RehearsalService.class).putExtra(TITLE, title);
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
@@ -47,10 +50,14 @@ public final class RehearsalService extends Service {
             }
         } catch (RuntimeException refused) {
             // Without it the rehearsal still runs while the app is on screen.
+            wanted = false;
         }
     }
 
     static void stop(Context context) {
+        wanted = false;
+        // Stopping it before it is in the foreground would crash the app; a service still starting
+        // stops itself once it is (see onStartCommand).
         if (running) {
             context.stopService(new Intent(context, RehearsalService.class));
         }
@@ -59,6 +66,7 @@ public final class RehearsalService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
+            wanted = false;
             Runnable stop = onStop;
             if (stop != null) {
                 stop.run();
@@ -81,6 +89,12 @@ public final class RehearsalService extends Service {
             ServiceCompat.startForeground(this, ID, notification(title == null ? "" : title), types);
             running = true;
         } catch (RuntimeException refused) {
+            stopSelf();
+            return START_NOT_STICKY;
+        }
+        if (!wanted) {
+            // The user left the rehearsal while it was starting.
+            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE);
             stopSelf();
         }
         return START_NOT_STICKY;
