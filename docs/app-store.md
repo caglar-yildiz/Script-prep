@@ -2,6 +2,30 @@
 
 Everything you fill in on App Store Connect for the iPhone app: what goes where, and the store texts in all 7 languages, ready to paste.
 
+## Status (2 December 2026)
+
+Run GitHub → Actions → **App Store status** for the current state: it lists every upload and build, each purchase that is not approved yet with what Apple still wants for it, and what the iOS version still lacks before it can be submitted.
+
+Done:
+- [x] **Build 1.0 (11)** is processed (VALID) and in internal TestFlight testing (group *memo*, 3 testers). Builds 6–10 were refused (ITMS-90208, see below).
+- [x] `memo_premium_monthly` is complete (READY_TO_SUBMIT); the subscription group has English and Turkish display names.
+- [x] The App Store purchase key is in the Worker, so studio voices check App Store purchases.
+- [x] The iOS 1.0 version has its name, privacy policy URL and price.
+
+Still to do (from the report):
+1. `memo_premium_yearly`: **Availability** is not set (choose the countries, as for the monthly one). Names, price and review screenshot are done.
+2. `memo_extra_script`: **Price Schedule**, **Review screenshot** (the purchase screen) and **Availability** are missing. Names are done.
+3. iOS 1.0 version page:
+   - **Build**: choose 1.0 (11).
+   - **en-US texts**: description, keywords, support URL (§8, §3).
+   - **Screenshots**: iPhone 6.9" (§7).
+   - **App Review Information**: contact (§6).
+   - **App Information**: primary category (§3) and **age rating** (§5).
+   - **App Privacy** (§4) and the three purchases in *In-App Purchases and Subscriptions* on the version page (§2). The API does not show these, so check them by hand.
+4. Test build 11 on a real iPhone (§9) before *Add for Review*.
+5. There is also a **macOS 1.0** version in *Prepare for Submission*. It is not needed and is never sent unless you submit it, so leave it.
+6. Apple's warning ITMS-90725 on every upload: from **April 2027** uploads must be built with the iOS 27 SDK (Xcode 27). The *iOS TestFlight* workflow needs a runner image with Xcode 27 by then.
+
 ## 0. What is already done
 
 - Business: Paid Apps agreement, bank account, tax form and the DSA trader declaration.
@@ -230,7 +254,7 @@ For Spanish, German, French, Portuguese and Italian, the full description is the
 
 ## 9. Before you press "Add for Review"
 
-- [ ] The Worker on `main` has `ENFORCE_PURCHASES = "true"`, `MONTHLY_SCRIPTS = "2"` and the App Store purchase key (`APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`, `APPSTORE_PRIVATE_KEY` GitHub secrets). Make the key in App Store Connect → **Users and Access → Integrations → In-App Purchase** → *Generate In-App Purchase Key*; its Key ID goes in `APPSTORE_KEY_ID` and the downloaded `.p8` file's text in `APPSTORE_PRIVATE_KEY`, then run the *Studio voice worker* workflow. Without them the Worker answers `store_unavailable` and a Premium buyer cannot open studio voices — the reviewer would see that.
+- [x] The Worker on `main` has `ENFORCE_PURCHASES = "true"`, `MONTHLY_SCRIPTS = "2"` and the App Store purchase key (`APPSTORE_KEY_ID`, `APPSTORE_ISSUER_ID`, `APPSTORE_PRIVATE_KEY` GitHub secrets). Make the key in App Store Connect → **Users and Access → Integrations → In-App Purchase** → *Generate In-App Purchase Key*; its Key ID goes in `APPSTORE_KEY_ID` and the downloaded `.p8` file's text in `APPSTORE_PRIVATE_KEY`, then run the *Studio voice worker* workflow. Without them the Worker answers `store_unavailable` and a Premium buyer cannot open studio voices — the reviewer would see that.
 - [ ] `SUPPORT_EMAIL` in `worker/wrangler.toml` is set, and the privacy/terms/support pages open.
 - [ ] Firebase: Apple sign-in enabled; `GOOGLE_SERVICE_INFO_PLIST` secret added.
 - [ ] A TestFlight build tested on a real iPhone: rehearsal, studio voices, a sandbox purchase, restore, sign in with Apple, delete account.
