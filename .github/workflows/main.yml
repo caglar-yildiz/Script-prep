@@ -2,6 +2,11 @@ name: Build Play Store bundle
 
 on:
   workflow_dispatch:
+    inputs:
+      version_name:
+        description: 'Version name users see in Google Play, for example 1.0.0'
+        required: true
+        default: '1.0.0'
 
 permissions:
   contents: read
@@ -29,10 +34,19 @@ jobs:
           packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
 
       - name: Build release bundle
+        env:
+          INPUT_VERSION_NAME: ${{ inputs.version_name }}
         run: |
+          set -euo pipefail
+          if [[ ! "$INPUT_VERSION_NAME" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+            echo "::error::Version name must look like 1.0.0, not '$INPUT_VERSION_NAME'"
+            exit 1
+          fi
+          export VERSION_NAME="$INPUT_VERSION_NAME"
           # Every upload to Google Play needs a larger version code than the last one.
           export VERSION_CODE=$((100 + GITHUB_RUN_NUMBER))
-          echo "Version code $VERSION_CODE"
+          echo "Version $VERSION_NAME, code $VERSION_CODE"
+          echo "Bundle: version **$VERSION_NAME**, version code **$VERSION_CODE**" >> "$GITHUB_STEP_SUMMARY"
           ./gradlew --no-daemon :app:testReleaseUnitTest :app:bundleRelease
 
       - name: Sign bundle with the Play upload key

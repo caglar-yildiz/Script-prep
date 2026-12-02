@@ -16,7 +16,7 @@ Tamam:
 Sırada:
 1. İnceleme bitince telefonda Play'den 111'e güncelle (önce debug APK'yı kaldır) ve §4'teki **test listesini** uygula.
 2. 14 gün dolunca **Apply for production** (§6.1, cevap taslakları hazır).
-3. Üretim sürümü (§6.2): sürüm adını 1.0.0 yapan yeni bir AAB, sürüm notları (§6.3), kademeli yayın.
+3. Üretim sürümü (§6.2): *Build Play Store bundle*'dan 1.0.0 adlı yeni bir AAB, sürüm notları (§6.3), kademeli yayın.
 
 ## 0. Özet takvim
 
@@ -54,7 +54,7 @@ Play Console'da **Play App Signing** açık kalsın (varsayılan): Google asıl 
 - İş bitince **Artifacts** altından `Memo-Everything-release` zip'ini indir; içindeki `.aab` Play'e yüklenir.
 - Sürüm kodu her çalıştırmada otomatik artar (`100 + çalıştırma numarası`): #10 → 110, #11 → 111. Play her yüklemede bir öncekinden büyük kod ister.
 - **Release bundle** (`release.yml`, `v*` etiketi) kendi çalıştırma numarasını kullanır, yani sürüm kodu 101'den başlar ve Play bunu reddeder (111 zaten yüklü). Şimdilik yalnızca `main.yml` kullan.
-- Sürüm adı ortam değişkeni verilmezse `0.3.0` kalıyor (`app/build.gradle.kts`); Play'de "111 (0.3.0)" görünür. Üretimden önce `main.yml`'ye sürüm adı girişi eklenip **1.0.0** ile derlenmeli (iOS ile aynı).
+- **Sürüm adı** *Run workflow* penceresindeki **Version name** alanından girilir (varsayılan `1.0.0`, iOS ile aynı). 111'e kadarki AAB'ler bu alan yokken derlendiği için `0.3.0` adını taşıyor. Her yeni mağaza sürümünde artır (`1.0.1`, `1.1.0` …); sürüm kodu kendiliğinden artıyor.
 
 ## 3. Play Console'da uygulama
 
@@ -211,7 +211,7 @@ Onay genelde birkaç gün sürüyor; sonuç e-postayla gelir.
 
 ### 6.2 Üretim sürümü
 
-1. `main.yml`'yi sürüm adı **1.0.0** ile çalıştır (önce sürüm adı girişinin eklenmesi gerekiyor, §2) ve yeni AAB'yi indir.
+1. GitHub → Actions → **Build Play Store bundle** → *Run workflow* → **Version name** `1.0.0` → yeni AAB'yi indir (§2).
 2. **Test and release → Production → Create new release** → AAB'yi yükle (ya da kapalı testteki sürümü **Promote release → Production** ile taşı; o zaman sürüm adı 0.3.0 kalır).
 3. Sürüm notları: §6.3.
 4. **Countries / regions**: kapalı testtekiyle aynı (178 ülke) ya da önce yalnızca Türkiye.
