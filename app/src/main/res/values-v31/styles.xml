@@ -1,0 +1,7 @@
+<resources>
+    <!-- Android 12 and later draw the launch screen themselves: the same badge on the app background. -->
+    <style name="Theme.ScriptPrep.Launch">
+        <item name="android:windowSplashScreenBackground">@color/memo_background</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/splash_badge</item>
+    </style>
+</resources>

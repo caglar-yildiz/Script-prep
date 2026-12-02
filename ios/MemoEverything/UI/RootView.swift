@@ -3,11 +3,13 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// The app window: the current screen with its bars, and the dialogs, pickers and messages on top.
+/// The app window: the current screen with its bars, and the dialogs, pickers and messages on top;
+/// the splash covers it while the app opens.
 struct RootView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.scenePhase) private var scenePhase
     @State private var photoSelection: [PhotosPickerItem] = []
+    @State private var splashShown = true
 
     var body: some View {
         ZStack {
@@ -41,6 +43,12 @@ struct RootView: View {
                 }
         }
         .overlay(alignment: .bottom) { messages }
+        .overlay {
+            if splashShown {
+                SplashView { splashShown = false }
+                    .transition(.opacity)
+            }
+        }
         .alert(alertTitle, isPresented: alertShown, presenting: alertButtons) { buttons in
             ForEach(Array(buttons.enumerated()), id: \.offset) { _, button in
                 Button(button.label, role: role(button.role)) {

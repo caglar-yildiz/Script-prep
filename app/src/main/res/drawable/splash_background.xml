@@ -1,0 +1,9 @@
+<!-- The launch screen on Android 7–11: the badge in the middle of the app background. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/memo_background" />
+    <item
+        android:width="288dp"
+        android:height="288dp"
+        android:gravity="center"
+        android:drawable="@drawable/splash_badge" />
+</layer-list>
