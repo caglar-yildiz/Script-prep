@@ -1,7 +1,8 @@
-// The app's public pages: privacy policy, terms of use and support, in English and Turkish
-// (other languages get English). The App Store and Google Play link to these.
+// The app's public pages: privacy policy, terms of use, support and account deletion, in English
+// and Turkish (other languages get English). The App Store and Google Play link to these; Google
+// Play's Data safety form asks for the account deletion page.
 
-export const LEGAL_PAGES = ["/privacy", "/terms", "/support"] as const;
+export const LEGAL_PAGES = ["/privacy", "/terms", "/support", "/delete-account"] as const;
 export type LegalPage = (typeof LEGAL_PAGES)[number];
 
 type Language = "en" | "tr";
@@ -183,7 +184,7 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <ul>
 <li><b>Restore Premium on a new phone:</b> open Premium and tap Restore purchases, signed in to the same Apple ID or Google account.</li>
 <li><b>Cancel a subscription:</b> iPhone: Settings → your name → Subscriptions. Android: Google Play → Payments &amp; subscriptions.</li>
-<li><b>Delete your account:</b> Settings → Delete account in the app.</li>
+<li><b>Delete your account:</b> Settings → Delete account in the app. <a href="/delete-account?lang=en">More about deleting your account</a>.</li>
 </ul>
 <p><a href="/privacy?lang=en">Privacy Policy</a> · <a href="/terms?lang=en">Terms of Use</a></p>`,
     },
@@ -195,9 +196,63 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <ul>
 <li><b>Premium’u yeni telefona taşımak:</b> aynı Apple Kimliği veya Google hesabıyla Premium’u açıp Satın alımları geri yükle’ye dokun.</li>
 <li><b>Aboneliği iptal etmek:</b> iPhone: Ayarlar → adın → Abonelikler. Android: Google Play → Ödemeler ve abonelikler.</li>
-<li><b>Hesabını silmek:</b> uygulamada Ayarlar → Hesabı sil.</li>
+<li><b>Hesabını silmek:</b> uygulamada Ayarlar → Hesabı sil. <a href="/delete-account?lang=tr">Hesap silme hakkında ayrıntılar</a>.</li>
 </ul>
 <p><a href="/privacy?lang=tr">Gizlilik Politikası</a> · <a href="/terms?lang=tr">Kullanım Koşulları</a></p>`,
+    },
+  },
+  "/delete-account": {
+    en: {
+      title: "Delete your account",
+      body: (email) => `
+<p>This page explains how to delete your Memo Everything account and the data that goes with it. Memo Everything is made by Çağlar Yıldız. You only have an account if you used ensemble rehearsal; everything else stays on your phone.</p>
+<h2>In the app</h2>
+<ol>
+<li>Open Memo Everything and go to Settings.</li>
+<li>Under “Ensemble rehearsal account”, tap <b>Delete account</b> and confirm.</li>
+<li>If your account is linked to Google or Apple, confirm with that account when asked.</li>
+</ol>
+<h2>Without the app</h2>
+<p>If you no longer have the app, ask us to delete your account. ${contactLine("en", email)} Write from the e-mail address of the Google or Apple account linked to it, or tell us the name you used and the invite code of a group you were in. We delete the account within 30 days and let you know.</p>
+<h2>What is deleted</h2>
+<ul>
+<li>Your ensemble identity: the name you typed and, if linked, your Google or Apple e-mail address.</li>
+<li>The groups you created, with their texts and everyone’s recordings in them.</li>
+<li>Your membership and your recordings in groups you joined.</li>
+</ul>
+<h2>What is kept</h2>
+<ul>
+<li>Texts, voices and settings on your phone stay until you delete the app.</li>
+<li>For studio voices, our server keeps monthly usage counts and one-way script fingerprints under an anonymous id for up to 13 months, and the purchase records that keep paid scripts unlocked. Contact us to have them deleted sooner.</li>
+<li>Deleting the account does not cancel a subscription: cancel it in Google Play → Payments &amp; subscriptions, or on iPhone in Settings → your name → Subscriptions.</li>
+</ul>
+<p><a href="/privacy?lang=en">Privacy Policy</a> · <a href="/support?lang=en">Support</a></p>`,
+    },
+    tr: {
+      title: "Hesabını sil",
+      body: (email) => `
+<p>Bu sayfa Memo Everything hesabını ve ona bağlı verileri nasıl sileceğini anlatır. Memo Everything’i Çağlar Yıldız geliştirir. Hesabın yalnızca ekip provasını kullandıysan vardır; geri kalan her şey telefonunda kalır.</p>
+<h2>Uygulamadan</h2>
+<ol>
+<li>Memo Everything’i aç ve Ayarlar’a git.</li>
+<li>“Ekip provası hesabı” altında <b>Hesabı sil</b>’e dokun ve onayla.</li>
+<li>Hesabın Google’a ya da Apple’a bağlıysa, istendiğinde o hesapla onayla.</li>
+</ol>
+<h2>Uygulama olmadan</h2>
+<p>Uygulama artık sende değilse hesabını silmemizi iste. ${contactLine("tr", email)} Hesaba bağlı Google ya da Apple hesabının e-posta adresinden yaz ya da kullandığın adı ve içinde bulunduğun bir grubun davet kodunu bildir. Hesabı 30 gün içinde siler ve sana haber veririz.</p>
+<h2>Silinenler</h2>
+<ul>
+<li>Ekip kimliğin: yazdığın ad ve bağlıysa Google ya da Apple e-posta adresin.</li>
+<li>Kurduğun gruplar, metinleri ve içindeki herkesin kayıtlarıyla birlikte.</li>
+<li>Katıldığın gruplardaki üyeliğin ve kayıtların.</li>
+</ul>
+<h2>Saklananlar</h2>
+<ul>
+<li>Telefonundaki metinler, sesler ve ayarlar uygulamayı silene kadar kalır.</li>
+<li>Stüdyo sesleri için sunucumuz anonim bir kimlik altında aylık kullanım sayılarını ve geri çevrilemeyen metin parmak izlerini en fazla 13 ay, ücretli metinlerin açık kalması için gereken satın alma kayıtlarını ise saklar. Daha erken silinmelerini istersen bize yaz.</li>
+<li>Hesabı silmek aboneliği iptal etmez: Google Play → Ödemeler ve abonelikler’den ya da iPhone’da Ayarlar → adın → Abonelikler’den iptal et.</li>
+</ul>
+<p><a href="/privacy?lang=tr">Gizlilik Politikası</a> · <a href="/support?lang=tr">Destek</a></p>`,
     },
   },
 };

@@ -22,6 +22,7 @@ import com.google.firebase.FirebaseApp;
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
@@ -69,7 +70,7 @@ final class Ensemble {
         void failed(Failure failure);
     }
 
-    enum Failure { CANCELLED, NOT_CONFIGURED, NO_ACCOUNT, COLLISION, NETWORK, NOT_FOUND, DENIED, UNKNOWN }
+    enum Failure { CANCELLED, NOT_CONFIGURED, NO_ACCOUNT, COLLISION, NETWORK, NOT_FOUND, DENIED, SIGN_IN_AGAIN, UNKNOWN }
 
     static final class Production {
         final String id;
@@ -257,6 +258,21 @@ final class Ensemble {
      * its own identity; {@link #switchToPending} then moves to it.
      */
     void connectGoogle(Activity activity, Callback<Connection> callback) {
+        askGoogle(activity, new Callback<>() {
+            @Override
+            public void done(AuthCredential credential) {
+                useGoogle(credential, callback);
+            }
+
+            @Override
+            public void failed(Failure failure) {
+                callback.failed(failure);
+            }
+        });
+    }
+
+    /** Lets the user pick a Google account and returns its Firebase credential. */
+    private void askGoogle(Activity activity, Callback<AuthCredential> callback) {
         String clientId = webClientId();
         if (clientId == null || clientId.isEmpty()) {
             callback.failed(Failure.NOT_CONFIGURED);
@@ -276,7 +292,7 @@ final class Ensemble {
                         return;
                     }
                     String token = GoogleIdTokenCredential.createFrom(custom.getData()).getIdToken();
-                    useGoogle(GoogleAuthProvider.getCredential(token, null), callback);
+                    callback.done(GoogleAuthProvider.getCredential(token, null));
                 }
 
                 @Override
@@ -348,6 +364,108 @@ final class Ensemble {
                     done.run();
                 }
             });
+    }
+
+    /**
+     * Deletes the user's identity and what it left in groups: the groups they created (with
+     * everyone's recordings in them), their membership and recordings in groups they joined, and
+     * the account itself. A Google-linked identity is confirmed with Google first, which also gives
+     * Firebase the fresh sign-in it wants before deleting.
+     */
+    void deleteAccount(Activity activity, Callback<Void> callback) {
+        FirebaseUser user = user();
+        if (user == null) {
+            callback.done(null);
+            return;
+        }
+        if (!linked()) {
+            removeAccount(activity, user, callback);
+            return;
+        }
+        askGoogle(activity, new Callback<>() {
+            @Override
+            public void done(AuthCredential credential) {
+                user.reauthenticate(credential)
+                    .addOnSuccessListener(mainExecutor, ignored -> removeAccount(activity, user, callback))
+                    .addOnFailureListener(mainExecutor, error -> callback.failed(failure(error)));
+            }
+
+            @Override
+            public void failed(Failure failure) {
+                callback.failed(failure);
+            }
+        });
+    }
+
+    private void removeAccount(Activity activity, FirebaseUser user, Callback<Void> callback) {
+        list(new Callback<>() {
+            @Override
+            public void done(List<Entry> entries) {
+                removeAll(user.getUid(), entries, 0, () -> user.delete()
+                    .addOnSuccessListener(mainExecutor, ignored -> signOut(activity, () -> callback.done(null)))
+                    .addOnFailureListener(mainExecutor, error -> {
+                        if (!(error instanceof FirebaseAuthRecentLoginRequiredException)) {
+                            callback.failed(failure(error));
+                        } else if (user.isAnonymous()) {
+                            // A device-only identity has no way to sign in again. Its groups and
+                            // recordings are gone; drop its name so nothing personal is left, and leave it.
+                            user.updateProfile(new UserProfileChangeRequest.Builder().setDisplayName(null).build())
+                                .addOnCompleteListener(mainExecutor, done -> signOut(activity, () -> callback.done(null)));
+                        } else {
+                            callback.failed(Failure.SIGN_IN_AGAIN);
+                        }
+                    }), callback);
+            }
+
+            @Override
+            public void failed(Failure failure) {
+                callback.failed(failure);
+            }
+        });
+    }
+
+    /** Deletes the groups the user owns and leaves the others, one at a time. */
+    private void removeAll(String uid, List<Entry> entries, int index, Runnable then, Callback<Void> callback) {
+        if (index >= entries.size()) {
+            then.run();
+            return;
+        }
+        String productionId = entries.get(index).id;
+        Callback<Void> next = new Callback<>() {
+            @Override
+            public void done(Void value) {
+                removeAll(uid, entries, index + 1, then, callback);
+            }
+
+            @Override
+            public void failed(Failure failure) {
+                if (failure == Failure.NOT_FOUND) {
+                    done(null);
+                } else {
+                    callback.failed(failure);
+                }
+            }
+        };
+        load(productionId, new Callback<>() {
+            @Override
+            public void done(Production production) {
+                if (production.ownerUid.equals(uid)) {
+                    delete(production, next);
+                } else {
+                    leave(productionId, next);
+                }
+            }
+
+            @Override
+            public void failed(Failure failure) {
+                // Already gone or no longer a member: load has dropped it from the user's own list.
+                if (failure == Failure.NOT_FOUND || failure == Failure.DENIED) {
+                    next.done(null);
+                } else {
+                    callback.failed(failure);
+                }
+            }
+        });
     }
 
     private String displayName() {
