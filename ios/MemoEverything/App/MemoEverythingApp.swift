@@ -17,7 +17,8 @@ struct MemoEverythingApp: App {
 }
 
 #if DEBUG
-/// Screenshots on CI: `-demo setup|rehearsal|settings|premium|editor` opens that screen with the sample.
+/// Screenshots on CI: `-demo setup|rehearsal|settings|premium|editor|categories|extra` opens that screen
+/// with the sample; `extra` also shows the extra script offer.
 private func openDemoScreen() {
     let arguments = ProcessInfo.processInfo.arguments
     guard let index = arguments.firstIndex(of: "-demo"), index + 1 < arguments.count else {
@@ -40,6 +41,13 @@ private func openDemoScreen() {
         model.openEditor(id: nil, title: L("sample_title"), text: L("sample_script"))
     case "categories":
         model.show(.categories)
+    case "extra":
+        // The extra script offer, for the in-app purchase's App Review screenshot. In the app it
+        // appears once a subscriber has used the month's studio voices scripts.
+        model.openSample()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
+            model.offerExtraScript(model.studioJobKey)
+        }
     default:
         break
     }

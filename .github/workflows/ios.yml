@@ -80,7 +80,7 @@ jobs:
           xcrun simctl status_bar "$device" override --time "9:41" --batteryState charged --batteryLevel 100 --cellularBars 4 || true
           for language in en tr; do
             mkdir -p "screenshots/$language"
-            for screen in home categories editor setup rehearsal settings premium; do
+            for screen in home categories editor setup rehearsal settings premium extra; do
               xcrun simctl terminate "$device" com.memoeverything.app || true
               xcrun simctl launch "$device" com.memoeverything.app -AppleLanguages "($language)" -demo "$screen"
               sleep 6
