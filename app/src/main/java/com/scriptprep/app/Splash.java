@@ -31,8 +31,11 @@ final class Splash {
     private static final int WORDS_TOP = 54 + 24;
     private static final long WORDS_DELAY = 150;
     private static final long WORDS_DURATION = 400;
-    /** How long the splash stays before it fades, counted from the first frame. */
-    private static final long HOLD = 1100;
+    /**
+     * How long the whole splash stays once the name and tagline are fully in. It is counted from
+     * then, not from the start, so the work of a cold start cannot use it up.
+     */
+    private static final long HOLD = 800;
     private static final long FADE_DURATION = 300;
 
     private Splash() {}
@@ -83,8 +86,8 @@ final class Splash {
         words.setAlpha(0f);
         words.setTranslationY(ui.dp(8));
         words.animate().alpha(1f).translationY(0f).setStartDelay(WORDS_DELAY).setDuration(WORDS_DURATION)
-            .setInterpolator(new DecelerateInterpolator());
-        splash.postDelayed(() -> splash.animate().alpha(0f).setDuration(FADE_DURATION)
-            .withEndAction(() -> decor.removeView(splash)), HOLD);
+            .setInterpolator(new DecelerateInterpolator())
+            .withEndAction(() -> splash.postDelayed(() -> splash.animate().alpha(0f).setDuration(FADE_DURATION)
+                .withEndAction(() -> decor.removeView(splash)), HOLD));
     }
 }

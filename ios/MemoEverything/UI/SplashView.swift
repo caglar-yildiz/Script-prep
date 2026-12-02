@@ -4,6 +4,12 @@ import SwiftUI
 /// middle of the app background, see UILaunchScreen in project.yml), brings in the name and tagline
 /// under it, then fades into the app. The Android app's Splash does the same.
 struct SplashView: View {
+    /// The name and tagline come in over this long, after a short pause.
+    private static let wordsDelay = 0.15
+    private static let wordsDuration = 0.4
+    /// How long the whole splash stays once the name and tagline are fully in.
+    private static let hold = 0.8
+
     let finished: () -> Void
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var wordsShown = false
@@ -29,10 +35,10 @@ struct SplashView: View {
         .ignoresSafeArea()
         .accessibilityHidden(true)
         .onAppear {
-            withAnimation(.easeOut(duration: 0.4).delay(0.15)) {
+            withAnimation(.easeOut(duration: Self.wordsDuration).delay(Self.wordsDelay)) {
                 wordsShown = true
             }
-            DispatchQueue.main.asyncAfter(deadline: .now() + 1.1) {
+            DispatchQueue.main.asyncAfter(deadline: .now() + Self.wordsDelay + Self.wordsDuration + Self.hold) {
                 withAnimation(.easeInOut(duration: 0.3)) {
                     finished()
                 }
