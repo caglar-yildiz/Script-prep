@@ -661,4 +661,14 @@
     <string name="account_delete_sign_in_again">Per sicurezza, accedi di nuovo e poi elimina l’account.</string>
     <string name="legal_privacy">Informativa sulla privacy</string>
     <string name="legal_terms">Condizioni d’uso</string>
+    <string name="sections_your_role">Il tuo ruolo: %s</string>
+    <string name="scene_role_absent">Non sei in questa scena</string>
+    <plurals name="scene_role_lines">
+        <item quantity="one">%d è tua</item>
+        <item quantity="many">%d sono tue</item>
+        <item quantity="other">%d sono tue</item>
+    </plurals>
+    <string name="import_notification_channel">Importazioni</string>
+    <string name="import_notification_title">Importazione di un testo</string>
+    <string name="import_notification_done">Il tuo testo è pronto. Tocca per controllare scene e ruoli.</string>
 </resources>

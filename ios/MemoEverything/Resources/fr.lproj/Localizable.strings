@@ -237,6 +237,9 @@
 "heard" = "Entendu : « %1$@ »";
 "import_cancelling" = "Arrêt en cours…";
 "import_failed" = "Impossible de lire le fichier. Choisis un fichier TXT en UTF-8, Word (DOCX), Fountain ou Final Draft (FDX).";
+"import_notification_channel" = "Imports";
+"import_notification_done" = "Ton texte est prêt. Touche pour vérifier les scènes et les rôles.";
+"import_notification_title" = "Import d’un texte";
 "import_too_long" = "Ce fichier est trop volumineux. Les PDF peuvent faire jusqu’à 100 Mo et 1 000 pages ; les fichiers texte jusqu’à 150 000 caractères.";
 "imported_title" = "Texte importé";
 "importing" = "Importation de ton texte…";
@@ -438,6 +441,7 @@
 "sample_script" = "CLAIRE : (en chuchotant) Hugo ! Tu es réveillé ? Le rideau se lève dans dix minutes.\nHUGO : (endormi) Dix minutes ? Je reposais juste mes yeux.\nCLAIRE : (tout excitée) La metteuse en scène vient de me le dire. Toutes les places sont vendues !\nHUGO : (bondissant) Toutes ? Chaque fauteuil ?\nCLAIRE : Chaque fauteuil. Même le balcon.\nHUGO : (paniqué) Alors où est mon chapeau ? Je ne peux pas entrer en scène sans mon chapeau !\nCLAIRE : (sarcastique) Bien sûr. Toute la pièce repose sur ton chapeau.\nHUGO : (en criant) Exactement ! Le deuxième acte parle du chapeau !\nCLAIRE : (calmement) Hugo. Respire. Il est sur ta tête.\nHUGO : (tout bas, gêné) …Ah.\n(Les lumières vacillent. Ils se figent tous les deux.)\nCLAIRE : (en chuchotant) Tu as entendu ? Il y a quelqu’un sur scène.\nHUGO : (en chuchotant, effrayé) C’est sûrement le régisseur… non ?\nCLAIRE : (en riant) C’est le chat. Le chat du théâtre est encore monté sur scène.\nHUGO : (tendrement) Claire… merci. Je suis toujours aussi nerveux avant une première.\nCLAIRE : (chaleureusement) Je sais. C’est pour ça que je viens toujours te réveiller. Allez, va, on t’attend.";
 "sample_title" = "Scène d’exemple";
 "saved" = "Enregistré";
+"scene_role_absent" = "Tu n’es pas dans cette scène";
 "scene_title" = "Scène";
 "script_hint" = "CLAIRE : Tu es prêt ?\nHUGO : Encore une minute.";
 "script_label" = "Texte";
@@ -449,6 +453,7 @@
 "script_title_label" = "Titre";
 "scripts_tab" = "Textes";
 "sections_label" = "Scènes";
+"sections_your_role" = "Ton rôle : %@";
 "selftape_title" = "Répétition caméra";
 "settings_about" = "À propos";
 "settings_general" = "Général";

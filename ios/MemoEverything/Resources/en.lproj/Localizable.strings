@@ -237,6 +237,9 @@
 "heard" = "Heard: “%1$@”";
 "import_cancelling" = "Stopping…";
 "import_failed" = "Couldn’t read the file. Choose a UTF-8 TXT, Word (DOCX), Fountain or Final Draft (FDX) file.";
+"import_notification_channel" = "Imports";
+"import_notification_done" = "Your text is ready. Tap to check the scenes and roles.";
+"import_notification_title" = "Importing a text";
 "import_too_long" = "This file is too large. PDFs can be up to 100 MB and 1,000 pages; text files up to 150,000 characters.";
 "imported_title" = "Imported text";
 "importing" = "Importing your text…";
@@ -438,6 +441,7 @@
 "sample_script" = "ECE: (whispering) Mert! Are you awake? The curtain goes up in ten minutes.\nMERT: (sleepy) Ten minutes? I was just resting my eyes.\nECE: (excited) The director just told me. We’re completely sold out!\nMERT: (jumping up) Sold out? Every single seat?\nECE: Every single seat. Even the balcony.\nMERT: (panicking) Then where’s my hat? I can’t go on without my hat!\nECE: (sarcastic) Oh, of course. The whole play depends on your hat.\nMERT: (shouting) It does! The second act is all about the hat!\nECE: (calmly) Mert. Breathe. It’s on your head.\nMERT: (quietly, embarrassed) …Oh.\n(The lights flicker. They both freeze.)\nECE: (whispering) Did you hear that? Someone’s on the stage.\nMERT: (whispering, scared) It’s probably just the stage manager… right?\nECE: (laughing) It’s the cat. The theatre cat is on the stage again.\nMERT: (tenderly) Ece… thank you. I always get this nervous before opening night.\nECE: (warmly) I know. That’s why I always come to wake you up. Now go, they’re waiting.";
 "sample_title" = "Sample scene";
 "saved" = "Saved";
+"scene_role_absent" = "You’re not in this scene";
 "scene_title" = "Scene";
 "script_hint" = "AYSE: Are you ready?\nDENIZ: Give me another minute.";
 "script_label" = "Text";
@@ -449,6 +453,7 @@
 "script_title_label" = "Title";
 "scripts_tab" = "Texts";
 "sections_label" = "Scenes";
+"sections_your_role" = "Your role: %@";
 "selftape_title" = "Camera practice";
 "settings_about" = "About";
 "settings_general" = "General";

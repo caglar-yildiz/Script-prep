@@ -237,6 +237,9 @@
 "heard" = "Duyulan: “%1$@”";
 "import_cancelling" = "Durduruluyor…";
 "import_failed" = "Dosya okunamadı. UTF-8 TXT, Word (DOCX), Fountain ya da Final Draft (FDX) dosyası seç.";
+"import_notification_channel" = "İçe aktarmalar";
+"import_notification_done" = "Metnin hazır. Sahneleri ve rolleri kontrol etmek için dokun.";
+"import_notification_title" = "Metin içe aktarılıyor";
 "import_too_long" = "Dosya çok büyük. PDF en fazla 100 MB ve 1.000 sayfa, metin dosyası en fazla 150.000 karakter olabilir.";
 "imported_title" = "İçe aktarılan metin";
 "importing" = "Metnin içe aktarılıyor…";
@@ -438,6 +441,7 @@
 "sample_script" = "ECE: (fısıldayarak) Mert! Uyanık mısın? Perdenin açılmasına on dakika var.\nMERT: (uykulu) On dakika mı? Gözlerimi biraz dinlendiriyordum.\nECE: (heyecanla) Yönetmen az önce söyledi. Bütün biletler tükendi!\nMERT: (yerinden fırlayarak) Tükendi mi? Bütün koltuklar mı?\nECE: Bütün koltuklar. Balkon bile.\nMERT: (panikle) O zaman şapkam nerede? Şapkam olmadan sahneye çıkamam!\nECE: (alaycı) Ah, tabii. Bütün oyun senin şapkana bağlı.\nMERT: (bağırarak) Öyle! İkinci perde tamamen şapkayla ilgili!\nECE: (sakin) Mert. Nefes al. Şapka başında.\nMERT: (sessizce, utanarak) …Ha.\n(Işıklar titrer. İkisi de donup kalır.)\nECE: (fısıldayarak) Duydun mu? Sahnede biri var.\nMERT: (fısıldayarak, korkuyla) Herhalde sahne amiridir… değil mi?\nECE: (gülerek) Kedi bu. Tiyatronun kedisi yine sahneye çıkmış.\nMERT: (şefkatle) Ece… teşekkür ederim. Prömiyerden önce hep böyle heyecanlanıyorum.\nECE: (sıcak bir sesle) Biliyorum. O yüzden her seferinde gelip seni uyandırıyorum. Hadi git, seni bekliyorlar.";
 "sample_title" = "Örnek sahne";
 "saved" = "Kaydedildi";
+"scene_role_absent" = "Bu sahnede yoksun";
 "scene_title" = "Sahne";
 "script_hint" = "AYŞE: Hazır mısın?\nDENİZ: Bir dakika daha.";
 "script_label" = "Sahne metni";
@@ -449,6 +453,7 @@
 "script_title_label" = "Metin adı";
 "scripts_tab" = "Metinler";
 "sections_label" = "Sahneler";
+"sections_your_role" = "Rolün: %@";
 "selftape_title" = "Kamera provası";
 "settings_about" = "Hakkında";
 "settings_general" = "Genel";

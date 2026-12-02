@@ -655,4 +655,13 @@
     <string name="account_delete_sign_in_again">For your safety, sign in again, then delete the account.</string>
     <string name="legal_privacy">Privacy Policy</string>
     <string name="legal_terms">Terms of Use</string>
+    <string name="sections_your_role">Your role: %s</string>
+    <string name="scene_role_absent">You’re not in this scene</string>
+    <plurals name="scene_role_lines">
+        <item quantity="one">%d of them yours</item>
+        <item quantity="other">%d of them yours</item>
+    </plurals>
+    <string name="import_notification_channel">Imports</string>
+    <string name="import_notification_title">Importing a text</string>
+    <string name="import_notification_done">Your text is ready. Tap to check the scenes and roles.</string>
 </resources>

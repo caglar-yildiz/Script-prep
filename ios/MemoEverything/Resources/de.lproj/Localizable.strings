@@ -237,6 +237,9 @@
 "heard" = "Gehört: „%1$@“";
 "import_cancelling" = "Wird abgebrochen…";
 "import_failed" = "Die Datei konnte nicht gelesen werden. Wähle eine UTF-8-TXT-, Word- (DOCX), Fountain- oder Final-Draft-Datei (FDX).";
+"import_notification_channel" = "Importe";
+"import_notification_done" = "Dein Text ist fertig. Tippe, um Szenen und Rollen zu prüfen.";
+"import_notification_title" = "Text wird importiert";
 "import_too_long" = "Die Datei ist zu groß. PDFs dürfen bis zu 100 MB und 1.000 Seiten haben, Textdateien bis zu 150.000 Zeichen.";
 "imported_title" = "Importierter Text";
 "importing" = "Dein Text wird importiert…";
@@ -438,6 +441,7 @@
 "sample_script" = "LENA: (flüsternd) Jonas! Bist du wach? In zehn Minuten geht der Vorhang auf.\nJONAS: (verschlafen) Zehn Minuten? Ich habe nur kurz die Augen ausgeruht.\nLENA: (aufgeregt) Die Regisseurin hat es mir gerade gesagt. Wir sind komplett ausverkauft!\nJONAS: (springt auf) Ausverkauft? Jeder einzelne Platz?\nLENA: Jeder einzelne Platz. Sogar der Balkon.\nJONAS: (panisch) Und wo ist mein Hut? Ohne meinen Hut kann ich nicht auftreten!\nLENA: (spöttisch) Natürlich. Das ganze Stück hängt an deinem Hut.\nJONAS: (schreiend) Genau! Im zweiten Akt geht es nur um den Hut!\nLENA: (ruhig) Jonas. Atme. Er ist auf deinem Kopf.\nJONAS: (leise, verlegen) …Oh.\n(Das Licht flackert. Beide erstarren.)\nLENA: (flüsternd) Hast du das gehört? Da ist jemand auf der Bühne.\nJONAS: (flüsternd, ängstlich) Das ist bestimmt nur der Inspizient … oder?\nLENA: (lachend) Das ist die Katze. Die Theaterkatze ist schon wieder auf der Bühne.\nJONAS: (zärtlich) Lena … danke. Vor jeder Premiere bin ich so nervös.\nLENA: (warm) Ich weiß. Deshalb komme ich jedes Mal und wecke dich. Jetzt geh, sie warten auf dich.";
 "sample_title" = "Beispielszene";
 "saved" = "Gespeichert";
+"scene_role_absent" = "Du bist in dieser Szene nicht dabei";
 "scene_title" = "Szene";
 "script_hint" = "LENA: Bist du so weit?\nJONAS: Gib mir noch eine Minute.";
 "script_label" = "Text";
@@ -449,6 +453,7 @@
 "script_title_label" = "Titel";
 "scripts_tab" = "Texte";
 "sections_label" = "Szenen";
+"sections_your_role" = "Deine Rolle: %@";
 "selftape_title" = "Kameraprobe";
 "settings_about" = "Über";
 "settings_general" = "Allgemein";

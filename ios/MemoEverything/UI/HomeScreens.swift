@@ -195,10 +195,14 @@ struct SourceScreen: View {
                 .padding(.top, 14)
             if model.importing {
                 Card(padding: EdgeInsets(top: 20, leading: 18, bottom: 20, trailing: 18)) {
-                    HStack(spacing: 16) {
-                        ProgressView().tint(Palette.accent).frame(width: 28, height: 28)
-                        Styled(model.importStatus ?? L("importing"), .subtitle)
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 16) {
+                        HStack(spacing: 16) {
+                            ProgressView().tint(Palette.accent).frame(width: 28, height: 28)
+                            Styled(model.importStatus ?? L("importing"), .subtitle)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                        }
+                        // Reading scanned pages and tidying them can take minutes: a bar shows how far it is.
+                        ImportBar(progress: model.importProgress)
                     }
                 }
                 .padding(.top, 24)
@@ -596,4 +600,33 @@ struct PremiumScreen: View {
 /// Gives views that are not handed the model a way to reach long-lived services.
 enum AppModelHolder {
     static let shared = AppModel()
+}
+
+/// A slim progress bar for an import: filled as far as it has come, or a moving stripe while that
+/// is not known yet.
+struct ImportBar: View {
+    let progress: Double?
+    @State private var phase = false
+
+    var body: some View {
+        GeometryReader { geometry in
+            ZStack(alignment: .leading) {
+                Capsule().fill(Palette.surfaceHighest)
+                if let progress {
+                    Capsule().fill(Palette.accent)
+                        .frame(width: max(6, geometry.size.width * min(1, max(0, progress))))
+                        .animation(.easeInOut(duration: 0.4), value: progress)
+                } else {
+                    Capsule().fill(Palette.accent)
+                        .frame(width: geometry.size.width * 0.3)
+                        .offset(x: phase ? geometry.size.width * 0.7 : 0)
+                        .animation(.easeInOut(duration: 1).repeatForever(autoreverses: true), value: phase)
+                        .onAppear { phase = true }
+                }
+            }
+        }
+        .frame(height: 6)
+        .accessibilityElement()
+        .accessibilityValue(progress.map { "\(Int(($0 * 100).rounded()))%" } ?? "")
+    }
 }

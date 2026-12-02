@@ -242,6 +242,22 @@
 			<string>%d gescannte Seiten wurden mit Texterkennung gelesen. Prüfe die Rollennamen und Repliken vor der Probe.</string>
 		</dict>
 	</dict>
+	<key>scene_role_lines</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d davon deine</string>
+			<key>other</key>
+			<string>%d davon deine</string>
+		</dict>
+	</dict>
 	<key>studio_blocked</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
