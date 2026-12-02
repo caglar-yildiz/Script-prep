@@ -1,0 +1,35 @@
+name: App Store status
+
+# Reads App Store Connect and writes a report to the run's summary: each uploaded build and what
+# Apple's processing made of it (with its errors when it refused one), TestFlight state, in-app
+# purchases, subscriptions, App Store versions and tester groups. Read-only; uses the same
+# App Store Connect API key as the TestFlight build (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8).
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/app-store-status.yml'
+      - 'ios/scripts/app_store_status.py'
+
+permissions:
+  contents: read
+
+jobs:
+  status:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      BUNDLE_ID: com.memoeverything.app
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Report
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" ios/scripts/app_store_status.py
