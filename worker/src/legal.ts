@@ -6,7 +6,7 @@ export const LEGAL_PAGES = ["/privacy", "/terms", "/support", "/delete-account"]
 export type LegalPage = (typeof LEGAL_PAGES)[number];
 
 type Language = "en" | "tr";
-const UPDATED = "2026-12-01";
+const UPDATED = "2026-12-03";
 const ISSUES = "https://github.com/caglar-yildiz/Script-prep/issues";
 const EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
@@ -50,9 +50,9 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <h2>Scanned pages and page photos</h2>
 <p>When you import a scanned PDF (pages without a text layer) or photos of script pages, your phone reads the text itself (Apple’s Vision or Google’s ML Kit); the images never leave your phone. The text read is then sent through our server to Google’s Gemini AI, a few pages at a time, which tells the play from covers, prefaces and notes and repairs what the recognition misread. Our server does not store the text; it keeps only how many pages each anonymous user id had tidied that month, to enforce a monthly limit, and deletes those counts after 13 months. Google processes the text as our service provider under its paid API terms, which do not allow Google to use it to train its models. Without an internet connection, or past the monthly limit, the phone’s own reading is kept and nothing is sent. Photos taken for an import are deleted once they are read.</p>
 <h2>Your anonymous id</h2>
-<p>Studio voices and ensemble rehearsal use Firebase Authentication (Google) to give your app an anonymous id, so allowances and groups belong to you. It is not linked to your name, email or phone unless you link an Apple or Google account for ensemble rehearsal.</p>
+<p>Studio voices and ensemble rehearsal use Firebase Authentication (Google) to give your app an anonymous id, so allowances and groups belong to you. It is not linked to your name, email or phone unless you link an Apple or Google account, or an email and password, for ensemble rehearsal.</p>
 <h2>Ensemble rehearsal</h2>
-<p>If you create or join a group, the following is stored in Google Cloud Firestore and visible to the members of that group: the name you type, the shared text, the roles you take and the lines you record for the group. If you link an Apple or Google account, its email address (which may be an Apple private relay address) is stored with your account so you can sign in on other devices.</p>
+<p>If you create or join a group, the following is stored in Google Cloud Firestore and visible to the members of that group: the name you type, the shared text, the roles you take and the lines you record for the group. If you link an Apple or Google account, its email address (which may be an Apple private relay address) is stored with your account so you can sign in on other devices. If you sign in with an email and password instead, Firebase Authentication stores that email address and a protected (hashed) form of the password, and sends you emails to verify the address and, when you ask, to reset the password. We never see your password.</p>
 <h2>Purchases</h2>
 <p>Subscriptions and extra scripts are sold by Apple (App Store) or Google (Google Play). We never see your payment details. The app sends us the store’s purchase identifier so our server can confirm the purchase with Apple or Google.</p>
 <h2>Microphone, speech recognition, camera and photos</h2>
@@ -90,9 +90,9 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <h2>Taranmış sayfalar ve sayfa fotoğrafları</h2>
 <p>Taranmış bir PDF (metin katmanı olmayan sayfalar) ya da senaryo sayfası fotoğrafları aktardığında metni önce telefonun kendisi okur (Apple’ın Vision’ı ya da Google’ın ML Kit’i); görüntüler telefonundan çıkmaz. Okunan metin ardından birkaç sayfa bir arada sunucumuz üzerinden Google’ın Gemini yapay zekâsına gönderilir; Gemini oyunu kapak, önsöz ve notlardan ayırır ve metin tanımanın yanlış okuduklarını düzeltir. Sunucumuz metni saklamaz; aylık sınırı uygulayabilmek için yalnızca anonim kullanıcı kimliği başına o ay kaç sayfa düzenlendiğini tutar ve bu sayıları 13 ay sonra siler. Google metni hizmet sağlayıcımız olarak, ücretli API koşulları altında işler; bu koşullar Google’ın onu modellerini eğitmek için kullanmasına izin vermez. İnternet yoksa ya da aylık sınır dolduysa telefonun kendi okuması kullanılır ve hiçbir şey gönderilmez. Aktarma için çekilen fotoğraflar okunduktan sonra silinir.</p>
 <h2>Anonim kimliğin</h2>
-<p>Stüdyo sesleri ve ekip provası, haklarının ve grupların sana ait olması için Firebase Authentication (Google) ile uygulamana anonim bir kimlik verir. Ekip provası için bir Apple ya da Google hesabı bağlamadıkça bu kimlik adınla, e-postanla ya da telefonunla ilişkilendirilmez.</p>
+<p>Stüdyo sesleri ve ekip provası, haklarının ve grupların sana ait olması için Firebase Authentication (Google) ile uygulamana anonim bir kimlik verir. Ekip provası için bir Apple ya da Google hesabı veya bir e-posta ve şifre bağlamadıkça bu kimlik adınla, e-postanla ya da telefonunla ilişkilendirilmez.</p>
 <h2>Ekip provası</h2>
-<p>Bir grup kurar ya da bir gruba katılırsan, şunlar Google Cloud Firestore’da saklanır ve o grubun üyeleri tarafından görülebilir: yazdığın ad, paylaşılan metin, aldığın roller ve grup için kaydettiğin replikler. Bir Apple ya da Google hesabı bağlarsan, diğer cihazlarında giriş yapabilmen için o hesabın e-posta adresi (Apple’ın gizli yönlendirme adresi olabilir) hesabınla saklanır.</p>
+<p>Bir grup kurar ya da bir gruba katılırsan, şunlar Google Cloud Firestore’da saklanır ve o grubun üyeleri tarafından görülebilir: yazdığın ad, paylaşılan metin, aldığın roller ve grup için kaydettiğin replikler. Bir Apple ya da Google hesabı bağlarsan, diğer cihazlarında giriş yapabilmen için o hesabın e-posta adresi (Apple’ın gizli yönlendirme adresi olabilir) hesabınla saklanır. Bunun yerine e-posta ve şifreyle giriş yaparsan Firebase Authentication bu e-posta adresini ve şifrenin korumalı (karma) halini saklar; adresi doğrulaman ve istersen şifreni sıfırlaman için sana e-posta gönderir. Şifreni hiçbir zaman görmeyiz.</p>
 <h2>Satın alımlar</h2>
 <p>Abonelikler ve ek senaryolar Apple (App Store) veya Google (Google Play) tarafından satılır. Ödeme bilgilerini hiçbir zaman görmeyiz. Uygulama, sunucumuzun satın alımı Apple ya da Google ile doğrulayabilmesi için mağazanın satın alma kimliğini bize gönderir.</p>
 <h2>Mikrofon, konuşma tanıma, kamera ve fotoğraflar</h2>
@@ -210,13 +210,13 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <ol>
 <li>Open Memo Everything and go to Settings.</li>
 <li>Under “Ensemble rehearsal account”, tap <b>Delete account</b> and confirm.</li>
-<li>If your account is linked to Google or Apple, confirm with that account when asked.</li>
+<li>If your account is linked to Google or Apple, confirm with that account when asked; if you sign in with an email, enter its password.</li>
 </ol>
 <h2>Without the app</h2>
-<p>If you no longer have the app, ask us to delete your account. ${contactLine("en", email)} Write from the e-mail address of the Google or Apple account linked to it, or tell us the name you used and the invite code of a group you were in. We delete the account within 30 days and let you know.</p>
+<p>If you no longer have the app, ask us to delete your account. ${contactLine("en", email)} Write from the e-mail address you sign in with (or of the Google or Apple account linked to it), or tell us the name you used and the invite code of a group you were in. We delete the account within 30 days and let you know.</p>
 <h2>What is deleted</h2>
 <ul>
-<li>Your ensemble identity: the name you typed and, if linked, your Google or Apple e-mail address.</li>
+<li>Your ensemble identity: the name you typed and, if linked, your Google, Apple or sign-in e-mail address.</li>
 <li>The groups you created, with their texts and everyone’s recordings in them.</li>
 <li>Your membership and your recordings in groups you joined.</li>
 </ul>
@@ -236,13 +236,13 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <ol>
 <li>Memo Everything’i aç ve Ayarlar’a git.</li>
 <li>“Ekip provası hesabı” altında <b>Hesabı sil</b>’e dokun ve onayla.</li>
-<li>Hesabın Google’a ya da Apple’a bağlıysa, istendiğinde o hesapla onayla.</li>
+<li>Hesabın Google’a ya da Apple’a bağlıysa, istendiğinde o hesapla onayla; e-postayla giriş yapıyorsan şifreni gir.</li>
 </ol>
 <h2>Uygulama olmadan</h2>
-<p>Uygulama artık sende değilse hesabını silmemizi iste. ${contactLine("tr", email)} Hesaba bağlı Google ya da Apple hesabının e-posta adresinden yaz ya da kullandığın adı ve içinde bulunduğun bir grubun davet kodunu bildir. Hesabı 30 gün içinde siler ve sana haber veririz.</p>
+<p>Uygulama artık sende değilse hesabını silmemizi iste. ${contactLine("tr", email)} Giriş yaptığın e-posta adresinden (ya da hesaba bağlı Google veya Apple hesabının adresinden) yaz ya da kullandığın adı ve içinde bulunduğun bir grubun davet kodunu bildir. Hesabı 30 gün içinde siler ve sana haber veririz.</p>
 <h2>Silinenler</h2>
 <ul>
-<li>Ekip kimliğin: yazdığın ad ve bağlıysa Google ya da Apple e-posta adresin.</li>
+<li>Ekip kimliğin: yazdığın ad ve bağlıysa Google, Apple ya da giriş e-posta adresin.</li>
 <li>Kurduğun gruplar, metinleri ve içindeki herkesin kayıtlarıyla birlikte.</li>
 <li>Katıldığın gruplardaki üyeliğin ve kayıtların.</li>
 </ul>

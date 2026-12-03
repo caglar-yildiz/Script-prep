@@ -15,6 +15,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import java.util.Locale;
+
 /** Design tokens and small view factories shared by every screen. */
 final class Ui {
     static final int BACKGROUND = 0xFF111015;
@@ -88,6 +90,16 @@ final class Ui {
         if (type == Type.BODY || type == Type.BODY_LARGE) {
             view.setLineSpacing(dp(3), 1f);
         }
+        return view;
+    }
+
+    /**
+     * Capitalises an overline that holds the app's name by English rules: the name is English, and
+     * capitalised in Turkish its i would take a dot (EVERYTHİNG).
+     */
+    static TextView brandOverline(TextView view) {
+        view.setAllCaps(false);
+        view.setText(view.getText().toString().toUpperCase(Locale.ENGLISH));
         return view;
     }
 
@@ -373,11 +385,20 @@ final class Ui {
 
     /** Background for text fields: filled surface, accent outline while focused. */
     Drawable fieldBackground() {
+        return fieldBackground(SURFACE_HIGH, OUTLINE_SOFT);
+    }
+
+    /** A field in a dialog, whose background is already SURFACE_HIGH: one step lighter, with a clear edge. */
+    Drawable dialogFieldBackground() {
+        return fieldBackground(SURFACE_HIGHEST, OUTLINE);
+    }
+
+    private Drawable fieldBackground(int fill, int edge) {
         StateListDrawable states = new StateListDrawable();
-        GradientDrawable focused = shape(SURFACE_HIGH, 16);
+        GradientDrawable focused = shape(fill, 16);
         focused.setStroke(dp(2), ACCENT);
-        GradientDrawable idle = shape(SURFACE_HIGH, 16);
-        idle.setStroke(dp(1), OUTLINE_SOFT);
+        GradientDrawable idle = shape(fill, 16);
+        idle.setStroke(dp(1), edge);
         states.addState(new int[] {android.R.attr.state_focused}, focused);
         states.addState(new int[] {}, idle);
         return states;

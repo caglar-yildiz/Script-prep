@@ -238,6 +238,17 @@ public final class MainActivity extends Activity {
     /** The text being created goes to ensemble rehearsal to be shared once it is saved. */
     private boolean shareAfterSave;
 
+    /** The first-run tour, while it is on the screen. */
+    private Walkthrough walkthrough;
+    /** Tips pointing at the controls of a screen, while they are on the screen. */
+    private Tips tips;
+    private static final String TIP_MODES = "tip:modes";
+    private static final String TIP_VISIBILITY = "tip:visibility";
+    private static final String TIP_HANDS_FREE = "tip:hands_free";
+    private static final String TIP_FLOW = "tip:flow";
+    private static final String TIP_PREVIOUS = "tip:previous";
+    private static final String TIP_NEXT = "tip:next";
+
     private String snackbarMessage;
     private String snackbarActionLabel;
     private Runnable snackbarAction;
@@ -313,6 +324,10 @@ public final class MainActivity extends Activity {
             }
         }
         render();
+        // The tour lies under the splash, which fades into it.
+        if (Walkthrough.wanted(preferences, state, getIntent())) {
+            showWalkthrough();
+        }
         if (Splash.wanted(state, getIntent())) {
             Splash.show(this, ui);
         }
@@ -454,6 +469,14 @@ public final class MainActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
+        if (walkthrough != null && walkthrough.showing()) {
+            walkthrough.back();
+            return;
+        }
+        if (tips != null && tips.showing()) {
+            tips.close();
+            return;
+        }
         if (screen == Screen.REHEARSAL || screen == Screen.READER || screen == Screen.VOICES
             || screen == Screen.NOTES) {
             show(Screen.SETUP);
@@ -1221,6 +1244,44 @@ public final class MainActivity extends Activity {
             scroll.post(() -> scroll.scrollTo(0, keptScroll));
         }
         keepScreenOnWhileRehearsing();
+        showTipsOnce();
+    }
+
+    /** The first time the rehearsal setup and the rehearsal open, point out their main controls. */
+    private void showTipsOnce() {
+        if (walkthrough != null && walkthrough.showing() || tips != null && tips.showing()) {
+            return;
+        }
+        if (screen == Screen.SETUP) {
+            tips = Tips.showOnce(this, ui, preferences, "setup",
+                new Tips.Tip(TIP_MODES, R.string.tip_modes_title, R.string.tip_modes_body),
+                new Tips.Tip(TIP_VISIBILITY, R.string.tip_visibility_title, R.string.tip_visibility_body),
+                new Tips.Tip(TIP_HANDS_FREE, R.string.tip_hands_free_title, R.string.tip_hands_free_body));
+        } else if (screen == Screen.REHEARSAL && scene != null && position < scene.lines.size()) {
+            tips = Tips.showOnce(this, ui, preferences, "rehearsal",
+                new Tips.Tip(TIP_FLOW, R.string.tip_flow_title, R.string.tip_flow_body),
+                new Tips.Tip(TIP_PREVIOUS, R.string.tip_previous_title, R.string.tip_previous_body),
+                new Tips.Tip(TIP_NEXT, R.string.tip_next_title, R.string.tip_next_body));
+        }
+    }
+
+    /** Shows the tour; it ends on the sample scene or on adding a first text, as the user picks. */
+    private void showWalkthrough() {
+        if (tips != null) {
+            tips.close();
+        }
+        walkthrough = Walkthrough.show(this, ui, preferences, ending -> {
+            walkthrough = null;
+            switch (ending) {
+                case START -> show(Screen.CATEGORIES);
+                case SAMPLE -> openSample();
+                case SKIPPED -> {
+                    if (screen == Screen.SETUP || screen == Screen.REHEARSAL) {
+                        showTipsOnce();
+                    }
+                }
+            }
+        });
     }
 
     /**
@@ -1268,8 +1329,10 @@ public final class MainActivity extends Activity {
         return bar;
     }
 
-    private void barAction(LinearLayout bar, int drawable, int description, View.OnClickListener action) {
-        bar.addView(ui.iconButton(drawable, getString(description), TEXT_SECONDARY, 0, 48, action));
+    private FrameLayout barAction(LinearLayout bar, int drawable, int description, View.OnClickListener action) {
+        FrameLayout button = ui.iconButton(drawable, getString(description), TEXT_SECONDARY, 0, 48, action);
+        bar.addView(button);
+        return button;
     }
 
     private TextView pageTitle(String overline, String title, String subtitle) {
@@ -1330,7 +1393,7 @@ public final class MainActivity extends Activity {
         heading.setGravity(Gravity.BOTTOM);
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
-        titles.addView(ui.text(getString(R.string.app_name), Type.OVERLINE, ACCENT));
+        titles.addView(Ui.brandOverline(ui.text(getString(R.string.app_name), Type.OVERLINE, ACCENT)));
         TextView title = ui.text(getString(R.string.scripts_tab), Type.DISPLAY, TEXT);
         title.setPadding(0, ui.dp(6), 0, 0);
         titles.addView(title);
@@ -1538,7 +1601,7 @@ public final class MainActivity extends Activity {
         content.addView(card, ui.spaced(10));
     }
 
-    /** Settings: the ensemble identity, Google linking and sign-in, name, sign-out and deletion. */
+    /** Settings: the ensemble identity, Google or email linking and sign-in, name, sign-out and deletion. */
     private void renderEnsembleAccount() {
         if (!Ensemble.available(this)) {
             return;
@@ -1566,6 +1629,10 @@ public final class MainActivity extends Activity {
             account.addView(ui.listRow(R.drawable.ic_person, getString(R.string.ensemble_sign_in),
                 getString(R.string.ensemble_returning), view -> EnsembleAccount.connectGoogle(this, ensemble, redraw)),
                 Ui.matchWidth());
+            account.addView(ui.divider(70));
+            account.addView(ui.listRow(R.drawable.ic_mail, getString(R.string.email_sign_in_title),
+                getString(R.string.email_sign_in_detail), view -> EnsembleAccount.connectEmail(this, ensemble, redraw)),
+                Ui.matchWidth());
         } else {
             String name = ensemble.name();
             account.addView(ui.listRow(R.drawable.ic_person, getString(R.string.ensemble_rename),
@@ -1573,12 +1640,22 @@ public final class MainActivity extends Activity {
                 view -> EnsembleAccount.askName(this, ensemble, redraw)), Ui.matchWidth());
             account.addView(ui.divider(70));
             if (ensemble.linked()) {
+                if (ensemble.emailUnverified()) {
+                    account.addView(ui.listRow(R.drawable.ic_mail, getString(R.string.email_verify),
+                        getString(R.string.email_verify_detail, ensemble.user().getEmail()),
+                        view -> EnsembleAccount.verifyEmail(this, ensemble, redraw)), Ui.matchWidth());
+                    account.addView(ui.divider(70));
+                }
                 account.addView(ui.listRow(R.drawable.ic_close, getString(R.string.ensemble_sign_out),
                     ensemble.user().getEmail(), view -> EnsembleAccount.confirmSignOut(this, ensemble, redraw)),
                     Ui.matchWidth());
             } else {
                 account.addView(ui.listRow(R.drawable.ic_people, getString(R.string.ensemble_link),
                     getString(R.string.ensemble_link_detail), view -> EnsembleAccount.connectGoogle(this, ensemble, redraw)),
+                    Ui.matchWidth());
+                account.addView(ui.divider(70));
+                account.addView(ui.listRow(R.drawable.ic_mail, getString(R.string.email_link),
+                    getString(R.string.email_link_detail), view -> EnsembleAccount.connectEmail(this, ensemble, redraw)),
                     Ui.matchWidth());
             }
             account.addView(ui.divider(70));
@@ -1605,6 +1682,7 @@ public final class MainActivity extends Activity {
             if (entry.id.equals(id)) {
                 if (ensembleRole != null) {
                     role = ensembleRole;
+                    preferences.edit().putString(ROLE_PREFIX + id, ensembleRole).apply();
                 }
                 openSavedScript(entry);
                 return;
@@ -1781,6 +1859,19 @@ public final class MainActivity extends Activity {
         sectionLabel(R.string.settings_about);
         LinearLayout about = ui.card(SURFACE, null);
         about.setPadding(0, ui.dp(4), 0, ui.dp(4));
+        about.addView(ui.listRow(R.drawable.ic_lightbulb, getString(R.string.walkthrough_title),
+            getString(R.string.walkthrough_settings_detail), view -> {
+                // The tour turns the tips of each screen back on, too.
+                Tips.setAllOff(preferences, false);
+                showWalkthrough();
+            }), Ui.matchWidth());
+        about.addView(ui.divider(70));
+        about.addView(ui.listRow(R.drawable.ic_feedback, getString(R.string.feedback_title),
+            getString(R.string.feedback_detail), view -> Feedback.send(this, appVersion())), Ui.matchWidth());
+        about.addView(ui.divider(70));
+        about.addView(ui.listRow(R.drawable.ic_star, getString(R.string.rate_title),
+            getString(R.string.rate_detail), view -> Feedback.rate(this)), Ui.matchWidth());
+        about.addView(ui.divider(70));
         about.addView(ui.listRow(R.drawable.ic_info, getString(R.string.settings_version), appVersion(), null),
             Ui.matchWidth());
         about.addView(ui.divider(70));
@@ -2766,6 +2857,11 @@ public final class MainActivity extends Activity {
         fullScene = parsed;
         sectionIndex = -1;
         scene = parsed;
+        // The role picked the last time this text was open, rather than its first role.
+        String savedRole = preferences.getString(roleKey(), null);
+        if (savedRole != null && parsed.roles.contains(savedRole)) {
+            role = savedRole;
+        }
         ensureRole();
         show(hasNamedSections() ? Screen.SECTIONS : Screen.SETUP);
     }
@@ -2847,7 +2943,7 @@ public final class MainActivity extends Activity {
         String[] choices = fullScene.roles.toArray(new String[0]);
         new AlertDialog.Builder(this).setTitle(R.string.choose_practice_role)
             .setSingleChoiceItems(choices, fullScene.roles.indexOf(role), (dialog, index) -> {
-                role = choices[index];
+                pickRole(choices[index]);
                 dialog.dismiss();
                 render();
             })
@@ -2964,6 +3060,7 @@ public final class MainActivity extends Activity {
         modes.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
         addMode(modes, Mode.LISTEN, R.string.listen_mode, R.drawable.ic_headphones);
         addMode(modes, Mode.PRACTICE, R.string.practice_mode, R.drawable.ic_mic);
+        modes.setTag(TIP_MODES);
         content.addView(modes, ui.spaced(10));
 
         int modeDescription;
@@ -2980,13 +3077,16 @@ public final class MainActivity extends Activity {
         LinearLayout options = ui.card(SURFACE, null);
         options.setPadding(0, ui.dp(4), 0, ui.dp(4));
         List<View> rows = new ArrayList<>();
-        if (mode == Mode.PRACTICE && category.hasRoles()) {
+        if (category.hasRoles()) {
+            // Listening uses it too, to skip ahead to the actor's lines.
             rows.add(ui.listRow(R.drawable.ic_person, getString(R.string.your_role), role,
                 view -> showRoleOptions()));
         }
         if (mode == Mode.PRACTICE) {
-            rows.add(ui.listRow(R.drawable.ic_eye, getString(R.string.visibility_title),
-                getString(visibilityLabel(lineVisibility)), view -> showVisibilityOptions()));
+            LinearLayout visibility = ui.listRow(R.drawable.ic_eye, getString(R.string.visibility_title),
+                getString(visibilityLabel(lineVisibility)), view -> showVisibilityOptions());
+            visibility.setTag(TIP_VISIBILITY);
+            rows.add(visibility);
         }
         rows.add(ui.listRow(R.drawable.ic_next, getString(R.string.speed_title), speedLabel(readingSpeed()),
             view -> showSpeedOptions()));
@@ -3024,9 +3124,11 @@ public final class MainActivity extends Activity {
         }
         if (mode == Mode.PRACTICE) {
             boolean on = handsFreeEnabled();
-            extras.addView(premiumRow(R.drawable.ic_mic, R.string.premium_voice_cue,
+            View handsFree = premiumRow(R.drawable.ic_mic, R.string.premium_voice_cue,
                 getString(on ? R.string.hands_free_on : R.string.hands_free_off),
-                unlocked ? ui.toggle(on) : null, this::toggleHandsFree), Ui.matchWidth());
+                unlocked ? ui.toggle(on) : null, this::toggleHandsFree);
+            handsFree.setTag(TIP_HANDS_FREE);
+            extras.addView(handsFree, Ui.matchWidth());
             extras.addView(ui.divider(70));
         }
         extras.addView(premiumRow(R.drawable.ic_video, R.string.selftape_title, getString(R.string.video_value),
@@ -3311,10 +3413,10 @@ public final class MainActivity extends Activity {
             boolean merged = fullScene.roles.contains(to);
             VoiceCast.Part voice = currentCast().get(from);
             if (from.equals(role)) {
-                role = to;
+                pickRole(to);
             }
             if (!saveLines(lines)) {
-                role = previousRole;
+                pickRole(previousRole);
                 return null;
             }
             if (!merged && voice != null) {
@@ -3323,7 +3425,7 @@ public final class MainActivity extends Activity {
                 VoiceCast.save(preferences, castKey(), cast);
             }
             showSnackbar(getString(R.string.role_renamed, from, to), getString(R.string.undo), () -> {
-                role = previousRole;
+                pickRole(previousRole);
                 saveText(before);
             });
             return fullScene;
@@ -3514,14 +3616,10 @@ public final class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- Rehearsal navigation
 
-    /** The next line the actor says after the current one, or -1 when there is none. */
+    /** The next line of the actor's role after the current one, or -1 when there is none. */
     private int nextTurn() {
-        for (int i = position + 1; i < scene.lines.size(); i++) {
-            if (!RehearsalOptions.shouldSpeak(mode, role, scene.lines.get(i).role)) {
-                return i;
-            }
-        }
-        return -1;
+        return category.hasRoles() || mode == Mode.PRACTICE
+            ? RehearsalOptions.nextOwnLine(scene.lines, role, position) : -1;
     }
 
     /** Lists every line of the scene; tapping one rehearses from there. */
@@ -3601,6 +3699,22 @@ public final class MainActivity extends Activity {
 
     private String resumeKey() {
         return RESUME_PREFIX + (scriptId == null ? "sample" : scriptId);
+    }
+
+    private static final String ROLE_PREFIX = "role_";
+
+    private String roleKey() {
+        return ROLE_PREFIX + castKey();
+    }
+
+    /** Picks the actor's role and remembers it for this text, so it is still picked next time. */
+    private void pickRole(String value) {
+        role = value;
+        if (value == null) {
+            preferences.edit().remove(roleKey()).apply();
+        } else {
+            preferences.edit().putString(roleKey(), value).apply();
+        }
     }
 
     /** Saves where the rehearsal is, so the text can continue from there later; a finished scene clears it. */
@@ -3702,7 +3816,7 @@ public final class MainActivity extends Activity {
         String[] choices = scene.roles.toArray(new String[0]);
         new AlertDialog.Builder(this).setTitle(R.string.choose_practice_role)
             .setSingleChoiceItems(choices, scene.roles.indexOf(role), (dialog, index) -> {
-                role = choices[index];
+                pickRole(choices[index]);
                 dialog.dismiss();
                 render();
             })
@@ -3791,7 +3905,7 @@ public final class MainActivity extends Activity {
             : hasNamedSections() ? currentSectionTitle() : scriptTitle;
         LinearLayout bar = topBar(R.drawable.ic_close, title, () -> show(Screen.SETUP));
         if (total > 0) {
-            barAction(bar, R.drawable.ic_list, R.string.overview_title, view -> showOverview());
+            barAction(bar, R.drawable.ic_list, R.string.overview_title, view -> showOverview()).setTag(TIP_FLOW);
         }
         if (mode == Mode.PRACTICE && position < total) {
             boolean on = handsFreeEnabled();
@@ -3878,7 +3992,8 @@ public final class MainActivity extends Activity {
             content.addView(status, ui.spaced(18));
         }
         // A long wait for the actor's next line: jump to three lines before it to hear the cues.
-        int nextLine = mode == Mode.PRACTICE && !myTurn ? nextTurn() : -1;
+        // Listening, too: the app reads every part, and the actor's own lines come up in their turn.
+        int nextLine = !myTurn ? nextTurn() : -1;
         if (nextLine - position > 3) {
             int away = nextLine - position;
             LinearLayout skip = ui.button(getResources().getQuantityString(R.plurals.jump_to_turn, away, away),
@@ -3898,6 +4013,7 @@ public final class MainActivity extends Activity {
             });
         previous.setEnabled(position > 0);
         previous.setAlpha(position > 0 ? 1f : 0.5f);
+        previous.setTag(TIP_PREVIOUS);
         row.addView(previous);
         if (!myTurn && (speechState == SpeechState.READY || useAiVoice()
             || (position < scene.lines.size() && (castRecording(scene.lines.get(position)) != null
@@ -3928,6 +4044,7 @@ public final class MainActivity extends Activity {
         LinearLayout next = ui.button(getString(R.string.next_line), R.drawable.ic_next, Kind.PRIMARY,
             view -> moveTo(position + 1, true));
         next.setMinimumHeight(ui.dp(56));
+        next.setTag(TIP_NEXT);
         row.addView(next, weighted(10, ui));
         controls.addView(row, Ui.matchWidth());
     }
