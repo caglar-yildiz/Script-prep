@@ -261,6 +261,7 @@ def main():
         say("    (App Privacy answers and the purchases added to this version are not in the API: check them by hand.)")
 
     def groups():
+        # No e-mail addresses or links: the report is public on a public repository.
         data = get(f"/v1/apps/{app_id}/betaGroups?limit=50")["data"]
         if not data:
             say("No tester groups.")
@@ -268,7 +269,49 @@ def main():
             a = group["attributes"]
             testers = get(f"/v1/betaGroups/{group['id']}/betaTesters?limit=200")["data"]
             kind = "internal" if a.get("isInternalGroup") else "external"
-            say(f"- {a.get('name')} ({kind}): {len(testers)} testers")
+            states = {}
+            for tester in testers:
+                state = tester["attributes"].get("state") or "?"
+                states[state] = states.get(state, 0) + 1
+            by_state = ", ".join(f"{count} {state}" for state, count in sorted(states.items())) or "none"
+            say(f"- {a.get('name')} ({kind}): {len(testers)} testers ({by_state})")
+            builds_in = [b["attributes"].get("version") for b in
+                         get(f"/v1/betaGroups/{group['id']}/builds?limit=50")["data"]]
+            say(f"    builds: {', '.join(builds_in) or 'none'}")
+            if not a.get("isInternalGroup"):
+                say(f"    public link: {'on' if a.get('publicLinkEnabled') else 'off'}"
+                    f"{', limit ' + str(a.get('publicLinkLimit')) if a.get('publicLinkLimitEnabled') else ''}")
+
+    def beta_review():
+        """What Beta App Review needs before an external group can test, and where each build stands."""
+        localizations = get(f"/v1/apps/{app_id}/betaAppLocalizations?limit=50")["data"]
+        if not localizations:
+            say("- Test Information: MISSING (no beta app description or feedback e-mail)")
+        for localization in localizations:
+            a = localization["attributes"]
+            say(f"- Test Information {a.get('locale')}: "
+                f"{filled(a, ('description', 'feedbackEmail', 'privacyPolicyUrl'))}")
+        detail = optional(f"/v1/apps/{app_id}/betaAppReviewDetail")
+        if not detail:
+            say("- Beta App Review contact: MISSING")
+        else:
+            a = detail["attributes"]
+            say(f"- Beta App Review contact: "
+                f"{filled(a, ('contactFirstName', 'contactLastName', 'contactPhone', 'contactEmail'))}"
+                f", sign-in required: {'yes' if a.get('demoAccountRequired') else 'no'}")
+        builds = get(f"/v1/builds?filter[app]={app_id}&filter[processingState]=VALID&limit=5"
+                     "&include=buildBetaDetail")
+        details = {i["id"]: i["attributes"] for i in builds.get("included", [])
+                   if i["type"] == "buildBetaDetails"}
+        for build in builds["data"]:
+            version = build["attributes"].get("version")
+            beta = details.get((build["relationships"].get("buildBetaDetail", {}).get("data") or {}).get("id"), {})
+            submissions = get(f"/v1/betaAppReviewSubmissions?filter[build]={build['id']}")["data"]
+            review = ", ".join(f"{s['attributes'].get('betaReviewState')} "
+                               f"(submitted {s['attributes'].get('submittedDate')})" for s in submissions)
+            say(f"- Build {version}: external {beta.get('externalBuildState')}, "
+                f"Beta App Review: {review or 'not submitted'}, "
+                f"encryption answered: {build['attributes'].get('usesNonExemptEncryption') is not None}")
 
     section("Uploads (what Apple did with each upload)", uploads)
     section("Builds", builds)
@@ -276,6 +319,7 @@ def main():
     section("App Store versions", versions)
     section("What the iOS version still needs before it can be submitted", submission)
     section("TestFlight groups", groups)
+    section("TestFlight external testing (Beta App Review)", beta_review)
 
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
