@@ -1,5 +1,6 @@
 package com.scriptprep.app;
 
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -25,6 +26,20 @@ final class RehearsalOptions {
 
     static boolean shouldSpeak(Mode mode, String selectedRole, String lineRole) {
         return mode == Mode.LISTEN || !lineRole.equals(selectedRole);
+    }
+
+    /**
+     * The next line of the actor's role after {@code position}, or -1 when there is none. In
+     * practice it is the next line they say; in listen mode, where every line is read aloud, it is
+     * the next line of their part, so a long wait can be skipped in both.
+     */
+    static int nextOwnLine(List<Scene.Line> lines, String selectedRole, int position) {
+        for (int i = position + 1; i < lines.size(); i++) {
+            if (lines.get(i).role.equals(selectedRole)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     private static String hint(String line) {

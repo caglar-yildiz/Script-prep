@@ -1682,6 +1682,7 @@ public final class MainActivity extends Activity {
             if (entry.id.equals(id)) {
                 if (ensembleRole != null) {
                     role = ensembleRole;
+                    preferences.edit().putString(ROLE_PREFIX + id, ensembleRole).apply();
                 }
                 openSavedScript(entry);
                 return;
@@ -2856,6 +2857,11 @@ public final class MainActivity extends Activity {
         fullScene = parsed;
         sectionIndex = -1;
         scene = parsed;
+        // The role picked the last time this text was open, rather than its first role.
+        String savedRole = preferences.getString(roleKey(), null);
+        if (savedRole != null && parsed.roles.contains(savedRole)) {
+            role = savedRole;
+        }
         ensureRole();
         show(hasNamedSections() ? Screen.SECTIONS : Screen.SETUP);
     }
@@ -2937,7 +2943,7 @@ public final class MainActivity extends Activity {
         String[] choices = fullScene.roles.toArray(new String[0]);
         new AlertDialog.Builder(this).setTitle(R.string.choose_practice_role)
             .setSingleChoiceItems(choices, fullScene.roles.indexOf(role), (dialog, index) -> {
-                role = choices[index];
+                pickRole(choices[index]);
                 dialog.dismiss();
                 render();
             })
@@ -3071,7 +3077,8 @@ public final class MainActivity extends Activity {
         LinearLayout options = ui.card(SURFACE, null);
         options.setPadding(0, ui.dp(4), 0, ui.dp(4));
         List<View> rows = new ArrayList<>();
-        if (mode == Mode.PRACTICE && category.hasRoles()) {
+        if (category.hasRoles()) {
+            // Listening uses it too, to skip ahead to the actor's lines.
             rows.add(ui.listRow(R.drawable.ic_person, getString(R.string.your_role), role,
                 view -> showRoleOptions()));
         }
@@ -3406,10 +3413,10 @@ public final class MainActivity extends Activity {
             boolean merged = fullScene.roles.contains(to);
             VoiceCast.Part voice = currentCast().get(from);
             if (from.equals(role)) {
-                role = to;
+                pickRole(to);
             }
             if (!saveLines(lines)) {
-                role = previousRole;
+                pickRole(previousRole);
                 return null;
             }
             if (!merged && voice != null) {
@@ -3418,7 +3425,7 @@ public final class MainActivity extends Activity {
                 VoiceCast.save(preferences, castKey(), cast);
             }
             showSnackbar(getString(R.string.role_renamed, from, to), getString(R.string.undo), () -> {
-                role = previousRole;
+                pickRole(previousRole);
                 saveText(before);
             });
             return fullScene;
@@ -3609,14 +3616,10 @@ public final class MainActivity extends Activity {
 
     // ---------------------------------------------------------------- Rehearsal navigation
 
-    /** The next line the actor says after the current one, or -1 when there is none. */
+    /** The next line of the actor's role after the current one, or -1 when there is none. */
     private int nextTurn() {
-        for (int i = position + 1; i < scene.lines.size(); i++) {
-            if (!RehearsalOptions.shouldSpeak(mode, role, scene.lines.get(i).role)) {
-                return i;
-            }
-        }
-        return -1;
+        return category.hasRoles() || mode == Mode.PRACTICE
+            ? RehearsalOptions.nextOwnLine(scene.lines, role, position) : -1;
     }
 
     /** Lists every line of the scene; tapping one rehearses from there. */
@@ -3696,6 +3699,22 @@ public final class MainActivity extends Activity {
 
     private String resumeKey() {
         return RESUME_PREFIX + (scriptId == null ? "sample" : scriptId);
+    }
+
+    private static final String ROLE_PREFIX = "role_";
+
+    private String roleKey() {
+        return ROLE_PREFIX + castKey();
+    }
+
+    /** Picks the actor's role and remembers it for this text, so it is still picked next time. */
+    private void pickRole(String value) {
+        role = value;
+        if (value == null) {
+            preferences.edit().remove(roleKey()).apply();
+        } else {
+            preferences.edit().putString(roleKey(), value).apply();
+        }
     }
 
     /** Saves where the rehearsal is, so the text can continue from there later; a finished scene clears it. */
@@ -3797,7 +3816,7 @@ public final class MainActivity extends Activity {
         String[] choices = scene.roles.toArray(new String[0]);
         new AlertDialog.Builder(this).setTitle(R.string.choose_practice_role)
             .setSingleChoiceItems(choices, scene.roles.indexOf(role), (dialog, index) -> {
-                role = choices[index];
+                pickRole(choices[index]);
                 dialog.dismiss();
                 render();
             })
@@ -3973,7 +3992,8 @@ public final class MainActivity extends Activity {
             content.addView(status, ui.spaced(18));
         }
         // A long wait for the actor's next line: jump to three lines before it to hear the cues.
-        int nextLine = mode == Mode.PRACTICE && !myTurn ? nextTurn() : -1;
+        // Listening, too: the app reads every part, and the actor's own lines come up in their turn.
+        int nextLine = !myTurn ? nextTurn() : -1;
         if (nextLine - position > 3) {
             int away = nextLine - position;
             LinearLayout skip = ui.button(getResources().getQuantityString(R.plurals.jump_to_turn, away, away),
