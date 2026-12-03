@@ -338,7 +338,11 @@ public final class EnsembleActivity extends Activity {
 
     private void pageTitle(String overline, String title, String subtitle) {
         if (overline != null) {
-            content.addView(ui.text(overline, Type.OVERLINE, ACCENT), ui.spaced(12));
+            TextView label = ui.text(overline, Type.OVERLINE, ACCENT);
+            if (overline.equals(getString(R.string.app_name))) {
+                Ui.brandOverline(label);
+            }
+            content.addView(label, ui.spaced(12));
         }
         content.addView(ui.text(title, Type.DISPLAY, TEXT), ui.spaced(overline == null ? 16 : 6));
         if (subtitle != null) {

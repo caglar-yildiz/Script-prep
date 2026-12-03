@@ -15,6 +15,8 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import java.util.Locale;
+
 /** Design tokens and small view factories shared by every screen. */
 final class Ui {
     static final int BACKGROUND = 0xFF111015;
@@ -88,6 +90,16 @@ final class Ui {
         if (type == Type.BODY || type == Type.BODY_LARGE) {
             view.setLineSpacing(dp(3), 1f);
         }
+        return view;
+    }
+
+    /**
+     * Capitalises an overline that holds the app's name by English rules: the name is English, and
+     * capitalised in Turkish its i would take a dot (EVERYTHİNG).
+     */
+    static TextView brandOverline(TextView view) {
+        view.setAllCaps(false);
+        view.setText(view.getText().toString().toUpperCase(Locale.ENGLISH));
         return view;
     }
 

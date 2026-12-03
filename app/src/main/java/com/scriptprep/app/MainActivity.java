@@ -1393,7 +1393,7 @@ public final class MainActivity extends Activity {
         heading.setGravity(Gravity.BOTTOM);
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
-        titles.addView(ui.text(getString(R.string.app_name), Type.OVERLINE, ACCENT));
+        titles.addView(Ui.brandOverline(ui.text(getString(R.string.app_name), Type.OVERLINE, ACCENT)));
         TextView title = ui.text(getString(R.string.scripts_tab), Type.DISPLAY, TEXT);
         title.setPadding(0, ui.dp(6), 0, 0);
         titles.addView(title);
