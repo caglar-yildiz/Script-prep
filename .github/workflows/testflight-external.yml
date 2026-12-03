@@ -1,0 +1,50 @@
+name: TestFlight external testing
+
+# Puts a build in an external TestFlight group and sends it to Beta App Review, first filling in
+# what Beta App Review needs (the Test Information's privacy policy URL and the build's What to
+# Test). App Store Connect's web page can refuse this with a bare "There was an error processing
+# your request"; this prints Apple's reasons instead. Safe to run again: nothing is done twice.
+# Uses the App Store Connect API key of the TestFlight build (ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8).
+
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: 'External TestFlight group'
+        required: true
+        default: 'Friends'
+      build:
+        description: 'Build number'
+        required: true
+        default: '11'
+  push:
+    branches:
+      - 'claude/**'
+    paths:
+      - '.github/workflows/testflight-external.yml'
+      - 'ios/scripts/testflight_external.py'
+
+permissions:
+  contents: read
+
+jobs:
+  external:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      BUNDLE_ID: com.memoeverything.app
+      GROUP: ${{ inputs.group || 'Friends' }}
+      BUILD: ${{ inputs.build || '11' }}
+      PRIVACY_URL: https://memo-studio.cayildiz01.workers.dev/privacy
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Add the build to the group and send it to Beta App Review
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" ios/scripts/testflight_external.py
