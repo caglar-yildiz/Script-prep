@@ -19,13 +19,19 @@ import androidx.credentials.exceptions.NoCredentialException;
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
 import com.google.firebase.FirebaseApp;
+import com.google.firebase.FirebaseTooManyRequestsException;
 import com.google.firebase.Timestamp;
 import com.google.firebase.auth.AuthCredential;
+import com.google.firebase.auth.EmailAuthProvider;
 import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException;
+import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
+import com.google.firebase.auth.FirebaseAuthWeakPasswordException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.auth.UserInfo;
 import com.google.firebase.auth.UserProfileChangeRequest;
 import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
@@ -70,7 +76,18 @@ final class Ensemble {
         void failed(Failure failure);
     }
 
-    enum Failure { CANCELLED, NOT_CONFIGURED, NO_ACCOUNT, COLLISION, NETWORK, NOT_FOUND, DENIED, SIGN_IN_AGAIN, UNKNOWN }
+    enum Failure {
+        CANCELLED, NOT_CONFIGURED, NO_ACCOUNT, COLLISION, NETWORK, NOT_FOUND, DENIED, SIGN_IN_AGAIN,
+        /** Email sign-in: the email or password is wrong, or there is no account with that email. */
+        WRONG_PASSWORD,
+        /** Email sign-up: another identity already uses this email. */
+        EMAIL_IN_USE,
+        /** Email sign-up: Firebase refused the password as too weak. */
+        WEAK_PASSWORD,
+        /** Firebase blocked further attempts from this device for a while. */
+        TOO_MANY_ATTEMPTS,
+        UNKNOWN
+    }
 
     static final class Production {
         final String id;
@@ -155,26 +172,61 @@ final class Ensemble {
     // ------------------------------------------------------------ Identity
     //
     // Everyone starts with an anonymous identity kept on the device, under the name they type.
-    // Linking a Google account keeps that identity, so the same groups, roles and recordings
-    // open on a tablet or a new phone after signing in with Google there.
+    // Linking a Google account or an email and password keeps that identity, so the same groups,
+    // roles and recordings open on a tablet or a new phone after signing in there.
 
-    /** What connecting a Google account did. */
+    /** What connecting a Google account or an email did. */
     enum Connection {
-        /** This device's identity is now linked to the Google account. */
+        /** This device's identity is now linked to the Google account or the email. */
         LINKED,
-        /** Signed in to the identity that Google account already had. */
-        SIGNED_IN
+        /** Signed in to the identity that Google account or email already had. */
+        SIGNED_IN,
+        /** A new identity was made for the email, and a verification link was sent to it. */
+        CREATED
     }
+
+    /** Firebase's minimum; the sign-up form asks for more (see {@link #MIN_NEW_PASSWORD_LENGTH}). */
+    static final int MIN_PASSWORD_LENGTH = 6;
+    static final int MIN_NEW_PASSWORD_LENGTH = 8;
 
     private static final String NAME_PREFERENCE = "ensemble_name";
     static final int MAX_NAME_LENGTH = 40;
     /** A Google credential already linked to another identity, kept until the user decides. */
     private AuthCredential pendingCredential;
 
-    /** Whether the identity survives on other devices through a Google account. */
+    /** Whether the identity survives on other devices through a Google account or an email. */
     boolean linked() {
         FirebaseUser user = user();
         return user != null && !user.isAnonymous();
+    }
+
+    /** Whether the identity signs in with an email and password (rather than only with Google). */
+    boolean usesPassword() {
+        return hasProvider(EmailAuthProvider.PROVIDER_ID);
+    }
+
+    /** Whether Google can confirm this identity, for example before deleting it. */
+    boolean usesGoogle() {
+        return hasProvider(GoogleAuthProvider.PROVIDER_ID);
+    }
+
+    private boolean hasProvider(String provider) {
+        FirebaseUser user = user();
+        if (user == null) {
+            return false;
+        }
+        for (UserInfo info : user.getProviderData()) {
+            if (provider.equals(info.getProviderId())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** An email identity whose owner has not opened the verification link yet. */
+    boolean emailUnverified() {
+        FirebaseUser user = user();
+        return user != null && usesPassword() && !user.isEmailVerified();
     }
 
     String name() {
@@ -186,6 +238,11 @@ final class Ensemble {
         FirebaseUser user = user();
         String name = user == null ? null : user.getDisplayName();
         return name == null ? "" : name.trim();
+    }
+
+    /** Keeps a name typed before there is an identity, for the email account about to be made. */
+    void rememberName(String name) {
+        saveName(name);
     }
 
     private void saveName(String name) {
@@ -348,7 +405,121 @@ final class Ensemble {
             .addOnFailureListener(mainExecutor, error -> callback.failed(failure(error)));
     }
 
-    /** Signs out of a Google-linked identity; it comes back by signing in with Google again. */
+    // ------------------------------------------------------------ Email and password
+
+    static boolean validEmail(String email) {
+        return email != null && android.util.Patterns.EMAIL_ADDRESS.matcher(email.trim()).matches();
+    }
+
+    /**
+     * Makes an email and password identity. With an identity on this device, the email is linked
+     * to it (like linking Google), so its groups stay; otherwise a new identity is made under the
+     * name typed on the ensemble screen, if any. Either way a verification link goes to the email.
+     */
+    void createWithEmail(String email, String password, Callback<Connection> callback) {
+        String address = email.trim();
+        FirebaseUser user = user();
+        auth().useAppLanguage();
+        if (user != null) {
+            user.linkWithCredential(EmailAuthProvider.getCredential(address, password))
+                .addOnSuccessListener(mainExecutor, result -> {
+                    result.getUser().sendEmailVerification();
+                    callback.done(Connection.LINKED);
+                })
+                .addOnFailureListener(mainExecutor, error -> callback.failed(emailFailure(error)));
+            return;
+        }
+        auth().createUserWithEmailAndPassword(address, password)
+            .addOnSuccessListener(mainExecutor, result -> {
+                FirebaseUser created = result.getUser();
+                String name = name();
+                if (!name.isEmpty()) {
+                    created.updateProfile(new UserProfileChangeRequest.Builder().setDisplayName(name).build());
+                }
+                created.sendEmailVerification();
+                callback.done(Connection.CREATED);
+            })
+            .addOnFailureListener(mainExecutor, error -> callback.failed(emailFailure(error)));
+    }
+
+    /**
+     * Signs in to the identity an email already has. An identity on this device is left for it,
+     * as when switching to a Google account's identity: the caller asks first.
+     */
+    void signInWithEmail(String email, String password, Callback<Connection> callback) {
+        auth().signInWithEmailAndPassword(email.trim(), password)
+            .addOnSuccessListener(mainExecutor, result -> {
+                String name = result.getUser().getDisplayName();
+                saveName(name == null ? "" : cleanName(name));
+                callback.done(Connection.SIGNED_IN);
+            })
+            .addOnFailureListener(mainExecutor, error -> callback.failed(emailFailure(error)));
+    }
+
+    /**
+     * Sends a link to choose a new password. Firebase does not say whether the email has an
+     * account, so neither does the app.
+     */
+    void sendPasswordReset(String email, Callback<Void> callback) {
+        auth().useAppLanguage();
+        auth().sendPasswordResetEmail(email.trim())
+            .addOnSuccessListener(mainExecutor, ignored -> callback.done(null))
+            .addOnFailureListener(mainExecutor, error -> {
+                Failure failure = emailFailure(error);
+                // An unknown address is not reported, so nobody can test which emails have accounts.
+                if (failure == Failure.WRONG_PASSWORD) {
+                    callback.done(null);
+                } else {
+                    callback.failed(failure);
+                }
+            });
+    }
+
+    /**
+     * Checks whether the verification link was opened since the identity was loaded, and sends a
+     * new link when it was not. Done with true when the email is verified now.
+     */
+    void checkOrResendVerification(Callback<Boolean> callback) {
+        FirebaseUser user = user();
+        if (user == null) {
+            callback.failed(Failure.DENIED);
+            return;
+        }
+        user.reload()
+            .addOnSuccessListener(mainExecutor, ignored -> {
+                FirebaseUser fresh = user();
+                if (fresh == null) {
+                    callback.failed(Failure.DENIED);
+                } else if (fresh.isEmailVerified()) {
+                    callback.done(true);
+                } else {
+                    auth().useAppLanguage();
+                    fresh.sendEmailVerification()
+                        .addOnSuccessListener(mainExecutor, sent -> callback.done(false))
+                        .addOnFailureListener(mainExecutor, error -> callback.failed(emailFailure(error)));
+                }
+            })
+            .addOnFailureListener(mainExecutor, error -> callback.failed(emailFailure(error)));
+    }
+
+    private static Failure emailFailure(Exception error) {
+        if (error instanceof FirebaseAuthWeakPasswordException) {
+            return Failure.WEAK_PASSWORD;
+        }
+        if (error instanceof FirebaseAuthUserCollisionException) {
+            return Failure.EMAIL_IN_USE;
+        }
+        if (error instanceof FirebaseAuthInvalidCredentialsException
+            || error instanceof FirebaseAuthInvalidUserException) {
+            return Failure.WRONG_PASSWORD;
+        }
+        if (error instanceof FirebaseTooManyRequestsException) {
+            return Failure.TOO_MANY_ATTEMPTS;
+        }
+        return failure(error);
+    }
+
+    /** Signs out of a linked identity; it comes back by signing in with Google or the email again. */
     void signOut(Activity activity, Runnable done) {
         auth().signOut();
         saveName("");
@@ -370,9 +541,18 @@ final class Ensemble {
      * Deletes the user's identity and what it left in groups: the groups they created (with
      * everyone's recordings in them), their membership and recordings in groups they joined, and
      * the account itself. A Google-linked identity is confirmed with Google first, which also gives
-     * Firebase the fresh sign-in it wants before deleting.
+     * Firebase the fresh sign-in it wants before deleting; an email identity is confirmed with its
+     * password (see {@link #deleteAccount(Activity, String, Callback)}).
      */
     void deleteAccount(Activity activity, Callback<Void> callback) {
+        deleteAccount(activity, null, callback);
+    }
+
+    /**
+     * Like {@link #deleteAccount(Activity, Callback)}, confirming an email identity with its
+     * password instead of with Google.
+     */
+    void deleteAccount(Activity activity, String password, Callback<Void> callback) {
         FirebaseUser user = user();
         if (user == null) {
             callback.done(null);
@@ -380,6 +560,12 @@ final class Ensemble {
         }
         if (!linked()) {
             removeAccount(activity, user, callback);
+            return;
+        }
+        if (password != null && user.getEmail() != null) {
+            user.reauthenticate(EmailAuthProvider.getCredential(user.getEmail(), password))
+                .addOnSuccessListener(mainExecutor, ignored -> removeAccount(activity, user, callback))
+                .addOnFailureListener(mainExecutor, error -> callback.failed(emailFailure(error)));
             return;
         }
         askGoogle(activity, new Callback<>() {

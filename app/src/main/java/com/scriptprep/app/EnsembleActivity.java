@@ -396,6 +396,8 @@ public final class EnsembleActivity extends Activity {
         sectionLabel(getString(R.string.ensemble_returning));
         content.addView(ui.button(getString(R.string.ensemble_sign_in), R.drawable.ic_person, Kind.TONAL,
             view -> connectGoogle()), ui.spaced(10));
+        content.addView(ui.button(getString(R.string.email_sign_in_title), R.drawable.ic_mail, Kind.OUTLINE,
+            view -> connectEmail()), ui.spaced(10));
         TextView privacy = ui.text(getString(R.string.ensemble_privacy_note), Type.CAPTION, TEXT_TERTIARY);
         content.addView(privacy, ui.spaced(16));
     }
@@ -458,6 +460,59 @@ public final class EnsembleActivity extends Activity {
         });
     }
 
+    /**
+     * Signs in with an email and password, or makes an account with them; with an identity on this
+     * device, the email is linked to it.
+     */
+    private void connectEmail() {
+        boolean linking = ensemble.user() != null;
+        if (!linking && nameField != null) {
+            // A new email account takes the name typed above, like starting without one does.
+            ensemble.rememberName(Ensemble.cleanName(nameField.getText().toString()));
+        }
+        EnsembleAccount.connectEmail(this, ensemble, new EnsembleAccount.Listener() {
+            @Override
+            public void busy() {
+                busy = true;
+                render();
+            }
+
+            @Override
+            public void changed(Ensemble.Connection connection) {
+                busy = false;
+                if (connection == null || connection == Ensemble.Connection.LINKED) {
+                    render();
+                    return;
+                }
+                if (linking) {
+                    showList();
+                } else {
+                    afterSignIn();
+                }
+                if (ensemble.name().isEmpty()) {
+                    // The cast sees this name; an account made in Settings may not have one yet.
+                    EnsembleAccount.askName(EnsembleActivity.this, ensemble, accountChanged);
+                }
+            }
+        });
+    }
+
+    /** Offers the two ways to keep this device's identity: a Google account or an email. */
+    private void chooseLink() {
+        String[] ways = {getString(R.string.ensemble_link), getString(R.string.email_link)};
+        new AlertDialog.Builder(this)
+            .setTitle(R.string.ensemble_account)
+            .setItems(ways, (d, which) -> {
+                if (which == 0) {
+                    connectGoogle();
+                } else {
+                    connectEmail();
+                }
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
     /** Redraws after an account change made from a dialog. */
     private final EnsembleAccount.Listener accountChanged = new EnsembleAccount.Listener() {
         @Override
@@ -492,7 +547,7 @@ public final class EnsembleActivity extends Activity {
             dialog.setPositiveButton(R.string.ensemble_sign_out,
                 (d, which) -> EnsembleAccount.confirmSignOut(this, ensemble, accountChanged));
         } else {
-            dialog.setPositiveButton(R.string.ensemble_link, (d, which) -> connectGoogle());
+            dialog.setPositiveButton(R.string.ensemble_link_account, (d, which) -> chooseLink());
         }
         dialog.setNegativeButton(android.R.string.cancel, null).show();
     }

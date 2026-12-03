@@ -373,11 +373,20 @@ final class Ui {
 
     /** Background for text fields: filled surface, accent outline while focused. */
     Drawable fieldBackground() {
+        return fieldBackground(SURFACE_HIGH, OUTLINE_SOFT);
+    }
+
+    /** A field in a dialog, whose background is already SURFACE_HIGH: one step lighter, with a clear edge. */
+    Drawable dialogFieldBackground() {
+        return fieldBackground(SURFACE_HIGHEST, OUTLINE);
+    }
+
+    private Drawable fieldBackground(int fill, int edge) {
         StateListDrawable states = new StateListDrawable();
-        GradientDrawable focused = shape(SURFACE_HIGH, 16);
+        GradientDrawable focused = shape(fill, 16);
         focused.setStroke(dp(2), ACCENT);
-        GradientDrawable idle = shape(SURFACE_HIGH, 16);
-        idle.setStroke(dp(1), OUTLINE_SOFT);
+        GradientDrawable idle = shape(fill, 16);
+        idle.setStroke(dp(1), edge);
         states.addState(new int[] {android.R.attr.state_focused}, focused);
         states.addState(new int[] {}, idle);
         return states;
