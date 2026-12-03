@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memo Everything – store screenshot</title>
+<style>
+  /* App palette (Ui.java) */
+  :root {
+    --bg: #111015; --surface: #1B1A21; --surface-high: #25232D; --outline: #3A3645;
+    --text: #F5F2F8; --text2: #B4ADBF; --accent: #F4A98A; --violet: #C9B6F2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+  body { font-family: "Inter", "Roboto", "DejaVu Sans", sans-serif; color: var(--text); position: relative; }
+  .glow { position: absolute; border-radius: 50%; pointer-events: none; }
+  .glow.a { width: 1500px; height: 1500px; left: -620px; top: -760px;
+    background: radial-gradient(circle, rgba(244,169,138,0.24), rgba(244,169,138,0) 62%); }
+  .glow.v { width: 1400px; height: 1400px; right: -720px; bottom: -380px;
+    background: radial-gradient(circle, rgba(201,182,242,0.16), rgba(201,182,242,0) 62%); }
+
+  .caption { position: absolute; left: 84px; right: 84px; top: 92px; }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: 27px; font-weight: 700;
+    letter-spacing: 4px; text-transform: uppercase; color: var(--accent); }
+  .brand svg { width: 44px; height: 44px; }
+  h1 { margin-top: 30px; font-size: 76px; font-weight: 800; line-height: 1.06; letter-spacing: -1.5px; }
+  h1 em { font-style: normal; color: var(--accent); }
+  p { margin-top: 22px; font-size: 36px; line-height: 1.3; color: var(--text2); }
+
+  /* The phone: the real screen of the app, with a clean status bar drawn over the captured one. */
+  .phone { position: absolute; left: 50%; bottom: 56px; transform: translateX(-50%);
+    padding: 16px; border-radius: 78px; background: #050507;
+    box-shadow: 0 0 0 3px #2b2833, 0 50px 120px rgba(0,0,0,0.65); }
+  .screen { position: relative; overflow: hidden; border-radius: 62px; background: var(--bg); }
+  .screen img { display: block; width: 100%; }
+  .status { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 44px; color: var(--text); font-size: 26px; font-weight: 600; }
+  .status .icons { display: flex; gap: 12px; align-items: center; }
+  .status svg { height: 26px; fill: var(--text); }
+  .camera { position: absolute; top: 20px; left: 50%; width: 26px; height: 26px; margin-left: -13px;
+    border-radius: 50%; background: #000; }
+  .pill { position: absolute; left: 50%; bottom: 12px; width: 180px; height: 7px; margin-left: -90px;
+    border-radius: 4px; background: rgba(245,242,248,0.5); }
+</style>
+</head>
+<body>
+<div class="glow a"></div>
+<div class="glow v"></div>
+
+<div class="caption">
+  <div class="brand">
+    <svg viewBox="0 0 108 108"><path fill="#F3BDA4" d="M28,49 C27,43 31,36 38,32 C42,30 46,29 48,31 C50,33 49,35 46,36 C42,38 40,41 40,45 C45,44 50,47 54,51 C54,43 59,35 67,31 C71,29 75,29 76,32 C78,34 76,36 73,37 C69,39 67,42 66,45 C75,44 83,53 83,63 L83,74 C83,77 81,79 78,79 L73,79 C70,79 68,77 68,74 L68,65 C68,62 66,60 64,60 C61,60 59,62 59,65 L59,74 C59,77 57,79 54,79 L51,79 C48,79 46,77 46,74 L46,65 C46,62 44,60 42,60 C39,60 37,62 37,65 L37,74 C37,77 35,79 32,79 L28,79 C25,79 23,77 23,74 L23,62 C23,56 25,52 28,49 Z"/></svg>
+    <span lang="en">Memo Everything</span>
+  </div>
+  <h1 id="title"></h1>
+  <p id="sub"></p>
+</div>
+
+<div class="phone" id="phone">
+  <div class="screen" id="screen">
+    <img id="shot" alt="">
+    <div class="status" id="status">
+      <span>9:41</span>
+      <span class="icons">
+        <svg viewBox="0 0 24 24"><path d="M12 21 0 8.5C3.3 5.7 7.5 4 12 4s8.7 1.7 12 4.5z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M2 22h20V2z"/></svg>
+        <svg viewBox="0 0 14 24"><path d="M4 2h6v2h2a1 1 0 0 1 1 1v17a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h2z"/></svg>
+      </span>
+    </div>
+    <div class="camera"></div>
+    <div class="pill"></div>
+  </div>
+</div>
+
+<script>
+  // ?lang=en&shot=rehearse. Captions are per language; the screen is screens/<lang>/<shot>.png,
+  // a 1080x2400 screenshot of the app (see README.md).
+  const CAPTIONS = {
+    en: {
+      rehearse: ['Rehearse with a <em>scene partner</em>', 'The app reads the other parts aloud and waits for your line.'],
+      hide: ['Hide your lines, <em>step by step</em>', 'Full line, first word, first letters or nothing at all. Stuck? Reveal the line.'],
+      import: ['Import <em>any script</em>', 'PDF, scanned pages, photos, Word, Final Draft or pasted text.'],
+      practice: ['<em>Practice</em> or just listen', 'Pick your role, set the reading speed and continue where you left off.'],
+      handsfree: ['<em>Hands-free</em> cues', 'With Premium, the scene moves on as soon as you finish your line.'],
+      studio: ['<em>Studio voices</em>, directed line by line', 'A Premium feature. Hear them free in the sample scene.'],
+      cast: ['Rehearse with <em>your cast</em>', 'Share a script and rehearse with the lines your cast recorded.'],
+    },
+    tr: {
+      rehearse: ['<em>Sahne partnerinle</em> prova et', 'Uygulama diğer rolleri sesli okur, senin repliğini bekler.'],
+      hide: ['Repliklerini <em>adım adım</em> gizle', 'Tam replik, ilk kelime, ilk harfler ya da hiçbiri. Takılınca repliği aç.'],
+      import: ['<em>Her metni</em> içe aktar', 'PDF, taranmış sayfa, fotoğraf, Word, Final Draft ya da yapıştırılan metin.'],
+      practice: ['<em>Çalış</em> ya da sadece dinle', 'Rolünü seç, okuma hızını ayarla, kaldığın yerden devam et.'],
+      handsfree: ['<em>Sesle</em> otomatik ilerleme', 'Premium ile repliğini bitirdiğin anda sahne ilerler.'],
+      studio: ['Her repliğe özel <em>stüdyo sesleri</em>', 'Premium özelliği. Örnek sahnede ücretsiz dinle.'],
+      cast: ['<em>Ekibinle</em> prova et', 'Metni paylaş, ekibinin kaydettiği repliklerle prova yap.'],
+    },
+    es: {
+      rehearse: ['Ensaya con un <em>compañero de escena</em>', 'La app lee en voz alta los demás papeles y espera tu réplica.'],
+      hide: ['Oculta tus réplicas <em>paso a paso</em>', 'Réplica completa, primera palabra, iniciales o nada. ¿Te atascas? Muéstrala.'],
+      import: ['Importa <em>cualquier guion</em>', 'PDF, páginas escaneadas, fotos, Word, Final Draft o texto pegado.'],
+      practice: ['<em>Ensaya</em> o solo escucha', 'Elige tu papel, ajusta la velocidad de lectura y sigue donde lo dejaste.'],
+      handsfree: ['<em>Avance por voz</em>', 'Con Premium, la escena avanza en cuanto terminas tu réplica.'],
+      studio: ['<em>Voces de estudio</em> dirigidas réplica a réplica', 'Función Premium. Escúchalas gratis en la escena de ejemplo.'],
+      cast: ['Ensaya con <em>tu elenco</em>', 'Comparte un guion y ensaya con las réplicas que grabó tu elenco.'],
+    },
+    de: {
+      rehearse: ['Probe mit einem <em>Szenenpartner</em>', 'Die App liest die anderen Rollen vor und wartet auf deine Replik.'],
+      hide: ['Repliken <em>Schritt für Schritt</em> ausblenden', 'Ganze Replik, erstes Wort, Anfangsbuchstaben oder nichts. Hängst du? Zeig sie an.'],
+      import: ['<em>Jedes Skript</em> importieren', 'PDF, gescannte Seiten, Fotos, Word, Final Draft oder eingefügter Text.'],
+      practice: ['<em>Proben</em> oder nur anhören', 'Wähle deine Rolle, stell das Lesetempo ein und mach da weiter, wo du warst.'],
+      handsfree: ['<em>Weiter per Stimme</em>', 'Mit Premium geht die Szene weiter, sobald du deine Replik gesprochen hast.'],
+      studio: ['<em>Studiostimmen</em>, Replik für Replik inszeniert', 'Eine Premium-Funktion. In der Beispielszene kostenlos anhören.'],
+      cast: ['Probe mit <em>deinem Ensemble</em>', 'Teile ein Skript und probe mit den Repliken, die dein Ensemble aufgenommen hat.'],
+    },
+    fr: {
+      rehearse: ['Répète avec un <em>partenaire de scène</em>', 'L’app lit les autres rôles à voix haute et attend ta réplique.'],
+      hide: ['Masque tes répliques <em>pas à pas</em>', 'Réplique entière, premier mot, premières lettres ou rien. Un trou ? Affiche-la.'],
+      import: ['Importe <em>n’importe quel texte</em>', 'PDF, pages scannées, photos, Word, Final Draft ou texte collé.'],
+      practice: ['<em>Répète</em> ou écoute simplement', 'Choisis ton rôle, règle la vitesse de lecture et reprends où tu en étais.'],
+      handsfree: ['<em>Avance à la voix</em>', 'Avec Premium, la scène avance dès que tu as dit ta réplique.'],
+      studio: ['<em>Voix studio</em> dirigées réplique par réplique', 'Une fonction Premium. Écoute-les gratuitement dans la scène d’exemple.'],
+      cast: ['Répète avec <em>ta troupe</em>', 'Partage un texte et répète avec les répliques enregistrées par ta troupe.'],
+    },
+    pt: {
+      rehearse: ['Ensaie com um <em>parceiro de cena</em>', 'O app lê em voz alta os outros papéis e espera a sua fala.'],
+      hide: ['Oculte suas falas <em>passo a passo</em>', 'Fala inteira, primeira palavra, iniciais ou nada. Travou? Mostre a fala.'],
+      import: ['Importe <em>qualquer roteiro</em>', 'PDF, páginas escaneadas, fotos, Word, Final Draft ou texto colado.'],
+      practice: ['<em>Ensaie</em> ou só ouça', 'Escolha seu papel, ajuste a velocidade de leitura e continue de onde parou.'],
+      handsfree: ['<em>Avanço por voz</em>', 'Com o Premium, a cena avança assim que você termina sua fala.'],
+      studio: ['<em>Vozes de estúdio</em> dirigidas fala a fala', 'Recurso Premium. Ouça grátis na cena de exemplo.'],
+      cast: ['Ensaie com <em>seu elenco</em>', 'Compartilhe um roteiro e ensaie com as falas que seu elenco gravou.'],
+    },
+    it: {
+      rehearse: ['Prova con un <em>partner di scena</em>', 'L’app legge ad alta voce le altre parti e aspetta la tua battuta.'],
+      hide: ['Nascondi le battute <em>passo dopo passo</em>', 'Battuta intera, prima parola, iniziali o niente. Ti blocchi? Mostrala.'],
+      import: ['Importa <em>qualsiasi copione</em>', 'PDF, pagine scansionate, foto, Word, Final Draft o testo incollato.'],
+      practice: ['<em>Prova</em> o ascolta soltanto', 'Scegli il tuo ruolo, regola la velocità di lettura e riprendi da dove eri rimasto.'],
+      handsfree: ['<em>Avanzamento a voce</em>', 'Con Premium la scena va avanti appena finisci la tua battuta.'],
+      studio: ['<em>Voci da studio</em> dirette battuta per battuta', 'Funzione Premium. Ascoltale gratis nella scena di esempio.'],
+      cast: ['Prova con <em>la tua compagnia</em>', 'Condividi un copione e prova con le battute registrate dalla tua compagnia.'],
+    },
+  };
+
+  // The captured screen is 1080x2400; its status bar (top) and navigation bar (bottom) are replaced
+  // by a clean status bar and a slim gesture bar.
+  const STATUS_BAR = 128, NAV_BAR = 126, GESTURE_BAR = 56, SHOT_W = 1080, SHOT_H = 2400;
+
+  const params = new URLSearchParams(location.search);
+  const lang = params.get('lang') || 'en';
+  const shot = params.get('shot') || 'rehearse';
+  const [title, sub] = CAPTIONS[lang][shot];
+  document.documentElement.lang = lang;
+  document.getElementById('title').innerHTML = title;
+  document.getElementById('sub').textContent = sub;
+
+  window.ready = new Promise(resolve => {
+    const img = document.getElementById('shot');
+    img.onload = () => {
+      // Every phone has the same size, under the room kept for the caption; a long caption gets
+      // a smaller font so that it fits there.
+      const PHONE_TOP = 520;
+      const title = document.getElementById('title'), sub = document.getElementById('sub');
+      let titleSize = 76, subSize = 36;
+      while (document.querySelector('.caption').getBoundingClientRect().bottom > PHONE_TOP - 36 && titleSize > 56) {
+        title.style.fontSize = `${titleSize -= 4}px`;
+        sub.style.fontSize = `${subSize -= 2}px`;
+      }
+      const height = 1920 - 56 - PHONE_TOP - 32;
+      const content = SHOT_H - NAV_BAR;
+      const total = content + GESTURE_BAR;
+      const scale = height / total;
+      const screen = document.getElementById('screen');
+      screen.style.width = `${SHOT_W * scale}px`;
+      screen.style.height = `${total * scale}px`;
+      document.getElementById('status').style.height = `${STATUS_BAR * scale}px`;
+      // Paint the bars in the colours of the app's own top and bottom edges.
+      const canvas = document.createElement('canvas');
+      canvas.width = SHOT_W; canvas.height = total;
+      const g = canvas.getContext('2d');
+      g.drawImage(img, 0, 0);
+      const fill = (y, top, h) => {
+        const [r, gr, b] = g.getImageData(8, y, 1, 1).data;
+        g.fillStyle = `rgb(${r},${gr},${b})`;
+        g.fillRect(0, top, SHOT_W, h);
+      };
+      fill(STATUS_BAR + 6, 0, STATUS_BAR);
+      fill(content - 4, content, GESTURE_BAR);
+      img.onload = () => resolve();
+      img.src = canvas.toDataURL('image/png');
+    };
+    img.src = `screens/${lang}/${shot}.png`;
+  });
+</script>
+</body>
+</html>

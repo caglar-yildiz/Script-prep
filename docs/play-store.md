@@ -2,7 +2,7 @@
 
 Bu belge Memo Everything'i (`com.memoeverything.app`) Google Play'e çıkarmak için gereken adımları sırayla listeler. Kod tarafı hazır; aşağıdaki işlerin çoğu Play Console'da senin yapman gereken adımlar. Play Console İngilizce kullanıldığı için menü adları İngilizce yazıldı.
 
-## Durum (2 Aralık 2026)
+## Durum (3 Aralık 2026)
 
 Tamam:
 - [x] Kapalı test (**Closed testing – Alpha**) açık; **12 test eden 10 gündür** kesintisiz katılımda. 14 gün yaklaşık **6 Aralık**'ta doluyor.
@@ -13,10 +13,15 @@ Tamam:
 - [x] `memo-studio` servis hesabı Play Console'a davet edildi (finansal veriler + sipariş/abonelik yönetimi).
 - [x] Lisans testi: geliştirici hesabının Gmail'i zaten lisans test edeni (hesap düzeyinde, bütün uygulamalara geçerli).
 
+- [x] Testers Community raporu geldi (3 Aralık): hata yok, dört öneri (mağaza metinlerinde ASO, yeni kullanıcıya tanıtım, özellik anlatan ekran görüntüleri, e-postayla giriş). Hepsi yapıldı; ayrıca Ayarlar'a *Geri bildirim gönder*, *Memo Everything'i değerlendir* ve *Uygulama turu* eklendi (bkz. §6.1, 8. soru).
+
 Sırada:
-1. İnceleme bitince telefonda Play'den 111'e güncelle (önce debug APK'yı kaldır) ve §4'teki **test listesini** uygula.
-2. 14 gün dolunca **Apply for production** (§6.1, cevap taslakları hazır).
-3. Üretim sürümü (§6.2): *Build Play Store bundle*'dan 1.0.0 adlı yeni bir AAB, sürüm notları (§6.3), kademeli yayın.
+1. Firebase Console → **Authentication → Sign-in method → Email/Password** → *Enable* (bkz. `docs/ensemble-setup.md` 3. adım). Açılmazsa uygulamadaki e-postayla giriş hata verir.
+2. Geri bildirim değişikliklerini kapalı teste yükle: *Build Play Store bundle* → yeni AAB → Closed testing – Alpha. Testçiler 14 güne kadar katılımda kalsın.
+3. Play'den yeni sürüme güncelle ve §4'teki **test listesini** uygula (e-postayla giriş, tanıtım ve ipuçları dahil).
+4. **Store presence → Main store listing**: §7'deki metinleri her dile yapıştır; ekran görüntülerini `marketing/store-screenshots/out/<dil>/` altındaki dosyalarla değiştir (§5, *Görseller*).
+5. 14 gün dolunca **Apply for production** (§6.1, cevaplar hazır; köşeli parantezli yerleri düzelt).
+6. Üretim sürümü (§6.2): *Build Play Store bundle*'dan 1.0.0 adlı yeni bir AAB, sürüm notları (§6.3), kademeli yayın.
 
 ## 0. Özet takvim
 
@@ -112,11 +117,18 @@ Yetkinin API'ye yansıması 24 saati bulabilir (bir ürünü düzenleyip kaydetm
 - [ ] Prova sırasında başka uygulamaya geç: ses ve sesle ilerleme devam etmeli, bildirimde *Durdur* çalışmalı.
 - [ ] Uzun bir taranmış PDF'i içe aktarırken uygulamadan çık: bildirimde ilerleme, bitince "Metnin hazır".
 - [ ] **Ayarlar → Hesabı sil**.
+- [ ] Uygulamayı kaldırıp yeniden kur: ilk açılışta **tanıtım** (5 sayfa) çıkmalı; *Atla* her sayfada çalışmalı, son sayfadaki *Örnek sahneyi aç* örneği açmalı.
+- [ ] İlk metinde prova ayarları ve provada **ipuçları** birer kez çıkmalı; *İpuçlarını atla* hepsini kapatmalı. **Ayarlar → Uygulama turu** tanıtımı ve ipuçlarını yeniden açmalı.
+- [ ] Ekip provası → **E-postayla giriş yap** → *Hesabın yok mu? Oluştur*: doğrulama e-postası gelmeli (Gönderen: Memo Everything); bağlantıya dokunduktan sonra Ayarlar'daki *E-postanı doğrula* satırı kaybolmalı.
+- [ ] Başka bir cihazda (ya da uygulamayı silip) aynı e-postayla **Giriş yap**: gruplar geri gelmeli. Yanlış şifre "E-posta ya da şifre yanlış." demeli.
+- [ ] **Şifreni mi unuttun?** → sıfırlama e-postası gelmeli, yeni şifreyle giriş yapılabilmeli.
+- [ ] E-posta hesabıyla **Hesabı sil**: şifre sorulmalı, yanlış şifrede hesap silinmemeli.
+- [ ] **Ayarlar → Geri bildirim gönder** e-posta uygulamasını adres, konu ve sürüm bilgisiyle açmalı; **Memo Everything'i değerlendir** Play sayfasını açmalı.
 
 ## 5. Mağaza sayfası ve politikalar
 
 - **Gizlilik politikası URL'si** zorunlu (mikrofon/kamera izni): `https://memo-studio.cayildiz01.workers.dev/privacy`. Worker ile `main`'den yayınlanır (`worker/src/legal.ts`); eski `https://caglar-yildiz.github.io/Script-prep/` adresi buraya yönlendirir.
-- **Uygulama erişimi**: giriş gerekmez. Ekip provası hesap istemiyor (ad yazılıyor, anonim kimlik); Google hesabı bağlamak isteğe bağlı. İnceleme için bir davet kodu verilebilir. Premium özellikleri inceleyici satın alma yapmadan görmek isterse: ana ekrandaki örnek sahne stüdyo seslerini satın almadan çalar.
+- **Uygulama erişimi**: giriş gerekmez. Ekip provası hesap istemiyor (ad yazılıyor, anonim kimlik); Google hesabı ya da e-posta ve şifre bağlamak isteğe bağlı. İnceleme için bir davet kodu verilebilir. Premium özellikleri inceleyici satın alma yapmadan görmek isterse: ana ekrandaki örnek sahne stüdyo seslerini satın almadan çalar.
 - **Hesap silme** (Data safety formu soruyor): uygulama içinde **Ayarlar → Hesabı sil**; web bağlantısı `https://memo-studio.cayildiz01.workers.dev/delete-account` (uygulama olmadan silme isteği, silinen ve saklanan veriler).
 - **Ön plan hizmeti izinleri** (**App content → Foreground service permissions**; gönderildi, 2 Aralık). Her tür için görevler seçilir ve özelliği gösteren bir video istenir. Yeni bir tür eklenirse ya da kullanım değişirse beyan güncellenmeli.
 
@@ -149,16 +161,17 @@ Yetkinin API'ye yansıması 24 saati bulabilir (bir ürünü düzenleyip kaydetm
 - **İçerik derecelendirmesi** anketi: şiddet/kumar vb. yok → genelde "Herkes/3+" çıkar.
 - **Hedef kitle**: 13+ (uygulama çocuklara yönelik değil).
 - **Data safety** (önerilen yanıtlar, son kararı Play'in açıklamalarına bakarak ver):
-  - Toplanan/paylaşılan veri: yalnızca **ekip provası** kullanılırsa, Firebase'de (Google) kullanıcının yazdığı ad, anonim kullanıcı kimliği, Google hesabı bağlanırsa e-posta (hesap yönetimi, uygulama işlevi), paylaşılan metin (diğer kullanıcı içeriği) ve replik ses kayıtları (ses kayıtları, uygulama işlevi). Hepsi isteğe bağlı; satılmıyor, reklam için kullanılmıyor.
+  - Toplanan/paylaşılan veri: yalnızca **ekip provası** kullanılırsa, Firebase'de (Google) kullanıcının yazdığı ad, anonim kullanıcı kimliği, Google hesabı ya da e-posta ve şifre bağlanırsa e-posta adresi (**E-posta adresleri**; hesap yönetimi, uygulama işlevi; e-postayla girişte şifre Firebase Authentication'da tutuluyor, geliştirici görmüyor), paylaşılan metin (diğer kullanıcı içeriği) ve replik ses kayıtları (ses kayıtları, uygulama işlevi). Hepsi isteğe bağlı; satılmıyor, reklam için kullanılmıyor.
   - Ses: konuşma tanıma için cihazın Google hizmeti kullanılıyor; uygulama bu sesi saklamıyor veya göndermiyor. Ekip provasında kaydedilen replikler ise grup üyeleri dinlesin diye Firebase'e yükleniyor.
   - Fotoğraf/video: yalnızca cihazda saklanıyor.
   - Stüdyo sesleri (Premium): kullanıcı hazırlığı başlattığında (ekranda Gemini'ye gönderildiği yazıyor) metin, yönetmen notları ve replik sesleri hazırlansın diye Worker üzerinden Google Gemini'ye gönderiliyor (**Diğer kullanıcı içeriği**, uygulama işlevi; metin sunucuda saklanmıyor, yalnızca anonim kimlik başına aylık sayılar ve geri çevrilemeyen metin parmak izi tutuluyor). Bu kimlik **Kullanıcı kimlikleri** altında (uygulama işlevi) bildirilmeli.
   - Satın alma doğrulaması: mağazanın satın alma kimliği Worker'a gönderilip Google Play ile doğrulanıyor (**Satın alma geçmişi**, uygulama işlevi).
   - Taranmış PDF ve sayfa fotoğrafları: metin ML Kit ile cihazda okunuyor, görüntüler gönderilmiyor. Okunan metin düzenlenmek için sunucumuz (Cloudflare Worker) üzerinden Google Gemini'ye gönderiliyor (**Diğer kullanıcı içeriği**, uygulama işlevi; aktarımda şifreli, sunucuda saklanmıyor, yalnızca anonim kimlik başına aylık sayfa sayısı tutuluyor). ML Kit Google'a tanılama/performans verisi gönderebilir. Formu doldurmadan önce Google'ın [ML Kit Data safety rehberine](https://developers.google.com/ml-kit/android-data-disclosure) bak ve oradaki "App info and performance" yanıtlarını ekle.
   - Satın alma geçmişi: Google Play Billing üzerinden; Play'in kendi işlediği veriler.
+  - *Geri bildirim gönder*: kullanıcının kendi e-posta uygulamasında, kendi göndereceği bir e-posta taslağı açılıyor (sürüm, Android sürümü, telefon modeli, dil yazılı); uygulama bir şey göndermiyor.
   - Veriler aktarım sırasında şifreleniyor: evet (HTTPS). Kullanıcı verilerin silinmesini isteyebilir: evet (uygulamada Ayarlar → Hesabı sil, web'de `/delete-account`).
   - Yedekleme: metinler ve ayarlar Android'in kendi yedeğine (Google hesabı) giriyor; bu, geliştiricinin veri toplaması sayılmaz. Kullanıcı ayrıca dosyaya dışa aktarabiliyor.
-- **Görseller**: uygulama simgesi 512×512, öne çıkan görsel 1024×500, en az 2 telefon ekran görüntüsü (her dil için ayrı yüklenebilir).
+- **Görseller**: uygulama simgesi 512×512, öne çıkan görsel 1024×500, en az 2 telefon ekran görüntüsü (her dil için ayrı yüklenebilir). Her dil için 1080×1920 hazır ekran görüntüleri `marketing/store-screenshots/out/<dil>/` altında (bkz. o klasörün README'si); her biri bir özelliği başlığıyla anlatıyor. Sıra: dosya adındaki numara.
 
 ## 6. Kapalı test (kişisel hesap şartı)
 
@@ -169,43 +182,58 @@ Yetkinin API'ye yansıması 24 saati bulabilir (bir ürünü düzenleyip kaydetm
 
 ### 6.1 Üretime erişim başvurusu (Apply for production)
 
-14 gün dolunca Dashboard'daki **Apply for production** açılır. Google'ın sorduğu sorular aşağı yukarı şunlar (değişebilir); cevap taslakları İngilizce. Köşeli parantezli yerleri gerçek test deneyimine göre doldur, olmayan bir şeyi yazma.
+14 gün dolunca Dashboard'daki **Apply for production** açılır. Sorular Testers Community'nin hazırladığı *Production Access Questionnaire* ile aynı (Google değiştirebilir). Aşağıdaki cevaplar o belgedeki örnekleri temel alıyor ama genel ifadeler yerine kapalı testten sonra gerçekten yapılan değişiklikleri sayıyor. Cevaplar İngilizce; köşeli parantezli yerleri gerçek test deneyimine göre düzelt ya da sil, olmayan bir şeyi yazma. Google'ın asıl baktığı şey testçilerin uygulamayı gerçekten kullandığı ve geri bildirimle uygulamanın değiştiği.
 
-**About your closed test**
-- *How easy was it to recruit testers?* → gerçeğe göre seç.
-- *Describe the engagement you received from testers:*
-  ```
-  Our testers are actors, drama students and teachers, the people the app is made for. During the closed test they [added their own scripts / rehearsed scenes with the read-aloud partner / tried hands-free rehearsal and studio voices / imported scanned scripts / rehearsed together as a cast]. [Add numbers or examples you know of.]
-  ```
-- *Summarise the feedback you received and how you collected it:*
-  ```
-  We collected feedback [in person at rehearsals / through a WhatsApp group / by e-mail]. The main points were: [e.g. the rehearsal should keep going when switching apps; long scanned scripts took a long time to import; ...].
-  ```
+Testers Community raporunun (*Testers Feedback Report*) özeti: çökme ya da hata bulunmadı; dört öneri geldi: (1) mağaza açıklamasında ASO, (2) yeni kullanıcı için adım adım tanıtım, (3) özellikleri gösteren mağaza ekran görüntüleri, (4) e-postayla giriş (doğrulama ve şifre sıfırlama ile). Ek öneriler: uygulama içi geri bildirim, erişilebilirlik, yerelleştirme. Dördü de ve uygulama içi geri bildirim yapıldı (aşağıda 8. soru).
 
-**About your app**
-- *Intended audience:*
-  ```
-  Actors, drama students, people preparing for auditions, and anyone who has to learn a text by heart (speeches, presentations, poems). Teenagers and adults; the app is not made for children.
-  ```
-- *How does your app provide value to users?*
-  ```
-  Memo Everything is a rehearsal partner. The user adds a script (typed, pasted, imported from a PDF or photographed), picks their role, and the app reads the other characters' lines aloud and waits for theirs, so they can rehearse alone at any time. It can listen and move on hands-free, keep rehearsing in the background, record self-tape videos, let a cast share a script and recorded lines, and with Premium prepare natural "studio voices" directed for each line.
-  ```
-- *Expected installs in the first year* → gerçekçi bir aralık seç.
+**1) How did you recruit users for your closed test?**
+```
+We used a paid testing provider (Testers Community) so the app was tested on many different devices and Android versions and we got a structured feedback report. [We also shared the test link with actors and drama students we know, the people the app is made for, to hear how they use it for real rehearsals.]
+```
 
-**Your production readiness**
-- *What changes did you make based on what you learned during the closed test?* (kapalı test sırasında yapılanlar, git geçmişinden):
-  ```
-  - The rehearsal now keeps playing and listening when the user switches to another app or turns the screen off.
-  - Importing long scanned scripts continues in the background with progress in a notification, and the text read from the pages is tidied (covers and prefaces left out, broken lines joined).
-  - Studio voices: a director reads the whole play, then each line gets natural voices; preparation continues in the background, a failed line is skipped instead of stopping everything, and a single line can be redone.
-  - Users can delete their account in the app and from a web page.
-  - A splash screen while the app opens, clearer import progress, and many smaller fixes.
-  ```
-- *How did you decide your app is ready for production?*
-  ```
-  Testers used every main flow on their own phones for over two weeks: adding and importing scripts, rehearsing with and without hands-free, studio voices, purchases with test accounts, ensemble rehearsal and account deletion. The issues they found were fixed and checked in a new closed testing release, and the app has had no crashes we know of since. [Adjust to what you saw in Statistics / Android vitals.]
-  ```
+**2) How easy was it to recruit testers for your app?** → gerçeğe göre seç (örnek cevap: *Easy*).
+
+**3) Describe the engagement you received from testers during your closed test**
+```
+Testers stayed opted in for the whole 14 days and used the main flows on their own phones: adding scripts (typed, pasted, imported from PDF), picking a role and rehearsing with the read-aloud partner, the practice and listen modes, and hiding lines to memorize them. The testing provider ran the app on a range of devices and Android versions and checked crashes, bugs, UI consistency and store compliance. [Add what you saw yourself, e.g. numbers from Statistics or messages from actors.]
+```
+
+**4) Provide a summary of the feedback that you received from testers. Include how you collected the feedback.**
+```
+We collected feedback through the testing provider's written report, which summed up what testers found on their devices, [and through direct messages with the actors who tried it]. No crashes or functional bugs were reported. The suggestions were: optimize the store description with relevant keywords (ASO), add a step-by-step walkthrough for new users with a skip option and tips on key features, replace plain screenshots with ones that show the features, and add sign-in with email, with email verification and password recovery. Testers also suggested an in-app way to send feedback, attention to accessibility, and continued localization.
+```
+
+**5) Who is the intended audience for your app?**
+```
+Actors, drama students and theatre groups, people preparing auditions and self-tapes, and anyone who has to learn a text by heart, such as a speech, a presentation or a poem. Teenagers and adults; the app is not made for children. The app and its store listing are available in English, Turkish, Spanish, German, French, Portuguese and Italian.
+```
+
+**6) Describe how your app provides value to the users.**
+```
+Memo Everything is a rehearsal partner. The user adds a script (typed, pasted, imported from a PDF, Word or Final Draft file, or photographed), picks their role, and the app reads the other characters' lines aloud and waits for theirs, so they can rehearse alone at any time. They can hide their lines step by step (first words, first letters, nothing) to memorize them, rehearse in the background, share a script with their cast and rehearse with each other's recorded lines, and with Premium use hands-free cues, self-tape practice and natural studio voices directed for each line.
+```
+
+**7) How many installs do you expect your app to have in your first year?** → gerçekçi bir aralık seç (örnek cevap: *10K – 100K*).
+
+**8) What changes did you make to your app based on what you learned during your closed test?**
+```
+- Store listing (ASO): we rewrote the title, short and full descriptions in all 7 languages around the terms people search for (learn lines, memorize lines, script rehearsal, audition, self-tape), with every feature and the problems it solves.
+- Walkthrough: new users now get a five-page tour with a Skip button on every page, ending with the sample scene or adding their first text, and one-time tips that point at the key controls the first time they open the rehearsal setup and the rehearsal. The tour can be replayed from Settings.
+- Screenshots: new Play Store screenshots built from the real app screens, each with a caption about one feature (rehearsing with a scene partner, hiding lines step by step, hands-free cues, importing scripts, studio voices, practice or listen, rehearsing with the cast), in all 7 languages and in the app's colors.
+- Sign in with email: besides Google, users can now create an account or sign in with an email and password, with an email verification link and a "Forgot your password?" reset link. Deleting an email account asks for its password.
+- In-app feedback: Settings now has "Send feedback" (an email with the app version and phone model filled in) and "Rate the app".
+- Earlier in the test we also made the rehearsal keep playing in the background, made long scanned imports continue in the background with progress, and added account deletion in the app and on the web.
+```
+
+**9) How did you decide that your app is ready for production?**
+```
+The testing provider found no crashes or functional bugs across the devices and Android versions they used, and every main flow worked: adding and importing scripts, rehearsing with and without hands-free cues, ensemble rehearsal, purchases with test accounts and account deletion. We then made the changes testers asked for, checked them in a new closed testing release [version name / code], and confirmed in Android vitals that there were no crashes or ANRs [adjust to what you see].
+```
+
+**10) What did you do differently this time?** (yalnızca daha önce reddedilmiş bir başvurudan sonra soruluyor; ilk başvuruda boş kalır ya da görünmez)
+```
+This time we acted on a structured feedback report from testers: we optimized the store listing for search, added a guided walkthrough and feature tips for new users, made feature-focused screenshots, added email sign-in with verification and password recovery, and added a way to send feedback from the app. We tested these in a new closed testing release before applying.
+```
 
 Onay genelde birkaç gün sürüyor; sonuç e-postayla gelir.
 
@@ -227,209 +255,404 @@ Play'in biçimiyle, olduğu gibi yapıştırılır (her dil ≤ 500 karakter):
 Welcome to Memo Everything!
 • Add a script, pick your role and rehearse: the app reads the other lines aloud and waits for yours.
 • Import scripts from PDFs, scans and photos.
-• Hands-free rehearsal that keeps going in the background.
-• Self-tape video practice and rehearsing together as a cast.
-• Premium: studio voices directed for every line.
+• A short tour and tips to get you started.
+• Rehearse together as a cast; sign in with Google or email.
+• Send feedback right from Settings.
+• Premium: hands-free cues, self-tape practice and studio voices.
 </en-US>
 <tr-TR>
 Memo Everything'e hoş geldin!
 • Metnini ekle, rolünü seç ve prova et: uygulama diğer replikleri sesli okur, seninkini bekler.
 • PDF, taranmış sayfa ve fotoğraftan metin içe aktarma.
-• Arka planda da süren, eller serbest prova.
-• Self-tape video çalışması ve ekip olarak birlikte prova.
-• Premium: her replik için yönetilmiş stüdyo sesleri.
+• Başlarken kısa bir tanıtım ve ipuçları.
+• Ekip olarak birlikte prova; Google ya da e-postayla giriş.
+• Ayarlar'dan doğrudan geri bildirim gönder.
+• Premium: eller serbest prova, self-tape çalışması ve stüdyo sesleri.
 </tr-TR>
 ```
 
-## 7. Mağaza metinleri
+## 7. Mağaza metinleri (ASO)
 
-Başlık ≤ 30, kısa açıklama ≤ 80, tam açıklama ≤ 4000 karakter.
+Başlık ≤ 30, kısa açıklama ≤ 80, tam açıklama ≤ 4000 karakter. Uzunluklar aşağıdaki tabloda; metinler olduğu gibi yapıştırılır.
+
+Kapalı testteki geri bildirim, açıklamanın kısa olduğunu ve anahtar kelime içermediğini söylüyordu. Metinler buna göre yeniden yazıldı:
+
+- **Arama terimleri:** Kullanıcıların aradığı ifadeler (aşağıda dil dil) başlıkta, kısa açıklamada ve tam açıklamanın ilk iki cümlesinde doğal cümle içinde geçiyor. Google Play'in kuralları gereği tekrar eden kelime listesi, başka uygulamaların adı, "en iyi / #1" gibi iddialar ve kaynağı belirsiz kullanıcı yorumları yok.
+- **Kullanıcının derdi:** İkinci paragraf üç somut sorunla açılıyor (birlikte çalışacak kimse yok, replik aklında kalmıyor, PDF'i baştan yazmak gerekiyor) ve uygulamanın bunları nasıl çözdüğünü söylüyor.
+- **Bütün özellikler:** İçe aktarma biçimleri (taranmış PDF, fotoğraf, DOCX, FDX, Fountain), sahne akışı, arka planda prova, ekip provası, e-postayla giriş, karşılama turu ve Premium'un her parçası. Premium özellikler ayrı başlık altında; stüdyo seslerinin aylık hakkı (2 metin) açıkça yazılı.
+- **Kısa açıklama** tam açıklamanın ilk cümlesini tekrar etmiyor (Google'ın önerisi).
+- Yayından sonra **Play Console → Grow users → Store listing experiments** ile kısa açıklama ve ekran görüntüleri A/B denenebilir; **Statistics → Store listing acquisition** hangi arama terimlerinden gelindiğini gösterir.
+
+| Dil | Başlık | Kısa | Tam |
+| --- | --- | --- | --- |
+| en-US | 28 | 77 | 2583 |
+| tr-TR | 30 | 72 | 2571 |
+| es-ES | 29 | 76 | 2700 |
+| de-DE | 28 | 79 | 2944 |
+| fr-FR | 28 | 78 | 2820 |
+| pt-BR | 30 | 74 | 2675 |
+| it-IT | 30 | 74 | 2777 |
 
 ### English (en-US)
 
+*Hedef arama terimleri:* learn lines, memorize lines, run lines, rehearse, scene partner, script, monologue, audition, self-tape, teleprompter, actors, drama, speech, poem
+
 **Title:** Memo Everything: Learn Lines
 
-**Short description:** Rehearse your lines with a voice partner. Scripts, speeches and poems.
+**Short description:** Run lines with a voice scene partner. Learn scripts, monologues and speeches.
 
 **Full description:**
 
-Memo Everything is your rehearsal partner for learning lines by heart.
+```
+Memo Everything is a rehearsal partner that helps you learn lines by heart. It reads the other characters aloud and waits for your line, so you can run lines for a play, a film or TV audition, a monologue, a speech or a poem on your own, whenever you have a few minutes.
 
-Add your script as a PDF or TXT, paste it or type it. The app finds the characters and scenes for you. Pick your role, and the other characters are read aloud while the app waits for your line.
+No one to read with at midnight? Lines that won't stick before a self-tape? A PDF script you'd have to retype? Memo Everything takes care of all three.
 
-• Practice and listen modes for scenes, speeches and poems
-• Hide your lines, show only the first word or the first letters
-• Reveal a line when you get stuck and go back to the cue
-• Works in Turkish, English, Spanish, German, French, Portuguese and Italian
-• No account needed, no ads
+★ Add your script in seconds
+• Import a PDF script, even a scanned one: the pages are read on your phone
+• Take photos of the pages of a printed script
+• Open Word (DOCX), Final Draft (FDX), Fountain and TXT files, or paste and type
+• Characters, scenes and stage directions are found for you; fix a role or merge two spellings of a name in one tap
 
-Premium
-• Studio voices: an AI director gives every line the right feeling, with a natural voice for each character
-• Natural AI voices generated on your phone, with a different voice for each character
-• Hands-free cues: the next line starts when you finish speaking
-• Detailed results: see where you stumbled and practise just those lines
-• Self-tape recording with a teleprompter and spoken partner lines
+★ Run lines with a voice partner
+• Pick your role: the other parts are read aloud and the app waits for you
+• Listen mode reads the whole scene, so you can learn it by ear
+• Skip to a few lines before your next cue, or open the scene overview and start anywhere
+• Rehearse a whole play, one act or a single scene
+• The rehearsal keeps going with the screen off or in another app
 
-Premium is a subscription billed through Google Play. It renews automatically until you cancel.
+★ Memorize lines step by step
+• Show your whole line, only the first words, only the first letters, or nothing
+• Stuck? Reveal the line or go back to the cue and try again
+• A short tour and tips on each screen show you around the first time
+
+★ Rehearse together with your cast
+• Share a script with an invite code; everyone picks their own roles
+• Record your lines once and your cast rehearses with your voice
+• Free and no account needed; sign in with Google or email to use it on more devices
+
+★ Premium
+• Studio voices: an AI director reads the whole play and gives every line the right feeling, with a natural voice for each character (2 scripts a month, more can be added)
+• Natural AI voices made on your phone, a different one for each character
+• Hands-free cues: the app listens and moves on when you finish your line
+• Self-tape practice with a teleprompter and the partner lines read aloud
+• Detailed results: see where you stumbled and rehearse just those lines
+
+Made for actors, drama students and theatre groups, for audition and self-tape prep, and for anyone who has to learn a text by heart: a presentation, a wedding speech or a poem for school.
+
+Works in English, Turkish, Spanish, German, French, Portuguese and Italian. No ads, no tracking. Questions or ideas? Use Settings → Send feedback.
+
+Premium is a subscription billed through Google Play. It renews automatically until you cancel it in Google Play.
+```
 
 ### Türkçe (tr-TR)
 
+*Hedef arama terimleri:* replik ezberleme, ezber, prova, tiyatro, oyuncu, senaryo, metin, monolog, seçme, self-tape, teleprompter, sunum, konuşma, şiir
+
 **Başlık:** Memo Everything: Ezber Provası
 
-**Kısa açıklama:** Repliklerini sesli bir partnerle çalış. Oyun, konuşma ve şiir ezberle.
+**Kısa açıklama:** Sesli prova partneriyle replik ezberle. Tiyatro, senaryo, sunum ve şiir.
 
 **Tam açıklama:**
 
-Memo Everything, replik ezberlemek için prova partnerin.
+```
+Memo Everything, replik ezberlemek için prova partnerin. Diğer karakterlerin repliklerini sesli okur ve senin repliğini bekler; böylece tiyatro oyunu, dizi ya da film seçmesi, monolog, sunum veya şiir için istediğin an tek başına prova yaparsın.
 
-Metnini PDF ya da TXT olarak ekle, yapıştır veya yaz. Uygulama karakterleri ve sahneleri senin için bulur. Rolünü seç; diğer karakterlerin replikleri sesli okunur, sıra sana geldiğinde uygulama seni bekler.
+Gece yarısı birlikte çalışacak kimse yok mu? Self-tape öncesi replikler aklında kalmıyor mu? PDF metni baştan yazmak mı gerekiyor? Memo Everything üçünü de çözer.
 
-• Sahneler, konuşmalar ve şiirler için çalış ve dinle modları
-• Repliğini gizle, yalnızca ilk kelimeyi ya da ilk harfleri göster
-• Takıldığında repliği aç, ipucu repliğine geri dön
-• Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, Portekizce ve İtalyanca
-• Hesap gerekmez, reklam yok
+★ Metnini saniyeler içinde ekle
+• PDF metni içe aktar, taranmış olsa bile: sayfalar telefonunda okunur
+• Basılı metnin sayfalarının fotoğrafını çek
+• Word (DOCX), Final Draft (FDX), Fountain ve TXT dosyalarını aç; ya da yapıştır, yaz
+• Karakterler, sahneler ve sahne yönergeleri otomatik bulunur; bir rolü düzelt ya da aynı adın iki yazımını tek dokunuşla birleştir
 
-Premium
-• Stüdyo sesleri: yapay zekâ yönetmen her repliği doğru duyguyla, her karaktere özel doğal sesle okur
+★ Sesli partnerle replik çalış
+• Rolünü seç: diğer roller sesli okunur, uygulama seni bekler
+• Dinle modu bütün sahneyi okur, kulaktan ezberlersin
+• Sıradaki repliğinin birkaç replik öncesine atla ya da sahne akışını açıp istediğin yerden başla
+• Bütün oyunu, bir perdeyi ya da tek bir sahneyi çalış
+• Ekran kapalıyken ya da başka uygulamadayken prova sürer
+
+★ Adım adım ezberle
+• Repliğinin tamamını, ilk kelimelerini, ilk harflerini göster ya da tamamen gizle
+• Takıldın mı? Repliği aç ya da önceki repliğe dönüp yeniden dene
+• İlk açılışta kısa bir tur ve her ekranda ipuçları yolunu gösterir
+
+★ Ekibinle birlikte prova yap
+• Metni davet koduyla paylaş; herkes kendi rolünü seçer
+• Repliklerini bir kez kaydet, ekip arkadaşların senin sesinle prova etsin
+• Ücretsiz, hesap gerekmez; birden fazla cihazda kullanmak için Google ya da e-postayla giriş yap
+
+★ Premium
+• Stüdyo sesleri: yapay zekâ yönetmen bütün oyunu okur, her repliği doğru duyguyla, her karaktere özel doğal sesle seslendirir (ayda 2 metin, ek metin alınabilir)
 • Telefonunda üretilen doğal yapay zekâ sesleri, her karaktere ayrı ses
-• Sesle ilerleme: repliğini bitirince sıradaki replik başlar
-• Ayrıntılı sonuçlar: takıldığın yerleri gör, yalnızca onları çalış
-• Teleprompter ve sesli partner replikleriyle self-tape çekimi
+• Sesle ilerleme: repliğini bitirince uygulama kendiliğinden devam eder
+• Teleprompter ve sesli partner replikleriyle self-tape çalışması
+• Ayrıntılı sonuçlar: takıldığın yerleri gör, yalnızca o replikleri çalış
 
-Premium, Google Play üzerinden faturalandırılan bir aboneliktir ve iptal edene kadar otomatik yenilenir.
+Tiyatro oyuncuları, konservatuvar ve drama öğrencileri, tiyatro toplulukları, seçmelere ve self-tape'e hazırlananlar; ayrıca sunum, düğün konuşması ya da okul için şiir ezberlemesi gereken herkes için.
+
+Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, Portekizce ve İtalyanca. Reklam yok, takip yok. Soru ya da öneri için: Ayarlar → Geri bildirim gönder.
+
+Premium, Google Play üzerinden faturalandırılan bir aboneliktir ve Google Play'den iptal edene kadar otomatik yenilenir.
+```
 
 ### Español (es-ES)
 
+*Hedef arama terimleri:* ensayar texto, memorizar, réplicas, guion, compañero de escena, monólogo, casting, self-tape, teleprompter, actores, teatro, discurso, poema
+
 **Título:** Memo Everything: Ensaya Texto
 
-**Descripción breve:** Ensaya tus réplicas con un compañero de voz. Guiones, discursos y poemas.
+**Descripción breve:** Ensaya tus réplicas con un compañero de voz. Guiones, monólogos y discursos.
 
 **Descripción completa:**
 
-Memo Everything es tu compañero de ensayo para aprender texto de memoria.
+```
+Memo Everything es un compañero de ensayo que te ayuda a aprender el texto de memoria. Lee en voz alta a los demás personajes y espera tu réplica, para que ensayes solo una obra de teatro, un casting de cine o televisión, un monólogo, un discurso o un poema cuando tengas unos minutos.
 
-Añade tu guion en PDF o TXT, pégalo o escríbelo. La app detecta los personajes y las escenas. Elige tu papel: los demás personajes se leen en voz alta y la app espera tu réplica.
+¿Nadie con quien pasar texto a medianoche? ¿Réplicas que no se quedan antes de un self-tape? ¿Un guion en PDF que tendrías que volver a escribir? Memo Everything se ocupa de las tres cosas.
 
-• Modos ensayar y escuchar para escenas, discursos y poemas
-• Oculta tus réplicas o muestra solo la primera palabra o las iniciales
-• Muestra la réplica cuando te trabes y vuelve al pie
-• En turco, inglés, español, alemán, francés, portugués e italiano
-• Sin cuenta y sin anuncios
+★ Añade tu guion en segundos
+• Importa un guion en PDF, aunque esté escaneado: las páginas se leen en tu teléfono
+• Haz fotos de las páginas de un guion impreso
+• Abre archivos de Word (DOCX), Final Draft (FDX), Fountain y TXT, o pega y escribe
+• Personajes, escenas y acotaciones se detectan solos; corrige un papel o une dos grafías de un nombre con un toque
 
-Premium
-• Voces de estudio: un director con IA da a cada réplica la emoción justa, con una voz natural para cada personaje
-• Voces IA naturales generadas en tu teléfono, una distinta para cada personaje
-• Avance por voz: la siguiente réplica empieza cuando terminas de hablar
+★ Pasa texto con un compañero de voz
+• Elige tu papel: los demás se leen en voz alta y la app te espera
+• El modo escuchar lee toda la escena para aprenderla de oído
+• Salta a unas réplicas antes de tu próximo pie o abre la vista de la escena y empieza donde quieras
+• Ensaya la obra entera, un acto o una sola escena
+• El ensayo sigue con la pantalla apagada o en otra app
+
+★ Memoriza paso a paso
+• Muestra la réplica entera, solo las primeras palabras, las iniciales o nada
+• ¿Te trabaste? Muestra la réplica o vuelve al pie y repite
+• Un recorrido corto y consejos en cada pantalla te guían la primera vez
+
+★ Ensaya con tu elenco
+• Comparte un guion con un código de invitación; cada uno elige sus papeles
+• Graba tus réplicas una vez y tu elenco ensaya con tu voz
+• Gratis y sin cuenta; inicia sesión con Google o con tu correo para usarlo en más dispositivos
+
+★ Premium
+• Voces de estudio: un director con IA lee toda la obra y da a cada réplica la emoción justa, con una voz natural para cada personaje (2 guiones al mes, se pueden añadir más)
+• Voces naturales de IA generadas en tu teléfono, una distinta para cada personaje
+• Avance por voz: la app escucha y avanza cuando terminas tu réplica
+• Práctica de self-tape con teleprompter y las réplicas del compañero en voz alta
 • Resultados detallados: ve dónde te trabaste y ensaya solo esas réplicas
-• Grabación de self-tape con teleprompter y réplicas del compañero en voz alta
 
-Premium es una suscripción facturada a través de Google Play que se renueva automáticamente hasta que la canceles.
+Para actores y actrices, estudiantes de arte dramático y compañías de teatro, para preparar castings y self-tapes, y para cualquiera que tenga que aprenderse un texto: una presentación, un discurso de boda o un poema para clase.
+
+En español, inglés, turco, alemán, francés, portugués e italiano. Sin anuncios ni seguimiento. ¿Dudas o ideas? Ajustes → Enviar comentarios.
+
+Premium es una suscripción facturada a través de Google Play que se renueva automáticamente hasta que la canceles en Google Play.
+```
 
 ### Deutsch (de-DE)
 
+*Hedef arama terimleri:* Text lernen, auswendig lernen, Rolle lernen, proben, Repliken, Skript, Monolog, Casting, Self-Tape, Teleprompter, Schauspiel, Theater, Rede, Gedicht
+
 **Titel:** Memo Everything: Text lernen
 
-**Kurzbeschreibung:** Probe deine Repliken mit einem Sprechpartner. Skripte, Reden und Gedichte.
+**Kurzbeschreibung:** Text lernen mit Sprechpartner: Repliken für Theater, Casting, Rede und Gedicht.
 
 **Vollständige Beschreibung:**
 
-Memo Everything ist dein Probenpartner, um Text auswendig zu lernen.
+```
+Memo Everything ist dein Probenpartner, um Text auswendig zu lernen. Die App liest die anderen Figuren vor und wartet auf deine Replik – so probst du allein für ein Theaterstück, ein Film- oder TV-Casting, einen Monolog, eine Rede oder ein Gedicht, wann immer du ein paar Minuten hast.
 
-Füge dein Skript als PDF oder TXT hinzu, kopiere es hinein oder tippe es ab. Die App erkennt Figuren und Szenen. Wähle deine Rolle: Die anderen Figuren werden vorgelesen, und die App wartet auf deine Replik.
+Niemand da, der um Mitternacht mit dir Text durchgeht? Repliken, die vor dem Self-Tape nicht sitzen? Ein PDF-Skript, das du abtippen müsstest? Memo Everything löst alle drei.
 
-• Proben- und Anhörmodus für Szenen, Reden und Gedichte
-• Blende deine Repliken aus oder zeige nur das erste Wort oder die Anfangsbuchstaben
-• Zeige die Replik, wenn du hängst, und geh zum Stichwort zurück
-• Auf Türkisch, Englisch, Spanisch, Deutsch, Französisch, Portugiesisch und Italienisch
-• Kein Konto nötig, keine Werbung
+★ Skript in Sekunden hinzufügen
+• PDF-Skript importieren, auch eingescannt: Die Seiten werden auf deinem Telefon gelesen
+• Seiten eines gedruckten Skripts fotografieren
+• Word- (DOCX), Final-Draft- (FDX), Fountain- und TXT-Dateien öffnen oder Text einfügen und tippen
+• Figuren, Szenen und Regieanweisungen werden erkannt; korrigiere eine Rolle oder führe zwei Schreibweisen eines Namens mit einem Tipp zusammen
 
-Premium
-• Studiostimmen: Eine KI-Regie gibt jeder Replik das richtige Gefühl, mit einer natürlichen Stimme für jede Figur
+★ Text durchgehen mit Sprechpartner
+• Wähle deine Rolle: Die anderen werden vorgelesen, die App wartet auf dich
+• Der Anhörmodus liest die ganze Szene, damit du sie nach Gehör lernst
+• Spring ein paar Repliken vor dein nächstes Stichwort oder starte in der Szenenübersicht, wo du willst
+• Probe das ganze Stück, einen Akt oder eine einzelne Szene
+• Die Probe läuft weiter, auch bei ausgeschaltetem Bildschirm oder in einer anderen App
+
+★ Schritt für Schritt auswendig lernen
+• Zeige die ganze Replik, nur die ersten Wörter, nur die Anfangsbuchstaben oder nichts
+• Hängst du? Zeige die Replik oder geh zum Stichwort zurück und versuch es noch einmal
+• Eine kurze Tour und Tipps auf jedem Bildschirm zeigen dir beim ersten Mal alles
+
+★ Mit dem Ensemble proben
+• Teile ein Skript mit einem Einladungscode; jede und jeder wählt die eigenen Rollen
+• Nimm deine Repliken einmal auf, und dein Ensemble probt mit deiner Stimme
+• Kostenlos und ohne Konto; melde dich mit Google oder E-Mail an, um es auf mehreren Geräten zu nutzen
+
+★ Premium
+• Studiostimmen: Eine KI-Regie liest das ganze Stück und gibt jeder Replik das richtige Gefühl, mit einer natürlichen Stimme für jede Figur (2 Skripte im Monat, mehr hinzubuchbar)
 • Natürliche KI-Stimmen direkt auf deinem Telefon, für jede Figur eine eigene
-• Weiter per Stimme: Die nächste Replik startet, wenn du fertig gesprochen hast
-• Detaillierte Ergebnisse: Sieh, wo du gehangen hast, und übe nur diese Repliken
-• Self-Tape-Aufnahme mit Teleprompter und vorgelesenen Partnerrepliken
+• Weiter per Stimme: Die App hört zu und geht weiter, wenn du deine Replik beendet hast
+• Self-Tape-Übung mit Teleprompter und vorgelesenen Partnerrepliken
+• Detaillierte Ergebnisse: Sieh, wo du gehangen hast, und probe nur diese Repliken
 
-Premium ist ein über Google Play abgerechnetes Abo, das sich automatisch verlängert, bis du kündigst.
+Für Schauspielerinnen und Schauspieler, Schauspielstudierende und Theatergruppen, für Casting- und Self-Tape-Vorbereitung und für alle, die einen Text auswendig lernen müssen: eine Präsentation, eine Hochzeitsrede oder ein Gedicht für die Schule.
+
+Auf Deutsch, Englisch, Türkisch, Spanisch, Französisch, Portugiesisch und Italienisch. Keine Werbung, kein Tracking. Fragen oder Ideen? Einstellungen → Feedback senden.
+
+Premium ist ein über Google Play abgerechnetes Abo, das sich automatisch verlängert, bis du es in Google Play kündigst.
+```
 
 ### Français (fr-FR)
 
-**Titre :** Memo Everything: Répétitions
+*Hedef arama terimleri:* apprendre son texte, répéter, répliques, partenaire de répétition, monologue, casting, self-tape, téléprompteur, comédiens, théâtre, discours, poème
 
-**Description courte :** Répète ton texte avec un partenaire vocal. Pièces, discours et poèmes.
+**Titre:** Memo Everything: Répétitions
 
-**Description complète :**
+**Description courte:** Répète ton texte avec un partenaire vocal. Pièces, castings, discours, poèmes.
 
-Memo Everything est ton partenaire de répétition pour apprendre ton texte par cœur.
+**Description complète:**
 
-Ajoute ton texte en PDF ou TXT, colle-le ou tape-le. L'app repère les personnages et les scènes. Choisis ton rôle : les autres personnages sont lus à voix haute et l'app attend ta réplique.
+```
+Memo Everything est un partenaire de répétition qui t'aide à apprendre ton texte par cœur. L'app lit les autres personnages à voix haute et attend ta réplique : tu répètes seul une pièce de théâtre, un casting cinéma ou télé, un monologue, un discours ou un poème, dès que tu as quelques minutes.
 
-• Modes répéter et écouter pour les scènes, discours et poèmes
-• Masque tes répliques ou affiche seulement le premier mot ou les premières lettres
-• Affiche la réplique quand tu bloques et reviens à la réplique d'appel
-• En turc, anglais, espagnol, allemand, français, portugais et italien
-• Sans compte, sans publicité
+Personne pour te donner la réplique à minuit ? Un texte qui ne rentre pas avant un self-tape ? Un PDF qu'il faudrait retaper ? Memo Everything règle les trois.
 
-Premium
-• Voix studio : un metteur en scène IA donne à chaque réplique la bonne émotion, avec une voix naturelle par personnage
-• Voix IA naturelles générées sur ton téléphone, une voix différente par personnage
-• Avance à la voix : la réplique suivante démarre quand tu as fini de parler
+★ Ajoute ton texte en quelques secondes
+• Importe un texte en PDF, même scanné : les pages sont lues sur ton téléphone
+• Prends en photo les pages d'un texte imprimé
+• Ouvre des fichiers Word (DOCX), Final Draft (FDX), Fountain et TXT, ou colle et tape le texte
+• Personnages, scènes et didascalies sont repérés pour toi ; corrige un rôle ou fusionne deux graphies d'un nom en un geste
+
+★ Répète avec un partenaire vocal
+• Choisis ton rôle : les autres sont lus à voix haute et l'app t'attend
+• Le mode écouter lit toute la scène pour l'apprendre à l'oreille
+• Saute quelques répliques avant ta prochaine réplique d'appel, ou ouvre la vue de la scène et commence où tu veux
+• Répète toute la pièce, un acte ou une seule scène
+• La répétition continue écran éteint ou dans une autre app
+
+★ Mémorise pas à pas
+• Affiche la réplique entière, seulement les premiers mots, les premières lettres, ou rien
+• Tu bloques ? Affiche la réplique ou reviens à la réplique d'appel et recommence
+• Une courte visite et des conseils sur chaque écran te guident la première fois
+
+★ Répète avec ta troupe
+• Partage un texte avec un code d'invitation ; chacun choisit ses rôles
+• Enregistre tes répliques une fois et ta troupe répète avec ta voix
+• Gratuit et sans compte ; connecte-toi avec Google ou par e-mail pour l'utiliser sur plusieurs appareils
+
+★ Premium
+• Voix studio : un metteur en scène IA lit toute la pièce et donne à chaque réplique la bonne émotion, avec une voix naturelle par personnage (2 textes par mois, d'autres en option)
+• Voix IA naturelles générées sur ton téléphone, une différente par personnage
+• Avance à la voix : l'app écoute et avance quand tu as fini ta réplique
+• Entraînement au self-tape avec téléprompteur et répliques du partenaire lues à voix haute
 • Résultats détaillés : vois où tu as bloqué et travaille seulement ces répliques
-• Self-tape avec téléprompteur et répliques du partenaire lues à voix haute
 
-Premium est un abonnement facturé via Google Play, renouvelé automatiquement jusqu'à résiliation.
+Pour les comédiennes et comédiens, les élèves de cours de théâtre et les troupes, pour préparer castings et self-tapes, et pour tous ceux qui doivent apprendre un texte : une présentation, un discours de mariage ou une récitation.
+
+En français, anglais, turc, espagnol, allemand, portugais et italien. Sans publicité ni pistage. Une question, une idée ? Réglages → Envoyer un avis.
+
+Premium est un abonnement facturé via Google Play, renouvelé automatiquement jusqu'à ce que tu le résilies dans Google Play.
+```
 
 ### Português (pt-BR)
 
+*Hedef arama terimleri:* decorar falas, decorar texto, ensaiar, roteiro, parceiro de cena, monólogo, teste de elenco, self-tape, teleprompter, atores, teatro, discurso, poema
+
 **Título:** Memo Everything: Decorar Falas
 
-**Descrição curta:** Ensaie suas falas com um parceiro de voz. Roteiros, discursos e poemas.
+**Descrição curta:** Ensaie suas falas com um parceiro de voz. Roteiros, monólogos e discursos.
 
 **Descrição completa:**
 
-O Memo Everything é seu parceiro de ensaio para decorar o texto.
+```
+O Memo Everything é um parceiro de ensaio que ajuda você a decorar o texto. Ele lê em voz alta os outros personagens e espera a sua fala, para você ensaiar sozinho uma peça de teatro, um teste de elenco para cinema ou TV, um monólogo, um discurso ou um poema sempre que tiver alguns minutos.
 
-Adicione seu roteiro em PDF ou TXT, cole ou digite. O app encontra os personagens e as cenas. Escolha seu papel: os outros personagens são lidos em voz alta e o app espera a sua fala.
+Ninguém para passar o texto com você à meia-noite? Falas que não fixam antes de um self-tape? Um roteiro em PDF que você teria que digitar de novo? O Memo Everything resolve as três coisas.
 
-• Modos ensaiar e ouvir para cenas, discursos e poemas
-• Oculte suas falas ou mostre só a primeira palavra ou as iniciais
-• Mostre a fala quando travar e volte para a deixa
-• Em turco, inglês, espanhol, alemão, francês, português e italiano
-• Sem conta e sem anúncios
+★ Adicione seu roteiro em segundos
+• Importe um roteiro em PDF, mesmo escaneado: as páginas são lidas no seu celular
+• Fotografe as páginas de um roteiro impresso
+• Abra arquivos do Word (DOCX), Final Draft (FDX), Fountain e TXT, ou cole e digite
+• Personagens, cenas e rubricas são encontrados para você; corrija um papel ou junte duas grafias de um nome com um toque
 
-Premium
-• Vozes de estúdio: um diretor com IA dá a cada fala a emoção certa, com uma voz natural para cada personagem
+★ Passe o texto com um parceiro de voz
+• Escolha seu papel: os outros são lidos em voz alta e o app espera você
+• O modo ouvir lê a cena inteira para você decorar de ouvido
+• Pule para algumas falas antes da sua próxima deixa ou abra a visão da cena e comece de onde quiser
+• Ensaie a peça inteira, um ato ou uma única cena
+• O ensaio continua com a tela apagada ou em outro app
+
+★ Decore passo a passo
+• Mostre a fala inteira, só as primeiras palavras, só as iniciais ou nada
+• Travou? Mostre a fala ou volte para a deixa e tente de novo
+• Um tour rápido e dicas em cada tela mostram o caminho na primeira vez
+
+★ Ensaie com seu elenco
+• Compartilhe um roteiro com um código de convite; cada um escolhe seus papéis
+• Grave suas falas uma vez e seu elenco ensaia com a sua voz
+• Grátis e sem conta; entre com o Google ou com seu e-mail para usar em mais dispositivos
+
+★ Premium
+• Vozes de estúdio: um diretor com IA lê a peça inteira e dá a cada fala a emoção certa, com uma voz natural para cada personagem (2 roteiros por mês, dá para adicionar mais)
 • Vozes naturais de IA geradas no seu celular, uma diferente para cada personagem
-• Avanço por voz: a próxima fala começa quando você termina de falar
-• Resultados detalhados: veja onde travou e pratique só essas falas
-• Gravação de self-tape com teleprompter e falas do parceiro em voz alta
+• Avanço por voz: o app escuta e avança quando você termina sua fala
+• Prática de self-tape com teleprompter e falas do parceiro em voz alta
+• Resultados detalhados: veja onde travou e ensaie só essas falas
 
-O Premium é uma assinatura cobrada pelo Google Play e renovada automaticamente até você cancelar.
+Feito para atores e atrizes, estudantes de teatro e grupos de teatro, para preparar testes e self-tapes, e para quem precisa decorar um texto: uma apresentação, um discurso de casamento ou um poema para a escola.
+
+Em português, inglês, turco, espanhol, alemão, francês e italiano. Sem anúncios e sem rastreamento. Dúvidas ou ideias? Configurações → Enviar feedback.
+
+O Premium é uma assinatura cobrada pelo Google Play e renovada automaticamente até você cancelar no Google Play.
+```
 
 ### Italiano (it-IT)
 
+*Hedef arama terimleri:* imparare le battute, memorizzare, prove, copione, partner di scena, monologo, provino, self-tape, gobbo, attori, teatro, discorso, poesia
+
 **Titolo:** Memo Everything: Prova Battute
 
-**Descrizione breve:** Prova le tue battute con un partner vocale. Copioni, discorsi e poesie.
+**Descrizione breve:** Prova le tue battute con un partner vocale. Copioni, monologhi e discorsi.
 
 **Descrizione completa:**
 
-Memo Everything è il tuo partner di prova per imparare il testo a memoria.
+```
+Memo Everything è un partner di prova che ti aiuta a imparare il testo a memoria. Legge ad alta voce gli altri personaggi e aspetta la tua battuta, così provi da solo uno spettacolo teatrale, un provino per cinema o TV, un monologo, un discorso o una poesia quando hai qualche minuto.
 
-Aggiungi il copione in PDF o TXT, incollalo o scrivilo. L'app riconosce personaggi e scene. Scegli il tuo ruolo: gli altri personaggi vengono letti ad alta voce e l'app aspetta la tua battuta.
+Nessuno con cui ripassare le battute a mezzanotte? Battute che non restano in testa prima di un self-tape? Un copione in PDF da ribattere? Memo Everything risolve tutte e tre le cose.
 
-• Modalità prova e ascolto per scene, discorsi e poesie
-• Nascondi le tue battute o mostra solo la prima parola o le iniziali
-• Mostra la battuta quando ti blocchi e torna all'attacco
-• In turco, inglese, spagnolo, tedesco, francese, portoghese e italiano
-• Nessun account, nessuna pubblicità
+★ Aggiungi il copione in pochi secondi
+• Importa un copione in PDF, anche scansionato: le pagine vengono lette sul telefono
+• Fotografa le pagine di un copione stampato
+• Apri file Word (DOCX), Final Draft (FDX), Fountain e TXT, oppure incolla e scrivi
+• Personaggi, scene e didascalie vengono trovati per te; correggi un ruolo o unisci due grafie di un nome con un tocco
 
-Premium
-• Voci da studio: un regista IA dà a ogni battuta l'emozione giusta, con una voce naturale per ogni personaggio
+★ Ripassa con un partner vocale
+• Scegli il tuo ruolo: gli altri vengono letti ad alta voce e l'app ti aspetta
+• La modalità ascolto legge tutta la scena per impararla a orecchio
+• Salta a qualche battuta prima del tuo prossimo attacco o apri la panoramica della scena e parti da dove vuoi
+• Prova lo spettacolo intero, un atto o una sola scena
+• La prova continua a schermo spento o in un'altra app
+
+★ Memorizza passo passo
+• Mostra la battuta intera, solo le prime parole, solo le iniziali o niente
+• Ti sei bloccato? Mostra la battuta o torna all'attacco e riprova
+• Un breve tour e suggerimenti su ogni schermata ti guidano la prima volta
+
+★ Prova con la tua compagnia
+• Condividi un copione con un codice di invito; ognuno sceglie i suoi ruoli
+• Registra le tue battute una volta e la compagnia prova con la tua voce
+• Gratis e senza account; accedi con Google o con l'email per usarlo su più dispositivi
+
+★ Premium
+• Voci da studio: un regista IA legge tutto il copione e dà a ogni battuta l'emozione giusta, con una voce naturale per ogni personaggio (2 copioni al mese, se ne possono aggiungere altri)
 • Voci IA naturali generate sul telefono, una diversa per ogni personaggio
-• Avanzamento a voce: la battuta successiva parte quando finisci di parlare
+• Avanzamento a voce: l'app ascolta e va avanti quando finisci la battuta
+• Esercizio di self-tape con gobbo e battute del partner lette ad alta voce
 • Risultati dettagliati: scopri dove ti sei bloccato e ripassa solo quelle battute
-• Registrazione di self-tape con gobbo e battute del partner lette ad alta voce
 
-Premium è un abbonamento fatturato tramite Google Play che si rinnova automaticamente finché non lo annulli.
+Pensato per attrici e attori, allievi di recitazione e compagnie teatrali, per preparare provini e self-tape, e per chiunque debba imparare un testo a memoria: una presentazione, un discorso di nozze o una poesia per la scuola.
+
+In italiano, inglese, turco, spagnolo, tedesco, francese e portoghese. Niente pubblicità, niente tracciamento. Domande o idee? Impostazioni → Invia un feedback.
+
+Premium è un abbonamento fatturato tramite Google Play che si rinnova automaticamente finché non lo annulli in Google Play.
+```
