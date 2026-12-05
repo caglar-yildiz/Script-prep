@@ -71,8 +71,15 @@ struct Styled: View {
         self.color = color
     }
 
+    /// Overlines are in capitals by the rules of the language the text is shown in, so a Turkish i
+    /// becomes İ (EKİP PROVASI). The app's name is English and keeps English capitals (MEMO EVERYTHING).
+    static func capitals(_ value: String) -> String {
+        let language = value == L("app_name") ? "en" : Strings.languageCode
+        return value.uppercased(with: Locale(identifier: language))
+    }
+
     var body: some View {
-        Text(type == .overline ? value.uppercased() : value)
+        Text(type == .overline ? Self.capitals(value) : value)
             .font(.system(size: type.size, weight: type.medium ? .medium : .regular))
             .tracking(type.tracking)
             .foregroundColor(color)

@@ -154,7 +154,8 @@ struct SetupScreen: View {
 
             SectionLabel(key: "options_label")
             RowGroup {
-                if model.mode == .practice && hasRoles {
+                if hasRoles {
+                    // Listening uses it too, to skip ahead to the actor's lines.
                     ListRow(icon: "ic_person", title: L("your_role"), value: model.role, action: model.showRoleOptions)
                     RowDivider()
                 }
@@ -538,7 +539,8 @@ struct RehearsalScreen: View {
                 .padding(.top, 18)
         }
         // A long wait for the actor's next line: jump to three lines before it to hear the cues.
-        let nextLine = model.mode == .practice && !myTurn ? model.nextTurn() : -1
+        // Listening, too: the app reads every part, and the actor's own lines come up in their turn.
+        let nextLine = !myTurn ? model.nextTurn() : -1
         if nextLine - model.position > 3 {
             let away = nextLine - model.position
             MemoButton(P("jump_to_turn", away), icon: "ic_next", kind: .tonal, fill: true) {

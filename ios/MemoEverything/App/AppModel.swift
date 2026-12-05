@@ -64,6 +64,7 @@ final class AppModel: ObservableObject {
     private static let turnCueKey = "turn_cue"
     private static let aiVoiceKey = "ai_voice"
     private static let resumePrefix = "resume_"
+    private static let rolePrefix = "role_"
     private static let turnCueMillis = 180
     private static let lineSaid = 0.6
     private static let lineClean = 0.8
@@ -499,6 +500,8 @@ final class AppModel: ObservableObject {
         }
         if let ensembleRole {
             role = ensembleRole
+            // The group's role wins over the one last picked on this device.
+            defaults.set(ensembleRole, forKey: Self.rolePrefix + id)
         }
         openSavedScript(entry)
     }
@@ -1198,6 +1201,10 @@ final class AppModel: ObservableObject {
         fullScene = parsed
         sectionIndex = -1
         scene = parsed
+        // The role picked the last time this text was open, rather than its first role.
+        if let savedRole = defaults.string(forKey: roleKey), parsed.roles.contains(savedRole) {
+            role = savedRole
+        }
         ensureRole()
         show(hasNamedSections ? .sections : .setup)
     }
@@ -1239,13 +1246,13 @@ final class AppModel: ObservableObject {
             return
         }
         choose(L("choose_practice_role"), full.roles, selected: role.flatMap(full.roles.firstIndex(of:))) { index in
-            self.role = full.roles[index]
+            self.pickRole(full.roles[index])
         }
     }
 
     func showRoleOptions() {
         choose(L("choose_practice_role"), scene.roles, selected: role.flatMap(scene.roles.firstIndex(of:))) { index in
-            self.role = self.scene.roles[index]
+            self.pickRole(self.scene.roles[index])
         }
     }
 
@@ -1272,6 +1279,20 @@ final class AppModel: ObservableObject {
 
     private var resumeKey: String {
         Self.resumePrefix + (scriptId ?? "sample")
+    }
+
+    private var roleKey: String {
+        Self.rolePrefix + castKey
+    }
+
+    /// Picks the actor's role and remembers it for this text, so it is still picked next time.
+    func pickRole(_ value: String?) {
+        role = value
+        if let value {
+            defaults.set(value, forKey: roleKey)
+        } else {
+            defaults.removeObject(forKey: roleKey)
+        }
     }
 
     /// Saves where the rehearsal is, so the text can continue from there later; a finished scene clears it.
@@ -1485,10 +1506,10 @@ final class AppModel: ObservableObject {
             let merged = self.fullScene?.roles.contains(to) ?? false
             let voice = self.currentCast()[from]
             if from == self.role {
-                self.role = to
+                self.pickRole(to)
             }
             if !self.saveLines(lines) {
-                self.role = previousRole
+                self.pickRole(previousRole)
                 return nil
             }
             if !merged, let voice {
@@ -1497,7 +1518,7 @@ final class AppModel: ObservableObject {
                 self.saveCast(cast)
             }
             self.showSnackbar(L("role_renamed", from, to), action: L("undo")) {
-                self.role = previousRole
+                self.pickRole(previousRole)
                 _ = self.saveText(before)
             }
             return self.fullScene
@@ -2258,16 +2279,10 @@ final class AppModel: ObservableObject {
             && !RehearsalOptions.shouldSpeak(mode: mode, selectedRole: role, lineRole: scene.lines[position].role)
     }
 
-    /// The next line the actor says after the current one, or -1 when there is none.
+    /// The next line of the actor's role after the current one, or -1 when there is none.
     func nextTurn() -> Int {
-        var i = position + 1
-        while i < scene.lines.count {
-            if !RehearsalOptions.shouldSpeak(mode: mode, selectedRole: role, lineRole: scene.lines[i].role) {
-                return i
-            }
-            i += 1
-        }
-        return -1
+        category.hasRoles || mode == .practice
+            ? RehearsalOptions.nextOwnLine(scene.lines, selectedRole: role, after: position) : -1
     }
 
     func playCurrent() {
