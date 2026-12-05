@@ -111,11 +111,11 @@ Answer **None / No** to all violence, sexual content, profanity, drugs, gambling
 
 ## 6. App Review information
 
-- **Sign-in required:** No (leave the demo account empty).
+- **Sign-in required:** No (leave the demo account empty). Apple's review once asked for a demo account anyway (Guideline 2.1, Information Needed), most likely because of the Sign in with Apple and Google buttons on the ensemble screen and in Settings; the notes below now say up front that there is no login and that those buttons are optional. If it is asked again, reply in App Review with the same text.
 - **Contact:** your name, phone and e-mail (only Apple sees these).
 - **Notes** (paste):
 
-> Memo Everything helps actors and students learn their lines. No account is needed.
+> Memo Everything helps actors and students learn their lines. The app has no login and needs no account: every feature works without signing in, so there is no demo account to provide.
 >
 > To try it: tap + to add a text (or use the sample scene), choose your role, and start rehearsing; the other characters' lines are read aloud.
 >
@@ -123,7 +123,7 @@ Answer **None / No** to all violence, sexual content, profanity, drugs, gambling
 >
 > memo_extra_script is a consumable: one more studio voices script beyond the monthly allowance.
 >
-> Ensemble rehearsal (optional) lets a cast share a text through an invite code. Users start anonymously; they can link Sign in with Apple or Google, and delete their account in Settings → Delete account.
+> Ensemble rehearsal (optional, "Ensemble rehearsal" on the home screen) lets a cast share a text through an invite code. It needs no account either: type any name and tap "Start" (the app makes an anonymous identity on the device), then tap "Share a text" and pick a text (or "Try with the sample scene" when no text has been added yet) to create a group and rehearse in it. The "Sign in with Apple" and "Sign in with Google" buttons (on that screen under "Used it on another device?", and in Settings under "Ensemble rehearsal account") are optional; they only bring the same groups to another device, and any Apple ID works with them, including your own. Once started, the account can be deleted in Settings → Delete account.
 
 ## 7. Screenshots
 
