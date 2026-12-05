@@ -154,6 +154,23 @@ public enum RehearsalOptions {
     public static func shouldSpeak(mode: RehearsalMode, selectedRole: String?, lineRole: String) -> Bool {
         mode == .listen || lineRole != selectedRole
     }
+
+    /// The next line of the actor's role after `position`, or -1 when there is none. In practice it
+    /// is the next line they say; in listen mode, where every line is read aloud, it is the next line
+    /// of their part, so a long wait can be skipped in both.
+    public static func nextOwnLine(_ lines: [ScriptScene.Line], selectedRole: String?, after position: Int) -> Int {
+        guard let selectedRole else {
+            return -1
+        }
+        var i = max(position + 1, 0)
+        while i < lines.count {
+            if lines[i].role == selectedRole {
+                return i
+            }
+            i += 1
+        }
+        return -1
+    }
 }
 
 /// One saved text in the library.
