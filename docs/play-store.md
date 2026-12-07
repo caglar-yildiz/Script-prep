@@ -285,8 +285,8 @@ Kapalı testteki geri bildirim, açıklamanın kısa olduğunu ve anahtar kelime
 
 | Dil | Başlık | Kısa | Tam |
 | --- | --- | --- | --- |
-| en-US | 28 | 77 | 2583 |
-| tr-TR | 30 | 72 | 2571 |
+| en-US | 30 | 78 | 2603 |
+| tr-TR | 30 | 80 | 2622 |
 | es-ES | 29 | 76 | 2700 |
 | de-DE | 28 | 79 | 2944 |
 | fr-FR | 28 | 78 | 2820 |
@@ -295,16 +295,16 @@ Kapalı testteki geri bildirim, açıklamanın kısa olduğunu ve anahtar kelime
 
 ### English (en-US)
 
-*Hedef arama terimleri:* learn lines, memorize lines, run lines, rehearse, scene partner, script, monologue, audition, self-tape, teleprompter, actors, drama, speech, poem
+*Hedef arama terimleri:* memorize lines, scene partner, line learner, script reader, monologue, audition, acting, learn lines, run lines, self-tape, speech, poem
 
-**Title:** Memo Everything: Learn Lines
+**Title:** Memo Everything: Scene Partner
 
-**Short description:** Run lines with a voice scene partner. Learn scripts, monologues and speeches.
+**Short description:** Memorize lines with a voice scene partner. Line learner and script reader app.
 
 **Full description:**
 
 ```
-Memo Everything is a rehearsal partner that helps you learn lines by heart. It reads the other characters aloud and waits for your line, so you can run lines for a play, a film or TV audition, a monologue, a speech or a poem on your own, whenever you have a few minutes.
+Memo Everything is a voice scene partner that helps you memorize lines and learn them by heart. It reads the other characters aloud and waits for your line, so you can run lines for a play, a film or TV audition, a monologue, a speech or a poem on your own, whenever you have a few minutes.
 
 No one to read with at midnight? Lines that won't stick before a self-tape? A PDF script you'd have to retype? Memo Everything takes care of all three.
 
@@ -347,16 +347,16 @@ Premium is a subscription billed through Google Play. It renews automatically un
 
 ### Türkçe (tr-TR)
 
-*Hedef arama terimleri:* replik ezberleme, ezber, prova, tiyatro, oyuncu, senaryo, metin, monolog, seçme, self-tape, teleprompter, sunum, konuşma, şiir
+*Hedef arama terimleri:* ezber uygulaması, ezberleme uygulaması, ezber, tiyatro, senaryo, monolog, şiir ezberleme, prova, oyunculuk, replik, sunum, konuşma
 
 **Başlık:** Memo Everything: Ezber Provası
 
-**Kısa açıklama:** Sesli prova partneriyle replik ezberle. Tiyatro, senaryo, sunum ve şiir.
+**Kısa açıklama:** Ezber uygulaması: sesli partnerle replik ezberle. Tiyatro, senaryo, şiir, sunum.
 
 **Tam açıklama:**
 
 ```
-Memo Everything, replik ezberlemek için prova partnerin. Diğer karakterlerin repliklerini sesli okur ve senin repliğini bekler; böylece tiyatro oyunu, dizi ya da film seçmesi, monolog, sunum veya şiir için istediğin an tek başına prova yaparsın.
+Memo Everything, sesli prova partneriyle replik, monolog ve şiir ezberlemeni sağlayan bir ezber uygulaması. Diğer karakterlerin repliklerini sesli okur ve senin repliğini bekler; böylece tiyatro oyunu, dizi ya da film seçmesi, monolog, sunum veya şiir için istediğin an tek başına prova yaparsın.
 
 Gece yarısı birlikte çalışacak kimse yok mu? Self-tape öncesi replikler aklında kalmıyor mu? PDF metni baştan yazmak mı gerekiyor? Memo Everything üçünü de çözer.
 

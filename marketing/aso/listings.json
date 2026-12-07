@@ -2,33 +2,68 @@
   "_comment": "The store texts that search reads, per language. Keep in step with docs/app-store.md and docs/play-store.md. `targets` are the searches we want to be found for.",
   "en": {
     "country": "us",
-    "targets": ["learn lines", "memorize lines", "line learner", "script reader", "run lines", "scene partner", "rehearse", "monologue", "audition", "self tape", "teleprompter", "acting"],
+    "targets": [
+      "memorize lines",
+      "scene partner",
+      "line learner",
+      "script reader",
+      "monologue",
+      "audition",
+      "acting",
+      "learn lines",
+      "run lines",
+      "rehearse",
+      "self tape",
+      "teleprompter"
+    ],
     "ios": {
-      "name": "Memo Everything",
-      "subtitle": "Learn lines with a full cast",
-      "keywords": "lines,script,actor,rehearse,memorize,theatre,audition,monologue,self tape,drama,acting,cue,play"
+      "name": "Memo Everything: Scene Partner",
+      "subtitle": "Memorize Lines & Script Reader",
+      "keywords": "line,learner,learn,run,monologue,audition,acting,actor,theater,rehearse,self tape,drama,cue,play"
     },
     "play": {
-      "title": "Memo Everything: Learn Lines",
-      "short": "Run lines with a voice scene partner. Learn scripts, monologues and speeches."
+      "title": "Memo Everything: Scene Partner",
+      "short": "Memorize lines with a voice scene partner. Line learner and script reader app."
     }
   },
   "tr": {
     "country": "tr",
-    "targets": ["ezber uygulaması", "ezberleme uygulaması", "replik ezberleme", "ezber", "replik", "tiyatro", "senaryo", "prova", "monolog", "oyunculuk", "şiir ezberleme", "sunum"],
+    "targets": [
+      "ezber uygulaması",
+      "ezberleme uygulaması",
+      "ezber",
+      "tiyatro",
+      "senaryo",
+      "monolog",
+      "şiir ezberleme",
+      "oyunculuk",
+      "prova",
+      "replik",
+      "replik ezberleme",
+      "sunum"
+    ],
     "ios": {
-      "name": "Memo Everything",
-      "subtitle": "Tüm kadroyla replik ezberle",
-      "keywords": "replik,ezber,senaryo,oyuncu,tiyatro,prova,seçme,monolog,self tape,drama,oyunculuk,metin"
+      "name": "Memo Everything: Ezber Provası",
+      "subtitle": "Replik, şiir ve sunum ezberle",
+      "keywords": "uygulaması,ezberleme,tiyatro,senaryo,oyunculuk,oyuncu,monolog,prova,seçme,drama,metin,self tape"
     },
     "play": {
       "title": "Memo Everything: Ezber Provası",
-      "short": "Sesli prova partneriyle replik ezberle. Tiyatro, senaryo, sunum ve şiir."
+      "short": "Ezber uygulaması: sesli partnerle replik ezberle. Tiyatro, senaryo, şiir, sunum."
     }
   },
   "es": {
     "country": "es",
-    "targets": ["ensayar texto", "memorizar", "memorizar textos", "guion", "teatro", "monólogo", "casting", "actuación"],
+    "targets": [
+      "ensayar texto",
+      "memorizar",
+      "memorizar textos",
+      "guion",
+      "teatro",
+      "monólogo",
+      "casting",
+      "actuación"
+    ],
     "ios": {
       "name": "Memo Everything",
       "subtitle": "Aprende tu texto con elenco",
@@ -41,7 +76,16 @@
   },
   "de": {
     "country": "de",
-    "targets": ["text lernen", "auswendig lernen", "rolle lernen", "skript", "theater", "monolog", "schauspiel", "casting"],
+    "targets": [
+      "text lernen",
+      "auswendig lernen",
+      "rolle lernen",
+      "skript",
+      "theater",
+      "monolog",
+      "schauspiel",
+      "casting"
+    ],
     "ios": {
       "name": "Memo Everything",
       "subtitle": "Text lernen mit dem Ensemble",
@@ -54,7 +98,16 @@
   },
   "fr": {
     "country": "fr",
-    "targets": ["apprendre texte", "apprendre par coeur", "répéter", "théâtre", "réplique", "monologue", "casting", "comédien"],
+    "targets": [
+      "apprendre texte",
+      "apprendre par coeur",
+      "répéter",
+      "théâtre",
+      "réplique",
+      "monologue",
+      "casting",
+      "comédien"
+    ],
     "ios": {
       "name": "Memo Everything",
       "subtitle": "Apprends ton texte en troupe",
@@ -67,7 +120,16 @@
   },
   "pt": {
     "country": "br",
-    "targets": ["decorar falas", "decorar texto", "ensaiar", "roteiro", "teatro", "monólogo", "atuação", "teste de elenco"],
+    "targets": [
+      "decorar falas",
+      "decorar texto",
+      "ensaiar",
+      "roteiro",
+      "teatro",
+      "monólogo",
+      "atuação",
+      "teste de elenco"
+    ],
     "ios": {
       "name": "Memo Everything",
       "subtitle": "Decore falas com todo elenco",
@@ -80,7 +142,15 @@
   },
   "it": {
     "country": "it",
-    "targets": ["imparare battute", "memorizzare", "copione", "teatro", "monologo", "provino", "recitazione"],
+    "targets": [
+      "imparare battute",
+      "memorizzare",
+      "copione",
+      "teatro",
+      "monologo",
+      "provino",
+      "recitazione"
+    ],
     "ios": {
       "name": "Memo Everything",
       "subtitle": "Impara la parte con il cast",

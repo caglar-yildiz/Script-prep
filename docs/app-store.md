@@ -135,10 +135,10 @@ Name ≤ 30 characters, subtitle ≤ 30, promotional text ≤ 170, keywords ≤ 
 
 ### English (U.S.) — primary
 
-- **Name:** Memo Everything
-- **Subtitle:** Learn lines with a full cast
+- **Name:** Memo Everything: Scene Partner
+- **Subtitle:** Memorize Lines & Script Reader
 - **Promotional text:** Studio voices are here: an AI director reads every line of your script with the right feeling, in natural voices for each character.
-- **Keywords:** lines,script,actor,rehearse,memorize,theatre,audition,monologue,self tape,drama,acting,cue,play
+- **Keywords:** line,learner,learn,run,monologue,audition,acting,actor,theater,rehearse,self tape,drama,cue,play
 - **Description:**
 
 ```
@@ -176,10 +176,10 @@ Privacy Policy: https://memo-studio.cayildiz01.workers.dev/privacy
 
 ### Türkçe
 
-- **Ad:** Memo Everything
-- **Alt başlık:** Tüm kadroyla replik ezberle
+- **Ad:** Memo Everything: Ezber Provası
+- **Alt başlık:** Replik, şiir ve sunum ezberle
 - **Tanıtım metni:** Stüdyo sesleri geldi: yapay zekâ yönetmen senaryondaki her repliği doğru duyguyla, her karaktere özel doğal seslerle okur.
-- **Anahtar kelimeler:** replik,ezber,senaryo,oyuncu,tiyatro,prova,seçme,monolog,self tape,drama,oyunculuk,metin
+- **Anahtar kelimeler:** uygulaması,ezberleme,tiyatro,senaryo,oyunculuk,oyuncu,monolog,prova,seçme,drama,metin,self tape
 - **Açıklama:**
 
 ```
