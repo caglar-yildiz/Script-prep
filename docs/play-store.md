@@ -285,26 +285,26 @@ Kapalı testteki geri bildirim, açıklamanın kısa olduğunu ve anahtar kelime
 
 | Dil | Başlık | Kısa | Tam |
 | --- | --- | --- | --- |
-| en-US | 28 | 77 | 2583 |
-| tr-TR | 30 | 72 | 2571 |
-| es-ES | 29 | 76 | 2700 |
-| de-DE | 28 | 79 | 2944 |
-| fr-FR | 28 | 78 | 2820 |
-| pt-BR | 30 | 74 | 2675 |
-| it-IT | 30 | 74 | 2777 |
+| en-US | 30 | 78 | 2603 |
+| tr-TR | 30 | 80 | 2622 |
+| es-ES | 26 | 75 | 2713 |
+| de-DE | 28 | 78 | 2944 |
+| fr-FR | 24 | 79 | 2820 |
+| pt-BR | 24 | 73 | 2696 |
+| it-IT | 28 | 80 | 2777 |
 
 ### English (en-US)
 
-*Hedef arama terimleri:* learn lines, memorize lines, run lines, rehearse, scene partner, script, monologue, audition, self-tape, teleprompter, actors, drama, speech, poem
+*Hedef arama terimleri:* memorize lines, scene partner, line learner, script reader, monologue, audition, acting, learn lines, run lines, self-tape, speech, poem
 
-**Title:** Memo Everything: Learn Lines
+**Title:** Memo Everything: Scene Partner
 
-**Short description:** Run lines with a voice scene partner. Learn scripts, monologues and speeches.
+**Short description:** Memorize lines with a voice scene partner. Line learner and script reader app.
 
 **Full description:**
 
 ```
-Memo Everything is a rehearsal partner that helps you learn lines by heart. It reads the other characters aloud and waits for your line, so you can run lines for a play, a film or TV audition, a monologue, a speech or a poem on your own, whenever you have a few minutes.
+Memo Everything is a voice scene partner that helps you memorize lines and learn them by heart. It reads the other characters aloud and waits for your line, so you can run lines for a play, a film or TV audition, a monologue, a speech or a poem on your own, whenever you have a few minutes.
 
 No one to read with at midnight? Lines that won't stick before a self-tape? A PDF script you'd have to retype? Memo Everything takes care of all three.
 
@@ -347,16 +347,16 @@ Premium is a subscription billed through Google Play. It renews automatically un
 
 ### Türkçe (tr-TR)
 
-*Hedef arama terimleri:* replik ezberleme, ezber, prova, tiyatro, oyuncu, senaryo, metin, monolog, seçme, self-tape, teleprompter, sunum, konuşma, şiir
+*Hedef arama terimleri:* ezber uygulaması, ezberleme uygulaması, ezber, tiyatro, senaryo, monolog, şiir ezberleme, prova, oyunculuk, replik, sunum, konuşma
 
 **Başlık:** Memo Everything: Ezber Provası
 
-**Kısa açıklama:** Sesli prova partneriyle replik ezberle. Tiyatro, senaryo, sunum ve şiir.
+**Kısa açıklama:** Ezber uygulaması: sesli partnerle replik ezberle. Tiyatro, senaryo, şiir, sunum.
 
 **Tam açıklama:**
 
 ```
-Memo Everything, replik ezberlemek için prova partnerin. Diğer karakterlerin repliklerini sesli okur ve senin repliğini bekler; böylece tiyatro oyunu, dizi ya da film seçmesi, monolog, sunum veya şiir için istediğin an tek başına prova yaparsın.
+Memo Everything, sesli prova partneriyle replik, monolog ve şiir ezberlemeni sağlayan bir ezber uygulaması. Diğer karakterlerin repliklerini sesli okur ve senin repliğini bekler; böylece tiyatro oyunu, dizi ya da film seçmesi, monolog, sunum veya şiir için istediğin an tek başına prova yaparsın.
 
 Gece yarısı birlikte çalışacak kimse yok mu? Self-tape öncesi replikler aklında kalmıyor mu? PDF metni baştan yazmak mı gerekiyor? Memo Everything üçünü de çözer.
 
@@ -399,16 +399,16 @@ Premium, Google Play üzerinden faturalandırılan bir aboneliktir ve Google Pla
 
 ### Español (es-ES)
 
-*Hedef arama terimleri:* ensayar texto, memorizar, réplicas, guion, compañero de escena, monólogo, casting, self-tape, teleprompter, actores, teatro, discurso, poema
+*Hedef arama terimleri:* memorizar, memorizar textos, guion, monólogo, actuación, teatro, casting, ensayar
 
-**Título:** Memo Everything: Ensaya Texto
+**Título:** Memo Everything: Memorizar
 
-**Descripción breve:** Ensaya tus réplicas con un compañero de voz. Guiones, monólogos y discursos.
+**Descripción breve:** Memorizar textos con compañero de voz: guion, monólogo, teatro y actuación.
 
 **Descripción completa:**
 
 ```
-Memo Everything es un compañero de ensayo que te ayuda a aprender el texto de memoria. Lee en voz alta a los demás personajes y espera tu réplica, para que ensayes solo una obra de teatro, un casting de cine o televisión, un monólogo, un discurso o un poema cuando tengas unos minutos.
+Memo Everything es un compañero de ensayo que te ayuda a memorizar textos y aprenderlos de memoria. Lee en voz alta a los demás personajes y espera tu réplica, para que ensayes solo una obra de teatro, un casting de cine o televisión, un monólogo, un discurso o un poema cuando tengas unos minutos.
 
 ¿Nadie con quien pasar texto a medianoche? ¿Réplicas que no se quedan antes de un self-tape? ¿Un guion en PDF que tendrías que volver a escribir? Memo Everything se ocupa de las tres cosas.
 
@@ -451,11 +451,11 @@ Premium es una suscripción facturada a través de Google Play que se renueva au
 
 ### Deutsch (de-DE)
 
-*Hedef arama terimleri:* Text lernen, auswendig lernen, Rolle lernen, proben, Repliken, Skript, Monolog, Casting, Self-Tape, Teleprompter, Schauspiel, Theater, Rede, Gedicht
+*Hedef arama terimleri:* auswendig lernen, texte auswendig lernen, theater text lernen, auswendig lernen app, schauspiel, theater, skript, monolog, casting, text lernen
 
 **Titel:** Memo Everything: Text lernen
 
-**Kurzbeschreibung:** Text lernen mit Sprechpartner: Repliken für Theater, Casting, Rede und Gedicht.
+**Kurzbeschreibung:** Theater-Text auswendig lernen mit Sprechpartner: Schauspiel, Monolog, Casting.
 
 **Vollständige Beschreibung:**
 
@@ -503,11 +503,11 @@ Premium ist ein über Google Play abgerechnetes Abo, das sich automatisch verlä
 
 ### Français (fr-FR)
 
-*Hedef arama terimleri:* apprendre son texte, répéter, répliques, partenaire de répétition, monologue, casting, self-tape, téléprompteur, comédiens, théâtre, discours, poème
+*Hedef arama terimleri:* théâtre, réplique, répéter, monologue, casting, apprendre par coeur, mémoriser par coeur, comédien
 
-**Titre:** Memo Everything: Répétitions
+**Titre:** Memo Everything: Théâtre
 
-**Description courte:** Répète ton texte avec un partenaire vocal. Pièces, castings, discours, poèmes.
+**Description courte:** Répéter tes répliques de théâtre avec un partenaire vocal : monologue, casting.
 
 **Description complète:**
 
@@ -555,16 +555,16 @@ Premium est un abonnement facturé via Google Play, renouvelé automatiquement j
 
 ### Português (pt-BR)
 
-*Hedef arama terimleri:* decorar falas, decorar texto, ensaiar, roteiro, parceiro de cena, monólogo, teste de elenco, self-tape, teleprompter, atores, teatro, discurso, poema
+*Hedef arama terimleri:* atuação, teatro, roteiro, monólogo, memorizar texto, decorar texto, decorar falas
 
-**Título:** Memo Everything: Decorar Falas
+**Título:** Memo Everything: Atuação
 
-**Descrição curta:** Ensaie suas falas com um parceiro de voz. Roteiros, monólogos e discursos.
+**Descrição curta:** Memorizar texto com parceiro de voz: roteiro, monólogo, teatro e atuação.
 
 **Descrição completa:**
 
 ```
-O Memo Everything é um parceiro de ensaio que ajuda você a decorar o texto. Ele lê em voz alta os outros personagens e espera a sua fala, para você ensaiar sozinho uma peça de teatro, um teste de elenco para cinema ou TV, um monólogo, um discurso ou um poema sempre que tiver alguns minutos.
+O Memo Everything é um parceiro de ensaio que ajuda você a memorizar texto e decorar suas falas. Ele lê em voz alta os outros personagens e espera a sua fala, para você ensaiar sozinho uma peça de teatro, um teste de elenco para cinema ou TV, um monólogo, um discurso ou um poema sempre que tiver alguns minutos.
 
 Ninguém para passar o texto com você à meia-noite? Falas que não fixam antes de um self-tape? Um roteiro em PDF que você teria que digitar de novo? O Memo Everything resolve as três coisas.
 
@@ -607,11 +607,11 @@ O Premium é uma assinatura cobrada pelo Google Play e renovada automaticamente 
 
 ### Italiano (it-IT)
 
-*Hedef arama terimleri:* imparare le battute, memorizzare, prove, copione, partner di scena, monologo, provino, self-tape, gobbo, attori, teatro, discorso, poesia
+*Hedef arama terimleri:* recitazione, teatro, copione, memorizzare, monologo, provino, imparare battute
 
-**Titolo:** Memo Everything: Prova Battute
+**Titolo:** Memo Everything: Recitazione
 
-**Descrizione breve:** Prova le tue battute con un partner vocale. Copioni, monologhi e discorsi.
+**Descrizione breve:** Impara le battute del copione con un partner vocale. Teatro, monologhi, provini.
 
 **Descrizione completa:**
 

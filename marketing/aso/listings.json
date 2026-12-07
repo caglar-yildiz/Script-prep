@@ -1,0 +1,165 @@
+{
+  "_comment": "The store texts that search reads, per language. Keep in step with docs/app-store.md and docs/play-store.md. `targets` are the searches we want to be found for.",
+  "en": {
+    "country": "us",
+    "targets": [
+      "memorize lines",
+      "scene partner",
+      "line learner",
+      "script reader",
+      "monologue",
+      "audition",
+      "acting",
+      "learn lines",
+      "run lines",
+      "rehearse",
+      "self tape",
+      "teleprompter"
+    ],
+    "ios": {
+      "name": "Memo Everything: Scene Partner",
+      "subtitle": "Memorize Lines & Script Reader",
+      "keywords": "line,learner,learn,run,monologue,audition,acting,actor,theater,rehearse,self tape,drama,cue,play"
+    },
+    "play": {
+      "title": "Memo Everything: Scene Partner",
+      "short": "Memorize lines with a voice scene partner. Line learner and script reader app."
+    }
+  },
+  "tr": {
+    "country": "tr",
+    "targets": [
+      "ezber uygulaması",
+      "ezberleme uygulaması",
+      "ezber",
+      "tiyatro",
+      "senaryo",
+      "monolog",
+      "şiir ezberleme",
+      "oyunculuk",
+      "prova",
+      "replik",
+      "replik ezberleme",
+      "sunum"
+    ],
+    "ios": {
+      "name": "Memo Everything: Ezber Provası",
+      "subtitle": "Replik, şiir ve sunum ezberle",
+      "keywords": "uygulaması,ezberleme,tiyatro,senaryo,oyunculuk,oyuncu,monolog,prova,seçme,drama,metin,self tape"
+    },
+    "play": {
+      "title": "Memo Everything: Ezber Provası",
+      "short": "Ezber uygulaması: sesli partnerle replik ezberle. Tiyatro, senaryo, şiir, sunum."
+    }
+  },
+  "es": {
+    "country": "es",
+    "targets": [
+      "memorizar",
+      "memorizar textos",
+      "guion",
+      "monólogo",
+      "actuación",
+      "teatro",
+      "casting",
+      "ensayar"
+    ],
+    "ios": {
+      "name": "Memo Everything: Memorizar",
+      "subtitle": "Ensaya tu guion para casting",
+      "keywords": "textos,texto,teatro,monólogo,actuación,actor,ensayar,obra,drama,self tape,escena,papel,diálogo"
+    },
+    "play": {
+      "title": "Memo Everything: Memorizar",
+      "short": "Memorizar textos con compañero de voz: guion, monólogo, teatro y actuación."
+    }
+  },
+  "de": {
+    "country": "de",
+    "targets": [
+      "auswendig lernen",
+      "texte auswendig lernen",
+      "theater text lernen",
+      "auswendig lernen app",
+      "schauspiel",
+      "theater",
+      "skript",
+      "monolog",
+      "casting",
+      "text lernen"
+    ],
+    "ios": {
+      "name": "Memo Everything: Text lernen",
+      "subtitle": "Theater-Texte auswendig üben",
+      "keywords": "schauspiel,skript,casting,monolog,rolle,probe,drama,self tape,stichwort,schauspieler,szene,app"
+    },
+    "play": {
+      "title": "Memo Everything: Text lernen",
+      "short": "Theater-Text auswendig lernen mit Sprechpartner: Schauspiel, Monolog, Casting."
+    }
+  },
+  "fr": {
+    "country": "fr",
+    "targets": [
+      "théâtre",
+      "réplique",
+      "répéter",
+      "monologue",
+      "casting",
+      "apprendre par coeur",
+      "mémoriser par coeur",
+      "comédien"
+    ],
+    "ios": {
+      "name": "Memo Everything: Par Cœur",
+      "subtitle": "Monologue et texte de théâtre",
+      "keywords": "apprendre,coeur,casting,comédien,répéter,réplique,script,mémoriser,rôle,self tape,acteur,scène"
+    },
+    "play": {
+      "title": "Memo Everything: Théâtre",
+      "short": "Répéter tes répliques de théâtre avec un partenaire vocal : monologue, casting."
+    }
+  },
+  "pt": {
+    "country": "br",
+    "targets": [
+      "atuação",
+      "teatro",
+      "roteiro",
+      "monólogo",
+      "memorizar texto",
+      "decorar texto",
+      "decorar falas"
+    ],
+    "ios": {
+      "name": "Memo Everything: Atuação",
+      "subtitle": "Decorar texto, roteiro, teatro",
+      "keywords": "falas,memorizar,ensaiar,monólogo,ator,atriz,drama,self tape,cena,papel,teste,elenco,peça"
+    },
+    "play": {
+      "title": "Memo Everything: Atuação",
+      "short": "Memorizar texto com parceiro de voz: roteiro, monólogo, teatro e atuação."
+    }
+  },
+  "it": {
+    "country": "it",
+    "targets": [
+      "recitazione",
+      "teatro",
+      "copione",
+      "memorizzare",
+      "monologo",
+      "provino",
+      "imparare battute"
+    ],
+    "ios": {
+      "name": "Memo Everything: Teatro",
+      "subtitle": "Impara le battute del copione",
+      "keywords": "memorizzare,recitazione,monologo,provino,attore,imparare,provare,testi,memoria,self tape,scena,parte"
+    },
+    "play": {
+      "title": "Memo Everything: Recitazione",
+      "short": "Impara le battute del copione con un partner vocale. Teatro, monologhi, provini."
+    }
+  }
+}
