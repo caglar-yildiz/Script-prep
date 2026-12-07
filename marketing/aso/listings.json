@@ -1,0 +1,94 @@
+{
+  "_comment": "The store texts that search reads, per language. Keep in step with docs/app-store.md and docs/play-store.md. `targets` are the searches we want to be found for.",
+  "en": {
+    "country": "us",
+    "targets": ["learn lines", "memorize lines", "line learner", "script reader", "run lines", "scene partner", "rehearse", "monologue", "audition", "self tape", "teleprompter", "acting"],
+    "ios": {
+      "name": "Memo Everything",
+      "subtitle": "Learn lines with a full cast",
+      "keywords": "lines,script,actor,rehearse,memorize,theatre,audition,monologue,self tape,drama,acting,cue,play"
+    },
+    "play": {
+      "title": "Memo Everything: Learn Lines",
+      "short": "Run lines with a voice scene partner. Learn scripts, monologues and speeches."
+    }
+  },
+  "tr": {
+    "country": "tr",
+    "targets": ["ezber uygulaması", "ezberleme uygulaması", "replik ezberleme", "ezber", "replik", "tiyatro", "senaryo", "prova", "monolog", "oyunculuk", "şiir ezberleme", "sunum"],
+    "ios": {
+      "name": "Memo Everything",
+      "subtitle": "Tüm kadroyla replik ezberle",
+      "keywords": "replik,ezber,senaryo,oyuncu,tiyatro,prova,seçme,monolog,self tape,drama,oyunculuk,metin"
+    },
+    "play": {
+      "title": "Memo Everything: Ezber Provası",
+      "short": "Sesli prova partneriyle replik ezberle. Tiyatro, senaryo, sunum ve şiir."
+    }
+  },
+  "es": {
+    "country": "es",
+    "targets": ["ensayar texto", "memorizar", "memorizar textos", "guion", "teatro", "monólogo", "casting", "actuación"],
+    "ios": {
+      "name": "Memo Everything",
+      "subtitle": "Aprende tu texto con elenco",
+      "keywords": "guion,actor,ensayar,memorizar,teatro,casting,monólogo,self tape,drama,actuación,texto,obra"
+    },
+    "play": {
+      "title": "Memo Everything: Ensaya Texto",
+      "short": "Ensaya tus réplicas con un compañero de voz. Guiones, monólogos y discursos."
+    }
+  },
+  "de": {
+    "country": "de",
+    "targets": ["text lernen", "auswendig lernen", "rolle lernen", "skript", "theater", "monolog", "schauspiel", "casting"],
+    "ios": {
+      "name": "Memo Everything",
+      "subtitle": "Text lernen mit dem Ensemble",
+      "keywords": "text lernen,skript,schauspiel,probe,theater,casting,monolog,self tape,drama,rolle,stichwort"
+    },
+    "play": {
+      "title": "Memo Everything: Text lernen",
+      "short": "Text lernen mit Sprechpartner: Repliken für Theater, Casting, Rede und Gedicht."
+    }
+  },
+  "fr": {
+    "country": "fr",
+    "targets": ["apprendre texte", "apprendre par coeur", "répéter", "théâtre", "réplique", "monologue", "casting", "comédien"],
+    "ios": {
+      "name": "Memo Everything",
+      "subtitle": "Apprends ton texte en troupe",
+      "keywords": "texte,script,comédien,répéter,mémoriser,théâtre,casting,monologue,self tape,réplique,rôle"
+    },
+    "play": {
+      "title": "Memo Everything: Répétitions",
+      "short": "Répète ton texte avec un partenaire vocal. Pièces, castings, discours, poèmes."
+    }
+  },
+  "pt": {
+    "country": "br",
+    "targets": ["decorar falas", "decorar texto", "ensaiar", "roteiro", "teatro", "monólogo", "atuação", "teste de elenco"],
+    "ios": {
+      "name": "Memo Everything",
+      "subtitle": "Decore falas com todo elenco",
+      "keywords": "falas,roteiro,ator,ensaiar,decorar,teatro,teste,monólogo,self tape,drama,atuação,texto"
+    },
+    "play": {
+      "title": "Memo Everything: Decorar Falas",
+      "short": "Ensaie suas falas com um parceiro de voz. Roteiros, monólogos e discursos."
+    }
+  },
+  "it": {
+    "country": "it",
+    "targets": ["imparare battute", "memorizzare", "copione", "teatro", "monologo", "provino", "recitazione"],
+    "ios": {
+      "name": "Memo Everything",
+      "subtitle": "Impara la parte con il cast",
+      "keywords": "battute,copione,attore,provare,memorizzare,teatro,provino,monologo,self tape,recitazione"
+    },
+    "play": {
+      "title": "Memo Everything: Prova Battute",
+      "short": "Prova le tue battute con un partner vocale. Copioni, monologhi e discorsi."
+    }
+  }
+}
