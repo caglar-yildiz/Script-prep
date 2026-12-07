@@ -1,0 +1,58 @@
+name: Store listing
+
+# Sends the store texts (marketing/aso/listings.json, and the Play full descriptions in
+# docs/play-store.md) to Google Play and App Store Connect. By default it only shows, in the run's
+# summary, what is in the store now and what would change; choose "apply" to send.
+#
+#   PLAY_LISTING_SERVICE_ACCOUNT_JSON  JSON key of a service account invited in the Play Console
+#                                      with only "Edit store listing, pricing & distribution"
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8  the App Store Connect API key (App Manager role)
+#
+# A push that changes the texts runs a preview, so the change can be checked before sending.
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: 'Send the texts to the stores (otherwise only preview)'
+        type: boolean
+        default: false
+      store:
+        description: 'Which store'
+        type: choice
+        options: [both, play, ios]
+        default: both
+  push:
+    paths:
+      - '.github/workflows/store-listing.yml'
+      - 'marketing/aso/listings.json'
+      - 'marketing/aso/publish.ts'
+      - 'docs/play-store.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: store-listing
+  cancel-in-progress: false
+
+jobs:
+  listing:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Store texts
+        env:
+          PLAY_LISTING_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_LISTING_SERVICE_ACCOUNT_JSON }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          APPLY: ${{ github.event_name == 'workflow_dispatch' && inputs.apply && '--apply' || '' }}
+          STORE: ${{ github.event_name == 'workflow_dispatch' && inputs.store != 'both' && format('--store={0}', inputs.store) || '' }}
+        run: node marketing/aso/publish.ts $APPLY $STORE
