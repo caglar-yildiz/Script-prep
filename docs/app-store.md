@@ -133,6 +133,8 @@ Required: **iPhone 6.9"** (1320 × 2868 portrait), 3–10 images. Apple scales t
 
 Name ≤ 30 characters, subtitle ≤ 30, promotional text ≤ 170, keywords ≤ 100 (comma-separated, no spaces needed), description ≤ 4000.
 
+The name, subtitle and keywords are the only texts App Store search reads, and each language has its own (the name too). They were chosen from measured searches in each country (December 2026); see `marketing/aso/README.md` to measure again. Keywords never repeat a word from the name or subtitle: Apple counts each word once.
+
 ### English (U.S.) — primary
 
 - **Name:** Memo Everything: Scene Partner
@@ -217,37 +219,42 @@ Gizlilik Politikası: https://memo-studio.cayildiz01.workers.dev/privacy?lang=tr
 
 ### Español (México and Spain)
 
-- **Subtítulo:** Aprende tu texto con elenco
+- **Nombre:** Memo Everything: Memorizar
+- **Subtítulo:** Ensaya tu guion para casting
 - **Texto promocional:** Llegan las voces de estudio: un director con IA lee cada línea de tu guion con la emoción justa y voces naturales para cada personaje.
-- **Palabras clave:** guion,actor,ensayar,memorizar,teatro,casting,monólogo,self tape,drama,actuación,texto,obra
+- **Palabras clave:** textos,texto,teatro,monólogo,actuación,actor,ensayar,obra,drama,self tape,escena,papel,diálogo
 - **Descripción:** Translate the English one; the first paragraph: "Memo Everything es tu compañero de escena. Añade un guion, elige tu papel y ensaya: la app lee en voz alta las líneas de los demás y espera las tuyas."
 
 ### Deutsch
 
-- **Untertitel:** Text lernen mit dem Ensemble
+- **Name:** Memo Everything: Text lernen
+- **Untertitel:** Theater-Texte auswendig üben
 - **Werbetext:** Neu: Studiostimmen. Eine KI-Regie liest jede Zeile deines Skripts mit dem richtigen Gefühl – mit natürlichen Stimmen für jede Figur.
-- **Schlüsselwörter:** text lernen,skript,schauspiel,probe,theater,casting,monolog,self tape,drama,rolle,stichwort
+- **Schlüsselwörter:** schauspiel,skript,casting,monolog,rolle,probe,drama,self tape,stichwort,schauspieler,szene,app
 - **Beschreibung:** first paragraph: "Memo Everything ist dein Szenenpartner. Füge ein Skript hinzu, wähle deine Rolle und probe: Die App liest die Zeilen der anderen laut vor und wartet auf deine."
 
 ### Français
 
-- **Sous-titre :** Apprends ton texte en troupe
+- **Nom :** Memo Everything: Par Cœur
+- **Sous-titre :** Monologue et texte de théâtre
 - **Texte promotionnel :** Voici les voix studio : un metteur en scène IA lit chaque réplique de ton script avec la bonne émotion et une voix naturelle par personnage.
-- **Mots-clés :** texte,script,comédien,répéter,mémoriser,théâtre,casting,monologue,self tape,réplique,rôle
+- **Mots-clés :** apprendre,coeur,casting,comédien,répéter,réplique,script,mémoriser,rôle,self tape,acteur,scène
 - **Description :** first paragraph: "Memo Everything est ton partenaire de scène. Ajoute un script, choisis ton rôle et répète : l'app lit à voix haute les répliques des autres et attend les tiennes."
 
 ### Português (Brasil)
 
-- **Subtítulo:** Decore falas com todo elenco
+- **Nome:** Memo Everything: Atuação
+- **Subtítulo:** Decorar texto, roteiro, teatro
 - **Texto promocional:** Chegaram as vozes de estúdio: um diretor com IA lê cada fala do seu roteiro com a emoção certa e vozes naturais para cada personagem.
-- **Palavras-chave:** falas,roteiro,ator,ensaiar,decorar,teatro,teste,monólogo,self tape,drama,atuação,texto
+- **Palavras-chave:** falas,memorizar,ensaiar,monólogo,ator,atriz,drama,self tape,cena,papel,teste,elenco,peça
 - **Descrição:** first paragraph: "Memo Everything é seu parceiro de cena. Adicione um roteiro, escolha seu papel e ensaie: o app lê em voz alta as falas dos outros e espera as suas."
 
 ### Italiano
 
-- **Sottotitolo:** Impara la parte con il cast
+- **Nome:** Memo Everything: Teatro
+- **Sottotitolo:** Impara le battute del copione
 - **Testo promozionale:** Arrivano le voci da studio: un regista IA legge ogni battuta del copione con l'emozione giusta e voci naturali per ogni personaggio.
-- **Parole chiave:** battute,copione,attore,provare,memorizzare,teatro,provino,monologo,self tape,recitazione
+- **Parole chiave:** memorizzare,recitazione,monologo,provino,attore,imparare,provare,testi,memoria,self tape,scena,parte
 - **Descrizione:** first paragraph: "Memo Everything è il tuo partner di scena. Aggiungi un copione, scegli il tuo ruolo e prova: l'app legge ad alta voce le battute degli altri e aspetta le tue."
 
 For Spanish, German, French, Portuguese and Italian, the full description is the English one translated with the same sections; ask Claude for the full text of any language when you add it.

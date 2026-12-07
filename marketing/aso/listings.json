@@ -55,110 +55,111 @@
   "es": {
     "country": "es",
     "targets": [
-      "ensayar texto",
       "memorizar",
       "memorizar textos",
       "guion",
-      "teatro",
       "monólogo",
+      "actuación",
+      "teatro",
       "casting",
-      "actuación"
+      "ensayar"
     ],
     "ios": {
-      "name": "Memo Everything",
-      "subtitle": "Aprende tu texto con elenco",
-      "keywords": "guion,actor,ensayar,memorizar,teatro,casting,monólogo,self tape,drama,actuación,texto,obra"
+      "name": "Memo Everything: Memorizar",
+      "subtitle": "Ensaya tu guion para casting",
+      "keywords": "textos,texto,teatro,monólogo,actuación,actor,ensayar,obra,drama,self tape,escena,papel,diálogo"
     },
     "play": {
-      "title": "Memo Everything: Ensaya Texto",
-      "short": "Ensaya tus réplicas con un compañero de voz. Guiones, monólogos y discursos."
+      "title": "Memo Everything: Memorizar",
+      "short": "Memorizar textos con compañero de voz: guion, monólogo, teatro y actuación."
     }
   },
   "de": {
     "country": "de",
     "targets": [
-      "text lernen",
       "auswendig lernen",
-      "rolle lernen",
-      "skript",
-      "theater",
-      "monolog",
+      "texte auswendig lernen",
+      "theater text lernen",
+      "auswendig lernen app",
       "schauspiel",
-      "casting"
+      "theater",
+      "skript",
+      "monolog",
+      "casting",
+      "text lernen"
     ],
     "ios": {
-      "name": "Memo Everything",
-      "subtitle": "Text lernen mit dem Ensemble",
-      "keywords": "text lernen,skript,schauspiel,probe,theater,casting,monolog,self tape,drama,rolle,stichwort"
+      "name": "Memo Everything: Text lernen",
+      "subtitle": "Theater-Texte auswendig üben",
+      "keywords": "schauspiel,skript,casting,monolog,rolle,probe,drama,self tape,stichwort,schauspieler,szene,app"
     },
     "play": {
       "title": "Memo Everything: Text lernen",
-      "short": "Text lernen mit Sprechpartner: Repliken für Theater, Casting, Rede und Gedicht."
+      "short": "Theater-Text auswendig lernen mit Sprechpartner: Schauspiel, Monolog, Casting."
     }
   },
   "fr": {
     "country": "fr",
     "targets": [
-      "apprendre texte",
-      "apprendre par coeur",
-      "répéter",
       "théâtre",
       "réplique",
+      "répéter",
       "monologue",
       "casting",
+      "apprendre par coeur",
+      "mémoriser par coeur",
       "comédien"
     ],
     "ios": {
-      "name": "Memo Everything",
-      "subtitle": "Apprends ton texte en troupe",
-      "keywords": "texte,script,comédien,répéter,mémoriser,théâtre,casting,monologue,self tape,réplique,rôle"
+      "name": "Memo Everything: Par Cœur",
+      "subtitle": "Monologue et texte de théâtre",
+      "keywords": "apprendre,coeur,casting,comédien,répéter,réplique,script,mémoriser,rôle,self tape,acteur,scène"
     },
     "play": {
-      "title": "Memo Everything: Répétitions",
-      "short": "Répète ton texte avec un partenaire vocal. Pièces, castings, discours, poèmes."
+      "title": "Memo Everything: Théâtre",
+      "short": "Répéter tes répliques de théâtre avec un partenaire vocal : monologue, casting."
     }
   },
   "pt": {
     "country": "br",
     "targets": [
-      "decorar falas",
-      "decorar texto",
-      "ensaiar",
-      "roteiro",
-      "teatro",
-      "monólogo",
       "atuação",
-      "teste de elenco"
+      "teatro",
+      "roteiro",
+      "monólogo",
+      "memorizar texto",
+      "decorar texto",
+      "decorar falas"
     ],
     "ios": {
-      "name": "Memo Everything",
-      "subtitle": "Decore falas com todo elenco",
-      "keywords": "falas,roteiro,ator,ensaiar,decorar,teatro,teste,monólogo,self tape,drama,atuação,texto"
+      "name": "Memo Everything: Atuação",
+      "subtitle": "Decorar texto, roteiro, teatro",
+      "keywords": "falas,memorizar,ensaiar,monólogo,ator,atriz,drama,self tape,cena,papel,teste,elenco,peça"
     },
     "play": {
-      "title": "Memo Everything: Decorar Falas",
-      "short": "Ensaie suas falas com um parceiro de voz. Roteiros, monólogos e discursos."
+      "title": "Memo Everything: Atuação",
+      "short": "Memorizar texto com parceiro de voz: roteiro, monólogo, teatro e atuação."
     }
   },
   "it": {
     "country": "it",
     "targets": [
-      "imparare battute",
-      "memorizzare",
-      "copione",
+      "recitazione",
       "teatro",
+      "copione",
+      "memorizzare",
       "monologo",
       "provino",
-      "recitazione"
+      "imparare battute"
     ],
     "ios": {
-      "name": "Memo Everything",
-      "subtitle": "Impara la parte con il cast",
-      "keywords": "battute,copione,attore,provare,memorizzare,teatro,provino,monologo,self tape,recitazione"
+      "name": "Memo Everything: Teatro",
+      "subtitle": "Impara le battute del copione",
+      "keywords": "memorizzare,recitazione,monologo,provino,attore,imparare,provare,testi,memoria,self tape,scena,parte"
     },
     "play": {
-      "title": "Memo Everything: Prova Battute",
-      "short": "Prova le tue battute con un partner vocale. Copioni, monologhi e discorsi."
+      "title": "Memo Everything: Recitazione",
+      "short": "Impara le battute del copione con un partner vocale. Teatro, monologhi, provini."
     }
   }
 }
