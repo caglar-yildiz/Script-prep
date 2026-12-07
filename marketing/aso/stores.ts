@@ -34,10 +34,12 @@ async function get(url: string, init: RequestInit = {}): Promise<string> {
       headers: { 'User-Agent': UA, ...(init.headers ?? {}) },
     });
     if (res.ok) return res.text();
-    if (attempt >= 3 || ![429, 500, 502, 503].includes(res.status)) {
+    if (attempt >= 6 || ![429, 500, 502, 503].includes(res.status)) {
       throw new Error(`${res.status} ${url}`);
     }
-    await sleep(1000 * 2 ** attempt);
+    // Apple answers 429 when asked too often; wait as told, or back off up to a minute.
+    const retryAfter = Number(res.headers.get('retry-after'));
+    await sleep(retryAfter > 0 ? retryAfter * 1000 : Math.min(60_000, 5000 * 2 ** attempt));
   }
 }
 
