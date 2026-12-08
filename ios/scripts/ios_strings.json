@@ -187,5 +187,23 @@
     "fr": "Tu as rejoint des groupes avec ce compte sur un autre appareil. Passer à cette identité ? Les groupes de cet appareil restent avec l’actuelle.",
     "pt": "Você entrou em grupos com esta conta em outro dispositivo. Mudar para essa identidade? Os grupos deste dispositivo ficam com a atual.",
     "it": "Ti sei unito a gruppi con questo account su un altro dispositivo. Passare a quell’identità? I gruppi di questo dispositivo restano con quella attuale."
+  },
+  "feedback_details": {
+    "en": "App %1$@ · iOS %2$@ · %3$@ · %4$@",
+    "tr": "Uygulama %1$@ · iOS %2$@ · %3$@ · %4$@",
+    "es": "App %1$@ · iOS %2$@ · %3$@ · %4$@",
+    "de": "App %1$@ · iOS %2$@ · %3$@ · %4$@",
+    "fr": "App %1$@ · iOS %2$@ · %3$@ · %4$@",
+    "pt": "App %1$@ · iOS %2$@ · %3$@ · %4$@",
+    "it": "App %1$@ · iOS %2$@ · %3$@ · %4$@"
+  },
+  "rate_detail": {
+    "en": "A review on the App Store helps other actors find the app",
+    "tr": "App Store’daki yorumun, diğer oyuncuların uygulamayı bulmasına yardım eder",
+    "es": "Una reseña en el App Store ayuda a otros actores a encontrar la app",
+    "de": "Eine Bewertung im App Store hilft anderen Schauspielern, die App zu finden",
+    "fr": "Un avis sur l’App Store aide d’autres comédiens à trouver l’app",
+    "pt": "Uma avaliação na App Store ajuda outros atores a encontrar o app",
+    "it": "Una recensione sull’App Store aiuta altri attori a trovare l’app"
   }
 }

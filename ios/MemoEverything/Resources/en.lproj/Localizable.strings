@@ -237,7 +237,7 @@
 "extra_title" = "Extra script";
 "extra_unavailable" = "The store couldn’t open right now. Try again in a little while.";
 "feedback_detail" = "Report a problem or tell us what to improve";
-"feedback_details" = "App %1$@ · Android %2$@ · %3$@ · %4$@";
+"feedback_details" = "App %1$@ · iOS %2$@ · %3$@ · %4$@";
 "feedback_no_app" = "No email app or browser found.";
 "feedback_subject" = "Memo Everything feedback";
 "feedback_title" = "Send feedback";
@@ -434,7 +434,7 @@
 "price_per_month" = "%1$@ / month";
 "price_per_week" = "%1$@ / week";
 "price_per_year" = "%1$@ / year";
-"rate_detail" = "A review on Google Play helps other actors find the app";
+"rate_detail" = "A review on the App Store helps other actors find the app";
 "rate_title" = "Rate Memo Everything";
 "read_script" = "Read text";
 "reading_playing" = "Playing the line…";

@@ -7,10 +7,13 @@ import android.net.Uri;
 import android.os.Build;
 import android.widget.Toast;
 
+import com.google.android.play.core.review.ReviewManager;
+import com.google.android.play.core.review.ReviewManagerFactory;
+
 import java.util.Locale;
 
 /**
- * Settings → Send feedback and Rate the app. Feedback is an email to the support address (the
+ * Settings → Send feedback and Rate the app, and the review request after a few rehearsals. Feedback is an email to the support address (the
  * one the support page at {@link StudioVoices#WORKER}/support shows), with the app version and
  * phone model filled in, since those are the first questions about any problem.
  */
@@ -46,6 +49,20 @@ final class Feedback {
         } catch (ActivityNotFoundException noPlayStore) {
             open(activity, Uri.parse("https://play.google.com/store/apps/details?id=" + id));
         }
+    }
+
+    /**
+     * Asks for a review in Google Play's own sheet over the app. Play decides whether it appears
+     * (it does not, for example, in builds not installed from Play, or once the actor has been
+     * asked often) and does not say whether the actor rated, so nothing follows it.
+     */
+    static void askForReview(Activity activity) {
+        ReviewManager manager = ReviewManagerFactory.create(activity);
+        manager.requestReviewFlow().addOnCompleteListener(request -> {
+            if (request.isSuccessful() && !activity.isFinishing() && !activity.isDestroyed()) {
+                manager.launchReviewFlow(activity, request.getResult());
+            }
+        });
     }
 
     private static void open(Activity activity, Uri page) {

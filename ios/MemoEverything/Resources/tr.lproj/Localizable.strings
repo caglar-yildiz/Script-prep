@@ -237,7 +237,7 @@
 "extra_title" = "Ek senaryo";
 "extra_unavailable" = "Mağaza şu an açılamadı. Biraz sonra tekrar dene.";
 "feedback_detail" = "Bir sorunu bildir ya da neyi geliştirelim, söyle";
-"feedback_details" = "Uygulama %1$@ · Android %2$@ · %3$@ · %4$@";
+"feedback_details" = "Uygulama %1$@ · iOS %2$@ · %3$@ · %4$@";
 "feedback_no_app" = "E-posta uygulaması ya da tarayıcı bulunamadı.";
 "feedback_subject" = "Memo Everything geri bildirimi";
 "feedback_title" = "Geri bildirim gönder";
@@ -434,7 +434,7 @@
 "price_per_month" = "%1$@ / ay";
 "price_per_week" = "%1$@ / hafta";
 "price_per_year" = "%1$@ / yıl";
-"rate_detail" = "Google Play’deki yorumun, diğer oyuncuların uygulamayı bulmasına yardım eder";
+"rate_detail" = "App Store’daki yorumun, diğer oyuncuların uygulamayı bulmasına yardım eder";
 "rate_title" = "Memo Everything’i değerlendir";
 "read_script" = "Metni oku";
 "reading_playing" = "Replik okunuyor…";

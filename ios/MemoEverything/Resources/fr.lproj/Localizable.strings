@@ -237,7 +237,7 @@
 "extra_title" = "Texte supplémentaire";
 "extra_unavailable" = "Impossible d’ouvrir la boutique pour l’instant. Réessaie dans un moment.";
 "feedback_detail" = "Signale un problème ou dis-nous quoi améliorer";
-"feedback_details" = "App %1$@ · Android %2$@ · %3$@ · %4$@";
+"feedback_details" = "App %1$@ · iOS %2$@ · %3$@ · %4$@";
 "feedback_no_app" = "Aucune app de messagerie ni navigateur trouvé.";
 "feedback_subject" = "Avis sur Memo Everything";
 "feedback_title" = "Envoyer un avis";
@@ -434,7 +434,7 @@
 "price_per_month" = "%1$@ / mois";
 "price_per_week" = "%1$@ / semaine";
 "price_per_year" = "%1$@ / an";
-"rate_detail" = "Un avis sur Google Play aide d’autres comédiens à trouver l’app";
+"rate_detail" = "Un avis sur l’App Store aide d’autres comédiens à trouver l’app";
 "rate_title" = "Noter Memo Everything";
 "read_script" = "Lire le texte";
 "reading_playing" = "Lecture de la réplique…";

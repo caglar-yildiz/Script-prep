@@ -310,6 +310,11 @@ struct SettingsScreen: View {
 
             SectionLabel(key: "settings_about")
             RowGroup {
+                ListRow(icon: "ic_feedback", title: L("feedback_title"), value: L("feedback_detail"),
+                        action: model.sendFeedback)
+                RowDivider()
+                ListRow(icon: "ic_star", title: L("rate_title"), value: L("rate_detail"), action: model.rateApp)
+                RowDivider()
                 ListRow(icon: "ic_info", title: L("settings_version"), value: model.appVersion, action: nil)
                 RowDivider()
                 ListRow(icon: "ic_book", title: L("licenses_title"), value: L("licenses_value"), action: model.showLicenses)
