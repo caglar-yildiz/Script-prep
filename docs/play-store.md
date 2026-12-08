@@ -2,7 +2,9 @@
 
 Bu belge Memo Everything'i (`com.memoeverything.app`) Google Play'e çıkarmak için gereken adımları sırayla listeler. Kod tarafı hazır; aşağıdaki işlerin çoğu Play Console'da senin yapman gereken adımlar. Play Console İngilizce kullanıldığı için menü adları İngilizce yazıldı.
 
-## Durum (3 Aralık 2026)
+## Durum (8 Aralık 2026)
+
+**Üretim erişimi onaylandı (8 Aralık).** Üretime çıkacak AAB: **1.0.0 (113)**, *Build Play Store bundle* #13 (`main` 1e79f96; ondan sonra uygulama kodu değişmedi). Kalan iş §6.2 ve §6.3.
 
 Tamam:
 - [x] Kapalı test (**Closed testing – Alpha**) açık; **12 test eden 10 gündür** kesintisiz katılımda. 14 gün yaklaşık **6 Aralık**'ta doluyor.
@@ -239,8 +241,11 @@ Onay genelde birkaç gün sürüyor; sonuç e-postayla gelir.
 
 ### 6.2 Üretim sürümü
 
-1. GitHub → Actions → **Build Play Store bundle** → *Run workflow* → **Version name** `1.0.0` → yeni AAB'yi indir (§2).
-2. **Test and release → Production → Create new release** → AAB'yi yükle (ya da kapalı testteki sürümü **Promote release → Production** ile taşı; o zaman sürüm adı 0.3.0 kalır).
+1. AAB: **1.0.0 (113)** hazır (*Build Play Store bundle* #13). Uygulama kodu değişirse GitHub → Actions → **Build Play Store bundle** → *Run workflow* → **Version name** `1.0.0` ile yenisini üret (§2).
+2. **Test and release → Production → Create new release**:
+   - 113 kapalı testte yayındaysa **Add from library** ile onu seç (ya da Closed testing'de **Promote release → Production**). Aynı AAB'yi yeniden yüklemek "version code 113 has already been used" hatası verir.
+   - Değilse **Upload** ile `Memo-Everything-1.0.0-113.aab`'yi yükle.
+   - 111 ve öncesi `0.3.0` adını taşıyor; üretime 112 ya da 113 (`1.0.0`) çıksın.
 3. Sürüm notları: §6.3.
 4. **Countries / regions**: kapalı testtekiyle aynı (178 ülke) ya da önce yalnızca Türkiye.
 5. İlk yayında **staged rollout** (ör. %20) seçilebilir; sorun çıkmazsa **Increase rollout** ile %100.
@@ -248,7 +253,7 @@ Onay genelde birkaç gün sürüyor; sonuç e-postayla gelir.
 
 ### 6.3 Sürüm notları (Release notes, 1.0.0)
 
-Play'in biçimiyle, olduğu gibi yapıştırılır (her dil ≤ 500 karakter):
+Play'in biçimiyle, olduğu gibi *Release notes* kutusuna yapıştırılır (her dil ≤ 500 karakter; mağaza sayfasının 7 dili). Terimler mağaza metinleri ve uygulamanın kendi yazılarıyla aynı (*Ayarlar*, *Geri bildirim gönder*…).
 
 ```
 <en-US>
@@ -269,6 +274,51 @@ Memo Everything'e hoş geldin!
 • Ayarlar'dan doğrudan geri bildirim gönder.
 • Premium: eller serbest prova, self-tape çalışması ve stüdyo sesleri.
 </tr-TR>
+<es-ES>
+¡Te damos la bienvenida a Memo Everything!
+• Añade un guion, elige tu papel y ensaya: la app lee las demás réplicas en voz alta y espera la tuya.
+• Importa guiones desde PDF, páginas escaneadas y fotos.
+• Un recorrido corto y consejos para empezar.
+• Ensaya con tu elenco; inicia sesión con Google o con tu correo.
+• Envía comentarios directamente desde Ajustes.
+• Premium: avance por voz, práctica de self-tape y voces de estudio.
+</es-ES>
+<de-DE>
+Willkommen bei Memo Everything!
+• Skript hinzufügen, Rolle wählen und proben: Die App liest die anderen Repliken vor und wartet auf deine.
+• Skripte aus PDFs, Scans und Fotos importieren.
+• Eine kurze Tour und Tipps für den Einstieg.
+• Gemeinsam als Ensemble proben; Anmeldung mit Google oder E-Mail.
+• Feedback direkt aus den Einstellungen senden.
+• Premium: weiter per Stimme, Self-Tape-Übung und Studiostimmen.
+</de-DE>
+<fr-FR>
+Bienvenue dans Memo Everything !
+• Ajoute un texte, choisis ton rôle et répète : l'app lit les autres répliques à voix haute et attend la tienne.
+• Importe des textes depuis un PDF, des pages scannées ou des photos.
+• Une courte visite et des conseils pour bien démarrer.
+• Répète avec ta troupe ; connecte-toi avec Google ou par e-mail.
+• Envoie un avis directement depuis les Réglages.
+• Premium : avance à la voix, entraînement au self-tape et voix studio.
+</fr-FR>
+<pt-BR>
+Boas-vindas ao Memo Everything!
+• Adicione um roteiro, escolha seu papel e ensaie: o app lê as outras falas em voz alta e espera a sua.
+• Importe roteiros de PDFs, páginas escaneadas e fotos.
+• Um tour rápido e dicas para começar.
+• Ensaie com seu elenco; entre com o Google ou com seu e-mail.
+• Envie feedback direto das Configurações.
+• Premium: avanço por voz, prática de self-tape e vozes de estúdio.
+</pt-BR>
+<it-IT>
+Ti diamo il benvenuto in Memo Everything!
+• Aggiungi un copione, scegli il tuo ruolo e prova: l'app legge ad alta voce le altre battute e aspetta la tua.
+• Importa copioni da PDF, pagine scansionate e foto.
+• Un breve tour e suggerimenti per iniziare.
+• Prova con la tua compagnia; accedi con Google o con l'email.
+• Invia un feedback direttamente dalle Impostazioni.
+• Premium: avanzamento a voce, esercizio di self-tape e voci da studio.
+</it-IT>
 ```
 
 ## 7. Mağaza metinleri (ASO)
