@@ -2241,6 +2241,14 @@ public final class MainActivity extends Activity {
         return category.parse(value, getString(R.string.solo_role));
     }
 
+    /**
+     * The text with its pages numbered, so "page 14" means the same lines for the whole cast
+     * (see {@link Scene#withPages}). Only texts with roles have pages.
+     */
+    private String withPages(String value) {
+        return category.hasRoles() ? Scene.withPages(value, language.code) : value;
+    }
+
     @SuppressWarnings("deprecation")
     private void openImportPicker(boolean pdf) {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT)
@@ -2263,6 +2271,14 @@ public final class MainActivity extends Activity {
     private void openSavedScript(ScriptLibrary.Script entry) {
         category = entry.category;
         language = entry.language;
+        // A text saved before pages existed, from a backup or from the cast gets its pages now.
+        String paged = withPages(entry.text);
+        if (!paged.equals(entry.text)) {
+            if (entry.id != null) {
+                library.put(entry.id, entry.title, paged, entry.category, entry.language);
+            }
+            entry = new ScriptLibrary.Script(entry.id, entry.title, paged, entry.category, entry.language);
+        }
         Scene parsed = parseScript(entry.text);
         if (parsed.roles.isEmpty()) {
             openEditor(entry.id, entry.title, entry.text);
@@ -2574,7 +2590,7 @@ public final class MainActivity extends Activity {
                 language = detected;
             }
         }
-        library.save(scriptId, title, candidate, category, language);
+        library.save(scriptId, title, withPages(candidate), category, language);
         notifyUser(R.string.saved);
         hideKeyboard();
         remainingPages = null;
@@ -2610,6 +2626,11 @@ public final class MainActivity extends Activity {
             if (detected != null) {
                 language = detected;
             }
+        }
+        String paged = withPages(candidate);
+        if (!paged.equals(candidate)) {
+            candidate = paged;
+            parsed = parseScript(candidate);
         }
         scriptId = library.save(scriptId, title, candidate, category, language);
         scriptTitle = title;
@@ -3102,6 +3123,11 @@ public final class MainActivity extends Activity {
             rows.add(ui.listRow(R.drawable.ic_list, getString(R.string.scene_title),
                 currentSectionTitle(), view -> show(Screen.SECTIONS)));
         }
+        if (hasPages()) {
+            int pages = fullScene.lastPage();
+            rows.add(ui.listRow(R.drawable.ic_file, getString(R.string.page_go_title),
+                getResources().getQuantityString(R.plurals.page_count, pages, pages), view -> showPageDialog()));
+        }
         for (int i = 0; i < rows.size(); i++) {
             if (i > 0) {
                 options.addView(ui.divider(70));
@@ -3224,13 +3250,22 @@ public final class MainActivity extends Activity {
 
         List<Scene.Line> lines = fullScene.lines;
         String section = "";
+        boolean pages = hasPages();
         for (int i = 0; i < lines.size(); i++) {
             Scene.Line line = lines.get(i);
+            boolean newPage = pages && line.page > 0 && (i == 0 || lines.get(i - 1).page != line.page);
+            if (newPage) {
+                content.addView(ui.text(getString(R.string.page_label, line.page), Type.CAPTION, ACCENT), ui.spaced(24));
+            }
             if (!line.section.equals(section) && !line.section.isEmpty()) {
-                content.addView(ui.text(line.section, Type.OVERLINE, TEXT_TERTIARY), ui.spaced(24));
+                content.addView(ui.text(line.section, Type.OVERLINE, TEXT_TERTIARY), ui.spaced(newPage ? 8 : 24));
             }
             section = line.section;
             content.addView(lineCard(i, line), ui.spaced(8));
+        }
+        if (fullScene.hasPages()) {
+            content.addView(ui.button(getString(R.string.page_renumber), R.drawable.ic_file, Kind.TONAL,
+                view -> confirmRenumber()), ui.wrapSpaced(24));
         }
 
         LinearLayout actions = footerBar();
@@ -3365,9 +3400,12 @@ public final class MainActivity extends Activity {
             }
             List<Scene.Line> lines = new ArrayList<>(fullScene.lines);
             String section = near != null ? near.section : lines.isEmpty() ? "" : lines.get(lines.size() - 1).section;
-            Scene.Line changed = Scene.Line.of(existingRole(name), spoken, section, notes);
+            int at = Math.max(0, Math.min(index, lines.size()));
+            // A new line joins the page of the line before it, so no other line changes page.
+            int page = !insert ? near.page : at > 0 ? lines.get(at - 1).page : lines.isEmpty() ? 0 : lines.get(0).page;
+            Scene.Line changed = Scene.Line.of(existingRole(name), spoken, section, notes, page);
             if (insert) {
-                lines.add(Math.max(0, Math.min(index, lines.size())), changed);
+                lines.add(at, changed);
             } else {
                 lines.set(index, changed);
             }
@@ -3389,7 +3427,7 @@ public final class MainActivity extends Activity {
     private void editEditorRoles() {
         showRoles(parseScript(editor.getText().toString()), (lines, from, to) -> {
             String before = editor.getText().toString();
-            String text = Scene.toText(lines);
+            String text = Scene.toText(lines, language.code);
             if (text.length() > MAX_SCRIPT_LENGTH) {
                 notifyUser(R.string.import_too_long);
                 return null;
@@ -3517,7 +3555,7 @@ public final class MainActivity extends Activity {
             List<Scene.Line> lines = new ArrayList<>();
             for (Scene.Line line : parsed.lines) {
                 lines.add(line.role.equals(from)
-                    ? Scene.Line.of(to, line.text, line.section, line.notes) : line);
+                    ? Scene.Line.of(to, line.text, line.section, line.notes, line.page) : line);
             }
             Scene updated = edit.apply(lines, from, to);
             if (updated != null && updated.roles.size() > 1) {
@@ -3564,7 +3602,7 @@ public final class MainActivity extends Activity {
                 List<String> notes = new ArrayList<>(line.notes);
                 notes.add(note);
                 List<Scene.Line> lines = new ArrayList<>(fullScene.lines);
-                lines.set(index, Scene.Line.of(line.role, line.text, line.section, notes));
+                lines.set(index, Scene.Line.of(line.role, line.text, line.section, notes, line.page));
                 saveLines(lines);
             })
             .setNegativeButton(android.R.string.cancel, null)
@@ -3587,7 +3625,7 @@ public final class MainActivity extends Activity {
             notifyUser(R.string.invalid_scene);
             return false;
         }
-        return saveText(Scene.toText(lines));
+        return saveText(Scene.toText(lines, language.code));
     }
 
     private boolean saveText(String text) {
@@ -3596,6 +3634,7 @@ public final class MainActivity extends Activity {
             return false;
         }
         String title = scriptTitle.trim().isEmpty() ? getString(R.string.sample_title) : scriptTitle;
+        text = withPages(text);
         scriptId = library.save(scriptId, title, text, category, language);
         scriptTitle = title;
         script = text;
@@ -3620,6 +3659,149 @@ public final class MainActivity extends Activity {
     private int nextTurn() {
         return category.hasRoles() || mode == Mode.PRACTICE
             ? RehearsalOptions.nextOwnLine(scene.lines, role, position) : -1;
+    }
+
+    // ---------------------------------------------------------------- Pages
+
+    /** Whether the open text has more than one page, so pages are worth showing and going to. */
+    private boolean hasPages() {
+        return fullScene != null && fullScene.hasPages() && fullScene.lastPage() > 1;
+    }
+
+    /** The page of the current line, tappable to go to another page. */
+    private View pageChip(int page) {
+        LinearLayout chip = ui.chip(getString(R.string.page_short, page), R.drawable.ic_file, TEXT_SECONDARY,
+            SURFACE_HIGHEST);
+        chip.setBackground(ui.ripple(ui.shape(SURFACE_HIGHEST, 999), 0x22FFFFFF));
+        chip.setOnClickListener(view -> showPageDialog());
+        chip.setClickable(true);
+        chip.setFocusable(true);
+        chip.setContentDescription(getString(R.string.page_go_description, page, fullScene.lastPage()));
+        return chip;
+    }
+
+    /**
+     * Asks for a page and rehearses from its first line, showing that line first so the actor sees
+     * where they will land.
+     */
+    private void showPageDialog() {
+        if (!hasPages()) {
+            return;
+        }
+        int last = fullScene.lastPage();
+        LinearLayout form = new LinearLayout(this);
+        form.setOrientation(LinearLayout.VERTICAL);
+        form.setPadding(ui.dp(24), ui.dp(8), ui.dp(24), 0);
+        EditText field = field(R.string.page_go_title, "", InputType.TYPE_CLASS_NUMBER, 4);
+        field.setHint(getString(R.string.page_go_hint, last));
+        field.setSingleLine(true);
+        field.setImeOptions(android.view.inputmethod.EditorInfo.IME_ACTION_GO);
+        form.addView(field, Ui.matchWidth());
+        TextView preview = ui.serif("", 15, TEXT_SECONDARY);
+        preview.setMaxLines(3);
+        preview.setEllipsize(TextUtils.TruncateAt.END);
+        form.addView(preview, ui.spaced(12));
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+            .setTitle(R.string.page_go_title)
+            .setView(form)
+            .setPositiveButton(R.string.page_go_action, null)
+            .setNegativeButton(android.R.string.cancel, null)
+            .create();
+        Runnable go = () -> {
+            int page = parsePage(field.getText().toString());
+            if (page < 1 || page > last) {
+                field.setError(getString(R.string.page_go_invalid, last));
+                field.requestFocus();
+                return;
+            }
+            dialog.dismiss();
+            goToPage(page);
+        };
+        field.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence value, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence value, int start, int before, int count) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable value) {
+                int page = parsePage(value.toString());
+                int line = page >= 1 && page <= last ? fullScene.firstLineOf(page) : -1;
+                if (line < 0) {
+                    preview.setText("");
+                    return;
+                }
+                Scene.Line first = fullScene.lines.get(line);
+                String start = getString(R.string.page_short, first.page) + " · ";
+                preview.setText(category.hasRoles() ? start + first.role + ": " + first.text : start + first.text);
+            }
+        });
+        field.setOnEditorActionListener((view, action, event) -> {
+            go.run();
+            return true;
+        });
+        dialog.setOnShowListener(shown -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(view -> go.run()));
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setSoftInputMode(android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);
+        }
+        dialog.show();
+        field.requestFocus();
+    }
+
+    private static int parsePage(String value) {
+        try {
+            return Integer.parseInt(value.trim());
+        } catch (NumberFormatException error) {
+            return -1;
+        }
+    }
+
+    /**
+     * Rehearses from the first line of a page. A page outside the open scene, or a practice of
+     * struggled lines, opens the whole text there, so any page can be reached from anywhere.
+     */
+    private void goToPage(int page) {
+        boolean inScene = reviewBase == null && !scene.lines.isEmpty()
+            && page >= scene.lines.get(0).page && page <= scene.lastPage();
+        int line = (inScene ? scene : fullScene).firstLineOf(page);
+        if (line < 0) {
+            return;
+        }
+        if (!inScene) {
+            reviewBase = null;
+            sectionIndex = -1;
+            scene = fullScene;
+            resetReport();
+        }
+        ensureRole();
+        if (screen == Screen.REHEARSAL) {
+            moveTo(line, true);
+        } else {
+            resetReport();
+            beginRehearsal(line);
+        }
+    }
+
+    /** Numbers the pages afresh after edits left some long or short; undo brings the old numbers back. */
+    private void confirmRenumber() {
+        new AlertDialog.Builder(this)
+            .setTitle(R.string.page_renumber)
+            .setMessage(R.string.page_renumber_message)
+            .setPositiveButton(R.string.page_renumber, (dialog, which) -> {
+                String before = script;
+                String renumbered = Scene.paginate(before, language.code);
+                if (renumbered.equals(before)) {
+                    notifyUser(R.string.page_renumbered);
+                } else if (saveText(renumbered)) {
+                    showSnackbar(getString(R.string.page_renumbered), getString(R.string.undo), () -> saveText(before));
+                }
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
     }
 
     /** Lists every line of the scene; tapping one rehearses from there. */
@@ -3670,11 +3852,16 @@ public final class MainActivity extends Activity {
                 text.setEllipsize(TextUtils.TruncateAt.END);
                 text.setPadding(ui.dp(34), ui.dp(2), 0, 0);
                 item.addView(text, Ui.matchWidth());
-                android.widget.AbsListView.LayoutParams params = new android.widget.AbsListView.LayoutParams(-1, -2);
-                item.setLayoutParams(params);
-                FrameLayout spaced = new FrameLayout(MainActivity.this);
+                LinearLayout spaced = new LinearLayout(MainActivity.this);
+                spaced.setOrientation(LinearLayout.VERTICAL);
                 spaced.setPadding(0, ui.dp(2), 0, ui.dp(2));
-                spaced.addView(item);
+                spaced.setLayoutParams(new android.widget.AbsListView.LayoutParams(-1, -2));
+                if (hasPages() && line.page > 0 && (index == 0 || lines.get(index - 1).page != line.page)) {
+                    TextView page = ui.text(getString(R.string.page_label, line.page), Type.OVERLINE, TEXT_TERTIARY);
+                    page.setPadding(ui.dp(14), ui.dp(index == 0 ? 4 : 14), ui.dp(14), ui.dp(4));
+                    spaced.addView(page, Ui.matchWidth());
+                }
+                spaced.addView(item, Ui.matchWidth());
                 return spaced;
             }
         });
@@ -3684,12 +3871,15 @@ public final class MainActivity extends Activity {
             }
             moveTo(index, true);
         });
-        dialog[0] = new AlertDialog.Builder(this)
+        AlertDialog.Builder overview = new AlertDialog.Builder(this)
             .setTitle(R.string.overview_title)
             .setMessage(R.string.overview_hint)
             .setView(list)
-            .setNegativeButton(R.string.action_close, null)
-            .show();
+            .setNegativeButton(R.string.action_close, null);
+        if (hasPages()) {
+            overview.setNeutralButton(R.string.page_go_title, (shown, which) -> showPageDialog());
+        }
+        dialog[0] = overview.show();
         list.setSelection(Math.max(0, position - 2));
     }
 
@@ -3773,6 +3963,9 @@ public final class MainActivity extends Activity {
         String savedRole = saved.optString("role");
         Mode savedMode = "LISTEN".equals(saved.optString("mode")) ? Mode.LISTEN : Mode.PRACTICE;
         StringBuilder detail = new StringBuilder(getString(R.string.line_progress, line + 1, target.lines.size()));
+        if (hasPages() && target.lines.get(line).page > 0) {
+            detail.append(" · ").append(getString(R.string.page_short, target.lines.get(line).page));
+        }
         if (section >= 0) {
             String title = fullScene.sections.get(section).title;
             detail.append(" · ").append(title.isEmpty() ? getString(R.string.untitled_scene, section + 1) : title);
@@ -3853,7 +4046,19 @@ public final class MainActivity extends Activity {
         topBar(R.drawable.ic_back, scriptTitle, () -> show(Screen.SETUP));
         SpannableStringBuilder transcript = new SpannableStringBuilder();
         String previousSection = "";
+        int previousPage = 0;
+        boolean pages = hasPages();
         for (Scene.Line line : scene.lines) {
+            if (pages && line.page > 0 && line.page != previousPage) {
+                if (transcript.length() > 0) {
+                    transcript.append("\n");
+                }
+                appendStyled(transcript, getString(R.string.page_label, line.page) + "\n\n", Typeface.NORMAL,
+                    TEXT_TERTIARY);
+                transcript.setSpan(new RelativeSizeSpan(0.65f), transcript.length() - getString(R.string.page_label,
+                    line.page).length() - 2, transcript.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                previousPage = line.page;
+            }
             if (!line.section.isEmpty() && !line.section.equals(previousSection)) {
                 if (transcript.length() > 0) {
                     transcript.append("\n");
@@ -3951,7 +4156,20 @@ public final class MainActivity extends Activity {
         LinearLayout speaker = myTurn
             ? ui.chip(turn, R.drawable.ic_mic, ON_ACCENT_CONTAINER, ACCENT_CONTAINER)
             : ui.chip(turn, R.drawable.ic_volume, VIOLET, VIOLET_CONTAINER);
-        content.addView(speaker, ui.wrapSpaced(myTurn && position > 0 ? 24 : 20));
+        if (hasPages() && line.page > 0) {
+            // The page sits beside whose turn it is; tapping it goes to another page.
+            LinearLayout turnRow = horizontal();
+            turnRow.setGravity(Gravity.CENTER_VERTICAL);
+            FrameLayout speakerFrame = new FrameLayout(this);
+            speakerFrame.addView(speaker, new FrameLayout.LayoutParams(-2, -2, Gravity.START | Gravity.CENTER_VERTICAL));
+            turnRow.addView(speakerFrame, new LinearLayout.LayoutParams(0, -2, 1));
+            LinearLayout.LayoutParams pageParams = new LinearLayout.LayoutParams(-2, -2);
+            pageParams.leftMargin = ui.dp(8);
+            turnRow.addView(pageChip(line.page), pageParams);
+            content.addView(turnRow, ui.spaced(myTurn && position > 0 ? 24 : 20));
+        } else {
+            content.addView(speaker, ui.wrapSpaced(myTurn && position > 0 ? 24 : 20));
+        }
 
         if (!line.notes.isEmpty()) {
             TextView directions = ui.serif(TextUtils.join("\n", line.notes), 15, TEXT_TERTIARY);
@@ -4131,7 +4349,9 @@ public final class MainActivity extends Activity {
             item.setBackground(ui.shape(SURFACE_HIGH, 14));
             LinearLayout reasons = horizontal();
             if (category.hasRoles()) {
-                TextView who = ui.text(line.role, Type.CAPTION, ACCENT);
+                String speaker = hasPages() && line.page > 0
+                    ? line.role + " · " + getString(R.string.page_short, line.page) : line.role;
+                TextView who = ui.text(speaker, Type.CAPTION, ACCENT);
                 who.setTypeface(Ui.MEDIUM);
                 reasons.addView(who, new LinearLayout.LayoutParams(0, -2, 1));
             } else {

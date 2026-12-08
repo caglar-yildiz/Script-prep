@@ -408,6 +408,21 @@
     <string name="premium_see_plans">Tarife und Funktionen ansehen</string>
     <string name="overview_title">Szenenübersicht</string>
     <string name="overview_hint">Tippe auf eine Replik, um ab dort zu proben.</string>
+    <!-- Pages the app gives a text, so a cast can say "page 14" and mean the same lines. -->
+    <string name="page_short">S. %d</string>
+    <string name="page_label">Seite %d</string>
+    <plurals name="page_count">
+        <item quantity="one">%d Seite</item>
+        <item quantity="other">%d Seiten</item>
+    </plurals>
+    <string name="page_go_title">Zu Seite springen</string>
+    <string name="page_go_hint">Seite (1–%d)</string>
+    <string name="page_go_action">Los</string>
+    <string name="page_go_invalid">Gib eine Seite von 1 bis %d ein.</string>
+    <string name="page_go_description">Seite %1$d von %2$d. Tippe, um zu einer anderen Seite zu springen.</string>
+    <string name="page_renumber">Seiten neu nummerieren</string>
+    <string name="page_renumber_message">Seiten, die durch deine Änderungen länger oder kürzer wurden, sind wieder etwa eine gedruckte Seite lang, und jede Szene beginnt auf einer neuen Seite. Manche Seitenzahlen ändern sich.</string>
+    <string name="page_renumbered">Seiten neu nummeriert</string>
     <string name="lines_title">Repliken bearbeiten</string>
     <string name="lines_hint">Tippe auf eine Replik, um sie zu ändern. Über ⋮ fügst du dazwischen eine Replik oder Notiz ein oder löschst sie.</string>
     <string name="line_edit">Replik bearbeiten</string>

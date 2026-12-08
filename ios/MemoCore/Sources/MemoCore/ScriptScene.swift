@@ -8,12 +8,17 @@ public struct ScriptScene: Equatable, Sendable {
         public let text: String
         public let section: String
         public let notes: [String]
+        /// The page the app gave the line, counted from 1; 0 when the text has no pages.
+        public let page: Int
 
-        public init(role: String, text: String, section: String, notes: [String]) {
+        /// A line written or changed in the line editor. It keeps the page it is on, and a new line
+        /// takes the page of the line before it, so no other page moves.
+        public init(role: String, text: String, section: String, notes: [String], page: Int) {
             self.role = role
             self.text = text
             self.section = section
             self.notes = notes
+            self.page = page
         }
     }
 
@@ -29,8 +34,11 @@ public struct ScriptScene: Equatable, Sendable {
     public let lines: [Line]
     public let roles: [String]
     public let sections: [Section]
+    /// The row of the source text each line starts on (its heading, if it opens a section); only after parse.
+    let rows: [Int]
 
-    init(lines: [Line], sections: [Section]) {
+    init(lines: [Line], sections: [Section], rows: [Int] = []) {
+        self.rows = rows
         self.lines = lines
         var seen = Set<String>()
         var unique: [String] = []
@@ -110,6 +118,13 @@ public struct ScriptScene: Equatable, Sendable {
         "ZEIT", "PERSONNAGES", "LIEU", "TEMPS", "PERSONAGENS", "TEMPO", "PERSONAGGI", "LUOGO",
     ]
     private static let page = JRegex("^(?:(?:SAYFA|PAGE|PAGINA|SEITE)\\s+)?\\d{1,4}(?:\\s*/\\s*\\d{1,4}|\\.)?$")
+    /// Where a page the app numbered begins: "Sayfa 14", "Page 14", "Seite 14", "Página 14". It is
+    /// a page number to the parser, so app versions without pages skip it like any other.
+    private static let pageMarkerPattern = JRegex("^(?:SAYFA|PAGE|PAGINA|SEITE)\\s+(\\d{1,4})$")
+    /// About one printed page of a play, in letters (Unicode scalars, as Android counts code points).
+    public static let pageLetters = 1500
+    /// A short line still takes a row on paper, so every line counts as at least this many letters.
+    public static let lineLetters = 75
     private static let spacesTabs = JRegex("[ \\t]+")
     private static let whitespace = JRegex("\\s+")
     private static let closingSpace = JRegex("\\s+([)\\]])")
@@ -129,11 +144,14 @@ public struct ScriptScene: Equatable, Sendable {
         var paragraph = ""
         func addLine() {
             if !paragraph.isEmpty {
-                lines.append(Line(role: narrator, text: paragraph, section: "", notes: []))
+                lines.append(Line(role: narrator, text: paragraph, section: "", notes: [], page: 0))
                 paragraph = ""
             }
         }
         for raw in rows {
+            if pageMarkerNumber(raw) > 0 {
+                continue
+            }
             var text = JText.trim(raw.replacingOccurrences(of: "**", with: ""))
             if JText.length(text) > 2 && text.hasPrefix("*") && text.hasSuffix("*") {
                 text = JText.trim(JText.sub(text, 1, JText.length(text) - 1))
@@ -197,6 +215,11 @@ public struct ScriptScene: Equatable, Sendable {
                 previousBlank = true
                 continue
             }
+            let marked = pageMarkerNumber(row)
+            if marked > 0 {
+                parser.page = marked
+                continue
+            }
             if isPageNumber(row) || isNonScript(row) {
                 continue
             }
@@ -212,7 +235,7 @@ public struct ScriptScene: Equatable, Sendable {
             }
 
             if let heading = heading(row) {
-                parser.startSection(heading)
+                parser.startSection(heading, row: i)
             } else if isNote(row) {
                 parser.addText(row)
             } else {
@@ -233,7 +256,7 @@ public struct ScriptScene: Equatable, Sendable {
                     cue = candidate
                 }
                 if let cue {
-                    parser.startCue(cue)
+                    parser.startCue(cue, row: i)
                 } else {
                     parser.addText(row)
                 }
@@ -436,6 +459,14 @@ public struct ScriptScene: Equatable, Sendable {
         var section = ""
         var role: String?
         var sectionStart = 0
+        /// The page of the rows being read: the last page marker above them, or 0.
+        var page = 0
+        /// Where the line being read starts and the page it starts on.
+        var lineRow = 0
+        var linePage = 0
+        /// The first heading row after the last cue, where the next line's page would begin; -1 if none.
+        var headingRow = -1
+        var rows: [Int] = []
 
         var continuesNote: Bool {
             !noteDelimiters.isEmpty
@@ -463,8 +494,12 @@ public struct ScriptScene: Equatable, Sendable {
             names[ScriptScene.roleKey(name)] != nil
         }
 
-        func startSection(_ title: String) {
+        func startSection(_ title: String, row: Int) {
             let folded = JText.fold(title)
+            // An end marker closes the page's last scene; the next scene's heading opens a page.
+            if headingRow < 0 && !ScriptScene.end.isMatch(folded) {
+                headingRow = row
+            }
             if ScriptScene.act.isMatch(folded) {
                 if JText.fold(act) != folded {
                     finishSection()
@@ -483,13 +518,16 @@ public struct ScriptScene: Equatable, Sendable {
             }
         }
 
-        func startCue(_ cue: Cue) {
+        func startCue(_ cue: Cue, row: Int) {
             flushDialogue()
             let key = ScriptScene.roleKey(cue.name)
             if names[key] == nil {
                 names[key] = cue.name
             }
             role = names[key]
+            lineRow = headingRow >= 0 ? headingRow : row
+            linePage = page
+            headingRow = -1
             addText(cue.text)
         }
 
@@ -536,7 +574,8 @@ public struct ScriptScene: Equatable, Sendable {
         func flushDialogue() {
             let spoken = ScriptScene.spacesTabs.replaceAll(JText.trim(string(dialogue)), " ")
             if let role, !spoken.isEmpty {
-                lines.append(Line(role: role, text: spoken, section: section, notes: notes))
+                lines.append(Line(role: role, text: spoken, section: section, notes: notes, page: linePage))
+                rows.append(lineRow)
                 notes.removeAll()
             }
             dialogue.removeAll()
@@ -553,7 +592,7 @@ public struct ScriptScene: Equatable, Sendable {
                 if !notes.isEmpty {
                     let last = lines[lines.count - 1]
                     lines[lines.count - 1] = Line(role: last.role, text: last.text, section: last.section,
-                                                  notes: last.notes + notes)
+                                                  notes: last.notes + notes, page: last.page)
                 }
                 sections.append(Section(title: section, start: sectionStart, end: lines.count))
             }
@@ -564,7 +603,7 @@ public struct ScriptScene: Equatable, Sendable {
 
         func finish() -> ScriptScene {
             finishSection()
-            return ScriptScene(lines: lines, sections: sections)
+            return ScriptScene(lines: lines, sections: sections, rows: rows)
         }
 
         private func string(_ units: [unichar]) -> String {
@@ -583,16 +622,23 @@ public struct ScriptScene: Equatable, Sendable {
 
     /// Writes lines back as script text that `parse` reads into the same lines: headings on
     /// their own rows, "ROLE: text" for dialogue and each line's notes in parentheses after it.
-    public static func toText(_ lines: [Line]) -> String {
+    public static func toText(_ lines: [Line], languageCode: String? = nil) -> String {
         var text = ""
         var act = ""
         var section = ""
+        var page = 0
         func blankLine() {
             if !text.isEmpty && !text.hasSuffix("\n\n") {
                 text += "\n"
             }
         }
         for line in lines {
+            // A page marker in the text's language where each line's page begins keeps the pages.
+            if line.page > 0 && line.page != page {
+                blankLine()
+                text += pageMarker(languageCode, line.page) + "\n"
+                page = line.page
+            }
             if line.section != section {
                 let split = JText.indexOf(line.section, sectionJoin)
                 let lineAct = split < 0 ? line.section : JText.sub(line.section, 0, split)
@@ -624,6 +670,124 @@ public struct ScriptScene: Equatable, Sendable {
             }
         }
         return JText.trim(text)
+    }
+
+    // MARK: - Pages
+
+    /// Whether the app has numbered this text's pages. Its first line then has a page; a page
+    /// number typed further down, or one from the source, does not number the text.
+    public var hasPages: Bool {
+        (lines.first?.page ?? 0) > 0
+    }
+
+    /// The highest page of these lines, or 0 without pages.
+    public var lastPage: Int {
+        lines.map(\.page).max() ?? 0
+    }
+
+    /// The first line on the page, or on the next page with lines when a page lost all of its lines
+    /// to edits; nil when the lines end before it or the text has no pages.
+    public func firstLine(ofPage page: Int) -> Int? {
+        guard hasPages else {
+            return nil
+        }
+        return lines.firstIndex { $0.page >= page }
+    }
+
+    /// The page marker row for a page in the text's language (ISO 639-1); English when unknown.
+    public static func pageMarker(_ languageCode: String?, _ page: Int) -> String {
+        let word: String
+        switch languageCode ?? "" {
+        case "tr": word = "Sayfa"
+        case "de": word = "Seite"
+        case "es", "pt": word = "Página"
+        case "it": word = "Pagina"
+        default: word = "Page"
+        }
+        return word + " " + String(page)
+    }
+
+    /// The page a page marker row opens, or 0 when the row is not one.
+    public static func pageMarkerNumber(_ row: String) -> Int {
+        guard let marker = pageMarkerPattern.matches(JText.fold(JText.trim(row))) else {
+            return 0
+        }
+        return Int(marker.string(1)) ?? 0
+    }
+
+    /// The text with pages: unchanged when the app already numbered them, otherwise numbered by
+    /// `paginate`. A text keeps its numbers from then on, so the whole cast can say "page 14" and
+    /// mean the same lines after anyone's edits.
+    public static func withPages(_ text: String, languageCode: String?) -> String {
+        parse(text).hasPages ? text : paginate(text, languageCode: languageCode)
+    }
+
+    /// Numbers the pages afresh. A page holds about `pageLetters` letters of lines, a line is never
+    /// split, and every scene starts on a new page. A marker row goes where each page begins; page
+    /// markers already in the text are taken out. The lines read exactly as before: if they did
+    /// not, the text is returned unchanged.
+    public static func paginate(_ text: String, languageCode: String?, pageLetters: Int = pageLetters) -> String {
+        let rows = JText.rows(text, keepTrailing: true).filter { pageMarkerNumber($0) == 0 }
+        let plain = rows.joined(separator: "\n")
+        let scene = parse(plain)
+        if scene.lines.isEmpty {
+            return text
+        }
+        let pages = pagesOf(scene, pageLetters: pageLetters)
+        var markers: [Int: Int] = [:]
+        for i in 0..<pages.count where i == 0 || pages[i] != pages[i - 1] {
+            // Page 1 starts at the top, so a title and cast list before the first line are on it.
+            let row = i == 0 ? 0 : scene.rows[i]
+            if markers[row] == nil {
+                markers[row] = pages[i]
+            }
+        }
+        var numbered: [String] = []
+        for (i, row) in rows.enumerated() {
+            if let page = markers[i] {
+                numbered.append(pageMarker(languageCode, page))
+            }
+            numbered.append(row)
+        }
+        let result = numbered.joined(separator: "\n")
+        let check = parse(result)
+        guard check.lines.count == scene.lines.count else {
+            return text
+        }
+        for i in 0..<pages.count {
+            let before = scene.lines[i]
+            let after = check.lines[i]
+            if after.page != pages[i] || after.role != before.role || after.text != before.text
+                || after.section != before.section || after.notes != before.notes {
+                return text
+            }
+        }
+        return result
+    }
+
+    /// The page of each line when the pages are numbered afresh (see `paginate`).
+    public static func pagesOf(_ scene: ScriptScene, pageLetters: Int = pageLetters) -> [Int] {
+        let sectionStarts = Set(scene.sections.map(\.start))
+        var pages: [Int] = []
+        var page = 1
+        var used = 0
+        for (i, line) in scene.lines.enumerated() {
+            let count = letters(line)
+            if i > 0 && (sectionStarts.contains(i) || used + count > pageLetters) {
+                page += 1
+                used = 0
+            }
+            pages.append(page)
+            used += count
+        }
+        return pages
+    }
+
+    /// How much of a page a line takes: its role, words and notes, and at least one row's worth.
+    public static func letters(_ line: Line) -> Int {
+        let count = line.role.unicodeScalars.count + line.text.unicodeScalars.count
+            + line.notes.reduce(0) { $0 + $1.unicodeScalars.count }
+        return max(lineLetters, count)
     }
 
     /// An unclosed bracket would make the parser read every following row as part of one note,

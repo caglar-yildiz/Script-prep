@@ -367,6 +367,16 @@
 "pace_fast" = "Hızlı";
 "pace_normal" = "Normal";
 "pace_slow" = "Yavaş";
+"page_go_action" = "Git";
+"page_go_description" = "Sayfa %1$d / %2$d. Başka bir sayfaya gitmek için dokun.";
+"page_go_hint" = "Sayfa (1–%d)";
+"page_go_invalid" = "1 ile %d arasında bir sayfa yaz.";
+"page_go_title" = "Sayfaya git";
+"page_label" = "Sayfa %d";
+"page_renumber" = "Sayfaları yeniden numarala";
+"page_renumber_message" = "Düzenlemelerle uzayan ya da kısalan sayfalar yeniden yaklaşık birer basılı sayfa olur, her sahne yeni sayfada başlar. Bazı sayfa numaraları değişir.";
+"page_renumbered" = "Sayfalar yeniden numaralandı";
+"page_short" = "s. %d";
 "parse_preview" = "Sahneleri ve rolleri kontrol et";
 "parse_preview_counts" = "%1$d sahne · %2$d replik";
 "parse_preview_roles" = "Karakterler · %1$@";

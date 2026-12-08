@@ -31,6 +31,7 @@ struct DialogItem: Identifiable {
         case renameRole(scene: ScriptScene, from: String, edit: RoleEdit)
         case review(index: Int)
         case overview
+        case goToPage
         case photoMore
         /// A one-field form: `submit` returns the problem to show, or nil when it is done.
         case textInput(title: String, message: String?, value: String, hint: String, limit: Int,
@@ -457,20 +458,31 @@ final class AppModel: ObservableObject {
     func openSavedScript(_ entry: Script, sample: Bool = false) {
         category = entry.category
         language = entry.language
-        let parsed = parseScript(entry.text)
+        // A text saved before pages existed, from a backup or from the cast gets its pages now.
+        let text = withPages(entry.text)
+        if text != entry.text && !sample {
+            library.put(id: entry.id, title: entry.title, text: text, category: entry.category, language: entry.language)
+        }
+        let parsed = parseScript(text)
         let id: String? = sample ? nil : entry.id
         if parsed.roles.isEmpty {
-            openEditor(id: id, title: entry.title, text: entry.text)
+            openEditor(id: id, title: entry.title, text: text)
             return
         }
         scriptId = id
         scriptTitle = entry.title
-        script = entry.text
+        script = text
         beginScript(parsed)
     }
 
     func parseScript(_ value: String) -> ScriptScene {
         category.parse(value, narrator: narrator)
+    }
+
+    /// The text with its pages numbered, so "page 14" means the same lines for the whole cast
+    /// (see `ScriptScene.withPages`). Only texts with roles have pages.
+    func withPages(_ value: String) -> String {
+        category.hasRoles ? ScriptScene.withPages(value, languageCode: language.code) : value
     }
 
     func editSaved(_ entry: Script) {
@@ -1137,7 +1149,7 @@ final class AppModel: ObservableObject {
         if scriptId == nil && !languagePicked, let detected = LanguageGuess.guess(candidate) {
             language = detected
         }
-        library.save(id: scriptId, title: title, text: candidate, category: category, language: language)
+        library.save(id: scriptId, title: title, text: withPages(candidate), category: category, language: language)
         notifyKey("saved")
         remainingPages = nil
         reviewItems = []
@@ -1156,18 +1168,23 @@ final class AppModel: ObservableObject {
             titleError = L("script_name_required")
             return
         }
-        let candidate = JText.trim(editorText)
+        var candidate = JText.trim(editorText)
         if candidate.isEmpty {
             textError = L("script_text_required")
             return
         }
-        let parsed = parseScript(candidate)
+        var parsed = parseScript(candidate)
         if (rehearse || shareAfterSave) && parsed.roles.isEmpty {
             textError = L(category.hasRoles ? "invalid_scene" : "script_text_required")
             return
         }
         if scriptId == nil && !languagePicked, let detected = LanguageGuess.guess(candidate) {
             language = detected
+        }
+        let paged = withPages(candidate)
+        if paged != candidate {
+            candidate = paged
+            parsed = parseScript(candidate)
         }
         scriptId = library.save(id: scriptId, title: title, text: candidate, category: category, language: language)
         scriptTitle = title
@@ -1273,6 +1290,68 @@ final class AppModel: ObservableObject {
         resetReport()
         screen = .rehearsal
         moveTo(0, autoPlay: true)
+    }
+
+    // MARK: - Pages
+
+    /// Whether the open text has more than one page, so pages are worth showing and going to.
+    var hasPages: Bool {
+        guard let fullScene else {
+            return false
+        }
+        return fullScene.hasPages && fullScene.lastPage > 1
+    }
+
+    /// Asks for a page to rehearse from.
+    func showPageDialog() {
+        if hasPages {
+            dialog = DialogItem(kind: .goToPage)
+        }
+    }
+
+    /// Rehearses from the first line of a page. A page outside the open scene, or a practice of
+    /// struggled lines, opens the whole text there, so any page can be reached from anywhere.
+    func goToPage(_ page: Int) {
+        guard let fullScene else {
+            return
+        }
+        let inScene = reviewBase == nil && !scene.lines.isEmpty
+            && page >= scene.lines[0].page && page <= scene.lastPage
+        guard let line = (inScene ? scene : fullScene).firstLine(ofPage: page) else {
+            return
+        }
+        if !inScene {
+            reviewBase = nil
+            sectionIndex = -1
+            scene = fullScene
+            resetReport()
+        }
+        ensureRole()
+        if screen != .rehearsal {
+            resetReport()
+            screen = .rehearsal
+        }
+        moveTo(line, autoPlay: true)
+    }
+
+    /// Numbers the pages afresh after edits left some long or short; undo brings the old numbers back.
+    func confirmRenumber() {
+        alert(L("page_renumber"), L("page_renumber_message"), [
+            DialogButton(label: L("page_renumber")) { self.renumberPages() },
+            DialogButton(label: L("cancel"), role: .cancel),
+        ])
+    }
+
+    private func renumberPages() {
+        let before = script
+        let renumbered = ScriptScene.paginate(before, languageCode: language.code)
+        if renumbered == before {
+            notifyKey("page_renumbered")
+        } else if saveText(renumbered) {
+            showSnackbar(L("page_renumbered"), action: L("undo")) {
+                _ = self.saveText(before)
+            }
+        }
     }
 
     // MARK: - Resume
@@ -1403,9 +1482,13 @@ final class AppModel: ObservableObject {
         let noteList = notes.components(separatedBy: "\n").map(JText.trim).filter { !$0.isEmpty }
         var lines = fullScene?.lines ?? []
         let section = near?.section ?? lines.last?.section ?? ""
-        let changed = ScriptScene.Line(role: existingRole(name), text: spoken, section: section, notes: noteList)
+        let at = max(0, min(index, lines.count))
+        // A new line joins the page of the line before it, so no other line changes page.
+        let page = !insert ? (near?.page ?? 0) : at > 0 ? lines[at - 1].page : lines.first?.page ?? 0
+        let changed = ScriptScene.Line(role: existingRole(name), text: spoken, section: section, notes: noteList,
+                                       page: page)
         if insert {
-            lines.insert(changed, at: max(0, min(index, lines.count)))
+            lines.insert(changed, at: at)
         } else {
             lines[index] = changed
         }
@@ -1422,7 +1505,8 @@ final class AppModel: ObservableObject {
         guard !clean.isEmpty, var lines = fullScene?.lines else {
             return
         }
-        lines[index] = ScriptScene.Line(role: line.role, text: line.text, section: line.section, notes: line.notes + [clean])
+        lines[index] = ScriptScene.Line(role: line.role, text: line.text, section: line.section, notes: line.notes + [clean],
+                                        page: line.page)
         _ = saveLines(lines)
     }
 
@@ -1446,16 +1530,17 @@ final class AppModel: ObservableObject {
             notifyKey("invalid_scene")
             return false
         }
-        return saveText(ScriptScene.toText(lines))
+        return saveText(ScriptScene.toText(lines, languageCode: language.code))
     }
 
     @discardableResult
-    func saveText(_ text: String) -> Bool {
-        if JText.length(text) > Self.maxScriptLength {
+    func saveText(_ edited: String) -> Bool {
+        if JText.length(edited) > Self.maxScriptLength {
             notifyKey("import_too_long")
             return false
         }
         let title = JText.trim(scriptTitle).isEmpty ? L("sample_title") : scriptTitle
+        let text = withPages(edited)
         scriptId = library.save(id: scriptId, title: title, text: text, category: category, language: language)
         scriptTitle = title
         script = text
@@ -1480,7 +1565,7 @@ final class AppModel: ObservableObject {
     func editEditorRoles() {
         showRoles(parseScript(editorText)) { lines, from, to in
             let before = self.editorText
-            let text = ScriptScene.toText(lines)
+            let text = ScriptScene.toText(lines, languageCode: self.language.code)
             if JText.length(text) > Self.maxScriptLength {
                 self.notifyKey("import_too_long")
                 return nil
@@ -1555,7 +1640,8 @@ final class AppModel: ObservableObject {
             return nil
         }
         let lines = parsed.lines.map { line in
-            line.role == from ? ScriptScene.Line(role: to, text: line.text, section: line.section, notes: line.notes) : line
+            line.role == from
+                ? ScriptScene.Line(role: to, text: line.text, section: line.section, notes: line.notes, page: line.page) : line
         }
         dialog = nil
         if let updated = edit(lines, from, to), updated.roles.count > 1 {

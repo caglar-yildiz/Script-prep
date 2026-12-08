@@ -367,6 +367,16 @@
 "pace_fast" = "Rapide";
 "pace_normal" = "Normal";
 "pace_slow" = "Lent";
+"page_go_action" = "Aller";
+"page_go_description" = "Page %1$d sur %2$d. Touche pour aller à une autre page.";
+"page_go_hint" = "Page (1–%d)";
+"page_go_invalid" = "Saisis une page de 1 à %d.";
+"page_go_title" = "Aller à une page";
+"page_label" = "Page %d";
+"page_renumber" = "Renuméroter les pages";
+"page_renumber_message" = "Les pages qui se sont allongées ou raccourcies avec tes modifications redeviennent à peu près une page imprimée, et chaque scène commence sur une nouvelle page. Certains numéros de page changeront.";
+"page_renumbered" = "Pages renumérotées";
+"page_short" = "p. %d";
 "parse_preview" = "Vérifier les scènes et les rôles";
 "parse_preview_counts" = "%1$d scènes · %2$d répliques";
 "parse_preview_roles" = "Personnages · %1$@";

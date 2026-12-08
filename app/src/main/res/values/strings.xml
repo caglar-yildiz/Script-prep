@@ -414,6 +414,21 @@
     <string name="premium_see_plans">See plans and features</string>
     <string name="overview_title">Scene overview</string>
     <string name="overview_hint">Tap a line to rehearse from there.</string>
+    <!-- Pages the app gives a text, so a cast can say "page 14" and mean the same lines. -->
+    <string name="page_short">p. %d</string>
+    <string name="page_label">Page %d</string>
+    <plurals name="page_count">
+        <item quantity="one">%d page</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+    <string name="page_go_title">Go to page</string>
+    <string name="page_go_hint">Page (1–%d)</string>
+    <string name="page_go_action">Go</string>
+    <string name="page_go_invalid">Enter a page from 1 to %d.</string>
+    <string name="page_go_description">Page %1$d of %2$d. Tap to go to another page.</string>
+    <string name="page_renumber">Renumber the pages</string>
+    <string name="page_renumber_message">Pages that grew or shrank with your edits become about one printed page again, and every scene starts on a new page. Some page numbers will change.</string>
+    <string name="page_renumbered">Pages renumbered</string>
     <string name="lines_title">Edit lines</string>
     <string name="lines_hint">Tap a line to change it. Use ⋮ to add a line or a note in between, or to delete one.</string>
     <string name="line_edit">Edit line</string>

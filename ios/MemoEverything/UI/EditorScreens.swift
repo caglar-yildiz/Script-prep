@@ -151,13 +151,22 @@ struct LinesScreen: View {
             }
         }, content: {
             Styled(L("lines_hint"), .body, Palette.textSecondary).padding(.top, 4)
+            let pages = model.hasPages
             LazyVStack(alignment: .leading, spacing: 0) {
                 ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
+                    let newPage = pages && line.page > 0 && (index == 0 || lines[index - 1].page != line.page)
+                    if newPage {
+                        Styled(L("page_label", line.page), .caption, Palette.accent).padding(.top, 24)
+                    }
                     if !line.section.isEmpty && (index == 0 || lines[index - 1].section != line.section) {
-                        Styled(line.section, .overline, Palette.textTertiary).padding(.top, 24)
+                        Styled(line.section, .overline, Palette.textTertiary).padding(.top, newPage ? 8 : 24)
                     }
                     LineCard(index: index, line: line).padding(.top, 8)
                 }
+            }
+            if model.fullScene?.hasPages == true {
+                MemoButton(L("page_renumber"), icon: "ic_file", kind: .tonal, action: model.confirmRenumber)
+                    .padding(.top, 24)
             }
         }, footer: {
             FooterBar {

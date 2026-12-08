@@ -420,6 +420,22 @@
     <string name="premium_see_plans">Vedi piani e funzioni</string>
     <string name="overview_title">Panoramica della scena</string>
     <string name="overview_hint">Tocca una battuta per provare da lì.</string>
+    <!-- Pages the app gives a text, so a cast can say "page 14" and mean the same lines. -->
+    <string name="page_short">pag. %d</string>
+    <string name="page_label">Pagina %d</string>
+    <plurals name="page_count">
+        <item quantity="one">%d pagina</item>
+        <item quantity="many">%d pagine</item>
+        <item quantity="other">%d pagine</item>
+    </plurals>
+    <string name="page_go_title">Vai a una pagina</string>
+    <string name="page_go_hint">Pagina (1–%d)</string>
+    <string name="page_go_action">Vai</string>
+    <string name="page_go_invalid">Scrivi una pagina da 1 a %d.</string>
+    <string name="page_go_description">Pagina %1$d di %2$d. Tocca per andare a un\'altra pagina.</string>
+    <string name="page_renumber">Rinumera le pagine</string>
+    <string name="page_renumber_message">Le pagine che si sono allungate o accorciate con le tue modifiche tornano a essere più o meno una pagina stampata, e ogni scena comincia su una pagina nuova. Alcuni numeri di pagina cambieranno.</string>
+    <string name="page_renumbered">Pagine rinumerate</string>
     <string name="lines_title">Modifica battute</string>
     <string name="lines_hint">Tocca una battuta per cambiarla. Usa ⋮ per inserire una battuta o una nota in mezzo, o per eliminarla.</string>
     <string name="line_edit">Modifica battuta</string>

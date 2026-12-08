@@ -420,6 +420,22 @@
     <string name="premium_see_plans">Ver planos e recursos</string>
     <string name="overview_title">Visão da cena</string>
     <string name="overview_hint">Toque numa fala para ensaiar a partir dela.</string>
+    <!-- Pages the app gives a text, so a cast can say "page 14" and mean the same lines. -->
+    <string name="page_short">pág. %d</string>
+    <string name="page_label">Página %d</string>
+    <plurals name="page_count">
+        <item quantity="one">%d página</item>
+        <item quantity="many">%d páginas</item>
+        <item quantity="other">%d páginas</item>
+    </plurals>
+    <string name="page_go_title">Ir para uma página</string>
+    <string name="page_go_hint">Página (1–%d)</string>
+    <string name="page_go_action">Ir</string>
+    <string name="page_go_invalid">Digite uma página de 1 a %d.</string>
+    <string name="page_go_description">Página %1$d de %2$d. Toque para ir para outra página.</string>
+    <string name="page_renumber">Renumerar as páginas</string>
+    <string name="page_renumber_message">As páginas que cresceram ou encolheram com suas edições voltam a ter mais ou menos uma página impressa, e cada cena começa numa página nova. Alguns números de página vão mudar.</string>
+    <string name="page_renumbered">Páginas renumeradas</string>
     <string name="lines_title">Editar falas</string>
     <string name="lines_hint">Toque numa fala para mudá-la. Use ⋮ para inserir uma fala ou nota no meio, ou para excluí-la.</string>
     <string name="line_edit">Editar fala</string>

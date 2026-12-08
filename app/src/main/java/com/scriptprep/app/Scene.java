@@ -64,6 +64,15 @@ final class Scene {
         "PLACE", "SOURCE", "NOTA", "NOTAS", "PERSONAJES", "LUGAR", "TIEMPO", "ANMERKUNG", "PERSONEN", "ORT",
         "ZEIT", "PERSONNAGES", "LIEU", "TEMPS", "PERSONAGENS", "TEMPO", "PERSONAGGI", "LUOGO"));
     private static final Pattern PAGE = Pattern.compile("^(?:(?:SAYFA|PAGE|PAGINA|SEITE)\\s+)?\\d{1,4}(?:\\s*/\\s*\\d{1,4}|\\.)?$");
+    /**
+     * Where a page the app numbered begins: "Sayfa 14", "Page 14", "Seite 14", "Página 14". It is
+     * a page number to the parser, so app versions without pages skip it like any other.
+     */
+    private static final Pattern PAGE_MARKER = Pattern.compile("^(?:SAYFA|PAGE|PAGINA|SEITE)\\s+(\\d{1,4})$");
+    /** About one printed page of a play, in letters (Unicode code points). */
+    static final int PAGE_LETTERS = 1500;
+    /** A short line still takes a row on paper, so every line counts as at least this many letters. */
+    static final int LINE_LETTERS = 75;
 
     /** Joins an act and a scene heading in a section title, as in "I. PERDE · 2. Sahne". */
     static final String SECTION_JOIN = " · ";
@@ -71,8 +80,15 @@ final class Scene {
     final List<Line> lines;
     final List<String> roles;
     final List<Section> sections;
+    /** The row of the source text each line starts on (its heading, if it opens a section); only after parse. */
+    private final int[] rows;
 
     private Scene(List<Line> lines, List<Section> sections) {
+        this(lines, sections, null);
+    }
+
+    private Scene(List<Line> lines, List<Section> sections, int[] rows) {
+        this.rows = rows;
         this.lines = Collections.unmodifiableList(new ArrayList<>(lines));
         Set<String> uniqueRoles = new LinkedHashSet<>();
         for (Line line : lines) {
@@ -117,6 +133,9 @@ final class Scene {
         List<Line> lines = new ArrayList<>();
         StringBuilder paragraph = new StringBuilder();
         for (String raw : rows) {
+            if (pageMarkerNumber(raw) > 0) {
+                continue;
+            }
             String text = raw.replace("**", "").trim();
             if (text.length() > 2 && text.startsWith("*") && text.endsWith("*")) {
                 text = text.substring(1, text.length() - 1).trim();
@@ -140,7 +159,7 @@ final class Scene {
 
     private static void addSoloLine(List<Line> lines, String narrator, StringBuilder paragraph) {
         if (paragraph.length() > 0) {
-            lines.add(new Line(narrator, paragraph.toString(), "", Collections.emptyList()));
+            lines.add(new Line(narrator, paragraph.toString(), "", Collections.emptyList(), 0));
             paragraph.setLength(0);
         }
     }
@@ -192,6 +211,11 @@ final class Scene {
                 previousBlank = true;
                 continue;
             }
+            int marked = pageMarkerNumber(row);
+            if (marked > 0) {
+                parser.page = marked;
+                continue;
+            }
             if (isPageNumber(row) || isNonScript(row)) {
                 continue;
             }
@@ -208,7 +232,7 @@ final class Scene {
 
             String heading = heading(row);
             if (heading != null) {
-                parser.startSection(heading);
+                parser.startSection(heading, i);
             } else if (isNote(row)) {
                 parser.addText(row);
             } else {
@@ -234,7 +258,7 @@ final class Scene {
                 if (cue == null) {
                     parser.addText(row);
                 } else {
-                    parser.startCue(cue);
+                    parser.startCue(cue, i);
                 }
             }
             previousBlank = false;
@@ -464,6 +488,14 @@ final class Scene {
         String section = "";
         String role;
         int sectionStart;
+        /** The page of the rows being read: the last page marker above them, or 0. */
+        int page;
+        /** Where the line being read starts and the page it starts on. */
+        int lineRow;
+        int linePage;
+        /** The first heading row after the last cue, where the next line's page would begin; -1 if none. */
+        int headingRow = -1;
+        final List<Integer> rows = new ArrayList<>();
 
         boolean continuesNote() {
             return noteDelimiters.length() > 0;
@@ -491,8 +523,12 @@ final class Scene {
             return names.containsKey(roleKey(name));
         }
 
-        void startSection(String title) {
+        void startSection(String title, int row) {
             String folded = fold(title);
+            // An end marker closes the page's last scene; the next scene's heading opens a page.
+            if (headingRow < 0 && !END.matcher(folded).matches()) {
+                headingRow = row;
+            }
             if (ACT.matcher(folded).matches()) {
                 if (!fold(act).equals(folded)) {
                     finishSection();
@@ -511,13 +547,16 @@ final class Scene {
             }
         }
 
-        void startCue(Cue cue) {
+        void startCue(Cue cue, int row) {
             flushDialogue();
             String key = roleKey(cue.name);
             if (!names.containsKey(key)) {
                 names.put(key, cue.name);
             }
             role = names.get(key);
+            lineRow = headingRow >= 0 ? headingRow : row;
+            linePage = page;
+            headingRow = -1;
             addText(cue.text);
         }
 
@@ -562,7 +601,8 @@ final class Scene {
         void flushDialogue() {
             String spoken = dialogue.toString().trim().replaceAll("[ \\t]+", " ");
             if (role != null && !spoken.isEmpty()) {
-                lines.add(new Line(role, spoken, section, notes));
+                lines.add(new Line(role, spoken, section, notes, linePage));
+                rows.add(lineRow);
                 notes.clear();
             }
             dialogue.setLength(0);
@@ -580,7 +620,7 @@ final class Scene {
                     Line last = lines.get(lines.size() - 1);
                     List<String> allNotes = new ArrayList<>(last.notes);
                     allNotes.addAll(notes);
-                    lines.set(lines.size() - 1, new Line(last.role, last.text, last.section, allNotes));
+                    lines.set(lines.size() - 1, new Line(last.role, last.text, last.section, allNotes, last.page));
                 }
                 sections.add(new Section(section, sectionStart, lines.size()));
             }
@@ -591,7 +631,11 @@ final class Scene {
 
         Scene finish() {
             finishSection();
-            return new Scene(lines, sections);
+            int[] starts = new int[rows.size()];
+            for (int i = 0; i < starts.length; i++) {
+                starts[i] = rows.get(i);
+            }
+            return new Scene(lines, sections, starts);
         }
 
         private static void appendSpace(StringBuilder value) {
@@ -606,10 +650,24 @@ final class Scene {
      * on their own rows, "ROLE: text" for dialogue and each line's notes in parentheses after it.
      */
     static String toText(List<Line> lines) {
+        return toText(lines, null);
+    }
+
+    /**
+     * Like {@link #toText(List)}, with a page marker in the text's language (an ISO 639-1 code)
+     * where each line's page begins, so the pages stay where they were.
+     */
+    static String toText(List<Line> lines, String languageCode) {
         StringBuilder text = new StringBuilder();
         String act = "";
         String section = "";
+        int page = 0;
         for (Line line : lines) {
+            if (line.page > 0 && line.page != page) {
+                blankLine(text);
+                text.append(pageMarker(languageCode, line.page)).append('\n');
+                page = line.page;
+            }
             if (!line.section.equals(section)) {
                 int split = line.section.indexOf(SECTION_JOIN);
                 String lineAct = split < 0 ? line.section : line.section.substring(0, split);
@@ -643,6 +701,165 @@ final class Scene {
         return text.toString().trim();
     }
 
+    // ---------------------------------------------------------------- Pages
+
+    /**
+     * Whether the app has numbered this text's pages. Its first line then has a page; a page
+     * number typed further down, or one from the source, does not number the text.
+     */
+    boolean hasPages() {
+        return !lines.isEmpty() && lines.get(0).page > 0;
+    }
+
+    /** The highest page of these lines, or 0 without pages. */
+    int lastPage() {
+        int last = 0;
+        for (Line line : lines) {
+            last = Math.max(last, line.page);
+        }
+        return last;
+    }
+
+    /**
+     * The first line on the page, or on the next page with lines when a page lost all of its lines
+     * to edits; -1 when the lines end before it or the text has no pages.
+     */
+    int firstLineOf(int page) {
+        if (!hasPages()) {
+            return -1;
+        }
+        for (int i = 0; i < lines.size(); i++) {
+            if (lines.get(i).page >= page) {
+                return i;
+            }
+        }
+        return -1;
+    }
+
+    /** The page marker row for a page in the text's language (ISO 639-1); English when unknown. */
+    static String pageMarker(String languageCode, int page) {
+        String word;
+        switch (languageCode == null ? "" : languageCode) {
+            case "tr" -> word = "Sayfa";
+            case "de" -> word = "Seite";
+            case "es", "pt" -> word = "Página";
+            case "it" -> word = "Pagina";
+            default -> word = "Page";
+        }
+        return word + " " + page;
+    }
+
+    /** The page a page marker row opens, or 0 when the row is not one. */
+    static int pageMarkerNumber(String row) {
+        Matcher marker = PAGE_MARKER.matcher(fold(row.trim()));
+        if (!marker.matches()) {
+            return 0;
+        }
+        return Integer.parseInt(marker.group(1));
+    }
+
+    /**
+     * The text with pages: unchanged when the app already numbered them, otherwise numbered by
+     * {@link #paginate}. A text keeps its numbers from then on, so the whole cast can say
+     * "page 14" and mean the same lines after anyone's edits.
+     */
+    static String withPages(String text, String languageCode) {
+        return parse(text).hasPages() ? text : paginate(text, languageCode);
+    }
+
+    /**
+     * Numbers the pages afresh. A page holds about {@link #PAGE_LETTERS} letters of lines, a line
+     * is never split, and every scene starts on a new page. A marker row goes where each page
+     * begins; page markers already in the text are taken out. The lines read exactly as before:
+     * if they did not, the text is returned unchanged.
+     */
+    static String paginate(String text, String languageCode) {
+        return paginate(text, languageCode, PAGE_LETTERS);
+    }
+
+    /** {@link #paginate(String, String)} with pages of the given size, for tests. */
+    static String paginate(String text, String languageCode, int pageLetters) {
+        String[] source = text.split("\\r\\n|[\\r\\n]", -1);
+        List<String> rows = new ArrayList<>();
+        for (String row : source) {
+            if (pageMarkerNumber(row) == 0) {
+                rows.add(row);
+            }
+        }
+        String plain = String.join("\n", rows);
+        Scene scene = parse(plain);
+        if (scene.lines.isEmpty()) {
+            return text;
+        }
+        int[] pages = pagesOf(scene, pageLetters);
+        Map<Integer, Integer> markers = new LinkedHashMap<>();
+        for (int i = 0; i < pages.length; i++) {
+            if (i == 0 || pages[i] != pages[i - 1]) {
+                // Page 1 starts at the top, so a title and cast list before the first line are on it.
+                markers.putIfAbsent(i == 0 ? 0 : scene.rows[i], pages[i]);
+            }
+        }
+        StringBuilder numbered = new StringBuilder();
+        for (int i = 0; i < rows.size(); i++) {
+            Integer page = markers.get(i);
+            if (page != null) {
+                numbered.append(pageMarker(languageCode, page)).append('\n');
+            }
+            numbered.append(rows.get(i));
+            if (i < rows.size() - 1) {
+                numbered.append('\n');
+            }
+        }
+        String result = numbered.toString();
+        Scene check = parse(result);
+        if (check.lines.size() != scene.lines.size()) {
+            return text;
+        }
+        for (int i = 0; i < pages.length; i++) {
+            Line before = scene.lines.get(i);
+            Line after = check.lines.get(i);
+            if (after.page != pages[i] || !after.role.equals(before.role) || !after.text.equals(before.text)
+                || !after.section.equals(before.section) || !after.notes.equals(before.notes)) {
+                return text;
+            }
+        }
+        return result;
+    }
+
+    /** The page of each line when the pages are numbered afresh (see {@link #paginate}). */
+    static int[] pagesOf(Scene scene, int pageLetters) {
+        Set<Integer> sectionStarts = new java.util.HashSet<>();
+        for (Section section : scene.sections) {
+            sectionStarts.add(section.start);
+        }
+        int[] pages = new int[scene.lines.size()];
+        int page = 1;
+        int used = 0;
+        for (int i = 0; i < pages.length; i++) {
+            int letters = letters(scene.lines.get(i));
+            if (i > 0 && (sectionStarts.contains(i) || used + letters > pageLetters)) {
+                page++;
+                used = 0;
+            }
+            pages[i] = page;
+            used += letters;
+        }
+        return pages;
+    }
+
+    /** How much of a page a line takes: its role, words and notes, and at least one row's worth. */
+    static int letters(Line line) {
+        int count = codePoints(line.role) + codePoints(line.text);
+        for (String note : line.notes) {
+            count += codePoints(note);
+        }
+        return Math.max(LINE_LETTERS, count);
+    }
+
+    private static int codePoints(String value) {
+        return value.codePointCount(0, value.length());
+    }
+
     /**
      * An unclosed bracket would make the parser read every following row as part of one note,
      * so brackets that do not pair up are dropped.
@@ -674,17 +891,23 @@ final class Scene {
         final String text;
         final String section;
         final List<String> notes;
+        /** The page the app gave the line, counted from 1; 0 when the text has no pages. */
+        final int page;
 
-        private Line(String role, String text, String section, List<String> notes) {
+        private Line(String role, String text, String section, List<String> notes, int page) {
             this.role = role;
             this.text = text;
             this.section = section;
             this.notes = Collections.unmodifiableList(new ArrayList<>(notes));
+            this.page = page;
         }
 
-        /** A line written or changed by the user in the line editor. */
-        static Line of(String role, String text, String section, List<String> notes) {
-            return new Line(role, text, section, notes);
+        /**
+         * A line written or changed by the user in the line editor. It keeps the page it is on, and a
+         * new line takes the page of the line before it, so no other page moves.
+         */
+        static Line of(String role, String text, String section, List<String> notes, int page) {
+            return new Line(role, text, section, notes, page);
         }
     }
 

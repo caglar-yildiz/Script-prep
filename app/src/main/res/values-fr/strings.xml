@@ -420,6 +420,22 @@
     <string name="premium_see_plans">Voir les offres et fonctionnalités</string>
     <string name="overview_title">Vue de la scène</string>
     <string name="overview_hint">Touche une réplique pour répéter à partir de là.</string>
+    <!-- Pages the app gives a text, so a cast can say "page 14" and mean the same lines. -->
+    <string name="page_short">p. %d</string>
+    <string name="page_label">Page %d</string>
+    <plurals name="page_count">
+        <item quantity="one">%d page</item>
+        <item quantity="many">%d pages</item>
+        <item quantity="other">%d pages</item>
+    </plurals>
+    <string name="page_go_title">Aller à une page</string>
+    <string name="page_go_hint">Page (1–%d)</string>
+    <string name="page_go_action">Aller</string>
+    <string name="page_go_invalid">Saisis une page de 1 à %d.</string>
+    <string name="page_go_description">Page %1$d sur %2$d. Touche pour aller à une autre page.</string>
+    <string name="page_renumber">Renuméroter les pages</string>
+    <string name="page_renumber_message">Les pages qui se sont allongées ou raccourcies avec tes modifications redeviennent à peu près une page imprimée, et chaque scène commence sur une nouvelle page. Certains numéros de page changeront.</string>
+    <string name="page_renumbered">Pages renumérotées</string>
     <string name="lines_title">Modifier les répliques</string>
     <string name="lines_hint">Touche une réplique pour la modifier. Utilise ⋮ pour insérer une réplique ou une note, ou pour la supprimer.</string>
     <string name="line_edit">Modifier la réplique</string>

@@ -27,6 +27,8 @@ struct DialogSheet: View {
                 ReviewDialog(index: index)
             case .overview:
                 OverviewDialog()
+            case .goToPage:
+                PageDialog()
             case .photoMore:
                 PhotoMoreDialog()
             case let .textInput(title, message, value, hint, limit, words, confirm, submit):
@@ -376,6 +378,7 @@ struct OverviewDialog: View {
 
     var body: some View {
         let lines = model.scene.lines
+        let pages = model.hasPages
         VStack(alignment: .leading, spacing: 0) {
             Text(L("overview_title"))
                 .font(.system(size: 20, weight: .medium))
@@ -386,7 +389,14 @@ struct OverviewDialog: View {
                 ScrollView {
                     LazyVStack(spacing: 4) {
                         ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
-                            row(index, line).id(index)
+                            VStack(alignment: .leading, spacing: 0) {
+                                if pages && line.page > 0 && (index == 0 || lines[index - 1].page != line.page) {
+                                    Styled(L("page_label", line.page), .overline, Palette.textTertiary)
+                                        .padding(EdgeInsets(top: index == 0 ? 4 : 14, leading: 14, bottom: 4, trailing: 14))
+                                }
+                                row(index, line)
+                            }
+                            .id(index)
                         }
                     }
                     .padding(.horizontal, 12)
@@ -397,6 +407,11 @@ struct OverviewDialog: View {
                 }
             }
             HStack {
+                if pages {
+                    MemoButton(L("page_go_title"), kind: .text) {
+                        model.then { model.showPageDialog() }
+                    }
+                }
                 Spacer()
                 MemoButton(L("action_close"), kind: .text) { model.dialog = nil }
             }
@@ -436,6 +451,58 @@ struct OverviewDialog: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+}
+
+/// Asks for a page and rehearses from its first line, showing that line first so the actor sees
+/// where they will land.
+struct PageDialog: View {
+    @EnvironmentObject var model: AppModel
+    @State private var text = ""
+    @State private var error: String?
+
+    var body: some View {
+        let last = model.fullScene?.lastPage ?? 0
+        DialogFrame(title: L("page_go_title")) {
+            MemoField(hint: L("page_go_hint", last), text: $text, limit: 4, keyboard: .numberPad, error: error)
+            if let shown = firstLine(last) {
+                Serif(shown, 15, Palette.textSecondary)
+                    .lineLimit(3)
+                    .padding(.top, 12)
+            }
+        } buttons: {
+            MemoButton(L("cancel"), kind: .text) { model.dialog = nil }
+            MemoButton(L("page_go_action"), kind: .text) { go(last) }
+        }
+        .onChange(of: text) { _ in error = nil }
+        .presentationDetents([.medium])
+    }
+
+    private func chosenPage(_ last: Int) -> Int? {
+        guard let page = Int(text.trimmingCharacters(in: .whitespaces)), page >= 1, page <= last else {
+            return nil
+        }
+        return page
+    }
+
+    private func firstLine(_ last: Int) -> String? {
+        guard let page = chosenPage(last), let full = model.fullScene, let index = full.firstLine(ofPage: page) else {
+            return nil
+        }
+        let first = full.lines[index]
+        let start = L("page_short", first.page) + " · "
+        return model.category.hasRoles ? start + first.role + ": " + first.text : start + first.text
+    }
+
+    private func go(_ last: Int) {
+        guard let page = chosenPage(last) else {
+            error = L("page_go_invalid", last)
+            return
+        }
+        model.dialog = nil
+        DispatchQueue.main.async {
+            model.goToPage(page)
+        }
     }
 }
 

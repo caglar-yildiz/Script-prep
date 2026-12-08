@@ -420,6 +420,22 @@
     <string name="premium_see_plans">Ver planes y funciones</string>
     <string name="overview_title">Vista de la escena</string>
     <string name="overview_hint">Toca una réplica para ensayar desde ahí.</string>
+    <!-- Pages the app gives a text, so a cast can say "page 14" and mean the same lines. -->
+    <string name="page_short">pág. %d</string>
+    <string name="page_label">Página %d</string>
+    <plurals name="page_count">
+        <item quantity="one">%d página</item>
+        <item quantity="many">%d páginas</item>
+        <item quantity="other">%d páginas</item>
+    </plurals>
+    <string name="page_go_title">Ir a una página</string>
+    <string name="page_go_hint">Página (1–%d)</string>
+    <string name="page_go_action">Ir</string>
+    <string name="page_go_invalid">Escribe una página del 1 al %d.</string>
+    <string name="page_go_description">Página %1$d de %2$d. Toca para ir a otra página.</string>
+    <string name="page_renumber">Renumerar las páginas</string>
+    <string name="page_renumber_message">Las páginas que crecieron o se acortaron con tus cambios vuelven a ser de una página impresa más o menos, y cada escena empieza en una página nueva. Algunos números de página cambiarán.</string>
+    <string name="page_renumbered">Páginas renumeradas</string>
     <string name="lines_title">Editar réplicas</string>
     <string name="lines_hint">Toca una réplica para cambiarla. Usa ⋮ para añadir una réplica o una nota en medio, o para borrarla.</string>
     <string name="line_edit">Editar réplica</string>

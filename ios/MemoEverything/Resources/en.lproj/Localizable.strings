@@ -367,6 +367,16 @@
 "pace_fast" = "Fast";
 "pace_normal" = "Normal";
 "pace_slow" = "Slow";
+"page_go_action" = "Go";
+"page_go_description" = "Page %1$d of %2$d. Tap to go to another page.";
+"page_go_hint" = "Page (1–%d)";
+"page_go_invalid" = "Enter a page from 1 to %d.";
+"page_go_title" = "Go to page";
+"page_label" = "Page %d";
+"page_renumber" = "Renumber the pages";
+"page_renumber_message" = "Pages that grew or shrank with your edits become about one printed page again, and every scene starts on a new page. Some page numbers will change.";
+"page_renumbered" = "Pages renumbered";
+"page_short" = "p. %d";
 "parse_preview" = "Review scenes and roles";
 "parse_preview_counts" = "%1$d scenes · %2$d lines";
 "parse_preview_roles" = "Characters · %1$@";

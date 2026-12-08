@@ -408,6 +408,21 @@
     <string name="premium_see_plans">Planları ve özellikleri gör</string>
     <string name="overview_title">Sahne akışı</string>
     <string name="overview_hint">Oradan prova yapmak için bir repliğe dokun.</string>
+    <!-- Pages the app gives a text, so a cast can say "page 14" and mean the same lines. -->
+    <string name="page_short">s. %d</string>
+    <string name="page_label">Sayfa %d</string>
+    <plurals name="page_count">
+        <item quantity="one">%d sayfa</item>
+        <item quantity="other">%d sayfa</item>
+    </plurals>
+    <string name="page_go_title">Sayfaya git</string>
+    <string name="page_go_hint">Sayfa (1–%d)</string>
+    <string name="page_go_action">Git</string>
+    <string name="page_go_invalid">1 ile %d arasında bir sayfa yaz.</string>
+    <string name="page_go_description">Sayfa %1$d / %2$d. Başka bir sayfaya gitmek için dokun.</string>
+    <string name="page_renumber">Sayfaları yeniden numarala</string>
+    <string name="page_renumber_message">Düzenlemelerle uzayan ya da kısalan sayfalar yeniden yaklaşık birer basılı sayfa olur, her sahne yeni sayfada başlar. Bazı sayfa numaraları değişir.</string>
+    <string name="page_renumbered">Sayfalar yeniden numaralandı</string>
     <string name="lines_title">Replikleri düzenle</string>
     <string name="lines_hint">Değiştirmek için bir repliğe dokun. Araya replik ya da not eklemek veya silmek için ⋮ menüsünü kullan.</string>
     <string name="line_edit">Repliği düzenle</string>

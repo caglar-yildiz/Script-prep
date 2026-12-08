@@ -177,6 +177,11 @@ struct SetupScreen: View {
                     ListRow(icon: "ic_list", title: L("scene_title"), value: model.currentSectionTitle,
                             action: { model.show(.sections) })
                 }
+                if model.hasPages, let pages = model.fullScene?.lastPage {
+                    RowDivider()
+                    ListRow(icon: "ic_file", title: L("page_go_title"), value: P("page_count", pages),
+                            action: model.showPageDialog)
+                }
             }
             .padding(.top, 10)
 
@@ -368,6 +373,9 @@ struct ResumeCard: View {
         if saved.section >= 0 {
             detail += " · " + model.sectionTitle(saved.section)
         }
+        if model.hasPages && saved.position < target.lines.count && target.lines[saved.position].page > 0 {
+            detail += " · " + L("page_short", target.lines[saved.position].page)
+        }
         if model.category.hasRoles && saved.mode == .practice && target.roles.contains(saved.role) {
             detail += " · " + saved.role
         }
@@ -391,7 +399,19 @@ struct ReaderScreen: View {
     private var transcript: AttributedString {
         var text = AttributedString()
         var previousSection = ""
+        var previousPage = 0
+        let pages = model.hasPages
         for line in model.scene.lines {
+            if pages && line.page > 0 && line.page != previousPage {
+                if !text.characters.isEmpty {
+                    text += AttributedString("\n")
+                }
+                var page = AttributedString(L("page_label", line.page) + "\n\n")
+                page.font = .system(size: 12)
+                page.foregroundColor = Palette.textTertiary
+                text += page
+                previousPage = line.page
+            }
             if !line.section.isEmpty && line.section != previousSection {
                 if !text.characters.isEmpty {
                     text += AttributedString("\n")
@@ -498,11 +518,22 @@ struct RehearsalScreen: View {
         let turn = hasRoles
             ? L(myTurn ? "your_turn" : model.mode == .listen ? "reading_role" : "partner_turn", line.role)
             : L(myTurn ? "solo_your_turn" : "listen_mode")
-        Group {
+        HStack(spacing: 8) {
             if myTurn {
                 Chip(label: turn, icon: "ic_mic", foreground: Palette.onAccentContainer, background: Palette.accentContainer)
             } else {
                 Chip(label: turn, icon: "ic_volume", foreground: Palette.violet, background: Palette.violetContainer)
+            }
+            Spacer(minLength: 0)
+            if model.hasPages && line.page > 0 {
+                // The page sits beside whose turn it is; tapping it goes to another page.
+                Button(action: model.showPageDialog) {
+                    Chip(label: L("page_short", line.page), icon: "ic_file", foreground: Palette.textSecondary,
+                         background: Palette.surfaceHighest)
+                }
+                .buttonStyle(.plain)
+                .fixedSize()
+                .accessibilityLabel(L("page_go_description", line.page, model.fullScene?.lastPage ?? line.page))
             }
         }
         .padding(.top, myTurn && model.position > 0 ? 24 : 20)
@@ -660,7 +691,9 @@ struct ResultsCard: View {
                     VStack(alignment: .leading, spacing: 6) {
                         HStack(spacing: 6) {
                             if model.category.hasRoles {
-                                Text(line.role).font(.system(size: 12, weight: .medium)).foregroundColor(Palette.accent)
+                                let speaker = model.hasPages && line.page > 0
+                                    ? line.role + " · " + L("page_short", line.page) : line.role
+                                Text(speaker).font(.system(size: 12, weight: .medium)).foregroundColor(Palette.accent)
                             }
                             Spacer()
                             if model.revealedLines.contains(index) {
