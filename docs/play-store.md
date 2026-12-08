@@ -248,8 +248,9 @@ Onay genelde birkaç gün sürüyor; sonuç e-postayla gelir.
    - 111 ve öncesi `0.3.0` adını taşıyor; üretime 112 ya da 113 (`1.0.0`) çıksın.
 3. Sürüm notları: §6.3.
 4. **Countries / regions**: kapalı testtekiyle aynı (178 ülke) ya da önce yalnızca Türkiye.
-5. İlk yayında **staged rollout** (ör. %20) seçilebilir; sorun çıkmazsa **Increase rollout** ile %100.
-6. **Save → Review release → Start rollout to Production**. Üretim incelemesi birkaç saat ile birkaç gün sürer.
+5. İlk üretim sürümünde **staged rollout yok**: Play yüzde seçeneğini göstermez, uygulama seçilen ülkelerdeki herkese açılır ve ilk sürüm durdurulamaz (*halt*). Yayının kapsamını yalnızca ülke seçimi belirler. Kademeli yayın sonraki güncellemelerde kullanılabilir.
+6. **Save → Review release** (hata varsa düzelt; uyarılar engellemez) → **Start rollout to Production**. Sürüm Google'ın incelemesine girer; durumu **Publishing overview** sayfasında *Changes in review* altında görünür. İnceleme birkaç saat ile birkaç gün sürer.
+7. Onaydan sonra: **Managed publishing** kapalıysa (varsayılan) uygulama kendiliğinden yayına girer. Açıksa değişiklik *Changes ready to publish* altına düşer; **Publish changes** ile yayımla. Mağazada aramada görünmesi birkaç saat sürebilir.
 
 ### 6.3 Sürüm notları (Release notes, 1.0.0)
 
