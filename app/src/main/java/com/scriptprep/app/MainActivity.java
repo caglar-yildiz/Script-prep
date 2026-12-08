@@ -137,6 +137,12 @@ public final class MainActivity extends Activity {
     private enum Engine { DEVICE, AI, STUDIO }
 
     private static final String NOTIFICATIONS_ASKED = "notifications_asked";
+    /** Rehearsals run to the last line since the app last asked for a store review. */
+    private static final String REVIEW_COMPLETED_PREFERENCE = "review_completed";
+    /** When the app last asked for a store review, or the actor opened the store page to rate. */
+    private static final String REVIEW_ASKED_PREFERENCE = "review_asked_at";
+    /** Lets the finished screen show before Google Play's review sheet comes up over it. */
+    private static final int REVIEW_DELAY_MILLIS = 1500;
     private static final int NOTIFICATIONS_REQUEST = 4713;
     private Billing billing;
     private boolean listening;
@@ -174,6 +180,8 @@ public final class MainActivity extends Activity {
     private int utteranceNumber;
     private boolean autoPlayPending;
     private boolean playbackFailed;
+    /** Whether this run already reached its last line, so going back and on again counts it once. */
+    private boolean runCompleted;
     private boolean visible;
     private boolean importing;
     /** Progress shown while scanned PDF pages are read; null while the file itself is read. */
@@ -988,8 +996,13 @@ public final class MainActivity extends Activity {
     private void moveTo(int target, boolean autoPlay) {
         cancelSpeech();
         stopListening();
+        int previous = position;
         position = target;
         rememberPosition();
+        if (!runCompleted && !scene.lines.isEmpty() && target >= scene.lines.size() && previous < target) {
+            runCompleted = true;
+            rehearsalCompleted();
+        }
         revealLine = false;
         playbackFailed = false;
         if (autoPlay && position < scene.lines.size()
@@ -1870,7 +1883,10 @@ public final class MainActivity extends Activity {
             getString(R.string.feedback_detail), view -> Feedback.send(this, appVersion())), Ui.matchWidth());
         about.addView(ui.divider(70));
         about.addView(ui.listRow(R.drawable.ic_star, getString(R.string.rate_title),
-            getString(R.string.rate_detail), view -> Feedback.rate(this)), Ui.matchWidth());
+            getString(R.string.rate_detail), view -> {
+                markReviewAsked();
+                Feedback.rate(this);
+            }), Ui.matchWidth());
         about.addView(ui.divider(70));
         about.addView(ui.listRow(R.drawable.ic_info, getString(R.string.settings_version), appVersion(), null),
             Ui.matchWidth());
@@ -5843,6 +5859,48 @@ public final class MainActivity extends Activity {
         revealedLines.clear();
         retriedLines.clear();
         missedLines.clear();
+        runCompleted = false;
+    }
+
+    // ---------------------------------------------------------------- Store review
+
+    /**
+     * Counts a rehearsal run to its last line and, after a few over a few days, asks for a Google
+     * Play review over the finished screen (see {@link ReviewPrompt}). A run that ends while the
+     * app is in the background is counted, but the request waits for one the actor sees.
+     */
+    private void rehearsalCompleted() {
+        int completed = preferences.getInt(REVIEW_COMPLETED_PREFERENCE, 0) + 1;
+        preferences.edit().putInt(REVIEW_COMPLETED_PREFERENCE, completed).apply();
+        if (!visible || !ReviewPrompt.shouldAsk(completed, firstUse(), preferences.getLong(REVIEW_ASKED_PREFERENCE, 0),
+            System.currentTimeMillis())) {
+            return;
+        }
+        main.postDelayed(() -> {
+            // The actor may have gone back to a line or left the rehearsal meanwhile.
+            if (visible && screen == Screen.REHEARSAL && position >= scene.lines.size()) {
+                markReviewAsked();
+                Feedback.askForReview(this);
+            }
+        }, REVIEW_DELAY_MILLIS);
+    }
+
+    /** Starts the wait for the next request: after one, or after the actor opened the store page. */
+    private void markReviewAsked() {
+        preferences.edit()
+            .putLong(REVIEW_ASKED_PREFERENCE, System.currentTimeMillis())
+            .putInt(REVIEW_COMPLETED_PREFERENCE, 0)
+            .apply();
+    }
+
+    /** When the app was installed, so the wait counts from the first day of use. */
+    @SuppressWarnings("deprecation")
+    private long firstUse() {
+        try {
+            return getPackageManager().getPackageInfo(getPackageName(), 0).firstInstallTime;
+        } catch (PackageManager.NameNotFoundException error) {
+            return 0;
+        }
     }
 
     private void markRetry(int index) {

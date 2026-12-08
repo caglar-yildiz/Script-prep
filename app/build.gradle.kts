@@ -121,6 +121,8 @@ dependencies {
     // The sherpa-onnx bindings are written in Kotlin.
     implementation("org.jetbrains.kotlin:kotlin-stdlib:2.1.21")
     implementation("com.android.billingclient:billing:9.1.0")
+    // Google Play's review sheet, shown after a few finished rehearsals (ReviewPrompt).
+    implementation("com.google.android.play:review:2.0.2")
     // Ensemble rehearsal: shared texts and recordings (Firestore) behind Google sign-in.
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-auth")

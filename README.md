@@ -63,6 +63,15 @@ Ana ekrandaki **Ekip provası** kartı, hesap açmadan (ad yazıp anonim kimlikl
 
 Metinler ve ayarlar Android otomatik yedeklemesine dahil (yapay zekâ ses modeli ve indirme kayıtları hariç), böylece yeniden kurulumda ya da yeni telefonda geri gelir. **Ayarlar → Yedekleme** ile metinler bir JSON dosyasına dışa aktarılıp içe aktarılabilir; içe aktarma aynı kimlikli metinleri günceller, diğerlerini ekler, hiçbir şeyi silmez. Debug derlemeleri depodaki sabit `app/debug.keystore` ile imzalanır; böylece CI'dan gelen her APK öncekinin üzerine güncelleme olarak kurulur.
 
+### Geri bildirim ve puanlama
+
+**Ayarlar → Hakkında** bölümünde **Geri bildirim gönder** (uygulama sürümü ve telefon modeli dolu bir e-posta) ve **Memo Everything’i değerlendir** satırları var. Değerlendir satırı, Android'de Google Play sayfasını, iOS'ta App Store'daki yorum formunu açar. Ayrıca bir prova son replikte bittiğinde mağazanın kendi puanlama penceresi istenir. Bunun için üç koşulun hepsi tutmalı:
+- son sormadan beri en az 3 prova sona kadar tamamlanmış olmalı,
+- uygulama ilk kullanılalı en az 3 gün olmalı (Android'de kurulum tarihi, iOS'ta ilk açılış),
+- son sormadan, ya da kullanıcı **Memo Everything’i değerlendir** satırına dokunduğundan beri en az 120 gün geçmiş olmalı.
+
+Pencere bitiş ekranı göründükten 1,5 sn sonra istenir; uygulama arka plandaysa ya da kullanıcı o arada başka yere geçtiyse istenmez. Pencerenin açılıp açılmayacağına mağaza karar verir (Apple yılda en fazla 3 kez gösterir; TestFlight'ta ve Play dışından kurulan derlemelerde çıkmaz) ve verilen puanı uygulamaya bildirmez. Kurallar Android'de `ReviewPrompt`, iOS'ta MemoCore'daki `ReviewPrompt` içinde, aynı testlerle.
+
 ### Diller
 
 Arayüz Türkçe, İngilizce, İspanyolca, Almanca, Fransızca, Portekizce (Brezilya) ve İtalyanca. Her metnin ayrıca bir **metin dili** var (düzenleyicideki dil çipi); yeni, içe aktarılan veya yapıştırılan metinlerin dili otomatik algılanır (algılanamazsa arayüz dili kullanılır), önceki metinler Türkçe kabul edilir. Cihaz sesi, yapay zekâ sesi, sesle ilerleme ve sahne başlığı tanıma (ACTO/ESCENA, AKT/SZENE, ACTE/SCÈNE, ATO/CENA, ATTO/SCENA) bu dile göre çalışır. Cihaz sesi her dil için **Ayarlar → Prova sesi → Ses dili** ile ayrı seçilir.

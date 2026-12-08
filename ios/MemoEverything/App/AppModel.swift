@@ -70,6 +70,14 @@ final class AppModel: ObservableObject {
     private static let lineClean = 0.8
     private static let listenRetries = 6
     private static let snackbarSeconds = 6.0
+    /// Rehearsals run to the last line since the app last asked for a store review.
+    private static let reviewCompletedKey = "review_completed"
+    /// When the app last asked for a store review, or the actor opened the store page to rate.
+    private static let reviewAskedKey = "review_asked_at"
+    /// When the app was first used, so the wait for a review request counts from the first day.
+    private static let firstUseKey = "first_use"
+    /// Lets the finished screen show before the App Store's review sheet comes up over it.
+    private static let reviewDelay = 1.5
 
     let defaults = UserDefaults.standard
     let library: ScriptLibrary
@@ -114,6 +122,8 @@ final class AppModel: ObservableObject {
     @Published var takingPhoto = false
     /// The rehearsal is on screen and the app is in the foreground.
     var visible = true
+    /// Whether this run already reached its last line, so going back and on again counts it once.
+    private var runCompleted = false
 
     // MARK: Open text
 
@@ -216,6 +226,9 @@ final class AppModel: ObservableObject {
 
     init() {
         library = ScriptLibrary(defaults)
+        if defaults.object(forKey: Self.firstUseKey) == nil {
+            defaults.set(Date().timeIntervalSince1970, forKey: Self.firstUseKey)
+        }
         neural.objectWillChange.receive(on: DispatchQueue.main).sink { [weak self] _ in
             DispatchQueue.main.async {
                 self?.onNeuralVoiceChanged()
@@ -2354,8 +2367,13 @@ final class AppModel: ObservableObject {
     func moveTo(_ target: Int, autoPlay: Bool) {
         cancelSpeech()
         stopListening()
+        let previous = position
         position = target
         rememberPosition()
+        if !runCompleted && !scene.lines.isEmpty && target >= scene.lines.count && previous < target {
+            runCompleted = true
+            rehearsalCompleted()
+        }
         revealLine = false
         playbackFailed = false
         updateIdleTimer()
@@ -2532,6 +2550,48 @@ final class AppModel: ObservableObject {
         revealedLines.removeAll()
         retriedLines.removeAll()
         missedLines.removeAll()
+        runCompleted = false
+    }
+
+    // MARK: - Store review
+
+    /// Counts a rehearsal run to its last line and, after a few over a few days, asks for an App
+    /// Store review over the finished screen (see `ReviewPrompt`). A run that ends while the app is
+    /// in the background is counted, but the request waits for one the actor sees.
+    private func rehearsalCompleted() {
+        let completed = defaults.integer(forKey: Self.reviewCompletedKey) + 1
+        defaults.set(completed, forKey: Self.reviewCompletedKey)
+        let firstUse = (defaults.object(forKey: Self.firstUseKey) as? Double).map(Date.init(timeIntervalSince1970:))
+        let asked = (defaults.object(forKey: Self.reviewAskedKey) as? Double).map(Date.init(timeIntervalSince1970:))
+        guard visible, ReviewPrompt.shouldAsk(completed: completed, firstUse: firstUse, lastAsked: asked, now: Date()) else {
+            return
+        }
+        DispatchQueue.main.asyncAfter(deadline: .now() + Self.reviewDelay) {
+            // The actor may have gone back to a line, left the rehearsal or opened a dialog meanwhile.
+            guard self.visible, self.screen == .rehearsal, self.dialog == nil,
+                  self.position >= self.scene.lines.count else {
+                return
+            }
+            self.markReviewAsked()
+            Task { @MainActor in
+                Feedback.askForReview()
+            }
+        }
+    }
+
+    /// Starts the wait for the next request: after one, or after the actor opened the store page.
+    private func markReviewAsked() {
+        defaults.set(Date().timeIntervalSince1970, forKey: Self.reviewAskedKey)
+        defaults.set(0, forKey: Self.reviewCompletedKey)
+    }
+
+    func sendFeedback() {
+        Feedback.send(version: appVersion)
+    }
+
+    func rateApp() {
+        markReviewAsked()
+        Feedback.rate()
     }
 
     private func markRetry(_ index: Int) {
