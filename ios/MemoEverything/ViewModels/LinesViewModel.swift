@@ -1,3 +1,4 @@
+import Combine
 import MemoCore
 
 /// The line by line editor of a role text, and renaming or merging its characters.
