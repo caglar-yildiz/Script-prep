@@ -5,7 +5,7 @@ import UIKit
 /// subscription group with the products `monthlyProduct` and `yearlyProduct`; an introductory
 /// free trial on either is picked up automatically. An extra studio voice script is the consumable
 /// `extraProduct`: its transaction is finished only once the studio Worker has counted it.
-final class Billing: ObservableObject {
+final class BillingController: ObservableObject {
     static let monthlyProduct = "memo_premium_monthly"
     static let yearlyProduct = "memo_premium_yearly"
     static let extraProduct = "memo_extra_script"

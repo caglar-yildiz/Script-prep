@@ -34,8 +34,8 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
     let session = AVCaptureSession()
     private let output = AVCaptureMovieFileOutput()
     private let queue = DispatchQueue(label: "camera.session")
-    private let voice = DeviceVoice()
-    private var neural: NeuralVoice?
+    private let voice = DeviceVoiceController()
+    private var neural: NeuralVoiceController?
     private var activeUtterance: String?
     private var utteranceNumber = 0
     private var timer: Timer?
@@ -47,7 +47,7 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
         self.setup = setup
         super.init()
         if setup.aiVoice {
-            neural = NeuralVoice.shared
+            neural = NeuralVoiceController.shared
             neural?.load()
         }
     }
@@ -336,7 +336,7 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
             prefetchNext()
             return
         }
-        guard DeviceVoice.isAvailable(setup.language) else {
+        guard DeviceVoiceController.isAvailable(setup.language) else {
             return
         }
         let chosen = part.flatMap { $0.voice.isEmpty ? nil : $0.voice } ?? setup.defaultVoice

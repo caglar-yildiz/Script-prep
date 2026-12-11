@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 /// The app window: the current screen with its bars, and the dialogs, pickers and messages on top;
 /// the splash covers it while the app opens.
 struct RootView: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     @Environment(\.scenePhase) private var scenePhase
     @State private var photoSelection: [PhotosPickerItem] = []
     @State private var splashShown = true
@@ -20,26 +20,26 @@ struct RootView: View {
             Color.clear.frame(width: 0, height: 0)
                 .fileImporter(isPresented: $model.pickingPdf, allowedContentTypes: [.pdf]) { result in
                     if case .success(let url) = result {
-                        model.startImport(url, pdf: true)
+                        model.importer.startImport(url, pdf: true)
                     }
                 }
             Color.clear.frame(width: 0, height: 0)
                 .fileImporter(isPresented: $model.pickingFile, allowedContentTypes: Self.textTypes) { result in
                     if case .success(let url) = result {
-                        model.startImport(url, pdf: false)
+                        model.importer.startImport(url, pdf: false)
                     }
                 }
             Color.clear.frame(width: 0, height: 0)
                 .fileImporter(isPresented: $model.importingBackup,
                               allowedContentTypes: [.json, .plainText, .data]) { result in
                     if case .success(let url) = result {
-                        model.readBackup(url)
+                        model.settings.readBackup(url)
                     }
                 }
             Color.clear.frame(width: 0, height: 0)
-                .fileExporter(isPresented: $model.exportingBackup, document: model.backupToExport,
-                              contentType: .json, defaultFilename: model.backupFileName()) { result in
-                    model.backupExported(result)
+                .fileExporter(isPresented: $model.exportingBackup, document: model.settings.backupToExport,
+                              contentType: .json, defaultFilename: model.settings.backupFileName()) { result in
+                    model.settings.backupExported(result)
                 }
         }
         .overlay(alignment: .bottom) { messages }
@@ -62,8 +62,8 @@ struct RootView: View {
             DialogSheet(item: item)
                 .environmentObject(model)
         }
-        .background(Color.clear.sheet(isPresented: Binding(get: { model.fixingLine != nil },
-                                                           set: { if !$0 { model.closeFix() } })) {
+        .background(Color.clear.sheet(isPresented: Binding(get: { model.studio.fixingLine != nil },
+                                                           set: { if !$0 { model.studio.closeFix() } })) {
             FixSheet().environmentObject(model)
         })
         .photosPicker(isPresented: $model.pickingPhotos, selection: $photoSelection,
@@ -84,7 +84,7 @@ struct RootView: View {
                     if photos.isEmpty {
                         model.notifyKey("photo_import_failed")
                     } else {
-                        model.photosPicked(photos)
+                        model.importer.photosPicked(photos)
                     }
                 }
             }
@@ -92,7 +92,7 @@ struct RootView: View {
         .fullScreenCover(isPresented: $model.takingPhoto) {
             CameraCapture { data in
                 model.takingPhoto = false
-                model.photoTaken(data)
+                model.importer.photoTaken(data)
             }
             .ignoresSafeArea()
         }
@@ -104,9 +104,9 @@ struct RootView: View {
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                     switch outcome {
                     case .addText:
-                        model.startTextForEnsemble()
+                        model.home.startTextForEnsemble()
                     case .rehearse(let id, let role):
-                        model.openEnsembleCopy(id, role: role)
+                        model.home.openEnsembleCopy(id, role: role)
                     case .closed:
                         model.objectWillChange.send()
                     }
@@ -115,7 +115,7 @@ struct RootView: View {
             .environmentObject(model)
         }
         .fullScreenCover(isPresented: $model.videoOpen) {
-            VideoView(setup: model.videoSetup()) {
+            VideoView(setup: model.rehearsal.videoSetup()) {
                 model.videoOpen = false
             }
         }
@@ -179,7 +179,7 @@ struct RootView: View {
                 .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Palette.surfaceHighest))
                 .shadow(color: .black.opacity(0.4), radius: 8, y: 4)
                 .padding(.horizontal, 12)
-                .padding(.bottom, model.screen == .home && !model.scripts.isEmpty ? 84 : 12)
+                .padding(.bottom, model.screen == .home && !model.home.scripts.isEmpty ? 84 : 12)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
             if let toast = model.toast {

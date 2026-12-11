@@ -8,7 +8,7 @@ import GoogleSignIn
 import MemoCore
 import UIKit
 
-/// Ensemble rehearsal: a text shared by a cast, each member taking roles. Uses the same
+/// EnsembleController rehearsal: a text shared by a cast, each member taking roles. Uses the same
 /// Firestore collections and rules as the Android app, so iPhone and Android actors share groups.
 ///
 ///     users/{uid}/productions/{id}      the user's own index of productions they belong to
@@ -16,7 +16,7 @@ import UIKit
 ///     productions/{id}                  title, text, category, language, ownerUid, inviteCode
 ///     productions/{id}/members/{uid}    name, roles, owner, code
 ///     productions/{id}/recordings/{id}  recorded lines
-final class Ensemble {
+final class EnsembleController {
     enum Failure: Error {
         case cancelled, notConfigured, noAccount, collision, network, notFound, denied, reauthenticate, unknown
 
@@ -84,7 +84,7 @@ final class Ensemble {
 
     typealias Callback<T> = (Result<T, Failure>) -> Void
 
-    static let shared = Ensemble()
+    static let shared = EnsembleController()
     private static let nameKey = "ensemble_name"
     /// A Google credential already linked to another identity, kept until the user decides.
     private var pendingCredential: AuthCredential?
@@ -112,7 +112,7 @@ final class Ensemble {
     }
 
     var user: User? {
-        Ensemble.available ? auth.currentUser : nil
+        EnsembleController.available ? auth.currentUser : nil
     }
 
     var uid: String? {
@@ -223,7 +223,7 @@ final class Ensemble {
 
     /// Links an Apple account to this device's identity, or signs in with it; works like `connectGoogle`.
     func connectApple(_ callback: @escaping Callback<Connection>) {
-        guard Ensemble.available else {
+        guard EnsembleController.available else {
             callback(.failure(.notConfigured))
             return
         }
@@ -723,7 +723,7 @@ final class EnsembleRecordings {
     }
 
     func mine(_ productionId: String, _ key: String) -> URL? {
-        guard let uid = Ensemble.shared.uid else {
+        guard let uid = EnsembleController.shared.uid else {
             return nil
         }
         let url = file(productionId, key, uid)
@@ -834,7 +834,7 @@ final class EnsembleRecordings {
     /// Keeps a new recording on this device at once and uploads it, split into parts if long.
     func save(_ productionId: String, key: String, role: String, audio: Data, millis: Int, name: String,
               done: @escaping (Bool) -> Void) {
-        guard let uid = Ensemble.shared.uid, !audio.isEmpty, audio.count <= EnsembleRules.maxBytes else {
+        guard let uid = EnsembleController.shared.uid, !audio.isEmpty, audio.count <= EnsembleRules.maxBytes else {
             done(false)
             return
         }
@@ -872,7 +872,7 @@ final class EnsembleRecordings {
 
     /// Deletes the user's recording of a line here and, through an empty marker, everywhere.
     func delete(_ productionId: String, key: String, done: @escaping (Bool) -> Void) {
-        guard let uid = Ensemble.shared.uid else {
+        guard let uid = EnsembleController.shared.uid else {
             done(false)
             return
         }
@@ -915,15 +915,15 @@ struct AppleAnswer {
 private final class AppleSignIn: NSObject, ASAuthorizationControllerDelegate,
                                  ASAuthorizationControllerPresentationContextProviding {
     private let nonce: String
-    private let done: (Result<AppleAnswer, Ensemble.Failure>) -> Void
+    private let done: (Result<AppleAnswer, EnsembleController.Failure>) -> Void
 
-    init(nonce: String, done: @escaping (Result<AppleAnswer, Ensemble.Failure>) -> Void) {
+    init(nonce: String, done: @escaping (Result<AppleAnswer, EnsembleController.Failure>) -> Void) {
         self.nonce = nonce
         self.done = done
     }
 
     func presentationAnchor(for controller: ASAuthorizationController) -> ASPresentationAnchor {
-        Ensemble.topViewController()?.view.window ?? ASPresentationAnchor()
+        EnsembleController.topViewController()?.view.window ?? ASPresentationAnchor()
     }
 
     func authorizationController(controller: ASAuthorizationController,

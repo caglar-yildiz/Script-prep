@@ -7,12 +7,12 @@ import SherpaOnnx
 
 /// Premium: natural voices in many languages, generated on the phone with Supertonic 3 through
 /// sherpa-onnx. The model (about 145 MB) is downloaded on request and runs offline afterwards.
-final class NeuralVoice: NSObject, ObservableObject, URLSessionDownloadDelegate {
+final class NeuralVoiceController: NSObject, ObservableObject, URLSessionDownloadDelegate {
     enum State {
         case notInstalled, downloading, installed, loading, ready, failed
     }
 
-    static let shared = NeuralVoice()
+    static let shared = NeuralVoiceController()
     static let speakers = VoiceCast.speakers
     static let sessionIdentifier = "com.memoeverything.app.ai-voice"
 
@@ -292,7 +292,7 @@ final class NeuralVoice: NSObject, ObservableObject, URLSessionDownloadDelegate 
                     }
                     guard try Self.sha256(done) == file.sha256 else {
                         try? FileManager.default.removeItem(at: done)
-                        throw NSError(domain: "NeuralVoice", code: 1,
+                        throw NSError(domain: "NeuralVoiceController", code: 1,
                                       userInfo: [NSLocalizedDescriptionKey: "Checksum mismatch for " + file.name])
                     }
                     try? FileManager.default.removeItem(at: target)

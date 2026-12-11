@@ -11,7 +11,7 @@ protocol HandsFreeListener: AnyObject {
 }
 
 /// Premium: listens while the actor says a line so the rehearsal can move on by itself.
-final class HandsFree {
+final class HandsFreeController {
     typealias Listener = HandsFreeListener
 
     /// Like Android's complete-silence length: this long without new words ends the line.

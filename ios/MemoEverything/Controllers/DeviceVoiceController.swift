@@ -2,7 +2,7 @@ import AVFoundation
 import MemoCore
 
 /// The phone's own text-to-speech voices, which read partner lines like Android's TextToSpeech.
-final class DeviceVoice: NSObject, AVSpeechSynthesizerDelegate {
+final class DeviceVoiceController: NSObject, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
     private var finished: [ObjectIdentifier: (Bool) -> Void] = [:]
 

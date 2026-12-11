@@ -3,10 +3,10 @@ import SwiftUI
 
 /// The library of saved texts, or the welcome screen when there are none yet.
 struct HomeScreen: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
 
     var body: some View {
-        let scripts = model.scripts
+        let scripts = model.home.scripts
         if scripts.isEmpty {
             empty
         } else {
@@ -20,11 +20,11 @@ struct HomeScreen: View {
                     ForEach(Array(scripts.enumerated()), id: \.element.id) { index, entry in
                         ScriptCard(entry: entry).padding(.top, index == 0 ? 20 : 10)
                     }
-                    if Ensemble.available {
+                    if EnsembleController.available {
                         EnsembleCard().padding(.top, 10)
                     }
                     // The library is not empty, so the sample scene is only a small link now.
-                    MemoButton(L("sample_button"), icon: "ic_play", kind: .text) { model.openSample() }
+                    MemoButton(L("sample_button"), icon: "ic_play", kind: .text) { model.home.openSample() }
                         .padding(.top, 6)
                     // Leave room for the floating create button.
                     Spacer().frame(height: 72)
@@ -68,10 +68,10 @@ struct HomeScreen: View {
                     model.show(.categories)
                 }
                 .padding(.top, 28)
-                MemoButton(L("sample_button"), icon: "ic_play", kind: .text, fill: true) { model.openSample() }
+                MemoButton(L("sample_button"), icon: "ic_play", kind: .text, fill: true) { model.home.openSample() }
                     .padding(.top, 4)
-                if Ensemble.available {
-                    MemoButton(L("ensemble_title"), icon: "ic_people", kind: .text, fill: true) { model.openEnsemble() }
+                if EnsembleController.available {
+                    MemoButton(L("ensemble_title"), icon: "ic_people", kind: .text, fill: true) { model.home.openEnsemble() }
                 }
                 Spacer(minLength: 24)
             }
@@ -89,22 +89,22 @@ struct HomeScreen: View {
 }
 
 struct ScriptCard: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let entry: Script
 
     var body: some View {
         let shared = entry.id.hasPrefix(EnsembleRules.localPrefix)
-        let colors = shared ? (Palette.violet, Palette.violetContainer) : model.categoryColors(entry.category)
-        Card(padding: EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 4), action: { model.openSavedScript(entry) }) {
+        let colors = shared ? (Palette.violet, Palette.violetContainer) : model.home.categoryColors(entry.category)
+        Card(padding: EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 4), action: { model.home.openSavedScript(entry) }) {
             HStack(spacing: 0) {
-                IconTile(icon: shared ? "ic_people" : model.categoryIcon(entry.category), tint: colors.0,
+                IconTile(icon: shared ? "ic_people" : model.home.categoryIcon(entry.category), tint: colors.0,
                          background: colors.1, size: 48)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(entry.title.isEmpty ? L("imported_title") : entry.title)
                         .font(.system(size: 17, weight: .medium))
                         .foregroundColor(Palette.text)
                         .lineLimit(2)
-                    Text(model.scriptSummary(entry))
+                    Text(model.home.scriptSummary(entry))
                         .font(.system(size: 14))
                         .foregroundColor(Palette.textSecondary)
                         .lineLimit(1)
@@ -112,9 +112,9 @@ struct ScriptCard: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.leading, 14)
                 Menu {
-                    Button(L("action_practice")) { model.openSavedScript(entry) }
-                    Button(L("edit_scene")) { model.editSaved(entry) }
-                    Button(L("action_delete"), role: .destructive) { model.confirmDelete(entry) }
+                    Button(L("action_practice")) { model.home.openSavedScript(entry) }
+                    Button(L("edit_scene")) { model.home.editSaved(entry) }
+                    Button(L("action_delete"), role: .destructive) { model.home.confirmDelete(entry) }
                 } label: {
                     Icon(name: "ic_more", color: Palette.textSecondary, size: 24)
                         .frame(width: 44, height: 44)
@@ -124,19 +124,19 @@ struct ScriptCard: View {
             }
         }
         .contextMenu {
-            Button(L("action_practice")) { model.openSavedScript(entry) }
-            Button(L("edit_scene")) { model.editSaved(entry) }
-            Button(L("action_delete"), role: .destructive) { model.confirmDelete(entry) }
+            Button(L("action_practice")) { model.home.openSavedScript(entry) }
+            Button(L("edit_scene")) { model.home.editSaved(entry) }
+            Button(L("action_delete"), role: .destructive) { model.home.confirmDelete(entry) }
         }
     }
 }
 
 /// Entry to ensemble rehearsal, shown when this build carries a Firebase project.
 struct EnsembleCard: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
 
     var body: some View {
-        Card(action: { model.openEnsemble() }) {
+        Card(action: { model.home.openEnsemble() }) {
             HStack(spacing: 0) {
                 IconTile(icon: "ic_people", tint: Palette.violet, background: Palette.violetContainer, size: 44)
                 VStack(alignment: .leading, spacing: 2) {
@@ -154,7 +154,7 @@ struct EnsembleCard: View {
 // MARK: - New text
 
 struct CategoriesScreen: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
 
     var body: some View {
         ScreenFrame(bar: { TopBar(icon: "ic_close", title: nil, navigate: model.returnToLibrary) }) {
@@ -166,13 +166,13 @@ struct CategoriesScreen: View {
     }
 
     private func option(_ value: TextCategory, _ detail: String) -> some View {
-        let colors = model.categoryColors(value)
+        let colors = model.home.categoryColors(value)
         return Card(padding: EdgeInsets(top: 18, leading: 16, bottom: 18, trailing: 12),
-                    action: { model.chooseCategory(value) }) {
+                    action: { model.home.chooseCategory(value) }) {
             HStack(spacing: 0) {
-                IconTile(icon: model.categoryIcon(value), tint: colors.0, background: colors.1, size: 52)
+                IconTile(icon: model.home.categoryIcon(value), tint: colors.0, background: colors.1, size: 52)
                 VStack(alignment: .leading, spacing: 3) {
-                    Styled(L(model.categoryTitle(value)), .title)
+                    Styled(L(model.home.categoryTitle(value)), .title)
                     Styled(L(detail), .body, Palette.textSecondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -184,46 +184,46 @@ struct CategoriesScreen: View {
 }
 
 struct SourceScreen: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
 
     var body: some View {
-        let colors = model.categoryColors(model.category)
+        let colors = model.home.categoryColors(model.session.category)
         ScreenFrame(bar: { TopBar(icon: "ic_back", title: nil, navigate: { model.show(.categories) }) }) {
             PageTitle(overline: L("step_counter", 2, 2), title: L("choose_text_source"))
-            Chip(label: L(model.categoryTitle(model.category)), icon: model.categoryIcon(model.category),
+            Chip(label: L(model.home.categoryTitle(model.session.category)), icon: model.home.categoryIcon(model.session.category),
                  foreground: colors.0, background: colors.1)
                 .padding(.top, 14)
-            if model.importing {
+            if model.importer.importing {
                 Card(padding: EdgeInsets(top: 20, leading: 18, bottom: 20, trailing: 18)) {
                     VStack(alignment: .leading, spacing: 16) {
                         HStack(spacing: 16) {
                             ProgressView().tint(Palette.accent).frame(width: 28, height: 28)
-                            Styled(model.importStatus ?? L("importing"), .subtitle)
+                            Styled(model.importer.importStatus ?? L("importing"), .subtitle)
                                 .frame(maxWidth: .infinity, alignment: .leading)
                         }
                         // Reading scanned pages and tidying them can take minutes: a bar shows how far it is.
-                        ImportBar(progress: model.importProgress)
+                        ImportBar(progress: model.importer.importProgress)
                     }
                 }
                 .padding(.top, 24)
-                if !model.importCancelled {
-                    MemoButton(L("cancel"), icon: "ic_close", kind: .text) { model.cancelImport() }
+                if !model.importer.importCancelled {
+                    MemoButton(L("cancel"), icon: "ic_close", kind: .text) { model.importer.cancelImport() }
                         .padding(.top, 8)
                 }
             } else {
                 HStack(alignment: .top, spacing: 12) {
                     tile("ic_pdf", "create_import_pdf", "source_pdf_details") { model.pickingPdf = true }
-                    tile("ic_photo_camera", "create_import_photo", "source_photo_details") { model.choosePhotoSource() }
+                    tile("ic_photo_camera", "create_import_photo", "source_photo_details") { model.importer.choosePhotoSource() }
                 }
                 .padding(.top, 24)
                 HStack(alignment: .top, spacing: 12) {
                     tile("ic_file", "create_import_txt", "source_txt_details") { model.pickingFile = true }
-                    tile("ic_paste", "create_paste", "source_paste_details") { model.pasteFromClipboard() }
+                    tile("ic_paste", "create_paste", "source_paste_details") { model.home.pasteFromClipboard() }
                 }
                 .padding(.top, 12)
                 HStack(alignment: .top, spacing: 12) {
                     tile("ic_edit", "create_write", "source_write_details") {
-                        model.openEditor(id: nil, title: "", text: "")
+                        model.editor.openEditor(id: nil, title: "", text: "")
                     }
                     Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
                 }
@@ -247,16 +247,16 @@ struct SourceScreen: View {
 // MARK: - Settings
 
 struct SettingsScreen: View {
-    @EnvironmentObject var model: AppModel
-    @ObservedObject var neural = NeuralVoice.shared
+    @EnvironmentObject var model: AppViewModel
+    @ObservedObject var neural = NeuralVoiceController.shared
 
     var body: some View {
-        let target = model.settingsLanguage ?? Strings.interfaceLanguage
+        let target = model.settings.settingsLanguage ?? Strings.interfaceLanguage
         ScreenFrame(bar: { TopBar(icon: "ic_back", title: L("settings_tab"), navigate: model.returnToLibrary) }) {
             SectionLabel(key: "premium_tab")
-            RowGroup(color: model.premium ? Palette.accentContainer : Palette.surface) {
+            RowGroup(color: model.subscription.premium ? Palette.accentContainer : Palette.surface) {
                 ListRow(icon: "ic_star", title: L("app_name") + " " + L("premium_tab"),
-                        value: L(model.premium ? "premium_active_chip" : "premium_see_plans"),
+                        value: L(model.subscription.premium ? "premium_active_chip" : "premium_see_plans"),
                         action: model.openPremium)
             }
             .padding(.top, 10)
@@ -264,7 +264,7 @@ struct SettingsScreen: View {
             SectionLabel(key: "settings_general")
             RowGroup {
                 ListRow(icon: "ic_translate", title: L("language_title"), value: L(AppLanguage.current.labelKey),
-                        action: model.showLanguageOptions)
+                        action: model.settings.showLanguageOptions)
             }
             .padding(.top, 10)
 
@@ -274,23 +274,23 @@ struct SettingsScreen: View {
             Styled(L("voice_settings_description"), .body, Palette.textSecondary).padding(.top, 8)
             RowGroup {
                 ListRow(icon: "ic_translate", title: L("voice_language"), value: L(target.labelKey), action: {
-                    model.chooseLanguage(target) { model.settingsLanguage = $0 }
+                    model.settings.chooseLanguage(target) { model.settings.settingsLanguage = $0 }
                 })
                 RowDivider()
-                if !model.deviceVoiceAvailable(target) {
+                if !model.settings.deviceVoiceAvailable(target) {
                     ListRow(icon: "ic_volume", title: L("voice_settings"), value: L("speech_unavailable"), action: nil)
                 } else {
-                    let selected = model.selectedVoiceIndex(target)
+                    let selected = model.settings.selectedVoiceIndex(target)
                     let current = selected == 0 ? L("voice_default")
-                        : model.voiceOptionLabel(selected, model.offlineVoices(target)[selected - 1])
-                    if model.offlineVoices(target).count <= 1 {
+                        : model.settings.voiceOptionLabel(selected, model.settings.offlineVoices(target)[selected - 1])
+                    if model.settings.offlineVoices(target).count <= 1 {
                         ListRow(icon: "ic_volume", title: L("voice_choose"),
                                 value: current + "\n" + L("voice_no_alternatives"), action: nil)
                     } else {
-                        ListRow(icon: "ic_volume", title: L("voice_choose"), value: current, action: model.showVoiceOptions)
+                        ListRow(icon: "ic_volume", title: L("voice_choose"), value: current, action: model.settings.showVoiceOptions)
                     }
                     RowDivider()
-                    ListRow(icon: "ic_play", title: L("voice_preview"), value: target.sample, action: model.previewVoice)
+                    ListRow(icon: "ic_play", title: L("voice_preview"), value: target.sample, action: model.settings.previewVoice)
                 }
             }
             .padding(.top, 12)
@@ -300,24 +300,24 @@ struct SettingsScreen: View {
             SectionLabel(key: "backup_title")
             Styled(L("backup_description"), .body, Palette.textSecondary).padding(.top, 8)
             RowGroup {
-                ListRow(icon: "ic_file", title: L("backup_export"), value: P("library_count", model.scripts.count),
-                        action: model.startBackupExport)
+                ListRow(icon: "ic_file", title: L("backup_export"), value: P("library_count", model.home.scripts.count),
+                        action: model.settings.startBackupExport)
                 RowDivider()
                 ListRow(icon: "ic_texts", title: L("backup_import"), value: L("backup_import_detail"),
-                        action: model.startBackupImport)
+                        action: model.settings.startBackupImport)
             }
             .padding(.top, 12)
 
             SectionLabel(key: "settings_about")
             RowGroup {
                 ListRow(icon: "ic_feedback", title: L("feedback_title"), value: L("feedback_detail"),
-                        action: model.sendFeedback)
+                        action: model.settings.sendFeedback)
                 RowDivider()
-                ListRow(icon: "ic_star", title: L("rate_title"), value: L("rate_detail"), action: model.rateApp)
+                ListRow(icon: "ic_star", title: L("rate_title"), value: L("rate_detail"), action: model.settings.rateApp)
                 RowDivider()
-                ListRow(icon: "ic_info", title: L("settings_version"), value: model.appVersion, action: nil)
+                ListRow(icon: "ic_info", title: L("settings_version"), value: model.settings.appVersion, action: nil)
                 RowDivider()
-                ListRow(icon: "ic_book", title: L("licenses_title"), value: L("licenses_value"), action: model.showLicenses)
+                ListRow(icon: "ic_book", title: L("licenses_title"), value: L("licenses_value"), action: model.settings.showLicenses)
                 RowDivider()
                 ListRow(icon: "ic_lock", title: L("legal_privacy"), value: nil, action: { Legal.open(Legal.privacy) })
                 RowDivider()
@@ -330,23 +330,23 @@ struct SettingsScreen: View {
 
 /// Settings: the AI voice download, switch, preview and removal.
 struct AiVoiceSettings: View {
-    @EnvironmentObject var model: AppModel
-    @ObservedObject var neural = NeuralVoice.shared
+    @EnvironmentObject var model: AppViewModel
+    @ObservedObject var neural = NeuralVoiceController.shared
 
     var body: some View {
-        let size = L("ai_voice_size", model.downloadMegabytes)
+        let size = L("ai_voice_size", model.cast.downloadMegabytes)
         SectionLabel(key: "ai_voice_title")
         Styled(L("ai_voice_description"), .body, Palette.textSecondary).padding(.top, 8)
         RowGroup {
-            if !NeuralVoice.isSupported {
+            if !NeuralVoiceController.isSupported {
                 ListRow(icon: "ic_star", title: L("ai_voice_title"), value: L("ai_voice_unsupported"), action: nil)
-            } else if !model.premium {
+            } else if !model.subscription.premium {
                 ListRow(icon: "ic_star", title: L("ai_voice_title"), value: size,
-                        action: { model.showPaywall("ai_voice_title") }) { PremiumBadge() }
+                        action: { model.subscription.showPaywall("ai_voice_title") }) { PremiumBadge() }
             } else {
                 switch neural.state {
                 case .notInstalled:
-                    ListRow(icon: "ic_star", title: L("ai_voice_download"), value: size, action: model.confirmAiDownload)
+                    ListRow(icon: "ic_star", title: L("ai_voice_download"), value: size, action: model.cast.confirmAiDownload)
                 case .downloading:
                     DownloadProgress()
                 case .failed:
@@ -355,15 +355,15 @@ struct AiVoiceSettings: View {
                             action: neural.retry)
                 default:
                     ListRow(icon: "ic_star", title: L("voice_engine_title"),
-                            value: L(model.voiceEngine == .device ? "voice_engine_device"
-                                     : model.voiceEngine == .ai ? "ai_voice_title" : "studio_title"),
-                            action: model.chooseVoiceEngine)
+                            value: L(model.cast.voiceEngine == .device ? "voice_engine_device"
+                                     : model.cast.voiceEngine == .ai ? "ai_voice_title" : "studio_title"),
+                            action: model.cast.chooseVoiceEngine)
                     RowDivider()
                     ListRow(icon: "ic_play", title: L("voice_preview"),
-                            value: neural.isReady ? L("ai_voice_preview_detail", model.aiVoiceName(0)) : L("ai_voice_loading"),
-                            action: { model.previewAiVoice(0) })
+                            value: neural.isReady ? L("ai_voice_preview_detail", model.cast.aiVoiceName(0)) : L("ai_voice_loading"),
+                            action: { model.cast.previewAiVoice(0) })
                     RowDivider()
-                    ListRow(icon: "ic_delete", title: L("ai_voice_delete"), value: size, action: model.confirmAiDelete)
+                    ListRow(icon: "ic_delete", title: L("ai_voice_delete"), value: size, action: model.cast.confirmAiDelete)
                 }
             }
         }
@@ -373,7 +373,7 @@ struct AiVoiceSettings: View {
 
 /// Download status that updates itself while the files arrive.
 struct DownloadProgress: View {
-    @ObservedObject var neural = NeuralVoice.shared
+    @ObservedObject var neural = NeuralVoiceController.shared
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -393,19 +393,19 @@ struct DownloadProgress: View {
 
 /// Settings: the ensemble identity, Google linking and sign-in, name and sign-out.
 struct EnsembleAccountSection: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     @State private var refresh = 0
 
     var body: some View {
-        if Ensemble.available {
-            let ensemble = Ensemble.shared
+        if EnsembleController.available {
+            let ensemble = EnsembleController.shared
             SectionLabel(key: "ensemble_account_section")
             Styled(EnsembleAccount.status(ensemble), .body, Palette.textSecondary).padding(.top, 8)
                 .id(refresh)
             RowGroup {
                 if ensemble.user == nil {
                     ListRow(icon: "ic_people", title: L("ensemble_title"), value: L("ensemble_home_detail"),
-                            action: { model.openEnsemble() })
+                            action: { model.home.openEnsemble() })
                     RowDivider()
                     ListRow(icon: "ic_person", title: L("ensemble_sign_in_apple"), value: L("ensemble_returning"), action: {
                         EnsembleAccount.connect(.apple, model) { refresh += 1 }
@@ -449,14 +449,14 @@ struct EnsembleAccountSection: View {
 // MARK: - Premium
 
 struct PremiumScreen: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
 
-    private var billing: Billing {
+    private var billing: BillingController {
         model.billing
     }
 
     var body: some View {
-        let active = model.premium
+        let active = model.subscription.premium
         ScreenFrame(bar: { TopBar(icon: "ic_back", title: L("premium_tab"), navigate: { model.show(model.premiumReturn) }) }) {
             VStack(alignment: .leading, spacing: 0) {
                 HStack {
@@ -505,7 +505,7 @@ struct PremiumScreen: View {
                     }
                     Styled(L("premium_test_description"), .body, Palette.textSecondary).padding(.top, 6)
                     MemoButton(L(testing ? "premium_switch_off" : "premium_switch_on"), kind: .tonal) {
-                        model.setPremiumTesting(!testing)
+                        model.subscription.setPremiumTesting(!testing)
                     }
                     .padding(.top, 12)
                 }
@@ -538,8 +538,8 @@ struct PremiumScreen: View {
         if billing.pending {
             Styled(L("billing_pending"), .bodyLarge, Palette.onAccentContainer).padding(.top, 10)
         }
-        let yearly = billing.plan(Billing.yearlyProduct)
-        let monthly = billing.plan(Billing.monthlyProduct)
+        let yearly = billing.plan(BillingController.yearlyProduct)
+        let monthly = billing.plan(BillingController.monthlyProduct)
         if yearly == nil && monthly == nil {
             let loading = billing.status == .connecting
             Card {
@@ -575,12 +575,12 @@ struct PremiumScreen: View {
         }
     }
 
-    private func planCard(_ plan: Billing.Plan, _ name: String, highlight: Bool) -> some View {
-        let trial = model.trialLabel(plan)
+    private func planCard(_ plan: BillingController.Plan, _ name: String, highlight: Bool) -> some View {
+        let trial = model.subscription.trialLabel(plan)
         return Card(color: highlight ? Palette.accentContainer : Palette.surface,
                     stroke: highlight ? Palette.accent.opacity(0.5) : Palette.outlineSoft,
                     padding: EdgeInsets(top: 16, leading: 18, bottom: 16, trailing: 12),
-                    action: { model.purchase(plan) }) {
+                    action: { model.subscription.purchase(plan) }) {
             HStack(spacing: 0) {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 8) {
@@ -589,7 +589,7 @@ struct PremiumScreen: View {
                             Chip(label: L("plan_best_value"), foreground: Palette.onAccent, background: Palette.accent)
                         }
                     }
-                    Styled(model.priceLabel(plan), .bodyLarge, highlight ? Palette.onAccentContainer : Palette.textSecondary)
+                    Styled(model.subscription.priceLabel(plan), .bodyLarge, highlight ? Palette.onAccentContainer : Palette.textSecondary)
                     if let trial {
                         Styled(trial, .label, Palette.accent)
                     }
@@ -598,13 +598,8 @@ struct PremiumScreen: View {
                 Icon(name: "ic_chevron_right", color: highlight ? Palette.onAccentContainer : Palette.textTertiary, size: 22)
             }
         }
-        .accessibilityLabel(L(name) + ", " + model.priceLabel(plan) + (trial.map { ", " + $0 } ?? ""))
+        .accessibilityLabel(L(name) + ", " + model.subscription.priceLabel(plan) + (trial.map { ", " + $0 } ?? ""))
     }
-}
-
-/// Gives views that are not handed the model a way to reach long-lived services.
-enum AppModelHolder {
-    static let shared = AppModel()
 }
 
 /// A slim progress bar for an import: filled as far as it has come, or a moving stripe while that

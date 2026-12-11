@@ -6,8 +6,8 @@ import MemoCore
 /// Gemini voices each partner line with that delivery. Both run through the Memo Everything Worker
 /// (worker/), which holds the Gemini key. Each line's audio is generated once and kept on the
 /// phone, so later rehearsals play it offline. Same storage rules as the Android app.
-final class StudioVoices: ObservableObject {
-    static let shared = StudioVoices()
+final class StudioVoicesController: ObservableObject {
+    static let shared = StudioVoicesController()
     static let worker = URL(string: "https://memo-studio.cayildiz01.workers.dev")!
     /// The Gemini voice of each character voice of the cast: speakers 0–4 are female and 5–9 male,
     /// like the on-device AI voices. The Worker's sample voice pack uses the same table.
@@ -1141,15 +1141,15 @@ private final class Failures {
             if cancelled() {
                 return false
             }
-            let lasting = StudioVoices.isLasting(error)
-            if !StudioVoices.isLimit(error) {
+            let lasting = StudioVoicesController.isLasting(error)
+            if !StudioVoicesController.isLimit(error) {
                 record?(lasting)
             }
             lock.lock()
             if !lasting {
                 inARow += 1
             }
-            if StudioVoices.isLimit(error) || inARow >= Self.limit {
+            if StudioVoicesController.isLimit(error) || inARow >= Self.limit {
                 fatal = fatal ?? error
             }
             lock.unlock()

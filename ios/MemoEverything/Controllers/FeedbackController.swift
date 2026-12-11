@@ -2,9 +2,9 @@ import StoreKit
 import UIKit
 
 /// Settings → Send feedback and Rate the app, and the review request after a few rehearsals.
-/// A port of the Android `Feedback`: feedback is an email to the support address with the app
+/// A port of the Android `FeedbackController`: feedback is an email to the support address with the app
 /// version and phone model filled in, since those are the first questions about any problem.
-enum Feedback {
+enum FeedbackController {
     /// The support address; the Android app and the Worker's SUPPORT_EMAIL use the same one.
     static let address = "cayildiz01@gmail.com"
     /// The app's App Store page, opened on its review form.
@@ -26,7 +26,7 @@ enum Feedback {
         UIApplication.shared.open(url) { opened in
             if !opened {
                 // No mail account: the support page in the browser has the address and other ways in.
-                UIApplication.shared.open(StudioVoices.worker.appendingPathComponent("support"))
+                UIApplication.shared.open(StudioVoicesController.worker.appendingPathComponent("support"))
             }
         }
     }
