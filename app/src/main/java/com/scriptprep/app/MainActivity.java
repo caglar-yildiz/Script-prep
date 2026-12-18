@@ -276,6 +276,7 @@ public final class MainActivity extends Activity {
         ui = new Ui(this);
         preferences = getSharedPreferences("script_prep", MODE_PRIVATE);
         library = new ScriptLibrary(preferences);
+        Analytics.setUp(preferences, library);
         neural = NeuralVoice.get(this);
         studio = StudioVoices.get(this);
         neural.setListener(this::onNeuralVoiceChanged);
@@ -334,7 +335,7 @@ public final class MainActivity extends Activity {
         render();
         // The tour lies under the splash, which fades into it.
         if (Walkthrough.wanted(preferences, state, getIntent())) {
-            showWalkthrough();
+            showWalkthrough("first_launch");
         }
         if (Splash.wanted(state, getIntent())) {
             Splash.show(this, ui);
@@ -1138,6 +1139,8 @@ public final class MainActivity extends Activity {
      * switches to another app or turns the screen off.
      */
     private void beginRehearsal(int line) {
+        Analytics.rehearsalStarted(this, preferences, mode.name().toLowerCase(Locale.ROOT),
+            category.name());
         screen = Screen.REHEARSAL;
         RehearsalService.start(this, scriptTitle);
         moveTo(line, true);
@@ -1279,11 +1282,11 @@ public final class MainActivity extends Activity {
     }
 
     /** Shows the tour; it ends on the sample scene or on adding a first text, as the user picks. */
-    private void showWalkthrough() {
+    private void showWalkthrough(String source) {
         if (tips != null) {
             tips.close();
         }
-        walkthrough = Walkthrough.show(this, ui, preferences, ending -> {
+        walkthrough = Walkthrough.show(this, ui, preferences, source, ending -> {
             walkthrough = null;
             switch (ending) {
                 case START -> show(Screen.CATEGORIES);
@@ -1876,7 +1879,7 @@ public final class MainActivity extends Activity {
             getString(R.string.walkthrough_settings_detail), view -> {
                 // The tour turns the tips of each screen back on, too.
                 Tips.setAllOff(preferences, false);
-                showWalkthrough();
+                showWalkthrough("settings");
             }), Ui.matchWidth());
         about.addView(ui.divider(70));
         about.addView(ui.listRow(R.drawable.ic_feedback, getString(R.string.feedback_title),
@@ -2591,6 +2594,7 @@ public final class MainActivity extends Activity {
             }
         }
         library.save(scriptId, title, candidate, category, language);
+        Analytics.textSaved(this, preferences, "pdf_part", category.name());
         notifyUser(R.string.saved);
         hideKeyboard();
         remainingPages = null;
@@ -2628,6 +2632,7 @@ public final class MainActivity extends Activity {
             }
         }
         scriptId = library.save(scriptId, title, candidate, category, language);
+        Analytics.textSaved(this, preferences, "editor", category.name());
         scriptTitle = title;
         script = candidate;
         savedTitle = title;
@@ -3613,6 +3618,7 @@ public final class MainActivity extends Activity {
         }
         String title = scriptTitle.trim().isEmpty() ? getString(R.string.sample_title) : scriptTitle;
         scriptId = library.save(scriptId, title, text, category, language);
+        Analytics.textSaved(this, preferences, "line_edit", category.name());
         scriptTitle = title;
         script = text;
         savedTitle = title;
@@ -5870,6 +5876,8 @@ public final class MainActivity extends Activity {
      * app is in the background is counted, but the request waits for one the actor sees.
      */
     private void rehearsalCompleted() {
+        Analytics.log(this, Analytics.REHEARSAL_COMPLETE, Analytics.params(Analytics.PARAM_MODE,
+            mode.name().toLowerCase(Locale.ROOT), Analytics.PARAM_CATEGORY, category.name()));
         int completed = preferences.getInt(REVIEW_COMPLETED_PREFERENCE, 0) + 1;
         preferences.edit().putInt(REVIEW_COMPLETED_PREFERENCE, completed).apply();
         if (!visible || !ReviewPrompt.shouldAsk(completed, firstUse(), preferences.getLong(REVIEW_ASKED_PREFERENCE, 0),

@@ -6,7 +6,7 @@ export const LEGAL_PAGES = ["/privacy", "/terms", "/support", "/delete-account"]
 export type LegalPage = (typeof LEGAL_PAGES)[number];
 
 type Language = "en" | "tr";
-const UPDATED = "2026-12-03";
+const UPDATED = "2026-12-18";
 const ISSUES = "https://github.com/caglar-yildiz/Script-prep/issues";
 const EULA = "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/";
 
@@ -35,7 +35,7 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
     en: {
       title: "Privacy Policy",
       body: (email) => `
-<p>Memo Everything helps you learn lines. This policy explains what the app does with your information. In short: your texts stay on your phone unless you use a feature that needs to send them, we never sell data, and there are no ads or tracking.</p>
+<p>Memo Everything helps you learn lines. This policy explains what the app does with your information. In short: your texts stay on your phone unless you use a feature that needs to send them, we never sell data, and there are no ads or tracking across apps.</p>
 <h2>What stays on your phone</h2>
 <p>The texts and scripts you add, your practice results, your recordings and self-tapes, director’s notes and prepared voices, and your settings are stored only on your device. We cannot see them. Deleting the app deletes them. Self-tapes you save go to your Photos library. On Android, if backup is on for your Google account, Android includes your texts and settings in that backup (stored by Google); you can also export your texts to a file yourself.</p>
 <h2>The on-device AI voice</h2>
@@ -53,12 +53,14 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <p>Studio voices and ensemble rehearsal use Firebase Authentication (Google) to give your app an anonymous id, so allowances and groups belong to you. It is not linked to your name, email or phone unless you link an Apple or Google account, or an email and password, for ensemble rehearsal.</p>
 <h2>Ensemble rehearsal</h2>
 <p>If you create or join a group, the following is stored in Google Cloud Firestore and visible to the members of that group: the name you type, the shared text, the roles you take and the lines you record for the group. If you link an Apple or Google account, its email address (which may be an Apple private relay address) is stored with your account so you can sign in on other devices. If you sign in with an email and password instead, Firebase Authentication stores that email address and a protected (hashed) form of the password, and sends you emails to verify the address and, when you ask, to reset the password. We never see your password.</p>
+<h2>Usage statistics and crash reports (Android)</h2>
+<p>The Android app uses Google Analytics for Firebase and Firebase Crashlytics (Google) so we can see which steps new users reach and fix crashes. It sends: which app steps happened (for example that the app tour was finished or skipped, that a first text was saved, that a rehearsal started or finished, with the text type and practice mode), a random app instance id, the app version, the device model, the Android version, language and approximate country, and, after a crash, the crash details. It never sends your texts, titles, character names, lines or recordings. The advertising ID is not collected and the data is not used for ads. Google keeps this data under its own retention settings (Analytics data for up to 14 months).</p>
 <h2>Purchases</h2>
 <p>Subscriptions and extra scripts are sold by Apple (App Store) or Google (Google Play). We never see your payment details. The app sends us the store’s purchase identifier so our server can confirm the purchase with Apple or Google.</p>
 <h2>Microphone, speech recognition, camera and photos</h2>
 <p>The microphone is used when you record lines or use hands-free cues. Hands-free cues use your phone’s speech recognition, which Apple or Google may process on the device or on their servers under their own terms. The camera is used for self-tapes and photographing script pages. Recordings and self-tapes stay on your phone unless you share a recording with your group; page photos are read as described under “Scanned pages and page photos”.</p>
 <h2>What we don’t do</h2>
-<p>No advertising, no tracking across apps or websites, no analytics SDKs, and no selling or sharing of personal data with data brokers.</p>
+<p>No advertising, no tracking across apps or websites, no use of the advertising ID, and no selling or sharing of personal data with data brokers.</p>
 <h2>Deleting your data</h2>
 <ul>
 <li>In the app: Settings → Delete account removes your ensemble identity, the groups you created (with their recordings) and your recordings in groups you joined.</li>
@@ -75,7 +77,7 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
     tr: {
       title: "Gizlilik Politikası",
       body: (email) => `
-<p>Memo Everything replik ezberlemene yardım eder. Bu politika, uygulamanın bilgilerinle ne yaptığını anlatır. Kısaca: metinlerin, göndermeyi gerektiren bir özelliği kullanmadıkça telefonunda kalır; veri satmayız; reklam ve takip yoktur.</p>
+<p>Memo Everything replik ezberlemene yardım eder. Bu politika, uygulamanın bilgilerinle ne yaptığını anlatır. Kısaca: metinlerin, göndermeyi gerektiren bir özelliği kullanmadıkça telefonunda kalır; veri satmayız; reklam ve uygulamalar arası takip yoktur.</p>
 <h2>Telefonunda kalanlar</h2>
 <p>Eklediğin metinler ve senaryolar, çalışma sonuçların, kayıtların ve self-tape videoların, yönetmen notları ve hazırlanan sesler ile ayarların yalnızca cihazında saklanır. Biz bunları göremeyiz. Uygulamayı silmek bunları da siler. Kaydettiğin self-tape’ler Fotoğraflar arşivine gider. Android’de Google hesabın için yedekleme açıksa Android, metinlerini ve ayarlarını bu yedeğe ekler (Google tarafından saklanır); metinlerini kendin de bir dosyaya aktarabilirsin.</p>
 <h2>Cihaz üstü yapay zekâ sesi</h2>
@@ -93,12 +95,14 @@ const TEXT: Record<LegalPage, Record<Language, { title: string; body: (email: st
 <p>Stüdyo sesleri ve ekip provası, haklarının ve grupların sana ait olması için Firebase Authentication (Google) ile uygulamana anonim bir kimlik verir. Ekip provası için bir Apple ya da Google hesabı veya bir e-posta ve şifre bağlamadıkça bu kimlik adınla, e-postanla ya da telefonunla ilişkilendirilmez.</p>
 <h2>Ekip provası</h2>
 <p>Bir grup kurar ya da bir gruba katılırsan, şunlar Google Cloud Firestore’da saklanır ve o grubun üyeleri tarafından görülebilir: yazdığın ad, paylaşılan metin, aldığın roller ve grup için kaydettiğin replikler. Bir Apple ya da Google hesabı bağlarsan, diğer cihazlarında giriş yapabilmen için o hesabın e-posta adresi (Apple’ın gizli yönlendirme adresi olabilir) hesabınla saklanır. Bunun yerine e-posta ve şifreyle giriş yaparsan Firebase Authentication bu e-posta adresini ve şifrenin korumalı (karma) halini saklar; adresi doğrulaman ve istersen şifreni sıfırlaman için sana e-posta gönderir. Şifreni hiçbir zaman görmeyiz.</p>
+<h2>Kullanım istatistikleri ve çökme raporları (Android)</h2>
+<p>Android uygulaması, yeni kullanıcıların hangi adımlara ulaştığını görmek ve çökmeleri düzeltmek için Google Analytics for Firebase ve Firebase Crashlytics (Google) kullanır. Gönderilenler: uygulamada hangi adımların gerçekleştiği (örneğin tanıtım turunun bitirildiği ya da atlandığı, ilk metnin kaydedildiği, bir provanın başladığı ya da bittiği; metin türü ve çalışma moduyla), rastgele bir uygulama kimliği, uygulama sürümü, cihaz modeli, Android sürümü, dil ve yaklaşık ülke, ve bir çökmeden sonra çökmenin ayrıntıları. Metinlerin, başlıkların, karakter adların, repliklerin ya da kayıtların asla gönderilmez. Reklam kimliği toplanmaz ve bu veriler reklam için kullanılmaz. Google bu verileri kendi saklama ayarlarına göre tutar (Analytics verileri en fazla 14 ay).</p>
 <h2>Satın alımlar</h2>
 <p>Abonelikler ve ek senaryolar Apple (App Store) veya Google (Google Play) tarafından satılır. Ödeme bilgilerini hiçbir zaman görmeyiz. Uygulama, sunucumuzun satın alımı Apple ya da Google ile doğrulayabilmesi için mağazanın satın alma kimliğini bize gönderir.</p>
 <h2>Mikrofon, konuşma tanıma, kamera ve fotoğraflar</h2>
 <p>Mikrofon, replik kaydederken ve eller serbest ipuçlarında kullanılır. Eller serbest ipuçları telefonunun konuşma tanıma özelliğini kullanır; Apple veya Google bunu kendi koşulları altında cihazda ya da sunucularında işleyebilir. Kamera self-tape ve senaryo sayfası fotoğrafı için kullanılır. Kayıtlar ve self-tape’ler, bir kaydı grubunla paylaşmadıkça telefonunda kalır; sayfa fotoğrafları “Taranmış sayfalar ve sayfa fotoğrafları” bölümünde anlatıldığı gibi okunur.</p>
 <h2>Yapmadıklarımız</h2>
-<p>Reklam yok, uygulamalar ya da siteler arası takip yok, analiz SDK’sı yok; kişisel veriler veri simsarlarına satılmaz ya da paylaşılmaz.</p>
+<p>Reklam yok, uygulamalar ya da siteler arası takip yok, reklam kimliği kullanılmaz; kişisel veriler veri simsarlarına satılmaz ya da paylaşılmaz.</p>
 <h2>Verilerini silmek</h2>
 <ul>
 <li>Uygulamada: Ayarlar → Hesabı sil; ekip kimliğini, kurduğun grupları (kayıtlarıyla birlikte) ve katıldığın gruplardaki kayıtlarını siler.</li>
