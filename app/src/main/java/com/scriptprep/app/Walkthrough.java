@@ -81,9 +81,14 @@ final class Walkthrough {
         return Splash.wanted(state, intent) && !preferences.getBoolean(SEEN_PREFERENCE, false);
     }
 
-    /** Shows the tour over the whole window and remembers that it was seen. */
-    static Walkthrough show(Activity activity, Ui ui, SharedPreferences preferences, Listener listener) {
+    /**
+     * Shows the tour over the whole window and remembers that it was seen. {@code source} says where
+     * it was opened ("first_launch" or "settings") for the usage events.
+     */
+    static Walkthrough show(Activity activity, Ui ui, SharedPreferences preferences, String source,
+        Listener listener) {
         preferences.edit().putBoolean(SEEN_PREFERENCE, true).apply();
+        Analytics.log(activity, Analytics.TUTORIAL_BEGIN, Analytics.params(Analytics.PARAM_SOURCE, source));
         Walkthrough walkthrough = new Walkthrough(activity, ui, listener);
         ViewGroup decor = (ViewGroup) activity.getWindow().getDecorView();
         decor.addView(walkthrough.root, new FrameLayout.LayoutParams(-1, -1));
@@ -215,6 +220,14 @@ final class Walkthrough {
     private void close(Ending ending) {
         if (!showing()) {
             return;
+        }
+        if (ending == Ending.SKIPPED) {
+            // Which page people leave on shows which page loses them.
+            Analytics.log(activity, Analytics.TUTORIAL_SKIP,
+                Analytics.params(Analytics.PARAM_PAGE, String.valueOf(index + 1)));
+        } else {
+            Analytics.log(activity, Analytics.TUTORIAL_COMPLETE, Analytics.params(Analytics.PARAM_ENDING,
+                ending == Ending.SAMPLE ? "sample" : "first_text"));
         }
         root.animate().alpha(0f).setDuration(PAGE_FADE).withEndAction(() -> {
             ViewGroup parent = (ViewGroup) root.getParent();
