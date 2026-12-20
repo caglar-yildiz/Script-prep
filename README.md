@@ -90,6 +90,8 @@ Premium, Google Play aboneliğiyle açılır. Debug derlemelerinde **Ayarlar →
 
 Uygulama kimliği `com.memoeverything.app`. Premium, Google Play Billing ile aylık (`monthly`) ve yıllık (`yearly`) temel planları olan `memo_premium` aboneliğidir. İmzalı App Bundle, `v*` etiketiyle tetiklenen **Release bundle** iş akışında üretilir. Yayın adımları, Play Console ayarları ve 7 dilde mağaza metinleri: [docs/play-store.md](docs/play-store.md). Gizlilik politikası: https://caglar-yildiz.github.io/Script-prep/ (kaynak [docs/index.html](docs/index.html)).
 
+Tanıtım sitesi https://memostage.com: tiratlar, tam oyunlar, sahneler, ısınma programları ve rehberler (Türkçe, İngilizce, İtalyanca). Sitedeki içeriğin listesi ve siteden uygulamaya geçiş: [docs/memostage.md](docs/memostage.md).
+
 ### Metin ayrıştırma
 
 - `Jack: Replik`, `JACK:` ve bir sonraki satırda replik.
