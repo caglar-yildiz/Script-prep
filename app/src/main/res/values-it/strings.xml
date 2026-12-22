@@ -742,4 +742,6 @@
     <string name="feedback_no_app">Nessuna app email o browser trovato.</string>
     <string name="rate_title">Valuta Memo Everything</string>
     <string name="rate_detail">Una recensione su Google Play aiuta altri attori a trovare l’app</string>
+    <string name="record_whole_text">Tutto il testo</string>
+    <string name="record_show_scene">Mostra la scena</string>
 </resources>

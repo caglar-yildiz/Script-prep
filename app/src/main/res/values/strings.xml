@@ -735,4 +735,6 @@
     <string name="feedback_no_app">No email app or browser found.</string>
     <string name="rate_title">Rate Memo Everything</string>
     <string name="rate_detail">A review on Google Play helps other actors find the app</string>
+    <string name="record_whole_text">Whole text</string>
+    <string name="record_show_scene">Show the scene</string>
 </resources>

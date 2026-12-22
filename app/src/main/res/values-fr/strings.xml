@@ -742,4 +742,6 @@
     <string name="feedback_no_app">Aucune app de messagerie ni navigateur trouvé.</string>
     <string name="rate_title">Noter Memo Everything</string>
     <string name="rate_detail">Un avis sur Google Play aide d’autres comédiens à trouver l’app</string>
+    <string name="record_whole_text">Tout le texte</string>
+    <string name="record_show_scene">Voir la scène</string>
 </resources>

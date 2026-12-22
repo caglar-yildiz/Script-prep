@@ -373,7 +373,8 @@ public final class MainActivity extends Activity {
             startTextForEnsemble();
         } else if (intent != null && intent.hasExtra(EnsembleActivity.RESULT_SCRIPT_ID)) {
             openEnsembleCopy(intent.getStringExtra(EnsembleActivity.RESULT_SCRIPT_ID),
-                intent.getStringExtra(EnsembleActivity.RESULT_ROLE));
+                intent.getStringExtra(EnsembleActivity.RESULT_ROLE),
+                intent.getIntExtra(EnsembleActivity.RESULT_SECTION, -1));
             intent.removeExtra(EnsembleActivity.RESULT_SCRIPT_ID);
         }
     }
@@ -527,7 +528,8 @@ public final class MainActivity extends Activity {
                 startTextForEnsemble();
             } else if (resultCode == RESULT_OK && data != null) {
                 openEnsembleCopy(data.getStringExtra(EnsembleActivity.RESULT_SCRIPT_ID),
-                    data.getStringExtra(EnsembleActivity.RESULT_ROLE));
+                    data.getStringExtra(EnsembleActivity.RESULT_ROLE),
+                    data.getIntExtra(EnsembleActivity.RESULT_SECTION, -1));
             }
             return;
         }
@@ -1772,8 +1774,11 @@ public final class MainActivity extends Activity {
             .putExtra(EnsembleActivity.EXTRA_OPEN, productionId), ENSEMBLE);
     }
 
-    /** Opens the local copy of a shared text, starting with the actor's first role. */
-    private void openEnsembleCopy(String id, String ensembleRole) {
+    /**
+     * Opens the local copy of a shared text, starting with the actor's first role and, when one was
+     * picked in the group, in that scene.
+     */
+    private void openEnsembleCopy(String id, String ensembleRole, int section) {
         if (id == null) {
             return;
         }
@@ -1787,6 +1792,9 @@ public final class MainActivity extends Activity {
                 }
                 openSavedScript(entry);
                 ensembleReturn = id.substring(Ensemble.LOCAL_PREFIX.length());
+                if (fullScene != null && section >= 0 && section < fullScene.sections.size()) {
+                    selectSection(section);
+                }
                 return;
             }
         }

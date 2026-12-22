@@ -46,9 +46,11 @@ import java.io.File;
 import java.io.IOException;
 import java.io.FileInputStream;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Set;
 
 /**
@@ -63,6 +65,8 @@ public final class RecordLinesActivity extends Activity {
     static final String EXTRA_CATEGORY = "category";
     static final String EXTRA_ROLES = "roles";
     static final String EXTRA_NAME = "name";
+    /** The scene to start in, an index into the text's sections; -1 or absent for the whole text. */
+    static final String EXTRA_SECTION = "section";
     private static final int REQUEST_MICROPHONE = 21;
     /** Recordings shorter than this are treated as a slip of the finger. */
     private static final long MIN_MILLIS = 400;
@@ -73,17 +77,27 @@ public final class RecordLinesActivity extends Activity {
         final Scene.Line cue;
         final String key;
 
-        Take(Scene.Line line, Scene.Line cue) {
+        /** Where the line first comes in the text. */
+        final int position;
+
+        Take(Scene.Line line, Scene.Line cue, int position) {
             this.line = line;
             this.cue = cue;
             this.key = EnsembleRecordings.lineKey(line.role, line.text);
+            this.position = position;
         }
     }
 
     private enum State { IDLE, RECORDING, PLAYING }
 
     private final Handler main = new Handler(Looper.getMainLooper());
+    /** The actor's lines in the scene being recorded: all of them, or one section's. */
     private final List<Take> takes = new ArrayList<>();
+    private final List<Take> allTakes = new ArrayList<>();
+    private Scene scene;
+    private List<String> roles;
+    /** The section being recorded, or -1 for the whole text. */
+    private int section = -1;
     private final Set<String> uploading = new HashSet<>();
     private Ui ui;
     private EnsembleRecordings recordings;
@@ -120,14 +134,16 @@ public final class RecordLinesActivity extends Activity {
         }
     };
 
-    static Intent intent(Context context, Ensemble.Production production, List<String> roles, String name) {
+    static Intent intent(Context context, Ensemble.Production production, List<String> roles, String name,
+                         int section) {
         return new Intent(context, RecordLinesActivity.class)
             .putExtra(EXTRA_PRODUCTION, production.id)
             .putExtra(EXTRA_TITLE, production.title)
             .putExtra(EXTRA_TEXT, production.text)
             .putExtra(EXTRA_CATEGORY, production.category.name())
             .putStringArrayListExtra(EXTRA_ROLES, new ArrayList<>(roles))
-            .putExtra(EXTRA_NAME, name);
+            .putExtra(EXTRA_NAME, name)
+            .putExtra(EXTRA_SECTION, section);
     }
 
     /** The actor's distinct lines, each with its cue; a repeated line is recorded once. */
@@ -165,17 +181,25 @@ public final class RecordLinesActivity extends Activity {
         productionId = intent.getStringExtra(EXTRA_PRODUCTION);
         title = intent.getStringExtra(EXTRA_TITLE);
         name = intent.getStringExtra(EXTRA_NAME);
-        List<String> roles = intent.getStringArrayListExtra(EXTRA_ROLES);
+        roles = intent.getStringArrayListExtra(EXTRA_ROLES);
         String text = intent.getStringExtra(EXTRA_TEXT);
         if (productionId == null || text == null || roles == null || roles.isEmpty()) {
             finish();
             return;
         }
         TextCategory category = TextCategory.fromSavedValue(intent.getStringExtra(EXTRA_CATEGORY));
-        Scene scene = category.parse(text, getString(R.string.solo_role));
-        for (Scene.Line[] pair : ownLines(scene, roles)) {
-            takes.add(new Take(pair[0], pair[1]));
+        scene = category.parse(text, getString(R.string.solo_role));
+        Map<String, Integer> firstPosition = new HashMap<>();
+        for (int i = 0; i < scene.lines.size(); i++) {
+            Scene.Line line = scene.lines.get(i);
+            firstPosition.putIfAbsent(EnsembleRecordings.lineKey(line.role, line.text), i);
         }
+        for (Scene.Line[] pair : ownLines(scene, roles)) {
+            String key = EnsembleRecordings.lineKey(pair[0].role, pair[0].text);
+            allTakes.add(new Take(pair[0], pair[1], firstPosition.getOrDefault(key, 0)));
+        }
+        int startSection = state == null ? intent.getIntExtra(EXTRA_SECTION, -1) : state.getInt("section", -1);
+        selectSection(hasNamedSections() ? startSection : -1);
         index = state == null ? firstMissing() : Math.min(state.getInt("index"), Math.max(0, takes.size() - 1));
         drawBehindSystemBars();
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
@@ -186,6 +210,139 @@ public final class RecordLinesActivity extends Activity {
     protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         state.putInt("index", index);
+        state.putInt("section", section);
+    }
+
+    // ------------------------------------------------------------ Scenes
+
+    private boolean hasNamedSections() {
+        for (Scene.Section part : scene.sections) {
+            if (!part.title.isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Records one section's lines, or all of them with -1. */
+    private void selectSection(int target) {
+        section = target >= 0 && target < scene.sections.size() ? target : -1;
+        takes.clear();
+        for (Take take : allTakes) {
+            if (inSection(take.position)) {
+                takes.add(take);
+            }
+        }
+    }
+
+    private boolean inSection(int position) {
+        if (section < 0) {
+            return true;
+        }
+        Scene.Section part = scene.sections.get(section);
+        return position >= part.start && position < part.end;
+    }
+
+    private String sectionLabel(int target) {
+        if (target < 0) {
+            return getString(R.string.record_whole_text);
+        }
+        String sectionTitle = scene.sections.get(target).title;
+        return sectionTitle.isEmpty() ? getString(R.string.scene_title) + " " + (target + 1) : sectionTitle;
+    }
+
+    private void chooseSection() {
+        String[] items = new String[scene.sections.size() + 1];
+        items[0] = sectionLabel(-1);
+        for (int i = 0; i < scene.sections.size(); i++) {
+            Scene.Section part = scene.sections.get(i);
+            int total = 0;
+            int done = 0;
+            for (Take take : allTakes) {
+                if (take.position >= part.start && take.position < part.end) {
+                    total++;
+                    if (recordings.mine(productionId, take.key) != null) {
+                        done++;
+                    }
+                }
+            }
+            items[i + 1] = sectionLabel(i) + " · " + getString(R.string.record_progress, done, total);
+        }
+        new AlertDialog.Builder(this)
+            .setTitle(R.string.scene_title)
+            .setSingleChoiceItems(items, section + 1, (dialog, which) -> {
+                dialog.dismiss();
+                stopPlaying();
+                selectSection(which - 1);
+                index = firstMissing();
+                render();
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
+    /**
+     * Shows the scene around the line being recorded: every line, the actor's own marked, the
+     * current one highlighted. Tapping one of the actor's lines goes to it.
+     */
+    private void showScene() {
+        if (state == State.RECORDING) {
+            return;
+        }
+        int start = 0;
+        int end = scene.lines.size();
+        if (section >= 0) {
+            start = scene.sections.get(section).start;
+            end = scene.sections.get(section).end;
+        }
+        Take current = takes.isEmpty() ? null : takes.get(index);
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(8));
+        scroll.addView(list, new FrameLayout.LayoutParams(-1, -2));
+        AlertDialog dialog = new AlertDialog.Builder(this)
+            .setTitle(section >= 0 ? sectionLabel(section) : title)
+            .setView(scroll)
+            .setPositiveButton(android.R.string.ok, null)
+            .create();
+        View currentRow = null;
+        for (int i = start; i < end; i++) {
+            Scene.Line line = scene.lines.get(i);
+            boolean own = roles.contains(line.role);
+            boolean isCurrent = current != null && i == current.position;
+            LinearLayout row = ui.card(isCurrent ? ACCENT_CONTAINER : (own ? SURFACE_HIGHEST : SURFACE), null);
+            row.addView(ui.text(line.role, Type.OVERLINE, own ? ACCENT : TEXT_TERTIARY));
+            row.addView(ui.serif(line.text, 16, own ? TEXT : TEXT_SECONDARY), ui.spaced(4));
+            int target = takeAt(i);
+            if (own && target >= 0) {
+                row.setOnClickListener(view -> {
+                    dialog.dismiss();
+                    go(target);
+                });
+            }
+            list.addView(row, ui.spaced(i == start ? 0 : 6));
+            if (isCurrent) {
+                currentRow = row;
+            }
+        }
+        View scrollTo = currentRow;
+        dialog.show();
+        if (scrollTo != null) {
+            scroll.post(() -> scroll.scrollTo(0, Math.max(0, scrollTo.getTop() - ui.dp(80))));
+        }
+    }
+
+    /** The index in the recorded list of the take at a text position, or -1. */
+    private int takeAt(int position) {
+        Scene.Line line = scene.lines.get(position);
+        String key = EnsembleRecordings.lineKey(line.role, line.text);
+        for (int i = 0; i < takes.size(); i++) {
+            if (takes.get(i).key.equals(key)) {
+                return i;
+            }
+        }
+        return -1;
     }
 
     @Override
@@ -284,6 +441,8 @@ public final class RecordLinesActivity extends Activity {
         LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, -2, 1);
         labelParams.leftMargin = ui.dp(4);
         bar.addView(label, labelParams);
+        bar.addView(ui.iconButton(R.drawable.ic_list, getString(R.string.record_show_scene), TEXT, 0, 48,
+            view -> showScene()));
         column.addView(bar, Ui.matchWidth());
 
         ScrollView scroll = new ScrollView(this);
@@ -300,6 +459,20 @@ public final class RecordLinesActivity extends Activity {
         footer.setBackgroundColor(SURFACE);
         column.addView(footer, Ui.matchWidth());
 
+        if (hasNamedSections()) {
+            // The scene being recorded; tap to record another one or the whole text.
+            LinearLayout chooser = new LinearLayout(this);
+            chooser.setGravity(Gravity.CENTER_VERTICAL);
+            View chip = ui.chip(getString(R.string.scene_title) + ": " + sectionLabel(section),
+                R.drawable.ic_list, ACCENT, ACCENT_CONTAINER);
+            chip.setOnClickListener(view -> {
+                if (state != State.RECORDING) {
+                    chooseSection();
+                }
+            });
+            chooser.addView(chip);
+            content.addView(chooser, ui.spaced(8));
+        }
         if (takes.isEmpty()) {
             content.addView(ui.text(getString(R.string.record_no_lines), Type.BODY_LARGE, TEXT_SECONDARY),
                 ui.spaced(16));
