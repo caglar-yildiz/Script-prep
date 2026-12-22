@@ -69,6 +69,7 @@ final class Scene {
      */
     private static final Set<String> LABELS = new java.util.HashSet<>(java.util.Arrays.asList(
         "NOT", "NOTLAR", "DIKKAT", "UYARI", "ORNEK", "KAYNAK", "YAZAN", "YAZAR", "CEVIREN", "CEVIRI",
+        "DUZENLEYEN", "UYARLAYAN", "HAZIRLAYAN", "YONETEN", "SAHNEYE KOYAN", "SAHNE DUZENI",
         "KISILER", "OYUN KISILERI", "OYUNUN KISILERI", "DEKOR", "ZAMAN", "YER", "MEKAN", "KONU", "SURE",
         "NOTE", "NOTES", "AUTHOR", "TRANSLATOR", "TRANSLATION", "CHARACTERS", "CAST", "SETTING", "TIME",
         "PLACE", "SOURCE", "NOTA", "NOTAS", "PERSONAJES", "LUGAR", "TIEMPO", "ANMERKUNG", "PERSONEN", "ORT",
@@ -635,7 +636,7 @@ final class Scene {
 
         Scene finish() {
             finishSection();
-            return new Scene(lines, sections);
+            return new Scene(oneSpelling(lines), sections);
         }
 
         private static void appendSpace(StringBuilder value) {
@@ -711,6 +712,42 @@ final class Scene {
         if (text.length() > 0 && !text.toString().endsWith("\n\n")) {
             text.append('\n');
         }
+    }
+
+    /**
+     * One spelling per character: "EMİLY" and "EMILY" (a dotted or plain capital I, or an accent left
+     * out) are the same name, written the way most of their lines write it.
+     */
+    static List<Line> oneSpelling(List<Line> lines) {
+        Map<String, Map<String, Integer>> spellings = new LinkedHashMap<>();
+        for (Line line : lines) {
+            spellings.computeIfAbsent(fold(line.role).replaceAll("\\s+", " "), key -> new LinkedHashMap<>())
+                .merge(line.role, 1, Integer::sum);
+        }
+        Map<String, String> chosen = new java.util.HashMap<>();
+        for (Map<String, Integer> forms : spellings.values()) {
+            if (forms.size() < 2) {
+                continue;
+            }
+            String best = null;
+            for (Map.Entry<String, Integer> form : forms.entrySet()) {
+                if (best == null || form.getValue() > forms.get(best)) {
+                    best = form.getKey();
+                }
+            }
+            for (String form : forms.keySet()) {
+                chosen.put(form, best);
+            }
+        }
+        if (chosen.isEmpty()) {
+            return lines;
+        }
+        List<Line> merged = new ArrayList<>();
+        for (Line line : lines) {
+            String role = chosen.get(line.role);
+            merged.add(role == null || role.equals(line.role) ? line : new Line(role, line.text, line.section, line.notes));
+        }
+        return merged;
     }
 
     static final class Line {
