@@ -421,6 +421,11 @@
     <string name="overview_title">Vista de la escena</string>
     <string name="overview_hint">Toca una réplica para ensayar desde ahí.</string>
     <string name="lines_title">Editar réplicas</string>
+    <string name="rehearsal_settings_title">Ajustes del ensayo</string>
+    <string name="edit_section">Editar</string>
+    <string name="edit_lines_detail">Cambia, añade o borra una frase</string>
+    <string name="edit_roles_detail">Renombra o une personajes</string>
+    <string name="edit_text_detail">Todo el texto en un campo</string>
     <string name="lines_hint">Toca una réplica para cambiarla. Usa ⋮ para añadir una réplica o una nota en medio, o para borrarla.</string>
     <string name="line_edit">Editar réplica</string>
     <string name="line_add_below">Añadir réplica debajo</string>

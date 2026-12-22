@@ -3233,31 +3233,12 @@ public final class MainActivity extends Activity {
             rows.add(ui.listRow(R.drawable.ic_person, getString(R.string.your_role), role,
                 view -> showRoleOptions()));
         }
-        if (mode == Mode.PRACTICE) {
-            LinearLayout visibility = ui.listRow(R.drawable.ic_eye, getString(R.string.visibility_title),
-                getString(visibilityLabel(lineVisibility)), view -> showVisibilityOptions());
-            visibility.setTag(TIP_VISIBILITY);
-            rows.add(visibility);
-        }
-        rows.add(ui.listRow(R.drawable.ic_next, getString(R.string.speed_title), speedLabel(readingSpeed()),
-            view -> showSpeedOptions()));
-        if (category.hasRoles() && scriptId != null && scriptId.startsWith(Ensemble.LOCAL_PREFIX)) {
-            // A shared text: the cast's recordings, or the voices the actor picked in the app.
-            boolean team = useTeamRecordings();
-            rows.add(ui.listRow(R.drawable.ic_people, getString(R.string.team_voices_title),
-                getString(team ? R.string.team_voices_on : R.string.team_voices_off), ui.toggle(team), view -> {
-                    preferences.edit().putBoolean(TEAM_RECORDINGS_PREFIX + scriptId, !team).apply();
-                    render();
-                }));
-        }
-        if (mode == Mode.PRACTICE) {
-            boolean cue = preferences.getBoolean(TURN_CUE_PREFERENCE, true);
-            rows.add(ui.listRow(R.drawable.ic_volume, getString(R.string.turn_cue_title),
-                getString(cue ? R.string.turn_cue_on : R.string.turn_cue_off), ui.toggle(cue), view -> {
-                    preferences.edit().putBoolean(TURN_CUE_PREFERENCE, !cue).apply();
-                    render();
-                }));
-        }
+        // Speed, what shows of the actor's line, the turn cue and the cast's voices: one panel,
+        // also open during the rehearsal.
+        LinearLayout settings = ui.listRow(R.drawable.ic_settings, getString(R.string.rehearsal_settings_title),
+            rehearsalSettingsSummary(), view -> showRehearsalSettings());
+        settings.setTag(TIP_VISIBILITY);
+        rows.add(settings);
         if (hasNamedSections()) {
             rows.add(ui.listRow(R.drawable.ic_list, getString(R.string.scene_title),
                 currentSectionTitle(), view -> show(Screen.SECTIONS)));
@@ -3294,6 +3275,7 @@ public final class MainActivity extends Activity {
         extras.addView(premiumRow(R.drawable.ic_video, R.string.selftape_title, getString(R.string.video_value),
             null, this::openVideo), Ui.matchWidth());
         content.addView(extras, ui.spaced(10));
+        editCard();
 
         LinearLayout actions = footerBar();
         int startLabel = mode == Mode.LISTEN ? R.string.listen_start : R.string.practice_start;
@@ -3344,6 +3326,104 @@ public final class MainActivity extends Activity {
         NumberFormat format = NumberFormat.getNumberInstance();
         format.setMaximumFractionDigits(2);
         return getString(name) + " · " + format.format(value) + "×";
+    }
+
+    private String rehearsalSettingsSummary() {
+        String summary = speedLabel(readingSpeed());
+        if (mode == Mode.PRACTICE) {
+            summary += " · " + getString(visibilityLabel(lineVisibility));
+        }
+        return summary;
+    }
+
+    private boolean sharedText() {
+        return category.hasRoles() && scriptId != null && scriptId.startsWith(Ensemble.LOCAL_PREFIX);
+    }
+
+    /**
+     * The rehearsal's settings in one panel at the bottom, from the text page or during the
+     * rehearsal. Each row opens its choice or flips its switch and closes the panel.
+     */
+    private void showRehearsalSettings() {
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(0, ui.dp(8), 0, ui.dp(8));
+        scroll.addView(list, new FrameLayout.LayoutParams(-1, -2));
+        AlertDialog panel = new AlertDialog.Builder(this)
+            .setTitle(R.string.rehearsal_settings_title)
+            .setView(scroll)
+            .setPositiveButton(android.R.string.ok, null)
+            .create();
+        List<View> rows = new ArrayList<>();
+        if (mode == Mode.PRACTICE) {
+            rows.add(ui.listRow(R.drawable.ic_eye, getString(R.string.visibility_title),
+                getString(visibilityLabel(lineVisibility)), view -> {
+                    panel.dismiss();
+                    showVisibilityOptions();
+                }));
+        }
+        rows.add(ui.listRow(R.drawable.ic_next, getString(R.string.speed_title), speedLabel(readingSpeed()),
+            view -> {
+                panel.dismiss();
+                showSpeedOptions();
+            }));
+        if (mode == Mode.PRACTICE) {
+            boolean cue = preferences.getBoolean(TURN_CUE_PREFERENCE, true);
+            rows.add(ui.listRow(R.drawable.ic_volume, getString(R.string.turn_cue_title),
+                getString(cue ? R.string.turn_cue_on : R.string.turn_cue_off), ui.toggle(cue), view -> {
+                    panel.dismiss();
+                    preferences.edit().putBoolean(TURN_CUE_PREFERENCE, !cue).apply();
+                    render();
+                }));
+        }
+        if (sharedText()) {
+            // A shared text: the cast's recordings, or the voices the actor picked in the app.
+            boolean team = useTeamRecordings();
+            rows.add(ui.listRow(R.drawable.ic_people, getString(R.string.team_voices_title),
+                getString(team ? R.string.team_voices_on : R.string.team_voices_off), ui.toggle(team), view -> {
+                    panel.dismiss();
+                    preferences.edit().putBoolean(TEAM_RECORDINGS_PREFIX + scriptId, !team).apply();
+                    render();
+                }));
+        }
+        if (mode == Mode.PRACTICE) {
+            boolean on = handsFreeEnabled();
+            rows.add(premiumRow(R.drawable.ic_mic, R.string.premium_voice_cue,
+                getString(on ? R.string.hands_free_on : R.string.hands_free_off),
+                premium() ? ui.toggle(on) : null, () -> {
+                    panel.dismiss();
+                    toggleHandsFree();
+                }));
+        }
+        for (int i = 0; i < rows.size(); i++) {
+            if (i > 0) {
+                list.addView(ui.divider(70));
+            }
+            list.addView(rows.get(i), Ui.matchWidth());
+        }
+        panel.show();
+        if (panel.getWindow() != null) {
+            panel.getWindow().setGravity(Gravity.BOTTOM);
+        }
+    }
+
+    /** Editing the text in one place: its lines, its characters, or the plain text. */
+    private void editCard() {
+        sectionLabel(R.string.edit_section);
+        LinearLayout card = ui.card(SURFACE, null);
+        card.setPadding(0, ui.dp(4), 0, ui.dp(4));
+        if (category.hasRoles()) {
+            card.addView(ui.listRow(R.drawable.ic_edit, getString(R.string.lines_title),
+                getString(R.string.edit_lines_detail), view -> editLines()), Ui.matchWidth());
+            card.addView(ui.divider(70));
+            card.addView(ui.listRow(R.drawable.ic_people, getString(R.string.roles_edit),
+                getString(R.string.edit_roles_detail), view -> editSavedRoles()), Ui.matchWidth());
+            card.addView(ui.divider(70));
+        }
+        card.addView(ui.listRow(R.drawable.ic_texts, getString(R.string.edit_as_text),
+            getString(R.string.edit_text_detail), view -> editCurrent()), Ui.matchWidth());
+        content.addView(card, ui.spaced(10));
     }
 
     private void showSpeedOptions() {
@@ -4068,6 +4148,7 @@ public final class MainActivity extends Activity {
         if (total > 0) {
             barAction(bar, R.drawable.ic_list, R.string.overview_title, view -> showOverview()).setTag(TIP_FLOW);
         }
+        barAction(bar, R.drawable.ic_settings, R.string.rehearsal_settings_title, view -> showRehearsalSettings());
         if (mode == Mode.PRACTICE && position < total) {
             boolean on = handsFreeEnabled();
             barAction(bar, on ? R.drawable.ic_mic : R.drawable.ic_mic_off,

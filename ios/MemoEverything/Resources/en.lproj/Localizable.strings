@@ -117,7 +117,11 @@
 "discard_message" = "Your unsaved edits to this text will be lost.";
 "discard_title" = "Discard changes?";
 "edit_as_text" = "Edit as plain text";
+"edit_lines_detail" = "Change a line, add or delete one";
+"edit_roles_detail" = "Rename or merge characters";
 "edit_scene" = "Edit text";
+"edit_section" = "Edit";
+"edit_text_detail" = "The whole text in one field";
 "editor_description" = "Edit your script here. Example: CHARACTER: Line or CHARACTER — Line.";
 "editor_new_title" = "New text";
 "editor_title" = "Edit text";
@@ -472,6 +476,7 @@
 "rehearsal_notification_channel" = "Rehearsal";
 "rehearsal_notification_stop" = "Stop";
 "rehearsal_notification_title" = "Rehearsal in progress";
+"rehearsal_settings_title" = "Rehearsal settings";
 "restart" = "Start over";
 "results_clean" = "No stumbles this time. Well done!";
 "results_practice" = "Practise these lines (%1$d)";
