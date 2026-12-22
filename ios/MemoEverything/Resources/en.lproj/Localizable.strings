@@ -455,6 +455,7 @@
 "record_progress" = "%1$d of %2$d lines recorded";
 "record_recording" = "Recording…";
 "record_saved" = "Recorded";
+"record_show_scene" = "Show the scene";
 "record_silent" = "No sound reached the microphone, so this take wasn’t saved. Check that microphone access is on and no other app is using it, then try again.";
 "record_start" = "Record";
 "record_stop" = "Stop";
@@ -464,6 +465,7 @@
 "record_too_short" = "Too short. Hold on a little longer.";
 "record_upload_failed" = "Couldn’t upload. It’s saved on this phone and will be sent when you’re back online.";
 "record_uploading" = "Uploading…";
+"record_whole_text" = "Whole text";
 "record_your_line" = "You · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Rehearsal";
 "rehearsal_notification_stop" = "Stop";
