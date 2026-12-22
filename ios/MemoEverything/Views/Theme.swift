@@ -1,3 +1,5 @@
+import CoreText
+import MemoCore
 import SwiftUI
 
 /// The Android app's colors, type scale and components, drawn with SwiftUI.
@@ -10,17 +12,22 @@ enum Palette {
     static let outlineSoft = Color(hex: 0x292631)
     static let text = Color(hex: 0xF5F2F8)
     static let textSecondary = Color(hex: 0xB4ADBF)
-    static let textTertiary = Color(hex: 0x827B8D)
+    static let textTertiary = Color(hex: 0x9C95A8)
     static let accent = Color(hex: 0xF4A98A)
     static let onAccent = Color(hex: 0x2B1610)
     static let accentContainer = Color(hex: 0x3B2924)
     static let onAccentContainer = Color(hex: 0xFFD8C9)
     static let violet = Color(hex: 0xC9B6F2)
     static let violetContainer = Color(hex: 0x2C2640)
+    static let violetText = Color(hex: 0xD3CAE6)
+    static let onViolet = Color(hex: 0x1D1730)
     static let teal = Color(hex: 0x8FD3C1)
     static let tealContainer = Color(hex: 0x1C312D)
     static let danger = Color(hex: 0xFF8F86)
-    static let white12 = Color.white.opacity(0.2)
+    /// Behind a rehearsal.
+    static let stage = Color(hex: 0x17141F)
+    static let dangerContainer = Color(hex: 0x46262A)
+    static let onDangerContainer = Color(hex: 0xFFB3AC)
 }
 
 extension Color {
@@ -30,32 +37,54 @@ extension Color {
     }
 }
 
+/// The app's typefaces: Hanken Grotesk for the interface and Literata for the texts themselves.
+enum Typeface {
+    enum Weight: String {
+        case regular = "HankenGrotesk-Regular", medium = "HankenGrotesk-SemiBold", bold = "HankenGrotesk-Bold"
+    }
+
+    enum Text: String {
+        case regular = "Literata-Regular", italic = "Literata-Italic", medium = "Literata-Medium"
+    }
+
+    /// The font files come with the app in a folder shared with Android; called once, before the first screen.
+    static func register() {
+        let files = Bundle.main.urls(forResourcesWithExtension: "ttf", subdirectory: "fonts") ?? []
+        CTFontManagerRegisterFontURLs(files as CFArray, .process, true, nil)
+    }
+}
+
+extension Font {
+    static func app(_ size: CGFloat, _ weight: Typeface.Weight = .regular) -> Font {
+        .custom(weight.rawValue, fixedSize: size)
+    }
+
+    static func text(_ size: CGFloat, _ weight: Typeface.Text = .regular) -> Font {
+        .custom(weight.rawValue, fixedSize: size)
+    }
+}
+
 enum TextType {
     case display, headline, title, subtitle, bodyLarge, body, label, caption, overline
 
     var size: CGFloat {
         switch self {
-        case .display: return 32
-        case .headline: return 26
+        case .display: return 28
+        case .headline: return 24
         case .title: return 18
-        case .subtitle, .bodyLarge: return 16
-        case .body, .label: return 14
-        case .caption, .overline: return 12
+        case .subtitle: return 17
+        case .bodyLarge: return 16
+        case .body, .label: return 15
+        case .overline: return 14
+        case .caption: return 13
         }
     }
 
-    var medium: Bool {
+    var weight: Typeface.Weight {
         switch self {
-        case .display, .headline, .title, .subtitle, .label, .overline: return true
-        default: return false
-        }
-    }
-
-    var tracking: CGFloat {
-        switch self {
-        case .label, .caption: return 0.01 * size
-        case .overline: return 0.12 * size
-        default: return 0
+        case .display, .headline: return .bold
+        case .title, .subtitle, .label, .overline: return .medium
+        case .bodyLarge, .body, .caption: return .regular
         }
     }
 }
@@ -71,17 +100,10 @@ struct Styled: View {
         self.color = color
     }
 
-    /// Overlines are in capitals by the rules of the language the text is shown in, so a Turkish i
-    /// becomes İ (EKİP PROVASI). The app's name is English and keeps English capitals (MEMO EVERYTHING).
-    static func capitals(_ value: String) -> String {
-        let language = value == L("app_name") ? "en" : Strings.languageCode
-        return value.uppercased(with: Locale(identifier: language))
-    }
-
     var body: some View {
-        Text(type == .overline ? Self.capitals(value) : value)
-            .font(.system(size: type.size, weight: type.medium ? .medium : .regular))
-            .tracking(type.tracking)
+        Text(value)
+            .font(.app(type.size, type.weight))
+            .tracking(type == .display ? -0.28 : 0)
             .foregroundColor(color)
             .lineSpacing(type == .body || type == .bodyLarge ? 3 : 0)
             .fixedSize(horizontal: false, vertical: true)
@@ -92,27 +114,24 @@ struct Serif: View {
     let value: String
     let size: CGFloat
     let color: Color
-    var italic = false
+    var face: Typeface.Text = .regular
+    var spacing: CGFloat = 4
 
-    init(_ value: String, _ size: CGFloat, _ color: Color = Palette.text, italic: Bool = false) {
+    init(_ value: String, _ size: CGFloat, _ color: Color = Palette.text, _ face: Typeface.Text = .regular,
+         spacing: CGFloat = 4) {
         self.value = value
         self.size = size
         self.color = color
-        self.italic = italic
+        self.face = face
+        self.spacing = spacing
     }
 
     var body: some View {
         Text(value)
-            .font(.system(size: size, design: .serif).italic(italic))
+            .font(.text(size, face))
             .foregroundColor(color)
-            .lineSpacing(4)
+            .lineSpacing(spacing)
             .fixedSize(horizontal: false, vertical: true)
-    }
-}
-
-extension Font {
-    func italic(_ on: Bool) -> Font {
-        on ? italic() : self
     }
 }
 
@@ -232,14 +251,15 @@ struct MemoButton: View {
                     Icon(name: icon, color: content, size: 20)
                 }
                 Text(label)
-                    .font(.system(size: 15, weight: .medium))
-                    .tracking(0.15)
+                    .font(.app(16, kind == .primary ? .bold : .medium))
+                    .minimumScaleFactor(0.85)
                     .foregroundColor(content)
                     .lineLimit(1)
                     .truncationMode(.tail)
             }
             .padding(.leading, kind == .text ? 12 : 20)
-            .padding(.trailing, kind == .text ? 12 : 22)
+            .padding(.trailing, kind == .text ? 12 : 20)
+            .padding(.vertical, 10)
             .frame(minHeight: height)
             .frame(maxWidth: fill ? .infinity : nil)
             .background(background)
@@ -274,8 +294,7 @@ struct Chip: View {
                 Icon(name: icon, color: foreground, size: 16)
             }
             Text(label)
-                .font(.system(size: icon == nil ? 12 : 13, weight: .medium))
-                .tracking(0.12)
+                .font(.app(13, .medium))
                 .foregroundColor(foreground)
                 .lineLimit(1)
         }
@@ -289,33 +308,31 @@ struct Chip: View {
 /// A rounded container; tappable when an action is supplied.
 struct Card<Content: View>: View {
     var color: Color = Palette.surface
-    var stroke: Color = Palette.outlineSoft
     var padding = EdgeInsets(top: 16, leading: 16, bottom: 16, trailing: 16)
     var action: (() -> Void)?
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
         let card = VStack(alignment: .leading, spacing: 0, content: content)
             .padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(shape.fill(color))
-            .overlay(shape.strokeBorder(stroke, lineWidth: 1))
             .clipShape(shape)
         if let action {
             Button(action: action) {
                 card.contentShape(shape)
             }
-            .buttonStyle(PressStyle())
+            .buttonStyle(PressStyle(shape: ErasedShape(shape)))
         } else {
             card
         }
     }
 }
 
-/// A settings-style row: icon tile, title and value, and a chevron or another trailing view.
+/// A settings-style row: an icon when there is one, title and value, and a chevron or another trailing view.
 struct ListRow<Trailing: View>: View {
-    let icon: String
+    let icon: String?
     let title: String
     var value: String?
     var action: (() -> Void)?
@@ -323,7 +340,9 @@ struct ListRow<Trailing: View>: View {
 
     var body: some View {
         let row = HStack(spacing: 0) {
-            IconTile(icon: icon, tint: Palette.accent, background: Palette.surfaceHighest, size: 40)
+            if let icon {
+                Icon(name: icon, color: Palette.accent, size: 24).padding(.trailing, 16)
+            }
             VStack(alignment: .leading, spacing: 2) {
                 Styled(title, .subtitle)
                 if let value, !value.isEmpty {
@@ -331,11 +350,10 @@ struct ListRow<Trailing: View>: View {
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.leading, 14)
             .padding(.trailing, 8)
             trailing()
         }
-        .padding(EdgeInsets(top: 12, leading: 16, bottom: 12, trailing: 12))
+        .padding(EdgeInsets(top: 12, leading: 18, bottom: 12, trailing: 14))
         .frame(minHeight: 64)
         .contentShape(Rectangle())
         if let action {
@@ -350,7 +368,7 @@ struct ListRow<Trailing: View>: View {
 }
 
 extension ListRow where Trailing == AnyView {
-    init(icon: String, title: String, value: String?, action: (() -> Void)?) {
+    init(icon: String?, title: String, value: String?, action: (() -> Void)?) {
         self.icon = icon
         self.title = title
         self.value = value
@@ -388,14 +406,13 @@ struct ToggleKnob: View {
 /// A small "Premium" badge with a lock, used on features the free plan cannot open.
 struct PremiumBadge: View {
     var body: some View {
-        Chip(label: L("premium_tab"), icon: "ic_lock", foreground: Palette.onAccentContainer,
-             background: Palette.accentContainer)
+        Chip(label: L("premium_tab"), foreground: Palette.violet, background: Palette.violetContainer)
             .accessibilityHidden(true)
     }
 }
 
 struct RowDivider: View {
-    var inset: CGFloat = 70
+    var inset: CGFloat = 0
 
     var body: some View {
         Rectangle()
@@ -423,17 +440,6 @@ struct ProgressLine: View {
     }
 }
 
-/// The hero background of the practice options and Premium screens.
-struct HeroWash: View {
-    var body: some View {
-        RoundedRectangle(cornerRadius: 28, style: .continuous)
-            .fill(LinearGradient(colors: [Color(hex: 0x4A3036), Color(hex: 0x2A2236), Palette.surface],
-                                 startPoint: .topLeading, endPoint: .bottomTrailing))
-            .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous)
-                .strokeBorder(Palette.accent.opacity(0.2), lineWidth: 1))
-    }
-}
-
 /// A text field with the app's filled look and an accent outline while editing.
 struct MemoField: View {
     let hint: String
@@ -445,6 +451,8 @@ struct MemoField: View {
     var capitalization: TextInputAutocapitalization = .sentences
     var keyboard: UIKeyboardType = .default
     var error: String?
+    /// A field on a sheet or card is one step lighter, with an edge.
+    var raised = false
     @FocusState private var focused: Bool
 
     var body: some View {
@@ -457,16 +465,16 @@ struct MemoField: View {
                     TextField(hint, text: limited)
                 }
             }
-            .font(serif ? .system(size: 16, design: .serif) : .system(size: 16))
+            .font(serif ? .text(16) : .app(16))
             .foregroundColor(Palette.text)
             .tint(Palette.accent)
             .textInputAutocapitalization(capitalization)
             .keyboardType(keyboard)
             .focused($focused)
             .padding(EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 16))
-            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Palette.surfaceHigh))
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(raised ? Palette.surfaceHighest : Palette.surfaceHigh))
             .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous)
-                .strokeBorder(focused ? Palette.accent : (error == nil ? Palette.outlineSoft : Palette.danger),
+                .strokeBorder(focused ? Palette.accent : error != nil ? Palette.danger : raised ? Palette.outline : .clear,
                               lineWidth: focused ? 2 : 1))
             if let error {
                 Styled(error, .caption, Palette.danger)

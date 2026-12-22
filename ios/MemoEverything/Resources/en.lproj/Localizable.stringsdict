@@ -34,38 +34,6 @@
 			<string>%d texts imported</string>
 		</dict>
 	</dict>
-	<key>ensemble_member_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d member</string>
-			<key>other</key>
-			<string>%d members</string>
-		</dict>
-	</dict>
-	<key>hint_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d hint</string>
-			<key>other</key>
-			<string>%d hints</string>
-		</dict>
-	</dict>
 	<key>jump_to_turn</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -112,22 +80,6 @@
 			<string>%d line</string>
 			<key>other</key>
 			<string>%d lines</string>
-		</dict>
-	</dict>
-	<key>missed_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d missed</string>
-			<key>other</key>
-			<string>%d missed</string>
 		</dict>
 	</dict>
 	<key>ocr_review_message</key>
@@ -194,7 +146,7 @@
 			<string>%d pages photographed</string>
 		</dict>
 	</dict>
-	<key>retry_count</key>
+	<key>ready_monologue_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -205,9 +157,41 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d retry</string>
+			<string>%1$d monologue</string>
 			<key>other</key>
-			<string>%d retries</string>
+			<string>%1$d monologues</string>
+		</dict>
+	</dict>
+	<key>ready_play_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%1$d play</string>
+			<key>other</key>
+			<string>%1$d plays</string>
+		</dict>
+	</dict>
+	<key>ready_scene_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%1$d scene</string>
+			<key>other</key>
+			<string>%1$d scenes</string>
 		</dict>
 	</dict>
 	<key>role_count</key>
@@ -272,6 +256,22 @@
 			<string>%d line couldn’t be voiced; see why in Director’s notes</string>
 			<key>other</key>
 			<string>%d lines couldn’t be voiced; see why in Director’s notes</string>
+		</dict>
+	</dict>
+	<key>team_members</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d member</string>
+			<key>other</key>
+			<string>%d members</string>
 		</dict>
 	</dict>
 	<key>trial_days</key>

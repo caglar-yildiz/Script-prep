@@ -23,7 +23,7 @@ struct SplashView: View {
                     VStack(spacing: 8) {
                         Styled(L("app_name"), .display)
                             .multilineTextAlignment(.center)
-                        Serif(L("memo_tagline"), 19, Palette.textSecondary, italic: true)
+                        Serif(L("memo_tagline"), 19, Palette.textSecondary, .italic)
                             .multilineTextAlignment(.center)
                     }
                     .frame(width: 300)

@@ -1,604 +1,403 @@
 import MemoCore
 import SwiftUI
 
-/// The library of saved texts, or the welcome screen when there are none yet.
+/// The first tab: going on where someone stopped, the ways to begin, and their texts.
 struct HomeScreen: View {
     @EnvironmentObject var model: AppViewModel
 
     var body: some View {
         let scripts = model.home.scripts
-        if scripts.isEmpty {
-            empty
-        } else {
-            ZStack(alignment: .bottomTrailing) {
-                ScreenFrame(bar: { bar }) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Styled(L("app_name"), .overline, Palette.accent)
-                        Styled(L("scripts_tab"), .display).padding(.top, 6)
-                        Styled(P("library_count", scripts.count), .body, Palette.textSecondary).padding(.top, 4)
-                    }
-                    ForEach(Array(scripts.enumerated()), id: \.element.id) { index, entry in
-                        ScriptCard(entry: entry).padding(.top, index == 0 ? 20 : 10)
-                    }
-                    if EnsembleController.available {
-                        EnsembleCard().padding(.top, 10)
-                    }
-                    // The library is not empty, so the sample scene is only a small link now.
-                    MemoButton(L("sample_button"), icon: "ic_play", kind: .text) { model.home.openSample() }
-                        .padding(.top, 6)
-                    // Leave room for the floating create button.
-                    Spacer().frame(height: 72)
+        let resume = model.home.resume
+        TabScreen(tab: .practise, header: { brand }) {
+            if let resume {
+                ResumeHero(resume: resume).padding(.top, 4)
+            }
+            if scripts.isEmpty && resume == nil {
+                FirstSteps()
+            } else {
+                HStack(alignment: .top, spacing: 12) {
+                    tile("ic_book", "tab_ready", "home_ready_short", violet: true) { model.show(.ready) }
+                    tile("ic_add", "home_add_short_title", "home_add_short", violet: false, action: model.home.startNewText)
                 }
-                MemoButton(L("create_script"), icon: "ic_add", kind: .primary, height: 56) {
-                    model.show(.categories)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, resume == nil ? 8 : 20)
+                if !scripts.isEmpty {
+                    SectionLabel(key: "home_texts")
+                    RowGroup {
+                        ForEach(Array(scripts.enumerated()), id: \.element.id) { index, entry in
+                            if index > 0 {
+                                RowDivider()
+                            }
+                            ScriptRow(entry: entry)
+                        }
+                    }
+                    .padding(.top, 12)
                 }
-                .shadow(color: .black.opacity(0.35), radius: 6, y: 3)
-                .padding(.trailing, 20)
-                .padding(.bottom, 16)
+                if model.rehearsal.savedPlace("sample") == nil {
+                    MemoButton(L("sample_button"), kind: .text, action: model.home.openSample)
+                        .frame(maxWidth: .infinity)
+                        .padding(.top, 8)
+                }
             }
         }
     }
 
-    private var bar: some View {
-        TopBar(icon: nil, title: nil, navigate: nil) {
-            BarAction(icon: "ic_settings", label: "settings_tab") { model.show(.settings) }
+    private var brand: some View {
+        HStack(spacing: 4) {
+            Icon(name: "memo_mark", color: Palette.accent, size: 38)
+            Text(L("app_name"))
+                .font(.app(16, .bold))
+                .foregroundColor(Palette.text)
+            Spacer()
         }
+        .padding(EdgeInsets(top: 10, leading: 14, bottom: 6, trailing: 20))
     }
 
-    private var empty: some View {
-        ScreenFrame(bar: { bar }, centered: true) {
-            VStack(spacing: 0) {
-                Spacer(minLength: 24)
-                ZStack {
-                    RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Palette.surface)
-                    Image("memo_mark").resizable().scaledToFit()
-                }
-                .frame(width: 104, height: 104)
-                .accessibilityHidden(true)
-                Styled(L("app_name"), .display).multilineTextAlignment(.center).padding(.top, 24)
-                Serif(L("memo_tagline"), 19, Palette.textSecondary, italic: true)
-                    .multilineTextAlignment(.center).padding(.top, 8)
-                Card(padding: EdgeInsets(top: 8, leading: 18, bottom: 8, trailing: 18)) {
-                    onboarding("ic_texts", "onboarding_add")
-                    onboarding("ic_person", "onboarding_role")
-                    onboarding("ic_headphones", "onboarding_rehearse")
-                }
-                .padding(.top, 32)
-                MemoButton(L("create_first_text"), icon: "ic_add", kind: .primary, fill: true) {
-                    model.show(.categories)
-                }
-                .padding(.top, 28)
-                MemoButton(L("sample_button"), icon: "ic_play", kind: .text, fill: true) { model.home.openSample() }
-                    .padding(.top, 4)
-                if EnsembleController.available {
-                    MemoButton(L("ensemble_title"), icon: "ic_people", kind: .text, fill: true) { model.home.openEnsemble() }
-                }
-                Spacer(minLength: 24)
-            }
-            .frame(maxWidth: .infinity)
+    private func tile(_ icon: String, _ title: String, _ detail: String, violet: Bool,
+                      action: @escaping () -> Void) -> some View {
+        TileCard(color: violet ? Palette.violetContainer : Palette.surfaceHigh, minHeight: 120,
+                 padding: EdgeInsets(top: 18, leading: 16, bottom: 16, trailing: 12), action: action) {
+            Icon(name: icon, color: violet ? Palette.violet : Palette.accent, size: 28)
+            Styled(L(title), .subtitle).padding(.top, 12)
+            Text(L(detail))
+                .font(.app(14))
+                .foregroundColor(violet ? Palette.violetText : Palette.textSecondary)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 1)
         }
-    }
-
-    private func onboarding(_ icon: String, _ key: String) -> some View {
-        HStack(spacing: 14) {
-            IconTile(icon: icon, tint: Palette.accent, background: Palette.accentContainer, size: 36)
-            Styled(L(key), .bodyLarge).frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .padding(.vertical, 10)
     }
 }
 
-struct ScriptCard: View {
+/// A card that is as tall as the one beside it.
+struct TileCard<Content: View>: View {
+    let color: Color
+    let minHeight: CGFloat
+    let padding: EdgeInsets
+    let action: () -> Void
+    @ViewBuilder let content: () -> Content
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: 24, style: .continuous)
+        Button(action: action) {
+            VStack(alignment: .leading, spacing: 0, content: content)
+                .multilineTextAlignment(.leading)
+                .padding(padding)
+                .frame(maxWidth: .infinity, minHeight: minHeight, maxHeight: .infinity, alignment: .topLeading)
+                .background(shape.fill(color))
+                .contentShape(shape)
+        }
+        .buttonStyle(PressStyle(shape: ErasedShape(shape)))
+    }
+}
+
+/// The text someone stopped in the middle of, to go on with one tap.
+struct ResumeHero: View {
+    @EnvironmentObject var model: AppViewModel
+    let resume: HomeViewModel.Resume
+
+    var body: some View {
+        Card(color: Palette.accentContainer, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20)) {
+            Styled(L("home_resume"), .overline, Palette.onAccentContainer)
+            Serif(resume.title, 28, Palette.text, .medium, spacing: 0)
+                .lineLimit(2)
+                .padding(.top, 2)
+            Styled(resume.detail, .body, Palette.onAccentContainer).padding(.top, 4)
+            ProgressLine(done: resume.line, total: resume.total, height: 6).padding(.top, 14)
+            MemoButton(L("next_line"), icon: "ic_play", kind: .primary, fill: true, height: 56) {
+                model.home.goOn(resume)
+            }
+            .padding(.top, 16)
+        }
+    }
+}
+
+/// The first tab before there is any text: the ways to begin.
+struct FirstSteps: View {
+    @EnvironmentObject var model: AppViewModel
+
+    var body: some View {
+        Text(L("home_first_title"))
+            .font(.app(38, .bold))
+            .tracking(-0.76)
+            .foregroundColor(Palette.text)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 28)
+        Card(color: Palette.accent, padding: EdgeInsets(top: 20, leading: 16, bottom: 16, trailing: 16)) {
+            Button(action: { model.show(.ready) }) {
+                heading("ic_book", "home_ready_title", "home_ready_detail", Palette.onAccent, Palette.onAccent, Palette.onAccent)
+            }
+            .buttonStyle(.plain)
+            KindTiles(background: Color(hex: 0xFFC6AE), color: Palette.onAccent).padding(.top, 16)
+        }
+        .padding(.top, 32)
+        card("ic_add", "home_add_title", "home_add_detail", action: model.home.startNewText).padding(.top, 14)
+        if EnsembleController.available {
+            card("ic_people", "home_join_title", "home_join_detail") { model.home.openEnsemble() }.padding(.top, 10)
+        }
+        MemoButton(L("home_sample"), kind: .text, action: model.home.openSample)
+            .frame(maxWidth: .infinity)
+            .padding(.top, 12)
+    }
+
+    private func card(_ icon: String, _ title: String, _ detail: String, action: @escaping () -> Void) -> some View {
+        Card(color: Palette.surfaceHigh, padding: EdgeInsets(top: 18, leading: 16, bottom: 18, trailing: 16), action: action) {
+            heading(icon, title, detail, Palette.accent, Palette.text, Palette.textSecondary)
+        }
+    }
+
+    /// An icon, a name with a detail, and an arrow.
+    private func heading(_ icon: String, _ title: String, _ detail: String, _ iconColor: Color, _ color: Color,
+                         _ detailColor: Color) -> some View {
+        HStack(spacing: 14) {
+            Icon(name: icon, color: iconColor, size: 30).padding(.leading, 4)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(L(title)).font(.app(19, .medium)).foregroundColor(color)
+                Styled(L(detail), .body, detailColor)
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            Icon(name: "ic_chevron_right", color: color, size: 24)
+        }
+        .contentShape(Rectangle())
+    }
+}
+
+/// Three small tiles that open the lists of ready texts.
+struct KindTiles: View {
+    @EnvironmentObject var model: AppViewModel
+    let background: Color
+    let color: Color
+
+    var body: some View {
+        let counts = model.ready.counts
+        HStack(spacing: 8) {
+            ForEach(Array(ReadyTexts.Kind.allCases.enumerated()), id: \.element) { index, kind in
+                let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
+                Button(action: { model.ready.openList(kind) }) {
+                    VStack(spacing: 0) {
+                        Text(String(counts[index])).font(.app(20, .bold))
+                        Text(ReadyViewModel.kindName(kind)).font(.app(14, .medium)).lineLimit(1).minimumScaleFactor(0.8)
+                    }
+                    .foregroundColor(color)
+                    .padding(.horizontal, 4)
+                    .padding(.vertical, 8)
+                    .frame(maxWidth: .infinity, minHeight: 64)
+                    .background(shape.fill(background))
+                    .contentShape(shape)
+                }
+                .buttonStyle(PressStyle(shape: ErasedShape(shape), tint: Color.black.opacity(0.13)))
+                .accessibilityLabel(ReadyViewModel.kindName(kind) + ", \(counts[index])")
+            }
+        }
+    }
+}
+
+struct ScriptRow: View {
     @EnvironmentObject var model: AppViewModel
     let entry: Script
 
     var body: some View {
-        let shared = entry.id.hasPrefix(EnsembleRules.localPrefix)
-        let colors = shared ? (Palette.violet, Palette.violetContainer) : model.home.categoryColors(entry.category)
-        Card(padding: EdgeInsets(top: 14, leading: 16, bottom: 14, trailing: 4), action: { model.home.openSavedScript(entry) }) {
-            HStack(spacing: 0) {
-                IconTile(icon: shared ? "ic_people" : model.home.categoryIcon(entry.category), tint: colors.0,
-                         background: colors.1, size: 48)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(entry.title.isEmpty ? L("imported_title") : entry.title)
-                        .font(.system(size: 17, weight: .medium))
-                        .foregroundColor(Palette.text)
+        HStack(spacing: 0) {
+            Button(action: { model.home.openSavedScript(entry) }) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Serif(entry.title.isEmpty ? L("imported_title") : entry.title, 19, Palette.text, .medium, spacing: 0)
                         .lineLimit(2)
                     Text(model.home.scriptSummary(entry))
-                        .font(.system(size: 14))
+                        .font(.app(14))
                         .foregroundColor(Palette.textSecondary)
-                        .lineLimit(1)
+                        .lineLimit(2)
                 }
+                .multilineTextAlignment(.leading)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.leading, 14)
-                Menu {
-                    Button(L("action_practice")) { model.home.openSavedScript(entry) }
-                    Button(L("edit_scene")) { model.home.editSaved(entry) }
-                    Button(L("action_delete"), role: .destructive) { model.home.confirmDelete(entry) }
-                } label: {
-                    Icon(name: "ic_more", color: Palette.textSecondary, size: 24)
-                        .frame(width: 44, height: 44)
-                        .contentShape(Rectangle())
-                }
-                .accessibilityLabel(L("text_actions", entry.title))
+                .padding(EdgeInsets(top: 11, leading: 18, bottom: 11, trailing: 0))
+                .frame(minHeight: 66)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(PressStyle(shape: ErasedShape(Rectangle()), tint: Color.white.opacity(0.12)))
+            Menu {
+                actions
+            } label: {
+                Icon(name: "ic_more", color: Palette.textSecondary, size: 24)
+                    .frame(width: 48, height: 48)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel(L("text_actions", entry.title))
+            .padding(.trailing, 4)
         }
-        .contextMenu {
-            Button(L("action_practice")) { model.home.openSavedScript(entry) }
-            Button(L("edit_scene")) { model.home.editSaved(entry) }
-            Button(L("action_delete"), role: .destructive) { model.home.confirmDelete(entry) }
-        }
+        .contextMenu { actions }
+    }
+
+    @ViewBuilder private var actions: some View {
+        Button(L("action_practice")) { model.home.openSavedScript(entry) }
+        Button(L("edit_scene")) { model.home.editSaved(entry) }
+        Button(L("action_delete"), role: .destructive) { model.home.confirmDelete(entry) }
     }
 }
 
-/// Entry to ensemble rehearsal, shown when this build carries a Firebase project.
-struct EnsembleCard: View {
-    @EnvironmentObject var model: AppViewModel
-
-    var body: some View {
-        Card(action: { model.home.openEnsemble() }) {
-            HStack(spacing: 0) {
-                IconTile(icon: "ic_people", tint: Palette.violet, background: Palette.violetContainer, size: 44)
-                VStack(alignment: .leading, spacing: 2) {
-                    Styled(L("ensemble_title"), .subtitle)
-                    Styled(L("ensemble_home_detail"), .body, Palette.textTertiary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.leading, 14)
-                Icon(name: "ic_chevron_right", color: Palette.textTertiary, size: 22)
-            }
-        }
-    }
-}
-
-// MARK: - New text
-
-struct CategoriesScreen: View {
-    @EnvironmentObject var model: AppViewModel
-
-    var body: some View {
-        ScreenFrame(bar: { TopBar(icon: "ic_close", title: nil, navigate: model.returnToLibrary) }) {
-            PageTitle(overline: L("step_counter", 1, 2), title: L("choose_text_category"))
-            option(.roleRehearsal, "category_role_details").padding(.top, 24)
-            option(.speech, "category_speech_details").padding(.top, 12)
-            option(.poemOrMonologue, "category_poem_details").padding(.top, 12)
-        }
-    }
-
-    private func option(_ value: TextCategory, _ detail: String) -> some View {
-        let colors = model.home.categoryColors(value)
-        return Card(padding: EdgeInsets(top: 18, leading: 16, bottom: 18, trailing: 12),
-                    action: { model.home.chooseCategory(value) }) {
-            HStack(spacing: 0) {
-                IconTile(icon: model.home.categoryIcon(value), tint: colors.0, background: colors.1, size: 52)
-                VStack(alignment: .leading, spacing: 3) {
-                    Styled(L(model.home.categoryTitle(value)), .title)
-                    Styled(L(detail), .body, Palette.textSecondary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.leading, 16)
-                Icon(name: "ic_chevron_right", color: Palette.textTertiary, size: 22)
-            }
-        }
-    }
-}
+// MARK: - Adding a text
 
 struct SourceScreen: View {
     @EnvironmentObject var model: AppViewModel
 
     var body: some View {
-        let colors = model.home.categoryColors(model.session.category)
-        ScreenFrame(bar: { TopBar(icon: "ic_back", title: nil, navigate: { model.show(.categories) }) }) {
-            PageTitle(overline: L("step_counter", 2, 2), title: L("choose_text_source"))
-            Chip(label: L(model.home.categoryTitle(model.session.category)), icon: model.home.categoryIcon(model.session.category),
-                 foreground: colors.0, background: colors.1)
-                .padding(.top, 14)
+        ScreenFrame(bar: { TopBar(icon: "ic_close", title: nil, navigate: model.back) }) {
+            PageTitle(title: L("choose_text_source"), subtitle: L("add_text_detail"))
             if model.importer.importing {
-                Card(padding: EdgeInsets(top: 20, leading: 18, bottom: 20, trailing: 18)) {
-                    VStack(alignment: .leading, spacing: 16) {
-                        HStack(spacing: 16) {
-                            ProgressView().tint(Palette.accent).frame(width: 28, height: 28)
-                            Styled(model.importer.importStatus ?? L("importing"), .subtitle)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        // Reading scanned pages and tidying them can take minutes: a bar shows how far it is.
-                        ImportBar(progress: model.importer.importProgress)
-                    }
-                }
-                .padding(.top, 24)
-                if !model.importer.importCancelled {
-                    MemoButton(L("cancel"), icon: "ic_close", kind: .text) { model.importer.cancelImport() }
-                        .padding(.top, 8)
-                }
+                importing
             } else {
                 HStack(alignment: .top, spacing: 12) {
-                    tile("ic_pdf", "create_import_pdf", "source_pdf_details") { model.pickingPdf = true }
-                    tile("ic_photo_camera", "create_import_photo", "source_photo_details") { model.importer.choosePhotoSource() }
+                    tile("ic_pdf", "add_pdf", "add_pdf_detail") { model.pickingPdf = true }
+                    tile("ic_photo_camera", "add_photo", "add_photo_detail", action: model.importer.choosePhotoSource)
                 }
-                .padding(.top, 24)
-                HStack(alignment: .top, spacing: 12) {
-                    tile("ic_file", "create_import_txt", "source_txt_details") { model.pickingFile = true }
-                    tile("ic_paste", "create_paste", "source_paste_details") { model.home.pasteFromClipboard() }
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 22)
+                RowGroup {
+                    ListRow(icon: "ic_paste", title: L("add_paste"), value: L("add_paste_detail"),
+                            action: model.home.pasteFromClipboard)
+                    RowDivider()
+                    ListRow(icon: "ic_file", title: L("add_file"), value: L("add_file_detail"),
+                            action: { model.pickingFile = true })
+                    RowDivider()
+                    ListRow(icon: "ic_edit", title: L("add_write"), value: L("add_write_detail"),
+                            action: model.home.writeNewText)
                 }
                 .padding(.top, 12)
-                HStack(alignment: .top, spacing: 12) {
-                    tile("ic_edit", "create_write", "source_write_details") {
-                        model.editor.openEditor(id: nil, title: "", text: "")
+                if !model.session.shareAfterSave {
+                    Card(color: Palette.violetContainer,
+                         padding: EdgeInsets(top: 18, leading: 18, bottom: 18, trailing: 18)) {
+                        Styled(L("add_no_text"), .title)
+                        Styled(L("add_no_text_detail"), .body, Palette.violetText).padding(.top, 2)
+                        KindTiles(background: Palette.violet, color: Palette.onViolet).padding(.top, 14)
                     }
-                    Color.clear.frame(maxWidth: .infinity, maxHeight: 1)
-                }
-                .padding(.top, 12)
-            }
-        }
-    }
-
-    private func tile(_ icon: String, _ title: String, _ detail: String, _ action: @escaping () -> Void) -> some View {
-        Card(padding: EdgeInsets(top: 18, leading: 16, bottom: 18, trailing: 16), action: action) {
-            IconTile(icon: icon, tint: Palette.accent, background: Palette.accentContainer, size: 44)
-            Styled(L(title), .subtitle).padding(.top, 16)
-            Styled(L(detail), .body, Palette.textSecondary).padding(.top, 4)
-            Spacer(minLength: 0)
-        }
-        .frame(minHeight: 148)
-        .frame(maxWidth: .infinity)
-    }
-}
-
-// MARK: - Settings
-
-struct SettingsScreen: View {
-    @EnvironmentObject var model: AppViewModel
-    @ObservedObject var neural = NeuralVoiceController.shared
-
-    var body: some View {
-        let target = model.settings.settingsLanguage ?? Strings.interfaceLanguage
-        ScreenFrame(bar: { TopBar(icon: "ic_back", title: L("settings_tab"), navigate: model.returnToLibrary) }) {
-            SectionLabel(key: "premium_tab")
-            RowGroup(color: model.subscription.premium ? Palette.accentContainer : Palette.surface) {
-                ListRow(icon: "ic_star", title: L("app_name") + " " + L("premium_tab"),
-                        value: L(model.subscription.premium ? "premium_active_chip" : "premium_see_plans"),
-                        action: model.openPremium)
-            }
-            .padding(.top, 10)
-
-            SectionLabel(key: "settings_general")
-            RowGroup {
-                ListRow(icon: "ic_translate", title: L("language_title"), value: L(AppLanguage.current.labelKey),
-                        action: model.settings.showLanguageOptions)
-            }
-            .padding(.top, 10)
-
-            EnsembleAccountSection()
-
-            SectionLabel(key: "voice_settings")
-            Styled(L("voice_settings_description"), .body, Palette.textSecondary).padding(.top, 8)
-            RowGroup {
-                ListRow(icon: "ic_translate", title: L("voice_language"), value: L(target.labelKey), action: {
-                    model.settings.chooseLanguage(target) { model.settings.settingsLanguage = $0 }
-                })
-                RowDivider()
-                if !model.settings.deviceVoiceAvailable(target) {
-                    ListRow(icon: "ic_volume", title: L("voice_settings"), value: L("speech_unavailable"), action: nil)
-                } else {
-                    let selected = model.settings.selectedVoiceIndex(target)
-                    let current = selected == 0 ? L("voice_default")
-                        : model.settings.voiceOptionLabel(selected, model.settings.offlineVoices(target)[selected - 1])
-                    if model.settings.offlineVoices(target).count <= 1 {
-                        ListRow(icon: "ic_volume", title: L("voice_choose"),
-                                value: current + "\n" + L("voice_no_alternatives"), action: nil)
-                    } else {
-                        ListRow(icon: "ic_volume", title: L("voice_choose"), value: current, action: model.settings.showVoiceOptions)
-                    }
-                    RowDivider()
-                    ListRow(icon: "ic_play", title: L("voice_preview"), value: target.sample, action: model.settings.previewVoice)
-                }
-            }
-            .padding(.top, 12)
-
-            AiVoiceSettings()
-
-            SectionLabel(key: "backup_title")
-            Styled(L("backup_description"), .body, Palette.textSecondary).padding(.top, 8)
-            RowGroup {
-                ListRow(icon: "ic_file", title: L("backup_export"), value: P("library_count", model.home.scripts.count),
-                        action: model.settings.startBackupExport)
-                RowDivider()
-                ListRow(icon: "ic_texts", title: L("backup_import"), value: L("backup_import_detail"),
-                        action: model.settings.startBackupImport)
-            }
-            .padding(.top, 12)
-
-            SectionLabel(key: "settings_about")
-            RowGroup {
-                ListRow(icon: "ic_feedback", title: L("feedback_title"), value: L("feedback_detail"),
-                        action: model.settings.sendFeedback)
-                RowDivider()
-                ListRow(icon: "ic_star", title: L("rate_title"), value: L("rate_detail"), action: model.settings.rateApp)
-                RowDivider()
-                ListRow(icon: "ic_info", title: L("settings_version"), value: model.settings.appVersion, action: nil)
-                RowDivider()
-                ListRow(icon: "ic_book", title: L("licenses_title"), value: L("licenses_value"), action: model.settings.showLicenses)
-                RowDivider()
-                ListRow(icon: "ic_lock", title: L("legal_privacy"), value: nil, action: { Legal.open(Legal.privacy) })
-                RowDivider()
-                ListRow(icon: "ic_file", title: L("legal_terms"), value: nil, action: { Legal.open(Legal.terms) })
-            }
-            .padding(.top, 10)
-        }
-    }
-}
-
-/// Settings: the AI voice download, switch, preview and removal.
-struct AiVoiceSettings: View {
-    @EnvironmentObject var model: AppViewModel
-    @ObservedObject var neural = NeuralVoiceController.shared
-
-    var body: some View {
-        let size = L("ai_voice_size", model.cast.downloadMegabytes)
-        SectionLabel(key: "ai_voice_title")
-        Styled(L("ai_voice_description"), .body, Palette.textSecondary).padding(.top, 8)
-        RowGroup {
-            if !NeuralVoiceController.isSupported {
-                ListRow(icon: "ic_star", title: L("ai_voice_title"), value: L("ai_voice_unsupported"), action: nil)
-            } else if !model.subscription.premium {
-                ListRow(icon: "ic_star", title: L("ai_voice_title"), value: size,
-                        action: { model.subscription.showPaywall("ai_voice_title") }) { PremiumBadge() }
-            } else {
-                switch neural.state {
-                case .notInstalled:
-                    ListRow(icon: "ic_star", title: L("ai_voice_download"), value: size, action: model.cast.confirmAiDownload)
-                case .downloading:
-                    DownloadProgress()
-                case .failed:
-                    ListRow(icon: "ic_star", title: L("ai_voice_failed"),
-                            value: L("ai_voice_failed_detail", neural.lastError) + "\n" + L("ai_voice_retry"),
-                            action: neural.retry)
-                default:
-                    ListRow(icon: "ic_star", title: L("voice_engine_title"),
-                            value: L(model.cast.voiceEngine == .device ? "voice_engine_device"
-                                     : model.cast.voiceEngine == .ai ? "ai_voice_title" : "studio_title"),
-                            action: model.cast.chooseVoiceEngine)
-                    RowDivider()
-                    ListRow(icon: "ic_play", title: L("voice_preview"),
-                            value: neural.isReady ? L("ai_voice_preview_detail", model.cast.aiVoiceName(0)) : L("ai_voice_loading"),
-                            action: { model.cast.previewAiVoice(0) })
-                    RowDivider()
-                    ListRow(icon: "ic_delete", title: L("ai_voice_delete"), value: size, action: model.cast.confirmAiDelete)
+                    .padding(.top, 20)
                 }
             }
         }
-        .padding(.top, 12)
-    }
-}
-
-/// Download status that updates itself while the files arrive.
-struct DownloadProgress: View {
-    @ObservedObject var neural = NeuralVoiceController.shared
-
-    var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            ListRow(icon: "ic_star", title: L("ai_voice_title"), value: L("ai_voice_keep_open"), action: nil) {
-                MemoButton(L("cancel"), kind: .text) { neural.cancelDownload() }
-            }
-            Styled(neural.waitingForNetwork ? L("ai_voice_waiting") : L("ai_voice_downloading", neural.progress),
-                   .label, Palette.accent)
-                .padding(.horizontal, 16)
-                .padding(.bottom, 6)
-            ProgressLine(done: neural.progress, total: 100)
-                .padding(.horizontal, 16)
-                .padding(.bottom, 12)
-        }
-    }
-}
-
-/// Settings: the ensemble identity, Google linking and sign-in, name and sign-out.
-struct EnsembleAccountSection: View {
-    @EnvironmentObject var model: AppViewModel
-    @State private var refresh = 0
-
-    var body: some View {
-        if EnsembleController.available {
-            let ensemble = EnsembleController.shared
-            SectionLabel(key: "ensemble_account_section")
-            Styled(EnsembleAccount.status(ensemble), .body, Palette.textSecondary).padding(.top, 8)
-                .id(refresh)
-            RowGroup {
-                if ensemble.user == nil {
-                    ListRow(icon: "ic_people", title: L("ensemble_title"), value: L("ensemble_home_detail"),
-                            action: { model.home.openEnsemble() })
-                    RowDivider()
-                    ListRow(icon: "ic_person", title: L("ensemble_sign_in_apple"), value: L("ensemble_returning"), action: {
-                        EnsembleAccount.connect(.apple, model) { refresh += 1 }
-                    })
-                    RowDivider()
-                    ListRow(icon: "ic_person", title: L("ensemble_sign_in"), value: L("ensemble_returning"), action: {
-                        EnsembleAccount.connect(.google, model) { refresh += 1 }
-                    })
-                } else {
-                    let name = ensemble.name
-                    ListRow(icon: "ic_person", title: L("ensemble_rename"),
-                            value: name.isEmpty ? L("ensemble_unnamed") : name, action: {
-                        EnsembleAccount.askName(model) { refresh += 1 }
-                    })
-                    RowDivider()
-                    if ensemble.linked {
-                        ListRow(icon: "ic_close", title: L("ensemble_sign_out"), value: ensemble.email, action: {
-                            EnsembleAccount.confirmSignOut(model) { refresh += 1 }
-                        })
-                    } else {
-                        ListRow(icon: "ic_people", title: L("ensemble_link_apple"), value: L("ensemble_link_detail"), action: {
-                            EnsembleAccount.connect(.apple, model) { refresh += 1 }
-                        })
-                        RowDivider()
-                        ListRow(icon: "ic_people", title: L("ensemble_link"), value: L("ensemble_link_detail"), action: {
-                            EnsembleAccount.connect(.google, model) { refresh += 1 }
-                        })
-                    }
-                    RowDivider()
-                    ListRow(icon: "ic_delete", title: L("account_delete"), value: L("account_delete_detail"), action: {
-                        EnsembleAccount.confirmDelete(model) { refresh += 1 }
-                    })
-                }
-            }
-            .padding(.top, 10)
-            .id(refresh)
-        }
-    }
-}
-
-// MARK: - Premium
-
-struct PremiumScreen: View {
-    @EnvironmentObject var model: AppViewModel
-
-    private var billing: BillingController {
-        model.billing
     }
 
-    var body: some View {
-        let active = model.subscription.premium
-        ScreenFrame(bar: { TopBar(icon: "ic_back", title: L("premium_tab"), navigate: { model.show(model.premiumReturn) }) }) {
-            VStack(alignment: .leading, spacing: 0) {
-                HStack {
-                    IconTile(icon: active ? "ic_check" : "ic_star", tint: Palette.accent,
-                             background: Palette.accentContainer, size: 44)
-                    Spacer()
-                    if active {
-                        Chip(label: L("premium_active_chip"), foreground: Palette.onAccentContainer,
-                             background: Palette.accentContainer)
-                    }
-                }
-                Styled(L(active ? "premium_active_title" : "premium_headline"), .headline).padding(.top, 18)
-                Styled(L(active ? "premium_active_description" : "premium_description"), .bodyLarge,
-                       Palette.textSecondary).padding(.top, 6)
-                if Premium.isPurchased {
-                    MemoButton(L("billing_manage"), kind: .outline) { billing.manageSubscription() }
-                        .padding(.top, 20)
-                }
-            }
-            .padding(EdgeInsets(top: 22, leading: 22, bottom: 24, trailing: 22))
-            .background(HeroWash())
-            .padding(.top, 20)
-
-            if !active {
-                plans
-            }
-
-            SectionLabel(key: "premium_features")
-            RowGroup {
-                feature("ic_volume", "premium_voices", "premium_voices_description", divider: true)
-                feature("ic_mic", "premium_voice_cue", "premium_voice_cue_description", divider: true)
-                feature("ic_insights", "premium_review", "premium_review_description", divider: true)
-                feature("ic_video", "premium_video", "premium_video_description", divider: false)
-            }
-            .padding(.top, 10)
-            if active {
-                Styled(L("premium_where"), .body, Palette.textTertiary).padding(.top, 12)
-            }
-
-            if Premium.canSwitchForTesting {
-                let testing = Premium.isTesting
-                Card {
-                    HStack(spacing: 12) {
-                        Icon(name: "ic_info", color: Palette.textSecondary, size: 20)
-                        Styled(L("premium_test_title"), .subtitle).frame(maxWidth: .infinity, alignment: .leading)
-                    }
-                    Styled(L("premium_test_description"), .body, Palette.textSecondary).padding(.top, 6)
-                    MemoButton(L(testing ? "premium_switch_off" : "premium_switch_on"), kind: .tonal) {
-                        model.subscription.setPremiumTesting(!testing)
-                    }
-                    .padding(.top, 12)
-                }
-                .padding(.top, 24)
-            }
-        }
-    }
-
-    private func feature(_ icon: String, _ title: String, _ detail: String, divider: Bool) -> some View {
-        VStack(spacing: 0) {
-            HStack(alignment: .top, spacing: 14) {
-                IconTile(icon: icon, tint: Palette.accent, background: Palette.surfaceHighest, size: 40)
-                VStack(alignment: .leading, spacing: 2) {
-                    Styled(L(title), .subtitle)
-                    Styled(L(detail), .body, Palette.textSecondary)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            }
-            .padding(.horizontal, 16)
-            .padding(.vertical, 14)
-            if divider {
-                RowDivider()
-            }
-        }
-    }
-
-    /// The subscription plans from the App Store, or why they cannot be shown.
-    @ViewBuilder private var plans: some View {
-        SectionLabel(key: "premium_choose_plan")
-        if billing.pending {
-            Styled(L("billing_pending"), .bodyLarge, Palette.onAccentContainer).padding(.top, 10)
-        }
-        let yearly = billing.plan(BillingController.yearlyProduct)
-        let monthly = billing.plan(BillingController.monthlyProduct)
-        if yearly == nil && monthly == nil {
-            let loading = billing.status == .connecting
-            Card {
-                HStack(spacing: 14) {
-                    if loading {
-                        ProgressView().tint(Palette.accent).frame(width: 24, height: 24)
-                    }
-                    Styled(L(loading ? "billing_loading" : "billing_unavailable"), .body, Palette.textSecondary)
+    @ViewBuilder private var importing: some View {
+        Card(padding: EdgeInsets(top: 20, leading: 18, bottom: 20, trailing: 18)) {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack(spacing: 16) {
+                    ProgressView().tint(Palette.accent).frame(width: 28, height: 28)
+                    Styled(model.importer.importStatus ?? L("importing"), .subtitle)
                         .frame(maxWidth: .infinity, alignment: .leading)
-                    if !loading {
-                        MemoButton(L("billing_retry"), kind: .text) { billing.connect() }
-                    }
                 }
-            }
-            .padding(.top, 10)
-        } else {
-            if let yearly {
-                planCard(yearly, "plan_yearly", highlight: true).padding(.top, 10)
-            }
-            if let monthly {
-                planCard(monthly, "plan_monthly", highlight: false).padding(.top, 10)
+                // Reading scanned pages and tidying them can take minutes: a bar shows how far it is.
+                ImportBar(progress: model.importer.importProgress)
             }
         }
-        MemoButton(L("billing_restore"), kind: .text) {
-            billing.restore()
-            model.notifyKey("billing_loading")
-        }
-        .padding(.top, 6)
-        Styled(L("billing_terms"), .caption, Palette.textTertiary).padding(.horizontal, 4).padding(.top, 2)
-        HStack(spacing: 4) {
-            MemoButton(L("legal_privacy"), kind: .text) { Legal.open(Legal.privacy) }
-            MemoButton(L("legal_terms"), kind: .text) { Legal.open(Legal.terms) }
+        .padding(.top, 24)
+        if !model.importer.importCancelled {
+            MemoButton(L("cancel"), icon: "ic_close", kind: .text) { model.importer.cancelImport() }
+                .padding(.top, 8)
         }
     }
 
-    private func planCard(_ plan: BillingController.Plan, _ name: String, highlight: Bool) -> some View {
-        let trial = model.subscription.trialLabel(plan)
-        return Card(color: highlight ? Palette.accentContainer : Palette.surface,
-                    stroke: highlight ? Palette.accent.opacity(0.5) : Palette.outlineSoft,
-                    padding: EdgeInsets(top: 16, leading: 18, bottom: 16, trailing: 12),
-                    action: { model.subscription.purchase(plan) }) {
-            HStack(spacing: 0) {
-                VStack(alignment: .leading, spacing: 4) {
-                    HStack(spacing: 8) {
-                        Styled(L(name), .title, highlight ? Palette.onAccentContainer : Palette.text)
-                        if highlight {
-                            Chip(label: L("plan_best_value"), foreground: Palette.onAccent, background: Palette.accent)
-                        }
-                    }
-                    Styled(model.subscription.priceLabel(plan), .bodyLarge, highlight ? Palette.onAccentContainer : Palette.textSecondary)
-                    if let trial {
-                        Styled(trial, .label, Palette.accent)
+    private func tile(_ icon: String, _ title: String, _ detail: String, action: @escaping () -> Void) -> some View {
+        TileCard(color: Palette.accentContainer, minHeight: 132,
+                 padding: EdgeInsets(top: 18, leading: 18, bottom: 18, trailing: 14), action: action) {
+            Icon(name: icon, color: Palette.accent, size: 32)
+            Styled(L(title), .title).padding(.top, 16)
+            Styled(L(detail), .body, Palette.onAccentContainer).padding(.top, 2)
+        }
+    }
+}
+
+/// A text that was just read: which role is yours, and what is it called?
+struct NewTextScreen: View {
+    @EnvironmentObject var model: AppViewModel
+
+    var body: some View {
+        let scene = model.session.fullScene ?? .empty
+        let kind = model.session.category
+        ScreenFrame(bar: { TopBar(icon: "ic_close", title: nil, navigate: model.editor.leaveNewText) }, content: {
+            if kind.hasRoles && !scene.roles.isEmpty {
+                PageTitle(title: L("role_question"),
+                          subtitle: L("found_roles", P("line_count", scene.lines.count), P("role_count", scene.roles.count)))
+                roles(scene).padding(.top, 20)
+            } else {
+                PageTitle(title: L("new_text_title"), subtitle: kind.hasRoles ? L("invalid_scene")
+                    : L("found_parts", P("part_count", scene.lines.count)))
+            }
+
+            Styled(L("new_text_name"), .subtitle).padding(.top, 26)
+            MemoField(hint: L("script_title_hint"),
+                      text: Binding(get: { model.session.scriptTitle }, set: { model.session.scriptTitle = $0 }),
+                      limit: EditorViewModel.maxTitleLength, error: model.editor.titleError)
+                .padding(.top, 10)
+            if model.editor.nameTidied {
+                Styled(L("new_text_tidied"), .caption, Palette.textSecondary).padding(.top, 6)
+            }
+
+            if !model.editor.newTextNotice.isEmpty {
+                Card { Styled(model.editor.newTextNotice, .body, Palette.textSecondary) }.padding(.top, 18)
+            }
+            UnsureLines()
+            if let rest = model.editor.remainingPages {
+                Card(color: Palette.accentContainer) {
+                    Styled(L("pdf_rest_message", rest.firstPage, rest.lastPage), .body, Palette.onAccentContainer)
+                    MemoButton(L("pdf_rest_import"), icon: "ic_pdf", kind: .text, action: model.editor.saveAndImportRest)
+                        .padding(.top, 4)
+                }
+                .padding(.top, 14)
+            }
+
+            RowGroup {
+                ListRow(icon: "ic_edit", title: L("new_text_wrong"), value: L("new_text_wrong_detail"),
+                        action: model.editor.editNewText)
+                RowDivider()
+                ListRow(icon: "ic_quote",
+                        title: L(kind.hasRoles ? "kind_scene" : kind == .speech ? "kind_speech" : "kind_poem"),
+                        value: L("kind_change"), action: { model.dialog = DialogItem(kind: .kind) })
+                RowDivider()
+                ValueRow(icon: "ic_translate", title: L("text_language"), value: L(model.session.language.labelKey)) {
+                    model.settings.chooseLanguage(model.session.language) { picked in
+                        model.session.language = picked
+                        model.session.languagePicked = true
                     }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                Icon(name: "ic_chevron_right", color: highlight ? Palette.onAccentContainer : Palette.textTertiary, size: 22)
+            }
+            .padding(.top, 22)
+        }, footer: {
+            FooterBar {
+                MemoButton(L(model.session.shareAfterSave ? "save_and_share"
+                    : model.session.severalSections ? "script_save" : "save_and_start"),
+                    kind: .primary, fill: true, height: 56, action: model.editor.saveNewText)
+            }
+        })
+    }
+
+    private func roles(_ scene: ScriptScene) -> some View {
+        var counts: [String: Int] = [:]
+        for line in scene.lines {
+            counts[line.role, default: 0] += 1
+        }
+        return VStack(spacing: 10) {
+            ForEach(scene.roles, id: \.self) { name in
+                PickCard(name: model.session.properName(name), detail: P("line_count", counts[name] ?? 0),
+                         on: name == model.session.role) { model.session.role = name }
             }
         }
-        .accessibilityLabel(L(name) + ", " + model.subscription.priceLabel(plan) + (trial.map { ", " + $0 } ?? ""))
+    }
+}
+
+/// Lines read from a scan that need a look.
+struct UnsureLines: View {
+    @EnvironmentObject var model: AppViewModel
+
+    var body: some View {
+        let left = model.editor.reviewItems.count - model.editor.reviewIndex
+        if left > 0 {
+            Card {
+                Styled(P("ocr_review_message", left), .body)
+                MemoButton(L("ocr_review_start"), icon: "ic_eye", kind: .text) {
+                    model.editor.reviewLine(model.editor.reviewIndex)
+                }
+                .padding(.top, 4)
+            }
+            .padding(.top, 14)
+        }
     }
 }
 

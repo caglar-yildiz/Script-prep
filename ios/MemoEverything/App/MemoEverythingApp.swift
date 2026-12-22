@@ -8,6 +8,10 @@ struct MemoEverythingApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var model = AppViewModel.shared
 
+    init() {
+        Typeface.register()
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()
@@ -19,7 +23,7 @@ struct MemoEverythingApp: App {
 }
 
 #if DEBUG
-/// Screenshots on CI: `-demo setup|rehearsal|settings|premium|editor` opens that screen with the sample.
+/// Screenshots on CI: `-demo <screen>` opens that screen with the sample or a ready text.
 private func openDemoScreen() {
     let arguments = ProcessInfo.processInfo.arguments
     guard let index = arguments.firstIndex(of: "-demo"), index + 1 < arguments.count else {
@@ -27,21 +31,60 @@ private func openDemoScreen() {
     }
     let model = AppViewModel.shared
     switch arguments[index + 1] {
+    case "library":
+        model.library.put(id: "demo", title: L("sample_title"), text: L("sample_script"), category: .roleRehearsal,
+                          language: Strings.interfaceLanguage)
+        model.show(.home)
+    case "add":
+        model.home.startNewText()
+    case "newtext":
+        model.editor.openNewText(title: L("sample_title"), text: L("sample_script"), kind: .roleRehearsal)
+    case "ready":
+        model.show(.ready)
+    case "play":
+        model.show(.ready)
+        model.ready.texts?.plays.first.map(model.ready.open)
+    case "role":
+        model.show(.ready)
+        if let play = model.ready.texts?.plays.first {
+            model.ready.open(play)
+            model.ready.pickRole(in: play.firstSection)
+        }
+    case "monologue":
+        model.show(.ready)
+        model.ready.texts?.monologues.first.map(model.ready.open)
+    case "memorize":
+        model.show(.ready)
+        if let monologue = model.ready.texts?.monologues.first {
+            model.ready.open(monologue)
+            model.ready.memorize(monologue)
+        }
     case "setup":
         model.home.openSample()
     case "rehearsal":
         model.home.openSample()
         model.rehearsal.startRehearsal()
+    case "done":
+        model.home.openSample()
+        model.rehearsal.startRehearsal()
+        model.rehearsal.moveTo(model.session.scene.lines.count, autoPlay: false)
+    case "tools":
+        model.home.openSample()
+        model.rehearsal.startRehearsal()
+        model.dialog = DialogItem(kind: .tools)
+    case "voices":
+        model.home.openSample()
+        model.show(.voices)
+    case "lines":
+        model.home.openSample()
+        model.lines.editLines()
+    case "team":
+        model.show(.team)
     case "settings":
         model.show(.settings)
     case "premium":
         model.show(.settings)
         model.openPremium()
-    case "editor":
-        model.session.category = .roleRehearsal
-        model.editor.openEditor(id: nil, title: L("sample_title"), text: L("sample_script"))
-    case "categories":
-        model.show(.categories)
     default:
         break
     }

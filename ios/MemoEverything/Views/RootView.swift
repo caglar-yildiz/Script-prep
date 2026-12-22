@@ -96,24 +96,6 @@ struct RootView: View {
             }
             .ignoresSafeArea()
         }
-        .fullScreenCover(isPresented: $model.ensembleOpen) {
-            EnsembleView(shareId: model.ensembleShare, invite: model.ensembleInvite) { outcome in
-                model.ensembleOpen = false
-                model.ensembleShare = nil
-                model.ensembleInvite = nil
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                    switch outcome {
-                    case .addText:
-                        model.home.startTextForEnsemble()
-                    case .rehearse(let id, let role):
-                        model.home.openEnsembleCopy(id, role: role)
-                    case .closed:
-                        model.objectWillChange.send()
-                    }
-                }
-            }
-            .environmentObject(model)
-        }
         .fullScreenCover(isPresented: $model.videoOpen) {
             VideoView(setup: model.rehearsal.videoSetup()) {
                 model.videoOpen = false
@@ -143,15 +125,23 @@ struct RootView: View {
     @ViewBuilder private var screen: some View {
         switch model.screen {
         case .home: HomeScreen()
-        case .categories: CategoriesScreen()
         case .source: SourceScreen()
+        case .newText: NewTextScreen()
         case .editor: EditorScreen()
         case .sections: SectionsScreen()
         case .setup: SetupScreen()
         case .reader: ReaderScreen()
         case .rehearsal: RehearsalScreen()
         case .voices: VoicesScreen()
-        case .settings: SettingsScreen()
+        case .settings: ProfileScreen()
+        case .voiceSettings: VoiceSettingsScreen()
+        case .account: AccountScreen()
+        case .team: TeamScreen()
+        case .ready: ReadyListScreen()
+        case .readyPlay: ReadyPlayScreen()
+        case .readyRole: ReadyRoleScreen()
+        case .readyMonologue: ReadyMonologueScreen()
+        case .memorize: MemorizeScreen()
         case .premium: PremiumScreen()
         case .lines: LinesScreen()
         case .notes: NotesScreen()
@@ -179,12 +169,12 @@ struct RootView: View {
                 .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Palette.surfaceHighest))
                 .shadow(color: .black.opacity(0.4), radius: 8, y: 4)
                 .padding(.horizontal, 12)
-                .padding(.bottom, model.screen == .home && !model.home.scripts.isEmpty ? 84 : 12)
+                .padding(.bottom, model.screen.tab != nil ? 84 : 12)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
             }
             if let toast = model.toast {
                 Text(toast)
-                    .font(.system(size: 14))
+                    .font(.app(14))
                     .foregroundColor(Palette.text)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 16)
@@ -269,44 +259,53 @@ struct RootView: View {
     }
 }
 
-/// The frame every screen uses: a top bar, scrolling content, an optional footer and overlay.
+/// The frame every screen uses: a top bar, scrolling content and an optional footer.
 struct ScreenFrame<Bar: View, Content: View, Footer: View>: View {
     @ViewBuilder var bar: () -> Bar
-    var scrolls = true
-    var centered = false
+    /// Short content stands in the middle of the screen.
+    var middle = false
+    /// What the content shows; another value starts at the top.
+    var scrollKey = 0
+    var background = Palette.background
     @ViewBuilder var content: () -> Content
     @ViewBuilder var footer: () -> Footer
 
     var body: some View {
         VStack(spacing: 0) {
             bar()
-            if scrolls {
+            GeometryReader { geometry in
                 ScrollView {
-                    VStack(alignment: centered ? .center : .leading, spacing: 0, content: content)
+                    VStack(alignment: .leading, spacing: 0, content: content)
                         .padding(EdgeInsets(top: 8, leading: 20, bottom: 28, trailing: 20))
                         .frame(maxWidth: 680, alignment: .leading)
-                        .frame(maxWidth: .infinity)
+                        .frame(maxWidth: .infinity, minHeight: middle ? geometry.size.height : nil)
                 }
                 .scrollDismissesKeyboard(.interactively)
-            } else {
-                VStack(alignment: centered ? .center : .leading, spacing: 0, content: content)
-                    .padding(EdgeInsets(top: 8, leading: 20, bottom: 28, trailing: 20))
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .id(scrollKey)
             }
             footer()
         }
-        .memoBackground()
+        .background(background.ignoresSafeArea())
     }
 }
 
 extension ScreenFrame where Footer == EmptyView {
-    init(@ViewBuilder bar: @escaping () -> Bar, scrolls: Bool = true, centered: Bool = false,
-         @ViewBuilder content: @escaping () -> Content) {
-        self.bar = bar
-        self.scrolls = scrolls
-        self.centered = centered
-        self.content = content
-        self.footer = { EmptyView() }
+    init(@ViewBuilder bar: @escaping () -> Bar, @ViewBuilder content: @escaping () -> Content) {
+        self.init(bar: bar, content: content, footer: { EmptyView() })
+    }
+}
+
+/// One of the app's four main screens: no bar above, the tabs below.
+struct TabScreen<Header: View, Content: View>: View {
+    @EnvironmentObject var model: AppViewModel
+    let tab: MainTab
+    @ViewBuilder var header: () -> Header
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        ScreenFrame(bar: header, content: content) {
+            TabBar(selected: tab, open: model.open)
+        }
     }
 }
 
@@ -339,7 +338,7 @@ struct TopBar<Actions: View>: View {
                            tint: Palette.text, action: navigate)
             }
             Text(title ?? "")
-                .font(.system(size: 18, weight: .medium))
+                .font(.app(18, .medium))
                 .foregroundColor(Palette.text)
                 .lineLimit(1)
                 .truncationMode(.tail)
@@ -385,7 +384,7 @@ struct PageTitle: View {
                     .padding(.top, 12)
             }
             Styled(title, .display)
-                .padding(.top, overline == nil ? 16 : 6)
+                .padding(.top, overline == nil ? 8 : 6)
             if let subtitle {
                 Styled(subtitle, .bodyLarge, Palette.textSecondary)
                     .padding(.top, 8)
@@ -399,8 +398,9 @@ struct SectionLabel: View {
     let key: String
 
     var body: some View {
-        Styled(L(key), .overline, Palette.textTertiary)
+        Styled(L(key), .subtitle)
             .padding(.top, 28)
+            .accessibilityAddTraits(.isHeader)
     }
 }
 
@@ -410,7 +410,7 @@ struct RowGroup<Content: View>: View {
     @ViewBuilder let content: () -> Content
 
     var body: some View {
-        Card(color: color, padding: EdgeInsets(top: 4, leading: 0, bottom: 4, trailing: 0), content: content)
+        Card(color: color, padding: EdgeInsets(), content: content)
     }
 }
 

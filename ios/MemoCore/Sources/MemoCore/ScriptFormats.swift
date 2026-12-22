@@ -1,4 +1,8 @@
 import Foundation
+#if canImport(FoundationXML)
+// Swift on Linux, where the text rules are also tested, keeps the XML reader in its own module.
+import FoundationXML
+#endif
 #if canImport(Compression)
 import Compression
 #endif

@@ -1,0 +1,762 @@
+1. Perde
+
+1. Sahne: Antonio'nun hüznü
+(Venedik. Bir sokak.)
+(Antonio, Salarino ve Salanio girerler.)
+ANTONİO: Doğrusu, neden bu kadar hüzünlü olduğumu bilmiyorum. Beni yoruyor; siz de sizi yorduğunu söylüyorsunuz. Ama bu hüzne nasıl tutuldum, onu nerede buldum, nereden geldi bana; neden yapılmış, nereden doğmuş, daha öğreneceğim. Hüzün beni öyle bir akılsıza çeviriyor ki kendimi tanımakta zorlanıyorum.
+SALARİNO: Aklınız okyanusta çalkalanıyor. Orada kalyonlarınız heybetli yelkenleriyle, suların üstünde sinyorlar, zengin kentliler gibi, ya da denizin süslü geçit alayları gibi, küçük ticaret teknelerine tepeden bakıyor; onlar önlerinde eğilip saygı gösterirken kalyonlarınız dokuma kanatlarıyla yanlarından uçup geçiyor.
+SALANİO: İnanın bana, efendim, benim de denizde böyle malım olsaydı, gönlümün çoğu umutlarımla birlikte uzaklarda olurdu. Rüzgârın nereden estiğini anlamak için durmadan ot koparıp havaya atardım; haritalarda liman, iskele, demir yeri arardım. Mallarımın başına bir felaket geleceğinden korkutacak her şey, hiç şüphesiz, beni hüzünlendirirdi.
+SALARİNO: Çorbamı soğutmak için üflediğim nefes bile, denizde fazla sert bir rüzgârın neler yapabileceğini düşündükçe beni titreme nöbetine sokardı. Kum saatinden akan kumu görsem sığlıkları, kumlukları düşünürdüm; zengin gemim Andrew'u kuma saplanmış, mezarını öpmek için direğinin tepesini kaburgalarından aşağı eğmiş görürdüm. Kiliseye gitsem, o kutsal taş yapıyı görür de hemen tehlikeli kayaları düşünmez miydim? Narin gemimin bordasına şöyle bir dokunsalar bütün baharatını sulara saçar, kükreyen dalgaları ipeklerime bürür; kısacası az önce bu kadar eden malım bir anda hiç olurdu. Bunu düşünecek aklım olsun da, böyle bir şey başıma gelse hüzünleneceğimi düşünecek aklım olmasın mı? Bana masal anlatmayın; biliyorum, Antonio mallarını düşündüğü için hüzünlü.
+ANTONİO: İnanın bana, hayır. Talihime şükürler olsun, mallarımı ne tek bir gemiye emanet ettim ne tek bir yere; bütün servetim de bu yılın talihine bağlı değil. Onun için mallarım beni hüzünlendirmiyor.
+SALARİNO: Öyleyse âşıksınız.
+ANTONİO: Yok canım, yok!
+SALARİNO: Âşık da değil misiniz? O zaman diyelim ki neşeli olmadığınız için hüzünlüsünüz; hüzünlü olmadığınız için gülüp zıplayıp "Neşeliyim" demeniz de o kadar kolay olurdu. İki başlı Janus hakkı için, doğa zamanında tuhaf adamlar yaratmış: kimi gözlerini kısıp gayda çalana papağan gibi güler durur; kimi de öyle sirke suratlıdır ki, Nestor bile şakanın gülünç olduğuna yemin etse gülümseyip dişini göstermez.
+(Bassanio, Lorenzo ve Gratiano girerler.)
+SALANİO: İşte pek soylu akrabanız Bassanio geliyor, Gratiano ile Lorenzo da yanında. Hoşça kalın; sizi daha iyi bir arkadaşlıkla baş başa bırakıyoruz.
+SALARİNO: Sizi neşelendirinceye kadar kalırdım, daha değerli dostlarınız araya girmeseydi.
+ANTONİO: Sizin değeriniz benim gözümde çok yüksektir. Sanırım kendi işleriniz sizi çağırıyor, siz de fırsat bu fırsat deyip gidiyorsunuz.
+SALARİNO: Günaydın, soylu efendiler.
+BASSANİO: Sevgili sinyorlar, ne zaman birlikte güleceğiz? Söyleyin, ne zaman? Bize pek yabancılaştınız; böyle mi olacak?
+SALARİNO: Boş vaktimizi sizinkine uydururuz. (Salarino ile Salanio çıkarlar.)
+LORENZO: Lord Bassanio, Antonio'yu bulduğunuza göre biz ikimiz sizi bırakalım; ama yemek vakti nerede buluşacağımızı lütfen unutmayın.
+BASSANİO: Sözümden dönmem.
+GRATİANO: İyi görünmüyorsun, Sinyor Antonio; dünyayı fazla önemsiyorsun. Onu çok kaygıyla satın alan, sonunda kaybeder. İnan bana, şaşılacak kadar değişmişsin.
+ANTONİO: Dünyayı dünya kadar tutarım, Gratiano: herkesin bir rol oynadığı bir sahne; benimki de hüzünlü bir rol.
+GRATİANO: Bırak, soytarıyı ben oynayayım. Kırışıklıklarım neşeyle, kahkahayla gelsin; ciğerim şarapla ısınsın daha iyi, yüreğim öldürücü iniltilerle soğuyacağına. Damarlarında sıcak kan dolaşan bir adam neden kaymaktaşından yontulmuş dedesinin heykeli gibi otursun? Uyanıkken uyusun, huysuzluktan sarılığa mı yakalansın? Sana bir şey söyleyeyim, Antonio (seni seviyorum, bunu söyleten de sevgim): öyle adamlar vardır ki yüzleri durgun bir gölet gibi kaymak bağlar, yosun tutar. Bilerek kıpırtısız dururlar; bilgelik, ağırbaşlılık, derin düşünce kılığına bürünmek için. Sanki "Ben Kâhin Hazretleriyim; ağzımı açtım mı köpek bile havlamasın!" der gibidirler. Ah Antonio'm, ben bunlardan bilirim: yalnızca hiçbir şey söylemedikleri için bilge diye ün salmışlardır; oysa eminim ki konuşsalar, dinleyenlerin kulaklarını neredeyse cehenneme yollarlar, çünkü dinleyen kardeşine "ahmak" demekten kendini alamaz. Bunu sana başka bir zaman daha uzun anlatırım. Ama bu hüzün yemiyle, bilge şöhreti denen şu enayi balığı avlamaya kalkma. Gel, sevgili Lorenzo. Şimdilik hoşça kalın; vaazımı yemekten sonra bitiririm.
+LORENZO: Peki, öyleyse yemek vaktine kadar sizi bırakıyoruz. Ben de şu dilsiz bilgelerden biri olmalıyım, çünkü Gratiano beni hiç konuşturmuyor.
+GRATİANO: Eh, bana iki yıl daha arkadaşlık et, kendi dilinin sesini unutursun.
+ANTONİO: Hoşça kal; bu laflardan sonra ben de geveze olacağım.
+GRATİANO: Sağ ol, doğrusu; çünkü susmak yalnız iki şeye yakışır: kurutulmuş sığır diline, bir de alıcısı çıkmayan kıza. (Gratiano ile Lorenzo çıkarlar.)
+ANTONİO: Bu söylediklerinde bir şey var mıydı şimdi?
+BASSANİO: Gratiano, Venedik'teki herkesten fazla, uçsuz bucaksız bir hiç konuşur. Söylediklerindeki akıl, iki çuval samanın içine saklanmış iki buğday tanesi gibidir: bütün gün ararsın da bulamazsın; bulduğunda da aramaya değmez.
+ANTONİO: Peki, şimdi söyle bana: gizlice adağına gitmeye yemin ettiğin, bugün bana anlatacağına söz verdiğin o hanım kim?
+BASSANİO: Senden saklı değil, Antonio, cılız gelirimin kaldıramayacağı kadar gösterişli yaşayarak varımı yoğumu nasıl erittiğim. Böyle soylu bir yaşamdan kısılmaktan yakındığım da yok şimdi; asıl kaygım, biraz fazla savurgan geçen gençliğimin beni rehin bıraktığı büyük borçlardan yüzümün akıyla kurtulmak. Sana, Antonio, en çok borçluyum, hem para hem sevgi olarak; senin sevgin de bana bütün borçlarımdan kurtulmak için kurduğum planları, niyetleri sana açma güvencesini veriyor.
+ANTONİO: Rica ederim, sevgili Bassanio, anlat bana. Eğer bu iş, senin her zaman olduğun gibi onurun gözü önünde duruyorsa, emin ol, kesem, kendim, son imkânıma kadar her şeyim ihtiyacına açıktır.
+BASSANİO: Okul yıllarımda bir okumu kaybettiğimde, onu bulmak için aynı uçuşta bir eşini aynı yöne atar, daha dikkatle izlerdim; ikisini birden göze alarak çoğu zaman ikisini de bulurdum. Bu çocukluk örneğini anıyorum, çünkü söyleyeceğim şey de aynı saflıkta. Sana çok borçluyum ve, söz dinlemez bir genç gibi, borçlu olduğum şey kayıp. Ama ilkini attığın yöne bir ok daha atmak istersen, hiç şüphem yok, nişanı dikkatle izleyeceğim için ya ikisini de bulurum ya da hiç değilse ikinci okunu sana geri getirir, ilki için minnetle borçlu kalırım.
+ANTONİO: Beni iyi tanırsın; sevgimi böyle dolambaçlı sözlerle sarmaya uğraşmak boşuna vakit kaybı. Elimden gelenin sonuna kadar yapacağımdan şüphe etmekle, bütün varımı yok etmiş olsan edeceğinden daha büyük haksızlık ediyorsun bana. Sen yalnızca, bildiğin kadarıyla benim yapabileceğim neyse onu söyle, ben hazırım. Haydi, konuş.
+BASSANİO: Belmont'ta büyük bir miras kalmış bir hanım var. Güzel, hem de bu sözden de güzel; şaşılacak erdemleri var. Bir zaman gözlerinden bana güzel, sessiz haberler gelmişti. Adı Portia; Cato'nun kızından, Brutus'un Portia'sından hiç aşağı kalmaz. Geniş dünya da onun değerini bilmez değil: dört rüzgâr her kıyıdan ünlü talipler getiriyor; güneş gibi saçları şakaklarından altın post gibi dökülüyor. Bu yüzden Belmont'taki yurdu Kolkhis kıyısına dönmüş, onu elde etmek için birçok İason geliyor. Ah Antonio'm, onlardan biriyle yarışacak kadar imkânım olsaydı! İçimden bir ses öyle bir kazanç müjdeliyor ki talihim hiç şüphesiz açılırdı.
+ANTONİO: Biliyorsun, bütün servetim denizde; ne param var ne de hemen bir para toplayacak malım. Onun için git, Venedik'te itibarım neler yapabilir, bir dene: seni Belmont'a, güzel Portia'ya yollayacak her şeyi sağlamak için sonuna kadar gerilsin. Hemen git, sor, ben de soracağım, nerede para var; ister itibarımla ister hatırım için olsun, almaktan çekinmem. (Çıkarlar.)
+
+2. Sahne: Portia'nın talipleri
+(Belmont. Portia'nın evinde bir oda.)
+(Portia ile Nerissa girerler.)
+PORTİA: İnan olsun, Nerissa, bu küçücük bedenim şu koca dünyadan bıktı.
+NERİSSA: Dertleriniz de talihiniz kadar bol olsaydı bıkardınız, sevgili hanımım. Yine de gördüğüm kadarıyla, tıka basa yiyip hasta düşenler de açlıktan kıvrananlar kadar hastadır. Onun için orta hâlli olmak orta hâlli bir mutluluk değildir: bolluk saçı çabuk ağartır, kararında olan daha uzun yaşar.
+PORTİA: Güzel sözler, güzel de söylendi.
+NERİSSA: Güzelce uyulsa daha da güzel olurdu.
+PORTİA: Yapmak, neyin iyi olduğunu bilmek kadar kolay olsaydı, şapeller kilise, yoksulların kulübeleri de prens sarayı olurdu. Kendi öğüdüne uyan vaiz iyi vaizdir: ben yirmi kişiye neyi yapmanın iyi olduğunu öğretmeyi, kendi öğüdüme uyan o yirmi kişiden biri olmaktan daha kolay bulurum. Akıl kana yasa koyabilir ama ateşli bir mizaç soğuk bir buyruğun üstünden atlar; gençlik denen çılgınlık öyle bir tavşandır ki iyi öğüt denen topalın ağlarının üstünden sıçrayıp geçer. Ama bu akıl yürütme bana koca seçtirmeye yaramaz. Ah, şu "seçmek" sözü! Ne istediğim kişiyi seçebilirim ne de sevmediğim kişiyi reddedebilirim; ölü bir babanın son isteği, yaşayan bir kızın isteğini böyle dizginliyor. Zor değil mi, Nerissa, ne birini seçebilmek ne de birini reddedebilmek?
+NERİSSA: Babanız her zaman erdemli bir adamdı; ermiş kişilere ölürken iyi ilhamlar gelir. Onun için altın, gümüş ve kurşundan bu üç sandıkla kurduğu bu kurayı, babanızın niyetini seçen sizi de seçmiş olacağına göre, şüphesiz gerçekten seven biri dışında kimse doğru seçemez. Peki, şimdiye kadar gelmiş olan bu prens taliplerden hangisine karşı içinizde bir sıcaklık var?
+PORTİA: Ne olur, adlarını tek tek say; sen saydıkça ben de anlatayım; anlattıklarıma bakıp gönlümü kestir.
+NERİSSA: Önce Napolili prens var.
+PORTİA: Evet, tay gibi toy biri gerçekten; çünkü atından başka bir şey konuşmaz, atını kendi nallayabilmesini de meziyetlerinin en büyüğü sayar. Korkarım hanımefendi annesi bir nalbantla gönül eğlendirmiş.
+NERİSSA: Sonra Palatin Kontu var.
+PORTİA: O kaşlarını çatmaktan başka bir şey yapmaz, sanki "Beni istemiyorsan sen bilirsin" der gibi. Neşeli hikâyeler dinler, gülümsemez bile. Gençliğinde bu kadar kaba bir hüzünle doluysa, korkarım yaşlanınca ağlayan filozof olup çıkacak. Bu ikisinden biriyle evleneceğime ağzında kemik olan bir kafatasıyla evlenirim daha iyi. Tanrı beni bu ikisinden korusun!
+NERİSSA: Fransız soylusu Mösyö Le Bon için ne dersiniz?
+PORTİA: Tanrı onu yaratmış, insan diye geçsin bari. Doğrusu, alay etmenin günah olduğunu bilirim; ama o mu! Napolilininkinden daha iyi bir atı var, kaş çatmakta Palatin Kontu'ndan daha iyi bir kötü huyu var; o hem herkes hem hiç kimse. Bir ardıç kuşu ötse hemen sekmeye başlar; kendi gölgesiyle eskrim yapar. Onunla evlenirsem yirmi kocayla evlenmiş olurum. Beni hor görse bağışlarım; çünkü beni deli gibi sevse de karşılık veremem.
+NERİSSA: Peki, İngiltere'nin genç baronu Falconbridge'e ne dersiniz?
+PORTİA: Bilirsin, ona hiçbir şey demem, çünkü ne o beni anlar ne ben onu. Ne Latince bilir ne Fransızca ne İtalyanca; sen de mahkemeye çıkıp benim İngilizcemin beş para etmediğine yemin edebilirsin. Yakışıklı bir adam resmi, ama ne yazık, dilsiz bir pandomimle kim konuşabilir? Giyimi de ne tuhaf! Sanırım ceketini İtalya'dan, kabarık pantolonunu Fransa'dan, şapkasını Almanya'dan, davranışlarını da her yerden almış.
+NERİSSA: Ya komşusu İskoç soylusu hakkında ne düşünürsünüz?
+PORTİA: Onda komşuluk hakkını gözeten bir merhamet var; çünkü İngiliz'den bir tokat ödünç aldı ve gücü yetince geri ödeyeceğine yemin etti. Sanırım Fransız da ona kefil oldu, bir tokat daha için mührünü bastı.
+NERİSSA: Saksonya Dükü'nün yeğeni genç Alman'ı nasıl buluyorsunuz?
+PORTİA: Sabahleyin, ayıkken pek kötü; öğleden sonra, sarhoşken büsbütün kötü. En iyi hâlinde insandan biraz aşağı, en kötü hâlinde hayvandan biraz yukarı. Başıma gelebilecek en kötü şey gelse bile, umarım onsuz yapmanın bir yolunu bulurum.
+NERİSSA: Ya sandık seçmeye kalkar da doğru sandığı seçerse? O zaman onu almayı reddederseniz, babanızın vasiyetini yerine getirmeyi reddetmiş olursunuz.
+PORTİA: Onun için, en kötüsünden korktuğumdan, ne olur, yanlış sandığın üstüne koca bir kadeh Ren şarabı koy; içinde şeytan, dışında bu baştan çıkarıcı şey olsa, biliyorum, onu seçer. Bir süngerle evleneceğime her şeyi yaparım, Nerissa.
+NERİSSA: Bu soylulardan birine kalmaktan korkmanıza gerek yok, hanımım. Kararlarını bana açtılar: memleketlerine dönecek, sizi talipliklerle daha fazla rahatsız etmeyecekler; meğer ki babanızın sandıklara bağladığı koşuldan başka bir yolla sizi kazanmak mümkün olsun.
+PORTİA: Sibylla kadar yaşasam da babamın vasiyetindeki yolla alınmadıkça Diana kadar iffetli öleceğim. Bu talip takımının bu kadar akıllı çıkmasına sevindim; çünkü aralarında yokluğuna bayılmadığım tek kişi yok. Tanrı hepsine hayırlı yolculuklar versin.
+NERİSSA: Babanızın sağlığında buraya Montferrat Markisi'yle birlikte gelen, hem bilgin hem asker bir Venedikliyi hatırlamıyor musunuz, hanımım?
+PORTİA: Evet, evet, Bassanio'ydu; yani, sanırım adı öyleydi.
+NERİSSA: Doğru, hanımım. Bu sersem gözlerimin gördüğü bütün erkekler içinde güzel bir hanımı en çok hak eden oydu.
+PORTİA: Onu iyi hatırlıyorum; övgünü hak ettiğini de hatırlıyorum.
+(Bir uşak girer.)
+PORTİA: Ne oldu? Ne haber?
+UŞAK: Dört yabancı veda etmek için sizi arıyor, hanımım. Bir de beşinciden, Fas Prensi'nden bir haberci geldi; efendisi prensin bu gece burada olacağını bildiriyor.
+PORTİA: Beşinciye, öbür dördüne veda ettiğim kadar içten "Hoş geldin" diyebilsem, gelişine sevinirdim. Bir ermiş huyu varsa da şeytan renginde bir teni varsa, beni nikâhlamasın da günahımı bağışlasın daha iyi. Gel, Nerissa. Hey sen, önden yürü. Bir talibin ardından kapıları kapatırken öbürü kapıyı çalıyor. (Çıkarlar.)
+
+3. Sahne: Şakadan senet
+(Venedik. Bir meydan.)
+(Bassanio ile Shylock girerler.)
+SHYLOCK: Üç bin duka; peki.
+BASSANİO: Evet, efendim, üç aylığına.
+SHYLOCK: Üç aylığına; peki.
+BASSANİO: Bunun için, size söylediğim gibi, Antonio senede kefil olacak.
+SHYLOCK: Antonio kefil olacak; peki.
+BASSANİO: İşimi görür müsünüz? Bana bu iyiliği yapar mısınız? Cevabınızı öğrenebilir miyim?
+SHYLOCK: Üç ay için üç bin duka, Antonio da kefil.
+BASSANİO: Buna cevabınız?
+SHYLOCK: Antonio iyi adamdır.
+BASSANİO: Aksine bir söz mü duydunuz?
+SHYLOCK: Yok, yok, yok, yok; iyi adamdır derken demek istediğim, sağlam adamdır, yani borcunu ödeyecek gücü vardır. Yine de varlığı şimdilik bir varsayım: Trablus'a giden bir kalyonu var, bir başkası Hint'e gidiyor; Rialto'da duydum ki üçüncüsü Meksika'da, dördüncüsü İngiltere yolunda, dünyanın dört bir yanına saçılmış başka yatırımları da var. Ama gemi dediğin tahtadır, gemici dediğin insan: kara fareleri var, deniz fareleri var; deniz hırsızları var, kara hırsızları var, korsan diyorum; sonra suların, rüzgârların, kayaların tehlikesi var. Yine de adam sağlamdır. Üç bin duka; sanırım senedini kabul edebilirim.
+BASSANİO: Edebilirsiniz, emin olun.
+SHYLOCK: Edebileceğimden emin olacağım; emin olabilmek için de bir düşüneceğim. Antonio'yla konuşabilir miyim?
+BASSANİO: Bizimle yemeğe buyurursanız.
+SHYLOCK: Evet, domuz kokusu almak için; peygamberiniz Nasıralı'nın şeytanı içine sürdüğü o hayvanın etinden yemek için! Sizinle alışveriş ederim, konuşurum, gezerim, daha neler neler; ama sizinle yemek yemem, içki içmem, dua etmem. Rialto'da ne haber var? Gelen kim?
+(Antonio girer.)
+BASSANİO: Bu, Sinyor Antonio.
+SHYLOCK: (Kendi kendine.) Ne de yaltakçı bir vergici gibi görünüyor! Ondan Hristiyan olduğu için nefret ediyorum; ama daha çok, aşağılık bir saflıkla parayı faizsiz ödünç verip burada, Venedik'te, faizi aramızda düşürdüğü için. Bir kez onu kündeye getirirsem, ona beslediğim eski kini iyice doyururum. Kutsal kavmimizden nefret eder; hem de tacirlerin en çok toplandığı yerde bana, pazarlıklarıma, alın terimle kazandığıma söver, ona faiz der. Onu bağışlarsam soyum lanetlensin!
+BASSANİO: Shylock, duyuyor musunuz?
+SHYLOCK: Elimdeki parayı hesaplıyorum; aklımda kaldığı kadarıyla tam üç bin dukayı hemen bir araya getiremem. Ne çıkar? Soyumdan zengin bir İbrani, Tubal, bana sağlar. Ama durun! Kaç aylığına istiyorsunuz? (Antonio'ya.) Esen olun, sayın Sinyor; az önce tam da sizden söz ediyorduk.
+ANTONİO: Shylock, ben fazlasını alarak ya da vererek ne ödünç veririm ne ödünç alırım; ama dostumun sıkışık ihtiyacını karşılamak için bu âdetimi bozacağım. Ne kadar istediğini öğrendi mi?
+SHYLOCK: Evet, evet, üç bin duka.
+ANTONİO: Hem de üç aylığına.
+SHYLOCK: Unutmuşum; üç ay, siz söylemiştiniz. Peki öyleyse, senediniz; bir bakalım... Ama bakın: faizle ne ödünç verdiğinizi ne ödünç aldığınızı söylediniz sanki.
+ANTONİO: Hiçbir zaman yapmam.
+SHYLOCK: Yakup, dayısı Laban'ın koyunlarını otlatırken... Bu Yakup, bilge anasının onun için çevirdiği işle, kutsal atamız İbrahim'den sonra mirasın üçüncü sahibi oldu; evet, üçüncüsüydü...
+ANTONİO: Ne olmuş ona? Faiz mi almış?
+SHYLOCK: Hayır, faiz almadı; sizin dediğiniz gibi düpedüz faiz değil. Yakup'un ne yaptığına dikkat edin. Laban'la, doğacak kuzulardan çizgili ve alacalı olanlar Yakup'a ücret olarak kalsın diye anlaştıklarında, sonbaharın sonunda kızışan koyunlar koçlara yöneldi. Bu yünlü damızlıklar arasında döl işi tam görülürken, usta çoban birkaç dalın kabuğunu soydu ve tam çiftleşme anında onları azgın koyunların önüne dikti. Koyunlar da gebe kalıp kuzulama vakti gelince alacalı kuzular doğurdu; onlar da Yakup'undu. Bu bir kazanç yoluydu ve Yakup kutsandı; kazanç da berekettir, yeter ki çalınmasın.
+ANTONİO: Bu, efendim, Yakup'un uğruna hizmet ettiği bir talihti; onun elinde olmayan, göğün eliyle yönetilip biçimlenen bir şey. Bunu faizi haklı çıkarmak için mi araya soktun? Yoksa senin altının, gümüşün koyunla koç mu?
+SHYLOCK: Orasını bilemem; ama ben de onu o kadar hızlı kuzulatırım. Yalnız beni dinleyin, Sinyor.
+ANTONİO: Şuna bak, Bassanio: Şeytan bile işine gelince Kutsal Kitap'tan söz okur. Kutsal tanık gösteren kötü bir ruh, yüzü gülen bir alçağa, içi çürük güzel bir elmaya benzer. Ah, yalanın dışı ne kadar güzeldir!
+SHYLOCK: Üç bin duka; güzel, yuvarlak bir para. On iki ayın üçü; bir bakalım, faiz oranı...
+ANTONİO: Eee, Shylock, sana minnet borçlu olacak mıyız?
+SHYLOCK: Sinyor Antonio, Rialto'da kaç kez, kaç kez paralarım, faizlerim yüzünden beni azarladınız. Hep sabırla omuz silkip katlandım, çünkü katlanmak bütün soyumuzun nişanıdır. Bana imansız dersiniz, gırtlak kesen köpek dersiniz, Yahudi kaftanıma tükürürsünüz; hem de hepsi kendi malımı kullandığım için. Peki öyleyse, şimdi anlaşılan yardımıma ihtiyacınız var. Haydi bakalım: bana geliyorsunuz da "Shylock, para isteriz" diyorsunuz. Böyle diyorsunuz; sakalıma balgamını atan, eşiğindeki yabancı bir iti teper gibi beni tekmeleyen siz! İsteğiniz para. Size ne demeliyim? Şöyle dememeli miyim: "Köpeğin parası olur mu? Bir it üç bin duka ödünç verebilir mi?" Yoksa yerlere kadar eğilip bir kölenin sesiyle, nefesimi tutarak, fısıltılı bir alçakgönüllülükle şöyle mi demeliyim: "Sayın efendim, geçen çarşamba üstüme tükürdünüz; falanca gün beni tekmelediniz; bir başka sefer bana köpek dediniz; bu nezaketlerinize karşılık size şu kadar para ödünç vereyim"?
+ANTONİO: Sana yine böyle demeye, yine üstüne tükürmeye, yine seni tekmelemeye pekâlâ hazırım. Bu parayı ödünç vereceksen dostlarına verir gibi verme; dostluk ne zaman dostundan kısır madenin kuzusunu istemiş? Düşmanına ver daha iyi; ödeyemezse cezasını daha rahat bir yüzle tahsil edersin.
+SHYLOCK: Bakın hele, nasıl da köpürüyorsunuz! Ben sizinle dost olmak, sevginizi kazanmak, bana sürdüğünüz lekeleri unutmak, şimdiki ihtiyacınızı karşılayıp paralarım için bir metelik faiz almamak istiyorum; siz ise beni dinlemiyorsunuz. Bu benim iyiliğim.
+BASSANİO: Bu iyilik olurdu.
+SHYLOCK: Bu iyiliği göstereceğim. Benimle bir notere gelin, orada tek başınıza imzalayacağınız senedi mühürleyin; şakadan da şunu yazdıralım: bana falan gün, falan yerde, senette yazılı şu kadar parayı ödemezseniz, ceza olarak tam bir libre güzel etiniz, vücudunuzun benim istediğim yerinden kesilip alınsın.
+ANTONİO: Kabul, inan olsun: böyle bir senedi mühürlerim, üstelik Yahudi'de çok iyilik varmış derim.
+BASSANİO: Benim için böyle bir senet mühürlemeyeceksin; sıkıntımla yaşamayı yeğlerim.
+ANTONİO: Korkma be adam, cezaya düşmem. Şu iki ay içinde, yani senedin vadesinden bir ay önce, bu senedin değerinin üç kere üç katının elime geçmesini bekliyorum.
+SHYLOCK: Ey İbrahim atamız, şu Hristiyanlar ne biçim insanlar! Kendi katı işleri onlara başkalarının niyetinden şüphe etmeyi öğretiyor. Söyleyin bana: o günü kaçırırsa, cezayı tahsil etmekle ne kazanırım? Bir adamdan kesilen bir libre insan eti, koyun, sığır ya da keçi eti kadar değerli değildir, kârlı da değildir. Diyorum ki, gönlünü kazanmak için bu dostluğu uzatıyorum: kabul ederse ne âlâ; etmezse, elveda. Sevgim karşılığında da ne olur, bana haksızlık etmeyin.
+ANTONİO: Evet, Shylock, bu senedi mühürleyeceğim.
+SHYLOCK: Öyleyse hemen noterde buluşalım. Bu şakadan senet için ona talimatınızı verin; ben de gidip dukaları hemen keseye koyayım, savruk bir uşağın güvenilmez bekçiliğine bıraktığım evime bir bakayım; birazdan yanınızdayım.
+ANTONİO: Haydi git, kibar Yahudi. (Shylock çıkar.) İbrani Hristiyan olacak: iyilik bulaştı ona.
+BASSANİO: Tatlı söz ile kötü niyet bir arada; hiç hoşuma gitmiyor.
+ANTONİO: Gel hadi, bunda kaygılanacak ne var? Gemilerim vadeden bir ay önce limana varır. (Çıkarlar.)
+
+2. Perde
+
+1. Sahne: Fas Prensi'nin talebi
+(Belmont. Portia'nın evinde bir oda.)
+(Borazanlar çalar. Fas Prensi ile maiyeti girer; Portia, Nerissa ve öbür hizmetkârlar onlara eşlik eder.)
+FAS PRENSİ: Tenimin renginden ötürü beni hor görmeyin; bu, cilalı güneşin bana giydirdiği gölgeli giysidir, ben o güneşin komşusuyum, yakınında yetiştim. Bana kuzeyde doğmuş en ak teni getirin, Phoebus'un ateşinin buzları zor erittiği yerden; sizin aşkınız için ikimizin de derisini keselim, görelim bakalım kimin kanı daha kırmızı, onunki mi benimki mi. Size söylüyorum, hanımefendi, bu yüzüm yiğitleri korkutmuştur; aşkım üzerine yemin ederim, bizim diyarın en saygın kızları da onu sevmiştir. Bu rengi değiştirmem, meğer ki düşüncelerinizi çalmak için olsun, soylu kraliçem.
+PORTİA: Seçim konusunda yalnızca bir genç kızın gözlerinin nazlı yol göstermesine uymuyorum; üstelik kaderimin kurası, istediğimi seçme hakkını elimden alıyor. Ama babam beni kısıtlamasaydı, aklıyla çevremi çitlemeseydi de, size söylediğim yoldan beni kazananın karısı olmaya bağlamasaydı, siz, ünlü prens, gönlümü kazanmakta bugüne dek gördüğüm her talip kadar şanslı olurdunuz.
+FAS PRENSİ: Bunun için bile teşekkür ederim; o hâlde rica ederim, beni sandıklara götürün, talihimi deneyeyim. İran Şahı'nı ve Sultan Süleyman'a karşı üç meydan savaşı kazanmış bir İran prensini öldüren şu pala üzerine yemin ederim: sizi kazanmak için, hanımefendi, bakan en sert gözlere meydan okurum, yeryüzünün en gözü kara yüreğini cesaretle geçerim, emzikteki yavruları dişi ayının elinden koparırım, evet, av için kükreyen aslanla alay ederim. Ama ne yazık! Herkül ile Likhas zarla hangisinin daha iyi adam olduğunu sınasa, büyük zarı talih zayıf elden de attırabilir; böylece Herkül uşağına yenilir. Ben de öyle, kör talihin elinde, benden değersiz birinin erişebileceği şeyi kaçırabilirim, kederden ölebilirim.
+PORTİA: Şansınızı denemek zorundasınız: ya hiç seçmeye kalkışmayacaksınız, ya da seçmeden önce, yanlış seçerseniz bundan sonra hiçbir kadına evlilik sözü açmayacağınıza yemin edeceksiniz. Onun için iyi düşünün.
+FAS PRENSİ: Açmam da. Haydi, beni talihime götürün.
+PORTİA: Önce tapınağa; yemekten sonra şansınızı denersiniz.
+FAS PRENSİ: İyi talih öyleyse! Ya beni insanların en mutlusu yapsın, ya en lanetlisi. (Borazanlar çalar. Çıkarlar.)
+
+2. Sahne: Launcelot ile kör babası
+(Venedik. Bir sokak.)
+(Launcelot girer.)
+LAUNCELOT: Vicdanım elbette bu efendim Yahudi'den kaçmama izin verir. Şeytan dirseğimin dibinde, beni ayartıyor, diyor ki: “Gobbo, Launcelot Gobbo, iyi Launcelot” ya da “iyi Gobbo”, ya da “iyi Launcelot Gobbo, bacaklarını kullan, fırla, kaç.” Vicdanım diyor ki: “Hayır; dikkat et, namuslu Launcelot; dikkat et, namuslu Gobbo”, ya da yukarıda dediğim gibi, “namuslu Launcelot Gobbo; kaçma; topuklarınla kaçmayı küçümse.” Peki, ama en yürekli şeytan bana pılını pırtını topla diyor: “Haydi!” diyor şeytan; “Yürü!” diyor şeytan; “Tanrı aşkına, yiğit bir yürek takın,” diyor şeytan, “ve kaç.” Peki, ama yüreğimin boynuna sarılmış vicdanım bana pek akıllıca diyor ki: “Namuslu dostum Launcelot, sen namuslu bir adamın oğlusun”, ya da daha doğrusu namuslu bir kadının oğlu; çünkü babam, doğrusu, biraz şeyin tadına bakardı, biraz şeye düşkündü, bir çeşit merakı vardı. Peki, vicdanım diyor ki: “Launcelot, kıpırdama.” “Kıpırda,” diyor şeytan. “Kıpırdama,” diyor vicdanım. “Vicdan,” diyorum, “iyi öğüt veriyorsun.” “Şeytan,” diyorum, “iyi öğüt veriyorsun.” Vicdanımın sözünü dinlersem, efendim Yahudi'nin yanında kalmam gerek, o da, Tanrı korusun, bir çeşit şeytandır; Yahudi'den kaçarsam şeytanın sözünü dinlemiş olurum, o da, sözüm meclisten dışarı, şeytanın ta kendisidir. Elbette Yahudi düpedüz şeytanın kendisi, ete kemiğe büzülmüşü; vicdanımca, beni Yahudi'nin yanında kalmaya yönelten vicdanım da katı bir vicdandan başka bir şey değil. Şeytan daha dostça öğüt veriyor: kaçacağım, şeytan; topuklarım emrinde; kaçacağım.
+(Elinde bir sepetle Yaşlı Gobbo girer.)
+YAŞLI GOBBO: Genç efendi, siz, rica ederim, Yahudi efendinin evine hangi yoldan gidilir?
+LAUNCELOT: (Kendi kendine.) Ey gökler, bu benim öz babam! Gözü kumlu, hatta çakıllı kör olduğundan beni tanımıyor. Onu biraz izdiham edeyim.
+YAŞLI GOBBO: Genç beyefendi, rica ederim, Yahudi efendinin evine hangi yoldan gidilir?
+LAUNCELOT: Bir sonraki dönemeçte sağınıza sapın, ama ondan sonrakinin de sonrakinde solunuza; vallahi, en sonraki dönemeçte hiçbir yana sapmayın, dolambaçlı yoldan dosdoğru Yahudi'nin evine inin.
+YAŞLI GOBBO: Tanrı'nın azizleri hakkı için, bulması zor bir yol bu. Onun yanında oturan Launcelot diye biri hâlâ onun yanında oturuyor mu, söyleyebilir misiniz?
+LAUNCELOT: Genç Launcelot Efendi'den mi söz ediyorsunuz? (Kendi kendine.) Şimdi bakın; şimdi gözlerinden selleri akıtacağım. Genç Launcelot Efendi'den mi söz ediyorsunuz?
+YAŞLI GOBBO: Efendi değil, efendim, yoksul bir adamın oğlu. Babası, kendim söylemek gibi olmasın, namuslu, son derece yoksul bir adamdır, Tanrı'ya şükür de hâli vakti yerindedir.
+LAUNCELOT: Peki, babası ne olursa olsun, biz genç Launcelot Efendi'den söz ediyoruz.
+YAŞLI GOBBO: Zatıâlinizin dostu Launcelot'tan, efendim.
+LAUNCELOT: Ama rica ederim, ergo, ihtiyar, ergo, yalvarırım, genç Launcelot Efendi'den mi söz ediyorsunuz?
+YAŞLI GOBBO: Launcelot'tan, efendiliğiniz izin verirse.
+LAUNCELOT: Ergo, Launcelot Efendi. Launcelot Efendi'den söz etmeyin, baba; çünkü o genç beyefendi, Kaderlere, Alın Yazılarına ve böyle tuhaf sözlere, Üç Kızkardeş'e ve böyle ilim dallarına göre gerçekten vefat etmiştir, ya da sizin düz lafınızla, cennete gitmiştir.
+YAŞLI GOBBO: Aman, Tanrı korusun! O oğlan yaşlılığımın bastonuydu, tek dayanağımdı.
+LAUNCELOT: Ben sopaya mı benziyorum, ahır direğine mi, bastona mı, dayanağa mı? Beni tanıyor musunuz, baba?
+YAŞLI GOBBO: Vah vah, sizi tanımıyorum, genç beyefendi; ama rica ederim, söyleyin bana, oğlum, Tanrı rahmet eylesin, sağ mı, ölü mü?
+LAUNCELOT: Beni tanımıyor musunuz, baba?
+YAŞLI GOBBO: Ne yazık, efendim, gözüm kumlu; sizi tanımıyorum.
+LAUNCELOT: Yok, doğrusu, gözleriniz yerinde olsa da beni tanıyamayabilirdiniz: kendi çocuğunu tanıyan baba akıllı babadır. Peki, ihtiyar, size oğlunuzdan haber vereyim: hayır duanızı verin bana. Gerçek gün ışığına çıkar; cinayet uzun süre saklanamaz; bir adamın oğlu saklanabilir ama sonunda gerçek ortaya çıkar.
+YAŞLI GOBBO: Rica ederim, efendim, kalkın; eminim siz benim oğlum Launcelot değilsiniz.
+LAUNCELOT: Rica ederim, bu şakayı daha fazla uzatmayalım, hayır duanızı verin bana: ben Launcelot'um, eskiden oğlanınız olan, şimdi oğlunuz olan, ileride de evladınız olacak olan.
+YAŞLI GOBBO: Oğlum olduğunuzu düşünemiyorum.
+LAUNCELOT: Buna ne düşüneceğimi bilmiyorum; ama ben Launcelot'um, Yahudi'nin adamı, karınız Margery'nin de benim anam olduğundan eminim.
+YAŞLI GOBBO: Adı Margery, gerçekten. Yemin ederim, sen Launcelot'san benim kanımdan canımdansın. Tanrı'ya şükürler olsun! Ne sakal bırakmışsın! Çenende, araba atım Dobbin'in kuyruğundakinden daha çok kıl var.
+LAUNCELOT: Öyleyse Dobbin'in kuyruğu geriye doğru uzuyor olmalı: onu son gördüğümde kuyruğunda benim yüzümdekinden daha çok kıl vardı, ondan eminim.
+YAŞLI GOBBO: Tanrım, ne kadar değişmişsin! Efendinle nasıl geçiniyorsunuz? Ona bir hediye getirdim. Şimdi aranız nasıl?
+LAUNCELOT: İyi, iyi; ama ben kendi hesabıma kaçmayı kafaya koyduğuma göre, biraz yol almadan da kafamı yastığa koymam. Efendim tam bir Yahudi: ona hediye ha! Ona bir urgan verin. Onun hizmetinde açlıktan kırılıyorum; parmaklarımın hepsini kaburgalarımla sayabilirsiniz. Baba, geldiğinize sevindim: hediyenizi benim için Bassanio Efendi diye birine verin, o gerçekten harika yeni uşak giysileri dağıtıyor; onun hizmetine girmezsem, Tanrı'nın toprağı nereye kadar uzanıyorsa oraya kadar kaçarım. Ah ne talih! İşte adam geliyor: haydi yanına, baba; çünkü Yahudi'ye bir gün daha hizmet edersem ben de Yahudi olayım.
+(Bassanio, Leonardo ve öbür adamlarıyla girer.)
+BASSANİO: Öyle yapabilirsin; ama acele et ki akşam yemeği en geç saat beşte hazır olsun. Şu mektuplar yerlerine ulaşsın; uşak giysilerini diktirmeye ver, Gratiano'ya da söyle, hemen kaldığım yere gelsin. (Bir uşak çıkar.)
+LAUNCELOT: Haydi yanına, baba.
+YAŞLI GOBBO: Tanrı zatıâlinizi korusun!
+BASSANİO: Sağ ol! Benden bir isteğin mi var?
+YAŞLI GOBBO: İşte oğlum, efendim, yoksul bir oğlan…
+LAUNCELOT: Yoksul bir oğlan değil, efendim, zengin Yahudi'nin adamı; ki şey ister, efendim, babamın tafsilatıyla arz edeceği üzere…
+YAŞLI GOBBO: Hizmete büyük bir arızası var, efendim, nasıl derler, hizmet etmeye…
+LAUNCELOT: Gerçekten, kısası ve uzunu şu ki Yahudi'ye hizmet ediyorum, bir de dileğim var, babamın tafsilatıyla arz edeceği üzere…
+YAŞLI GOBBO: Efendisiyle bu oğlan, zatıâlinizin huzurunda sözüm meclisten dışarı, pek öyle aralarından su sızmaz değildir…
+LAUNCELOT: Kısacası, işin aslı şu ki Yahudi bana haksızlık ettiği için beni, babamın, ki umarım yaşlı bir adamdır, size beyin edeceği üzere…
+YAŞLI GOBBO: Zatıâlinize sunmak istediğim bir tabak güvercin var burada, dileğim de şu ki…
+LAUNCELOT: Kısacık söylemek gerekirse, dilek bana ilgisizdir, zatıâliniz bunu bu namuslu ihtiyardan öğrenecek; kendim söylemek gibi olmasın, ihtiyar ama yoksul bir adamdır, babamdır.
+BASSANİO: Biriniz ikiniz adına konuşsun. Ne istiyorsunuz?
+LAUNCELOT: Size hizmet etmek, efendim.
+YAŞLI GOBBO: İşin özrü bu, efendim.
+BASSANİO: Seni iyi tanırım; dileğine kavuştun. Efendin Shylock bugün benimle konuştu, seni bana tavsiye etti; zengin bir Yahudi'nin hizmetinden çıkıp böyle yoksul bir beyefendinin adamı olmak terfi sayılırsa, terfi ettin.
+LAUNCELOT: Eski atasözü efendim Shylock ile sizin aranızda pek güzel paylaşılmış, efendim: sizde Tanrı'nın lütfu var, efendim, onda da varlık.
+BASSANİO: İyi söyledin. Git, ihtiyar, oğlunla. Eski efendinden izin al, sonra kaldığım yeri sorup bul. Ona arkadaşlarınınkinden daha bol şeritli bir uşak giysisi verin; bununla ilgilenin.
+LAUNCELOT: Baba, içeri. Hizmet bulamıyorum, değil mi; ağzımda dilim yok, değil mi! Hele bakın, İtalya'da Kutsal Kitap'a el basıp yemin eden benimkinden daha güzel bir avuç içi varsa, ben de talihliyim demek. Şuna bakın, ne mütevazı bir hayat çizgisi! Şurada da ufacık bir avuç karı: vah vah, on beş karı da nedir ki! On bir dul, dokuz kız, bir adam için mütevazı bir gelir; sonra üç kez boğulmaktan kurtulmak, bir de kuş tüyü bir yatağın kenarında canımı tehlikeye atmak; işte mütevazı kurtuluşlar. Peki, Talih bir kadınsa, bu işte iyi kızdır. Baba, gelin; Yahudi'yle göz açıp kapayıncaya kadar vedalaşırım. (Launcelot ile Yaşlı Gobbo çıkar.)
+BASSANİO: Rica ederim, iyi Leonardo, şunu aklında tut: bunlar alınıp yerli yerine konunca çabuk dön, çünkü bu gece en çok değer verdiğim dostlarıma ziyafet veriyorum. Haydi, acele et, git.
+LEONARDO: Bu iş için elimden geleni yapacağım.
+(Gratiano girer.)
+GRATİANO: Efendin nerede?
+LEONARDO: Şurada, efendim, yürüyor. (Çıkar.)
+GRATİANO: Sinyor Bassanio!
+BASSANİO: Gratiano!
+GRATİANO: Senden bir dileğim var.
+BASSANİO: Kabul edildi.
+GRATİANO: Beni geri çevirmemelisin: seninle Belmont'a gelmeliyim.
+BASSANİO: Öyleyse gelmelisin. Ama beni dinle, Gratiano: fazla taşkınsın, fazla kaba, sesin fazla yüksek; bunlar sana pek yakışır, bizim gibilerin gözünde kusur da görünmez; ama seni tanımadıkları yerde, işte orada biraz fazla serbest görünür. Rica ederim, zahmet et de o hoplayıp zıplayan ruhunu birkaç damla soğuk ölçülülükle yatıştır; yoksa senin taşkınlığın yüzünden gittiğim yerde yanlış anlaşılırım, umutlarımı yitiririm.
+GRATİANO: Sinyor Bassanio, dinle beni: eğer ağırbaşlı bir kılığa bürünmezsem, saygıyla konuşmazsam, yemini arada bir etmekle yetinmezsem, cebimde dua kitapları taşımazsam, mahcup mahcup bakmazsam, dahası, sofra duası okunurken gözlerimi şapkamla böyle örtüp iç çekerek “amin” demezsem, büyükannesini memnun etmek için ciddi görünmeyi iyice öğrenmiş biri gibi bütün nezaket kurallarına uymazsam, bir daha bana güvenme.
+BASSANİO: Peki, nasıl davranacağını göreceğiz.
+GRATİANO: Yok, ama bu gece hariç: beni bu gece yapacaklarımızla ölçmeyeceksin.
+BASSANİO: Hayır, yazık olurdu; tersine, en cüretli neşe giysini giymeni rica ederim, çünkü eğlenmeye niyetli dostlarımız var. Ama hoşça kal, bir işim var.
+GRATİANO: Ben de Lorenzo'yla ötekilerin yanına gitmeliyim; ama yemek vakti sana uğrarız. (Çıkarlar.)
+
+3. Sahne: Jessica'nın mektubu
+(Aynı yer. Shylock'un evinde bir oda.)
+(Jessica ile Launcelot girer.)
+JESSİCA: Babamdan böyle ayrılacağına üzülüyorum. Evimiz cehennem, sen de neşeli bir şeytan olarak can sıkıntısını biraz olsun dağıtıyordun. Ama hoşça kal; al, sana bir duka. Bir de, Launcelot, birazdan akşam yemeğinde Lorenzo'yu göreceksin, yeni efendinin konuğu o; ona bu mektubu ver, gizlice ver. Haydi, hoşça kal: babamın beni seninle konuşurken görmesini istemem.
+LAUNCELOT: Elveda! Gözyaşlarım dilimi sergiliyor. Güzeller güzeli dinsiz, tatlılar tatlısı Yahudi! Bir Hristiyan hınzırlık edip sizi peydahlamadıysa ben de çok yanılıyorum. Ama elveda: bu aptal damlalar erkek yüreğimi biraz boğuyor. Elveda.
+JESSİCA: Hoşça kal, iyi Launcelot. (Launcelot çıkar.) Vah, babamın çocuğu olmaktan utanmam ne korkunç bir günah! Ama onun kanından bir kızsam da huyundan değilim. Ah Lorenzo, sözünü tutarsan bu çekişmeye son veririm: Hristiyan olur, seni seven karın olurum. (Çıkar.)
+
+4. Sahne: Maskeli eğlence hazırlığı
+(Aynı yer. Bir sokak.)
+(Gratiano, Lorenzo, Salarino ve Salanio girer.)
+LORENZO: Yok, yemek vakti sıvışırız, kaldığım yerde kılık değiştirip döneriz, hepsi bir saat içinde.
+GRATİANO: Doğru dürüst hazırlık yapmadık.
+SALARİNO: Meşalecileri daha konuşmadık bile.
+SALANİO: Zarifçe düzenlenmezse berbat olur; bence hiç girişmemek daha iyi.
+LORENZO: Saat daha dört; hazırlanmak için iki saatimiz var.
+(Elinde bir mektupla Launcelot girer.)
+LORENZO: Dostum Launcelot, ne haber?
+LAUNCELOT: Bunu açmak isterseniz, bir şeyi gösterir gibi gözükecektir.
+LORENZO: Bu eli tanırım: vallahi, güzel bir el; yazan el kâğıttan da ak.
+GRATİANO: Aşk haberi, vallahi.
+LAUNCELOT: İzninizle, efendim.
+LORENZO: Nereye gidiyorsun?
+LAUNCELOT: Vallahi, efendim, eski efendim Yahudi'yi bu akşam yeni efendim Hristiyan'ın yemeğine çağırmaya.
+LORENZO: Dur, al şunu: kibar Jessica'ya söyle, onu yarı yolda bırakmayacağım; gizlice söyle. Haydi, beyler, (Launcelot çıkar.) bu geceki maskeli eğlence için hazırlanacak mısınız? Benim bir meşalecim var.
+SALARİNO: Evet, vallahi, hemen gidip ilgileneyim.
+SALANİO: Ben de.
+LORENZO: Bir saat sonra Gratiano'nun kaldığı yerde benimle ve Gratiano'yla buluşun.
+SALARİNO: Öyle yapsak iyi olur. (Salarino ile Salanio çıkar.)
+GRATİANO: O mektup güzel Jessica'dan değil miydi?
+LORENZO: Sana her şeyi anlatmam gerek. Onu babasının evinden nasıl alacağımı, yanına ne kadar altın ve mücevher aldığını, hangi uşak oğlan kıyafetini hazır ettiğini yazmış. Yahudi babası bir gün cennete giderse, kibar kızının hatırı için olacak; talihsizlik de onun yoluna çıkmaya cesaret edemez, meğer ki şu bahaneyle çıksın: imansız bir Yahudi'nin kızı olduğu için. Gel, benimle yürü; giderken şunu oku. Güzel Jessica benim meşalecim olacak. (Çıkarlar.)
+
+5. Sahne: Shylock'un anahtarları
+(Aynı yer. Shylock'un evinin önü.)
+(Shylock ile Launcelot girer.)
+SHYLOCK: Peki, göreceksin, kendi gözlerin hakem olacak, ihtiyar Shylock ile Bassanio arasındaki farkı. Hey, Jessica! Benim yanımda yaptığın gibi orada tıkınamayacaksın. Hey, Jessica! Uyuyup horlamak, giysi yırtmak da yok. Jessica, diyorum sana!
+LAUNCELOT: Hey, Jessica!
+SHYLOCK: Sana seslen diyen kim? Ben sana seslen demiyorum.
+LAUNCELOT: Zatıâliniz bana hep, söylenmeden hiçbir şey yapamazsın, derdiniz.
+(Jessica girer.)
+JESSİCA: Çağırdınız mı? Ne istiyorsunuz?
+SHYLOCK: Akşam yemeğine çağrıldım, Jessica. Al anahtarlarımı. Ama neden gideyim? Sevgiden çağrılmadım; yağ çekiyorlar bana. Yine de kinle gideceğim, o savurgan Hristiyan'ı yiyip içmeye. Jessica, kızım, eve göz kulak ol. Gitmeye hiç gönlüm yok: huzurumu bozacak bir kötülük kaynıyor bir yerde, çünkü bu gece rüyamda para keseleri gördüm.
+LAUNCELOT: Yalvarırım, efendim, gidin: genç efendim yakınmanızı bekliyor.
+SHYLOCK: Ben de onunkini.
+LAUNCELOT: Hepsi birlikte bir dolap çevirmişler; maskeli eğlence göreceksiniz demiyorum; ama görürseniz, geçen Kara Pazartesi sabah saat altıda burnumun kanaması boşuna değilmiş demek; o yıl da dört yıl önceki Kül Çarşambası'nın öğleden sonrasına denk gelmişti.
+SHYLOCK: Ne, maskeli eğlence mi var? Dinle beni, Jessica: kapılarımı kilitle; davulu ve eğri boyunlu kavalın iğrenç cıyaklamasını duyunca pencerelere tırmanma, yüzleri boyalı Hristiyan budalaları seyretmek için kafanı sokağa uzatma; evimin kulaklarını tıka, yani pencerelerimi demek istiyorum: boş züppeliğin sesi ağırbaşlı evime girmesin. Yakup'un asası üzerine yemin ederim, bu gece dışarıda ziyafete hiç niyetim yok; ama gideceğim. Önümden git, bana bak; geleceğimi söyle.
+LAUNCELOT: Önden gidiyorum, efendim. Küçükhanım, ne olursa olsun pencereden bakın: bir Hristiyan geçecek buradan, değer ona bir Yahudi kızı baksa candan. (Çıkar.)
+SHYLOCK: Ne diyor o Hacer'in soyundan gelen budala, ha?
+JESSİCA: “Hoşça kalın, küçükhanım” dedi; başka bir şey değil.
+SHYLOCK: Soytarı iyi kalpli sayılır, ama pek obur; kazanç işinde salyangoz kadar yavaş, gündüzleri de yaban kedisinden çok uyur. Asalak arılar benim kovanımda barınmaz; onun için ondan ayrılıyorum, hem de onu, ödünç kesesini çarçur etmesine yardım edecek birine bırakarak. Peki, Jessica, içeri gir; belki hemen dönerim. Sana dediğimi yap; arkandan kapıları kapat. Sıkı bağla, sağlam bul: tutumlu akılda bu söz hiç eskimez. (Çıkar.)
+JESSİCA: Hoşça kalın; talihim ters dönmezse, ben bir baba kaybettim, siz de bir kız. (Çıkar.)
+
+6. Sahne: Jessica'nın kaçışı
+(Aynı yer.)
+(Gratiano ile Salarino maskeli olarak girer.)
+GRATİANO: Lorenzo'nun beklememizi istediği saçak bu.
+SALARİNO: Saati neredeyse geçti.
+GRATİANO: Saatini aşması da şaşılacak şey, çünkü âşıklar hep saatten önce koşar.
+SALARİNO: Ah, Venüs'ün güvercinleri aşkın yeni senetlerini mühürlemeye giderken, verilmiş sözü bozmadan tutmak için uçtuklarından on kat hızlı uçar!
+GRATİANO: Bu hep böyledir: kim ziyafetten oturduğu zamanki keskin iştahla kalkar? Usandırıcı adımlarını, onları ilk attığı zamanki sönmemiş ateşle geri yürüyen at nerede? Dünyada her şey, elde edilince değil, peşinden koşulurken daha çok heves verir. Bayraklarla süslü gemi, fahişe rüzgârın sarıp sarmaladığı gemi, doğduğu koydan nasıl da toy bir delikanlı gibi, savurgan bir oğul gibi çıkar! Fahişe rüzgârın zayıflattığı, yırttığı, dilenciye çevirdiği gemi, kaburgaları fırtınadan yıpranmış, yelkenleri paramparça, nasıl da savurgan oğul gibi geri döner!
+SALARİNO: İşte Lorenzo geliyor; bunun gerisini sonra konuşuruz.
+(Lorenzo girer.)
+LORENZO: Tatlı dostlar, bu kadar geciktiğim için sabrınıza sığınırım; sizi bekleten ben değilim, işlerim. Siz de bir gün karı için hırsızlığa çıkarsanız, o zaman ben de sizin için bu kadar beklerim. Yaklaşın; Yahudi kayınpederim burada oturur. Hey! İçeride kim var?
+(Jessica, oğlan kılığında, yukarıda görünür.)
+JESSİCA: Kimsin? İyice emin olmak için söyle bana, sesini tanıdığıma yemin edebilsem de.
+LORENZO: Lorenzo, senin sevgilin.
+JESSİCA: Lorenzo, elbette; sevgilim de, gerçekten, çünkü kimi bu kadar severim ki? Ama senden başka kim bilebilir, Lorenzo, senin olup olmadığımı?
+LORENZO: Gök de düşüncelerin de tanık, sen benimsin.
+JESSİCA: Al, şu mücevher kutusunu tut; zahmetine değer. Gece olduğuna seviniyorum, bana bakamıyorsun, çünkü kılık değiştirdiğim için çok utanıyorum. Ama aşk kördür, âşıklar kendi yaptıkları tatlı çılgınlıkları göremez; görebilselerdi, beni böyle bir oğlana dönüşmüş görünce Küpid'in kendisi bile kızarırdı.
+LORENZO: Aşağı in, çünkü benim meşalecim olacaksın.
+JESSİCA: Ne, utançlarıma bir de ben mi ışık tutayım? Onlar kendi başlarına zaten fazla hafif, vallahi fazlasıyla hafif. Meşalecilik ortaya çıkarmanın işidir, sevgilim; bense gizlenmeliyim.
+LORENZO: Gizlisin zaten, tatlım, bu sevimli oğlan kılığında bile. Ama hemen gel; çünkü gizli gece kaçıp gidiyor, Bassanio'nun ziyafetinde de bizi bekliyorlar.
+JESSİCA: Kapıları sıkıca kapatayım, biraz daha dukayla yaldızlanayım, hemen yanındayım. (Yukarıdan çıkar.)
+GRATİANO: Başlığım hakkı için, bu kız Yahudi değil, düpedüz bizden!
+LORENZO: Kahrolayım ki onu yürekten seviyorum; çünkü akıllıdır, onu yargılayabiliyorsam; güzeldir, gözlerim yanılmıyorsa; vefalıdır, kendini öyle kanıtladığı gibi. Bunun için, kendisi gibi, akıllı, güzel ve vefalı olarak, değişmez ruhumda yer alacak.
+(Jessica aşağıda girer.)
+LORENZO: Geldin mi? Haydi beyler, gidelim! Maskeli eğlence arkadaşlarımız şimdiye bizi bekliyordur. (Jessica ve Salarino ile çıkar.)
+(Antonio girer.)
+ANTONİO: Kim var orada?
+GRATİANO: Sinyor Antonio!
+ANTONİO: Ayıp, ayıp, Gratiano! Ötekilerin hepsi nerede? Saat dokuz: bütün dostlarımız seni bekliyor. Bu gece maskeli eğlence yok: rüzgâr döndü; Bassanio hemen gemiye binecek. Seni aramaya yirmi kişi gönderdim.
+GRATİANO: Buna sevindim: bu gece yelken açıp gitmekten daha büyük bir zevk istemem. (Çıkarlar.)
+
+7. Sahne: Altın sandık
+(Belmont. Portia'nın evinde bir oda.)
+(Borazanlar çalar. Portia, Fas Prensi ve maiyetleri girer.)
+PORTİA: Gidin, perdeleri çekin de bu soylu prense sandıkları gösterin. Şimdi seçiminizi yapın.
+FAS PRENSİ: Birincisi altın, üstünde şu yazı var: “Beni seçen, birçok kişinin istediğini kazanır.” İkincisi gümüş, şu sözü taşıyor: “Beni seçen, hak ettiği kadarını alır.” Bu üçüncüsü, donuk kurşun, uyarısı da kendisi kadar kaba: “Beni seçen, nesi varsa vermeli ve ortaya koymalı.” Doğru seçip seçmediğimi nereden bileceğim?
+PORTİA: Birinin içinde benim resmim var, prens: onu seçerseniz, ben de sizinim.
+FAS PRENSİ: Bir tanrı yargıma yol göstersin! Bakalım; yazıları baştan bir daha gözden geçireyim. Bu kurşun sandık ne diyor? “Beni seçen, nesi varsa vermeli ve ortaya koymalı.” Vermeli: ne için? Kurşun için mi? Kurşun için ortaya mı koymalı? Bu sandık tehdit ediyor. Her şeyini ortaya koyan, güzel kazançlar umduğu için koyar; altın bir gönül cüruf gösterişine eğilmez. Öyleyse kurşun için ne bir şey veririm ne bir şey ortaya koyarım. Bakire renkli gümüş ne diyor? “Beni seçen, hak ettiği kadarını alır.” Hak ettiği kadarını! Dur orada, Fas Prensi, değerini şaşmaz bir elle tart. Kendi gözündeki değerinle ölçülürsen, yeterince hak ediyorsun; ama bu yeterlik hanımefendiye kadar uzanmayabilir. Yine de hak ettiğimden korkmak kendimi zayıflıkla küçümsemek olurdu. Hak ettiğim kadarını! İşte, o hanımefendidir: soyumla da servetimle de onu hak ediyorum, inceliklerimle ve terbiyemle de; ama bunlardan da çok, aşkımla hak ediyorum. Ya daha fazla dolaşmadan burada seçersem? Altına kazınmış bu sözü bir kez daha görelim: “Beni seçen, birçok kişinin istediğini kazanır.” İşte, o hanımefendidir: bütün dünya onu istiyor; dünyanın dört bucağından geliyorlar bu mabedi, nefes alan bu ölümlü azizeyi öpmeye. Hirkanya çölleri, geniş Arabistan'ın uçsuz bucaksız ıssızlıkları şimdi prenslerin güzel Portia'yı görmeye geldiği işlek yollar gibi. Hırslı başıyla göğün yüzüne tüküren su krallığı bile yabancı ruhları durduracak bir engel değil; güzel Portia'yı görmeye bir dereyi geçer gibi geliyorlar. Bu üçünden biri onun göksel resmini taşıyor. Kurşunun onu taşıması olası mı? Böyle aşağılık bir şey düşünmek lanet olurdu; karanlık mezarda onun kefenini sarmaya bile kurşun fazla kaba kaçar. Yoksa denenmiş altından on kat değersiz gümüşe mi gömüldüğünü düşüneyim? Ah günahkâr düşünce! Bu kadar değerli bir mücevher hiçbir zaman altından aşağı bir yuvaya takılmadı. İngiltere'de altına basılmış, üstünde melek resmi olan bir para var; ama o melek üstüne kazınmıştır; burada ise altın bir yatakta bir melek ta içeride yatıyor. Anahtarı verin bana: burada seçiyorum, talihim ne olacaksa olsun!
+PORTİA: Alın, prens; benim suretim oradaysa, sizinim. (Prens altın sandığı açar.)
+FAS PRENSİ: Ah cehennem! Bu da ne? Ölümün kurukafası! Boş göz çukurunda yazılı bir kâğıt var! Yazıyı okuyayım. (Okur.) Her parlayan altın değildir; bunu sık duymuşsundur, bilinir. Nice adam canını vermiştir yalnız dışımı görmek için; yaldızlı mezarda kurt beslenir. Gözün pek olduğu kadar aklın da olsaydı, kolun genç, yargın yaşlı olsaydı, cevabın kâğıda yazılmazdı: hoşça kal; isteğin soğudu. Soğudu, gerçekten; emek de boşa gitti. Öyleyse elveda sıcaklık, hoş geldin ayaz! Portia, elveda. Uzun uzun vedalaşamayacak kadar kederliyim: kaybedenler böyle ayrılır. (Maiyetiyle çıkar. Borazanlar çalar.)
+PORTİA: Kibarca kurtulduk. Perdeleri çekin, gidin. Onun tenindekilerin hepsi böyle seçsin. (Çıkarlar.)
+
+8. Sahne: Kaçışın ardından
+(Venedik. Bir sokak.)
+(Salarino ile Salanio girer.)
+SALARİNO: Ne diyorsun, Bassanio'nun yelken açtığını gördüm: Gratiano da onunla gitti; gemilerinde Lorenzo'nun olmadığından da eminim.
+SALANİO: Alçak Yahudi feryatlarla Dük'ü ayağa kaldırdı, Dük de onunla birlikte Bassanio'nun gemisini aramaya gitti.
+SALARİNO: Geç kaldı, gemi yelken açmıştı; ama orada Dük'e, Lorenzo ile âşığı Jessica'nın bir gondolda birlikte görüldüğü bildirildi. Üstelik Antonio da Dük'e, onların Bassanio'yla gemide olmadıklarını doğruladı.
+SALANİO: Köpek Yahudi'nin sokaklarda haykırdığı kadar karmakarışık, tuhaf, azgın ve dönek bir öfke hiç duymadım: “Kızım! Ah dukalarım! Ah kızım! Bir Hristiyan'la kaçtı! Ah Hristiyan dukalarım! Adalet! Kanun! Dukalarım, kızım! Mühürlü bir kese, iki mühürlü kese duka, çifte duka, kızım çaldı benden! Mücevherler de, iki taş, iki zengin, değerli taş, kızım çaldı! Adalet! Bulun kızı; taşlar da üstünde, dukalar da!”
+SALARİNO: Venedik'in bütün oğlanları da peşine takılmış, “Taşları, kızı, dukaları!” diye bağırıyor.
+SALANİO: İyi yürekli Antonio gününü kaçırmasın, yoksa bunun bedelini o öder.
+SALARİNO: Vallahi, iyi ki hatırlattın. Dün bir Fransız'la konuştum; bana dedi ki Fransızlarla İngilizleri ayıran dar denizde bizim ülkeden zengin yüklü bir gemi batmış. Anlatırken aklıma Antonio geldi; içimden onun gemisi olmamasını diledim.
+SALANİO: Duyduğunu Antonio'ya söylesen iyi olur; ama birden söyleme, üzülebilir.
+SALARİNO: Yeryüzünde ondan iyi kalpli bir beyefendi yoktur. Bassanio ile Antonio'nun ayrılışını gördüm. Bassanio dönüşünü çabuk tutacağını söyledi; o da şöyle cevap verdi: “Öyle yapma; benim için işini yarım yamalak bırakma, Bassanio, zamanın tam olgunlaşmasını bekle. Yahudi'nin elindeki benim senedime gelince, o senin aşk dolu aklına hiç girmesin. Neşeli ol; aklını en çok kur yapmaya, orada sana yakışacak güzel aşk gösterilerine ver.” Tam o sırada gözleri yaşla dolu, yüzünü çevirdi, elini arkasına uzattı, şaşılacak bir sevgiyle Bassanio'nun elini sıktı; böylece ayrıldılar.
+SALANİO: Bence dünyayı yalnız onun için seviyor. Rica ederim, gidip onu bulalım, sarıldığı kederi bir eğlenceyle biraz dağıtalım.
+SALARİNO: Gidelim. (Çıkarlar.)
+
+9. Sahne: Gümüş sandık
+(Belmont. Portia'nın evinde bir oda.)
+(Nerissa bir uşakla girer.)
+NERİSSA: Çabuk, çabuk, rica ederim; perdeyi hemen çek. Aragon Prensi yeminini etti, şimdi seçimini yapmaya geliyor.
+(Borazanlar çalar. Aragon Prensi, Portia ve maiyetleri girer.)
+PORTİA: Bakın, sandıklar işte orada, soylu prens: içinde benim bulunduğum sandığı seçerseniz, düğünümüz hemen yapılır; ama seçemezseniz, başka söz söylemeden, lordum, hemen buradan gitmeniz gerekir.
+ARAGON PRENSİ: Üç şeye uymaya yeminle bağlandım: önce, hangi sandığı seçtiğimi kimseye açmamaya; sonra, doğru sandığı bulamazsam, ömrüm boyunca hiçbir kıza evlenmek için kur yapmamaya; son olarak, seçimimde talihim yaver gitmezse, sizi hemen bırakıp gitmeye.
+PORTİA: Değersiz varlığım için talihini denemeye gelen herkes bu şartlara yemin eder.
+ARAGON PRENSİ: Ben de buna hazırlandım. Şimdi talih, yüreğimin umuduna! Altın, gümüş ve değersiz kurşun. “Beni seçen, nesi varsa vermeli ve ortaya koymalı.” Ben bir şey vermeden ya da ortaya koymadan önce daha güzel görünmelisin. Altın sandık ne diyor? Ha! Bakalım: “Beni seçen, birçok kişinin istediğini kazanır.” Birçok kişinin istediğini! O “birçok” sözüyle, görünüşe göre seçen, saf gözün öğrettiğinden fazlasını öğrenmeyen ahmak kalabalık kastedilmiş olabilir; o göz içeriye bakmaz, kırlangıç gibi yuvasını dış duvara, rüzgâra yağmura açık yere, tam tehlikenin gelip geçtiği yola kurar. Birçok kişinin istediğini seçmeyeceğim, çünkü sıradan ruhlarla bir olup kendimi kaba kalabalıklarla aynı sıraya koymam. Öyleyse sana, ey gümüş hazine evi; bir kez daha söyle bana hangi yazıyı taşıyorsun: “Beni seçen, hak ettiği kadarını alır.” İyi de söylemiş; çünkü kim liyakat damgası olmadan talihi kandırıp onurlu olmaya kalkışabilir? Kimse hak etmediği bir payeyi taşımaya cüret etmesin. Ah, keşke mülkler, rütbeler ve makamlar yolsuzlukla elde edilmeseydi, temiz onur onu taşıyanın liyakatiyle satın alınsaydı! O zaman şimdi başı açık duranların kaçı başını örterdi! Buyuranların kaçı buyruk alırdı! Şerefin gerçek tohumundan ne çok aşağılık köylülük ayıklanırdı! Zamanın samanından ve yıkıntısından ne çok şeref toplanıp yeniden cilalanırdı! Peki, ama seçimime dönelim: “Beni seçen, hak ettiği kadarını alır.” Hak ettiğimi varsayıyorum. Bunun anahtarını verin bana, talihimi hemen burada açayım. (Gümüş sandığı açar.)
+PORTİA: Orada bulduğunuz şey için fazla uzun bir duraklama.
+ARAGON PRENSİ: Bu da ne? Gözlerini kırpıştıran bir aptalın resmi, bana bir kâğıt uzatıyor! Okuyayım. Portia'ya ne kadar da benzemiyorsun! Umutlarıma, hak ettiklerime ne kadar da benzemiyorsun! “Beni seçen, hak ettiği kadarını alır.” Bir ahmak kafasından fazlasını hak etmedim mi? Ödülüm bu mu? Hak ettiklerim bundan iyi değil mi?
+PORTİA: Suç işlemek ile yargılamak ayrı işlerdir, yaradılışları da birbirine zıttır.
+ARAGON PRENSİ: Bu da ne? (Okur.) Ateş bunu yedi kez sınadı; hiç yanlış seçmeyen yargı da yedi kez sınandı. Kimi gölgeleri öper durur; onların mutluluğu da gölge kadar olur. Dünyada nice ahmak var, bilirim, üstü gümüş kaplı; bu da öyleydi. Hangi kadını istersen yatağa al, kafan hep ben olacağım: haydi git artık; işin bitti. Burada oyalandıkça daha da ahmak görüneceğim. Bir ahmak kafasıyla geldim, ikisiyle gidiyorum. Tatlım, elveda. Yeminimi tutacağım, felaketime sabırla katlanacağım. (Aragon Prensi ile maiyeti çıkar.)
+PORTİA: İşte mum pervaneyi böyle yaktı. Ah, bu düşünüp taşınan ahmaklar! Seçtiklerinde, akıllarıyla kaybetmeyi bilecek kadar akıllıdırlar.
+NERİSSA: Eski söz sapkınlık değildir: darağacı da evlilik de alına yazılmıştır.
+PORTİA: Gel, perdeyi çek, Nerissa.
+(Bir uşak girer.)
+UŞAK: Hanımım nerede?
+PORTİA: Buradayım; ne buyurur lordum?
+UŞAK: Hanımım, kapınızda genç bir Venedikli attan indi; efendisinin gelmekte olduğunu haber vermek için önden gelmiş biri. Ondan elle tutulur selamlar getiriyor: yani iltifatlar ve nazik sözler dışında değerli armağanlar. Aşkın böylesine yakışıklı bir elçisini hiç görmedim: yazın ne cömert geldiğini göstermek için hiçbir nisan günü, efendisinin önünden gelen bu öncü atlı kadar tatlı gelmemiştir.
+PORTİA: Yeter, rica ederim: neredeyse birazdan onun senin akraban olduğunu söyleyeceksin diye korkuyorum, onu överken öyle bayram günü zekâsı harcıyorsun. Gel, gel, Nerissa; Küpid'in bu kadar terbiyeli gelen çevik ulağını görmeye can atıyorum.
+NERİSSA: Bassanio olsun, ey yüce Aşk, eğer dileğin buysa! (Çıkarlar.)
+
+3. Perde
+
+1. Sahne: Bir Yahudi'nin gözleri yok mu?
+(Venedik. Bir sokak.)
+(Salanio ile Salarino girer.)
+SALANİO: Eee, Rialto'da ne haber?
+SALARİNO: Ne olacak, orada hâlâ ağızdan ağıza dolaşıyor: Antonio'nun zengin yüklü bir gemisi dar denizde batmış; Goodwin kumlukları diyorlar sanırım oraya; çok tehlikeli, ölümcül bir sığlık. Dediklerine göre nice ulu geminin leşi orada gömülü yatıyormuş; tabii benim dedikoducu Söylenti hanım sözünün eri, namuslu bir kadınsa.
+SALANİO: Keşke Söylenti bu işte, zencefil çiğneyip duran ya da üçüncü kocasının ölümüne ağladığına komşularını inandıran dedikoducu kadınların en yalancısı kadar yalancı olsa. Ama gerçek bu; lafı sündürmeden, düz konuşmanın yolundan sapmadan söylüyorum: iyi Antonio, dürüst Antonio... ah, adına yoldaşlık edecek kadar iyi bir sıfat bulabilsem!
+SALARİNO: Haydi, noktayı koy.
+SALANİO: Ha! Ne diyorsun? Sonu şu: bir gemi kaybetti.
+SALARİNO: Keşke kayıplarının sonu da bu olsa.
+SALANİO: Şeytan duamın önünü kesmeden hemen "amin" diyeyim; çünkü işte geliyor, Yahudi kılığında.
+(Shylock girer.)
+SALANİO: Ne var ne yok, Shylock! Tacirler arasında ne haber?
+SHYLOCK: Kızımın kaçtığını siz biliyorsunuz; hiç kimse sizin kadar, hiç kimse sizin kadar iyi bilmez.
+SALARİNO: Orası kesin: ben, kendi payıma, uçup gittiği kanatları diken terziyi tanıyordum.
+SALANİO: Shylock da, kendi payına, kuşun tüylendiğini biliyordu; zaten yuvadan uçmak hepsinin yaradılışında var.
+SHYLOCK: Uçtu ama cehenneme uçtu.
+SALANİO: Orası kesin, yargıcı şeytan olacaksa.
+SHYLOCK: Kendi etim, kendi kanım bana baş kaldırsın!
+SALANİO: Vay kokmuş leş! O yaşta et hâlâ baş kaldırıyor mu?
+SHYLOCK: Kızım benim etim, benim kanım diyorum.
+SALARİNO: Senin etinle onunki arasında kara kehribarla fildişi arasındakinden daha çok fark var; kanlarınız arasında da kırmızı şarapla Ren şarabı arasındakinden daha çok. Ama söyle bize, Antonio'nun denizde bir kaybı olduğunu duydun mu, duymadın mı?
+SHYLOCK: Orada da bir kötü alışverişim var: iflas etmiş bir müsrif, Rialto'da başını göstermeye korkan bir dilenci; oysa çarşıya ne kurumla gelirdi! Senedine dikkat etsin. Bana tefeci derdi; senedine dikkat etsin. Hristiyan nezaketiyle faizsiz borç verirdi; senedine dikkat etsin.
+SALARİNO: Eminim senedi ödeyemese de etini almazsın; ne işine yarar ki?
+SHYLOCK: Balığa yem yapmaya. Başka hiçbir şeyi doyurmasa da öcümü doyurur. Beni rezil etti, yarım milyonluk kazancımı engelledi; zararlarıma güldü, kazançlarımla alay etti, kavmimi hor gördü, pazarlıklarımı bozdu, dostlarımı benden soğuttu, düşmanlarımı kızıştırdı. Peki sebebi ne? Yahudi olmam. Bir Yahudi'nin gözleri yok mu? Bir Yahudi'nin elleri, organları, bedeni, duyuları, sevgileri, tutkuları yok mu? Bir Hristiyan gibi aynı yemekle beslenmiyor mu, aynı silahlarla yaralanmıyor mu, aynı hastalıklara yakalanmıyor mu, aynı ilaçlarla iyileşmiyor mu, aynı kışla üşüyüp aynı yazla ısınmıyor mu? Bizi iğnelerseniz kanamaz mıyız? Gıdıklarsanız gülmez miyiz? Zehirlerseniz ölmez miyiz? Ve bize kötülük ederseniz, öcümüzü almaz mıyız? Öteki her şeyde size benziyorsak, bunda da benzeyeceğiz. Bir Yahudi bir Hristiyan'a kötülük ederse, Hristiyan'ın alçakgönüllülüğü ne olur? Öç. Bir Hristiyan bir Yahudi'ye kötülük ederse, Hristiyan örneğine göre Yahudi'nin sabrı ne olmalı? Elbette öç. Bana öğrettiğiniz alçaklığı ben de yapacağım; ne pahasına olursa olsun, hocalarımı da geçeceğim.
+(Bir uşak girer.)
+UŞAK: Beyler, efendim Antonio evinde; ikinizle de konuşmak istiyor.
+SALARİNO: Biz de onu aramak için her yeri dolaştık.
+(Tubal girer.)
+SALANİO: İşte soyundan biri daha geliyor; şeytanın kendisi Yahudi olmazsa bunlara üçüncü bir eş bulunmaz. (Salanio, Salarino ve uşak çıkar.)
+SHYLOCK: Ne haber, Tubal! Cenova'dan ne haber? Kızımı buldun mu?
+TUBAL: Adını duyduğum yerlere sık sık uğradım, ama onu bulamıyorum.
+SHYLOCK: İşte, işte, işte, işte! Bir elmas gitti, Frankfurt'ta bana iki bin dukaya mal olmuştu! Lanet kavmimizin üstüne şimdiye dek hiç inmemişti; ben şimdiye dek hiç duymamıştım onu. O elmasta iki bin duka; bir de başka değerli, çok değerli mücevherler. Keşke kızım ayağımın dibinde ölü yatsa da mücevherler kulağında olsa! Keşke ayağımın dibinde tabuta konsa da dukalar tabutunun içinde olsa! Onlardan hiç haber yok mu? Peki öyle olsun; aramak için ne harcandı, onu da bilmiyorum. Zarar üstüne zarar! Hırsız bunca şeyle gitti, hırsızı bulmak için de bunca para gitti; ne bir avuntu var, ne bir öç. Ortalıkta ne kadar kötü talih dolaşıyorsa benim omzuma konuyor; benim çektiklerimden başka iç çekiş yok, benim döktüklerimden başka gözyaşı yok.
+TUBAL: Yok, başka adamların da kötü talihi var. Antonio, Cenova'da duyduğuma göre...
+SHYLOCK: Ne, ne, ne? Kötü talih mi, kötü talih mi?
+TUBAL: ...Trablus'tan gelen bir kalyonunu batırmış.
+SHYLOCK: Tanrı'ya şükür, Tanrı'ya şükür! Doğru mu, doğru mu?
+TUBAL: Batıktan kurtulan denizcilerden birkaçıyla konuştum.
+SHYLOCK: Sağ ol, iyi Tubal: iyi haber, iyi haber! Ha, ha! Nerede? Cenova'da mı?
+TUBAL: Kızın, duyduğuma göre, Cenova'da bir gecede seksen duka harcamış.
+SHYLOCK: Bana hançer saplıyorsun: altınımı bir daha hiç göremeyeceğim. Bir oturuşta seksen duka! Seksen duka!
+TUBAL: Antonio'nun alacaklılarından birkaçı benimle birlikte Venedik'e geldi; iflas etmekten başka yolu olmadığına yemin ediyorlar.
+SHYLOCK: Buna çok sevindim. Başına bela olacağım; ona işkence edeceğim. Buna sevindim.
+TUBAL: Biri bana kızından bir maymun karşılığında aldığı bir yüzüğü gösterdi.
+SHYLOCK: Lanet olsun ona! Bana işkence ediyorsun, Tubal: o benim firuzemdi; bekârken Lea'dan almıştım. Bir orman dolusu maymuna bile vermezdim onu.
+TUBAL: Ama Antonio kesinlikle mahvoldu.
+SHYLOCK: Evet, bu doğru, çok doğru. Git, Tubal, parasını ver de bana bir mübaşir tut; iki hafta önceden sözünü al. Senedi ödeyemezse yüreğini alacağım; çünkü o Venedik'ten çıktı mı, istediğim gibi alışveriş ederim. Git, git, Tubal, benimle sinagogumuzda buluş; git, iyi Tubal; sinagogumuzda, Tubal. (Çıkarlar.)
+
+2. Sahne: Kurşun sandık
+(Belmont. Portia'nın evinde bir oda.)
+(Bassanio, Portia, Gratiano, Nerissa ve hizmetkârlar girer.)
+PORTİA: Rica ederim, bekleyin: şansınızı denemeden önce bir iki gün durun; çünkü yanlış seçerseniz sizi yitiririm. Onun için bir süre sabredin. İçimde bir şey, ama sevgi değil, sizi yitirmek istemediğimi söylüyor; siz de bilirsiniz, nefret böyle öğüt vermez. Ama beni iyi anlamazsınız diye (oysa bir genç kızın düşünceden başka dili yoktur) şansınızı benim için denemeden önce sizi bir iki ay burada alıkoymak isterdim. Size doğru seçmeyi öğretebilirdim, ama o zaman yeminimi bozmuş olurum; bunu da asla yapmam. Öyleyse beni kazanamayabilirsiniz; ama kazanamazsanız, bana bir günah diletirsiniz: keşke yeminimi bozsaydım diye. Kahrolsun gözleriniz, beni büyüleyip ikiye böldüler: bir yarım sizin, öbür yarım da sizin... kendimin, demek istedim; ama benimse sizindir, demek ki hepsi sizin. Ah, bu kötü zamanlar sahiplerle hakları arasına parmaklık koyuyor! Böylece sizinim ama sizin değilim. Öyle olursa, bunun için cehenneme talih gitsin, ben değil. Çok uzun konuşuyorum; ama vakti ağırlaştırmak, uzatmak, çekip germek, sizi seçimden alıkoymak için.
+BASSANİO: Bırakın seçeyim; çünkü şu hâlimle işkence tezgâhında yaşıyorum.
+PORTİA: İşkence tezgâhında mı, Bassanio! Öyleyse itiraf edin: sevginize nasıl bir ihanet karışmış?
+BASSANİO: Kuşkunun o çirkin ihanetinden başka hiçbiri; o da sevgimin tadını çıkaramamaktan korkutuyor beni. Kar ile ateş arasında ne kadar dostluk ve hayat olabilirse, ihanet ile sevgim arasında da o kadar olur.
+PORTİA: Evet, ama korkarım işkence tezgâhında konuşuyorsunuz; orada zorlanan adam her şeyi söyler.
+BASSANİO: Bana hayat sözü verin, ben de gerçeği itiraf edeyim.
+PORTİA: Peki öyleyse: itiraf edin ve yaşayın.
+BASSANİO: "İtiraf edin ve sevin": bütün itirafım tam da bundan ibaret olurdu. Ah mutlu işkence, işkencecim bana kurtuluşun cevaplarını kendisi öğretiyorsa! Ama bırakın da talihime, sandıklara gideyim.
+PORTİA: Haydi öyleyse! Ben bunlardan birine kilitliyim: beni seviyorsanız bulursunuz. Nerissa, sen de, ötekiler de, hepiniz uzakta durun. O seçimini yaparken müzik çalsın; kaybederse kuğu gibi, müzik içinde sönerek ölür. Benzetme daha yerinde olsun diye de gözlerim ona dere olur, sulu bir ölüm döşeği olur. Kazanabilir de; o zaman müzik nedir? O zaman müzik, sadık uyrukların yeni taç giymiş bir hükümdarın önünde eğildiği andaki tören borusudur; düş gören damadın kulağına gün ağarırken süzülüp onu nikâha çağıran o tatlı seslerdir. İşte gidiyor; inleyen Troya'nın deniz canavarına haraç olarak verdiği bakireyi kurtardığı zamanki genç Herkül'den daha az heybetli değil, ama çok daha fazla sevgi dolu. Kurban olarak ben duruyorum; uzaktaki ötekiler de, gözleri yaşlı, işin sonunu görmeye çıkmış Troyalı kadınlar. Gidin, Herkül! Siz yaşarsanız ben de yaşarım. Kavgayı veren sizden çok, çok daha büyük bir korkuyla seyrediyorum ben bu kavgayı.
+(Bassanio sandıkları kendi kendine incelerken müzik çalar.)
+(Şarkı.)
+PORTİA: Söyle bana, heves nerede doğar, Yürekte mi, yoksa kafada mı yatar? Nasıl gelir, neyle beslenir? Söyle, söyle. Gözlerde doğar heves, Bakışla beslenir; ve heves ölür Yattığı beşikte daha. Çalalım hevesin ölüm çanını: Ben başlıyorum: Ding, dong, çan.
+HEPSİ: Ding, dong, çan.
+BASSANİO: Demek ki dış görünüş, içindekinden en uzak şey olabilir: dünya hep süsle aldatılır. Hukukta hangi dava o kadar lekeli, o kadar çürüktür ki, tatlı bir sesle tuzlanıp biberlenince kötülüğün görüntüsünü örtmesin? Dinde hangi lanetli yanlış vardır ki ağırbaşlı bir alın çıkıp onu kutsamasın, bir ayetle onaylamasın, kabalığını güzel bir süsle gizlemesin? Ne kadar basit olursa olsun, dışına bir erdem işareti takmayan kötülük yoktur. Yürekleri kumdan merdivenler kadar sahte nice korkak, çenelerinde Herkül'ün, kaşları çatık Mars'ın sakalını taşır; içlerine bakılsa ciğerleri süt gibi aktır. Korkulsunlar diye yiğitliğin yalnızca kılını tüyünü takınırlar. Güzelliğe bakın: tartıyla satın alındığını görürsünüz; bu da doğada bir mucize yaratır: ondan en çok takanları en hafif yapar. Rüzgârla öyle şuh oyunlar oynayan o kıvır kıvır, yılan gibi altın lüleler de böyledir: güzel sanılan bir başın üstünde dururlar, ama çoğu zaman ikinci bir başın, onları yetiştiren mezardaki kafatasının çeyizi çıkarlar. Süs, çok tehlikeli bir denizin aldatıcı kıyısından başka bir şey değildir; esmer bir Hint güzelini örten güzel bir tül; tek sözle, kurnaz zamanların en bilgeleri bile tuzağa düşürmek için büründüğü gerçeklik kılığı. Onun için, sen gösterişli altın, Midas'ın katı yemeği, seni istemem; seni de istemem, sen, insanla insan arasında gidip gelen solgun, bayağı hizmetkâr. Ama sen, sen cılız kurşun, bir şey vaat etmekten çok tehdit eden kurşun, senin solgunluğun beni belagatten daha çok etkiliyor. İşte burada seçiyorum: sonu sevinç olsun!
+PORTİA: (Kendi kendine.) Öteki bütün duygular nasıl da havaya uçup gidiyor: kuşkulu düşünceler, aceleyle sarılınan umutsuzluk, ürperen korku, yeşil gözlü kıskançlık! Ah sevgi, ölçülü ol; coşkunu yatıştır, sevincini ölçüyle dizginle, bu taşkınlığı azalt. Nimetini fazlasıyla duyuyorum; azalt onu, yoksa fazlasından hasta düşeceğim diye korkuyorum.
+BASSANİO: Burada ne buluyorum? (Kurşun sandığı açar.) Güzel Portia'nın resmi! Hangi yarı tanrı yaratılışa bu kadar yaklaşabildi? Bu gözler kımıldıyor mu? Yoksa benim gözbebeklerimin üstünde döndükleri için mi kımıldıyor gibiler? İşte aralık dudaklar, şeker gibi bir solukla ayrılmış: böyle tatlı iki dostu ancak böyle tatlı bir engel ayırmalı. Burada, saçlarında ressam örümcek olmuş; erkeklerin yüreklerini örümcek ağındaki sivrisineklerden daha sıkı yakalamak için altın bir ağ örmüş. Ama gözleri... Onları yaparken nasıl görebildi? Birini yapınca, bence o göz ressamın iki gözünü birden çalacak, kendisi de eşsiz kalacaktı. Ama bakın: övgümün özü bu gölgeyi küçümsemekle ona ne kadar haksızlık ediyorsa, bu gölge de özün o kadar gerisinden topallıyor. İşte yazı, talihimin içeriği ve özeti. (Okur.) Sen ki görünüşe bakıp seçmedin, talihin güzel, seçimin yerinde! Madem bu talih sana düştü, yetin, yenisini arama sen de. Bundan hoşnutsan eğer, talihini mutluluk bilirsen, dön, hanımın nerede, sevgi dolu bir öpücükle al onu kendine. Ne kibar bir yazı. Güzel hanımefendi, izninizle; yazının buyurduğu gibi vermeye ve almaya geldim. Bir ödül için yarışan iki kişiden biri, halkın gözünde iyi iş çıkardığını sanıp alkışları, her yandan yükselen bağırışları duyunca başı döner; bu övgü incileri kendisinin mi, değil mi diye kuşkuyla bakakalır. İşte ben de, üç kez güzel hanımefendi, tıpkı öyle duruyorum: gördüğüm gerçek mi diye kuşkudayım, siz doğrulayıp imzalayıp onaylayana dek.
+PORTİA: Lord Bassanio, beni burada durduğum gibi görüyorsunuz: neysem oyum. Kendim için çok daha iyi olmayı dileyecek kadar hırslı olmazdım; ama sizin için kendimin yirmi kere üç katı olmak isterdim; bin kat daha güzel, on bin kat daha zengin; sırf sizin gözünüzde yüksekte durmak için erdemde, güzellikte, mülkte, dostta hesabı aşmak isterdim. Ama benim tam toplamım, kabaca söylersek, şunun toplamıdır: ders görmemiş, okul görmemiş, deneyimsiz bir kız. Şununla mutlu: öğrenemeyecek kadar yaşlı değil henüz; bundan da mutlu: öğrenemeyecek kadar kalın kafalı yetiştirilmemiş; hepsinden mutlu: yumuşak ruhu, efendisinden, yöneticisinden, kralından yön alır gibi sizden yön almak için kendini size teslim ediyor. Ben ve benim olan her şey şimdi size ve sizin olana dönüştü. Daha az önce bu güzel konağın sahibiydim, uşaklarımın efendisi, kendimin kraliçesiydim; ama şimdi, tam şimdi, bu ev, bu uşaklar ve bu aynı ben sizinizdir, lordum. Onları bu yüzükle veriyorum; bu yüzükten ayrılırsanız, onu yitirir ya da başkasına verirseniz, bu sevginizin yıkımının habercisi olsun ve bana da sizi suçlama hakkı versin.
+BASSANİO: Hanımefendi, beni bütün sözlerden yoksun bıraktınız; size yalnızca damarlarımdaki kanım konuşuyor. Güçlerimde öyle bir karışıklık var ki, sevilen bir prensin güzel bir söylevinden sonra uğuldayan, hoşnut kalabalıkta beliren karışıklık gibi: her bir şey birbirine karışıp sevinçten başka hiçbir şeyin kalmadığı, söylenen ve söylenmeyen bir sevincin vahşi boşluğuna dönüşür. Ama bu yüzük bu parmaktan ayrıldığında, hayat da buradan ayrılır: ah, o zaman çekinmeden "Bassanio öldü" deyin!
+NERİSSA: Lordum, hanımım, yanınızda durup dileklerimizin gerçekleştiğini görenler olarak şimdi "mutluluklar" deme sırası bizde: mutluluklar, lordum, hanımım!
+GRATİANO: Lordum Bassanio, soylu hanımefendi, size dileyebileceğiniz bütün mutluluğu dilerim; çünkü eminim benden esirgeyeceğiniz bir mutluluk yoktur. Saygıdeğer ikiniz birbirinize verdiğiniz sözü nikâhla kutsamaya karar verdiğinizde, yalvarırım, tam o sırada ben de evleneyim.
+BASSANİO: Bütün yüreğimle, yeter ki bir eş bulabilesin.
+GRATİANO: Sağ ol lordum, sen bana bir tane buldun bile. Benim gözlerim de, lordum, seninkiler kadar çabuk bakabilir: sen hanımı gördün, ben nedimeyi; sen sevdin, ben de boş durmamak için sevdim. Bana da senden fazlası düşmez, lordum. Senin talihin şu sandığa bağlıydı; işin gelişine bakılırsa benimki de. Çünkü burada ter döke döke kur yaptım, aşk yeminlerinden damağım kuruyana dek terledim; sonunda, söz sonuna dek tutulursa, şu güzelden bir söz aldım: senin talihin onun hanımını kazanırsa sevgisi benim olacak.
+PORTİA: Bu doğru mu, Nerissa?
+NERİSSA: Doğru, hanımım, siz de hoşnutsanız.
+BASSANİO: Sen de ciddi misin, Gratiano?
+GRATİANO: Vallahi ciddiyim, lordum.
+BASSANİO: Sizin evliliğiniz şölenimizi çok onurlandıracak.
+GRATİANO: İlk oğlanı kim yapacak diye onlarla bin dukasına bahse gireriz.
+NERİSSA: Ne, parayı da yatırarak mı?
+GRATİANO: Yok; o oyunda yatıran hiç kazanamaz, dimdik durmak gerek. Ama kim geliyor? Lorenzo ile imansızı mı? Ne, eski Venedikli dostum Salerio da mı?
+(Lorenzo, Jessica ve Venedik'ten haberci olarak Salerio girer.)
+BASSANİO: Lorenzo, Salerio, buraya hoş geldiniz; tabii buradaki yeni yerimin tazeliği sizi buyur etmeye yetiyorsa. İzninizle, tatlı Portia, öz dostlarıma, hemşehrilerime hoş geldiniz diyorum.
+PORTİA: Ben de öyle diyorum, lordum: başımızın üstünde yerleri var.
+LORENZO: Sağ olun, lordum. Bana kalsa, buraya sizi görmeye gelmek niyetinde değildim; ama yolda Salerio'ya rastladım, hayır dememe fırsat bırakmadan onunla gelmem için yalvardı.
+SALERİO: Yalvardım, lordum, bunun bir sebebi de var. Sinyor Antonio size selam gönderiyor. (Bassanio'ya bir mektup verir.)
+BASSANİO: Mektubunu açmadan önce, rica ederim söyleyin, iyi dostum nasıl?
+SALERİO: Hasta değil, lordum, gönlü hastaysa başka; iyi de değil, gönlü iyiyse başka. Şu mektup size durumunu gösterir.
+GRATİANO: Nerissa, şu yabancıyı neşelendir, hoş geldin de ona. Elini ver, Salerio: Venedik'ten ne haber? O kral gibi tacir, iyi Antonio nasıl? Başarımıza sevineceğini biliyorum; İasonlar biziz, postu biz kazandık.
+SALERİO: Keşke onun kaybettiği postu kazansaydınız.
+PORTİA: Şu kâğıtta acı haberler olmalı, Bassanio'nun yanağından rengi çalıyor: sevgili bir dost ölmüş olmalı; yoksa dünyada hiçbir şey sağlam bir adamın yapısını bu kadar değiştiremez. Ne, gittikçe kötüleşiyor! İzninizle, Bassanio: ben sizin yarınızım; bu kâğıdın size getirdiği her şeyin yarısı benim hakkımdır.
+BASSANİO: Ah tatlı Portia, kâğıda leke düşürmüş en tatsız sözlerden birkaçı bunlar! Soylu hanımefendi, size sevgimi ilk açtığımda, bütün servetimin damarlarımda aktığını, soylu bir adam olduğumu açıkça söylemiştim; doğru da söylemiştim. Ama yine de, sevgili hanımefendi, kendime hiç değer biçmezken ne büyük bir palavracı olduğumu göreceksiniz. Size varlığımın hiç olduğunu söylediğimde, hiçten de kötü olduğumu söylemeliydim; çünkü gerçekten, ihtiyacımı karşılamak için kendimi sevgili bir dosta borçlandırdım, dostumu da can düşmanına borçlandırdım. İşte bir mektup, hanımefendi: kâğıt dostumun bedeni gibi, içindeki her söz can kanı akıtan açık bir yara. Ama doğru mu bu, Salerio? Bütün işleri mi battı? Ne, bir tanesi bile tutmadı mı? Trablus'tan, Meksika'dan, İngiltere'den, Lizbon'dan, Berberi kıyılarından, Hindistan'dan? Tek bir gemi bile tacirleri batıran kayaların korkunç dokunuşundan kurtulamadı mı?
+SALERİO: Hiçbiri, lordum. Üstelik öyle görünüyor ki, Antonio'nun Yahudi'ye borcunu ödeyecek parası şimdi elinde olsa, Yahudi onu almazdı. İnsan kılığında olup bir insanı mahvetmeye bu kadar hevesli, bu kadar aç bir yaratık görmedim. Sabah akşam Dük'ün başının etini yiyor; ona adalet tanınmazsa devletin özgürlüklerinin lafta kaldığını söylüyor. Yirmi tacir, Dük'ün kendisi, Venedik'in en yüksek mevkideki ileri gelenleri hep onu yola getirmeye çalıştılar; ama hiçbiri onu o kin dolu davasından, cezadan, adaletten ve senedinden vazgeçiremiyor.
+JESSİCA: Onun yanındayken, hemşehrileri Tubal'a ve Kus'a, Antonio'nun kendisine borçlu olduğu paranın yirmi katını almaktansa Antonio'nun etini almayı yeğleyeceğine yemin ettiğini duydum. Ve biliyorum, lordum, kanun, otorite ve güç engel olmazsa zavallı Antonio'nun işi zor.
+PORTİA: Başı böyle dertte olan sizin sevgili dostunuz mu?
+BASSANİO: Benim en sevgili dostum, en iyi kalpli adam; en iyi huylu, iyilik etmekten hiç yorulmayan bir ruh; eski Roma onurunun İtalya'da nefes alan herkesten çok kendisinde görüldüğü biri.
+PORTİA: Yahudi'ye ne kadar borcu var?
+BASSANİO: Benim için üç bin duka.
+PORTİA: Ne, bu kadar mı? Ona altı bin verin, senedi yırtın; altı binin iki katını, sonra onun da üç katını verin; böyle bir dost Bassanio'nun yüzünden bir tel saçını bile yitirmesin. Önce benimle kiliseye gelin, bana karım deyin; sonra hemen Venedik'e, dostunuzun yanına gidin; çünkü Portia'nın yanına huzursuz bir ruhla asla yatmayacaksınız. Bu ufak borcu yirmi kez ödeyecek kadar altınınız olacak; ödenince gerçek dostunuzu da getirin. Nerissa'yla ben bu arada kız gibi, dul gibi yaşarız. Haydi, gidelim! Çünkü düğün gününüzde buradan gideceksiniz: dostlarınızı ağırlayın, güler yüz gösterin. Madem sizi pahalıya aldım, o kadar da candan seveceğim. Ama dostunuzun mektubunu bir duyayım.
+BASSANİO: (Okur.) Sevgili Bassanio, gemilerimin hepsi battı, alacaklılarım acımasızlaşıyor, durumum çok kötü, Yahudi'ye verdiğim senet cezaya düştü; onu ödersem yaşamam imkânsız olduğuna göre, ölürken seni bir görebilsem aramızdaki bütün borçlar silinmiş olur. Yine de sen bilirsin: sevgin seni buraya getirmezse, mektubum da getirmesin.
+PORTİA: Ah sevgilim, bütün işlerinizi çabucak bitirin ve gidin!
+BASSANİO: Madem gitmem için izninizi aldım, acele edeceğim; ama yeniden gelene dek hiçbir yatak beni alıkoymanın suçunu taşımayacak, hiçbir dinlenme ikimizin arasına girmeyecek. (Çıkarlar.)
+
+3. Sahne: Senedimi isterim
+(Venedik. Bir sokak.)
+(Shylock, Salarino, Antonio ve gardiyan girer.)
+SHYLOCK: Gardiyan, ona göz kulak ol; bana merhametten söz etme. Faizsiz borç para veren budala bu işte. Gardiyan, ona göz kulak ol.
+ANTONİO: Yine de beni dinle, iyi Shylock.
+SHYLOCK: Senedimi isterim; senedime karşı konuşma. Senedimi alacağıma yemin ettim. Bana daha sebep yokken köpek dedin; madem köpeğim, dişlerimden sakın. Dük bana adaleti sağlayacak. Şaşıyorum doğrusu, hayırsız gardiyan: onun isteğine uyup onu dışarı çıkaracak kadar ahmak mısın?
+ANTONİO: Rica ederim, beni dinle.
+SHYLOCK: Senedimi isterim; seni dinlemeyeceğim. Senedimi isterim; onun için daha fazla konuşma. Başını sallayıp yumuşayan, iç çekip Hristiyan aracılara boyun eğen, yumuşak, donuk gözlü bir budala olmayacağım. Peşimden gelme; konuşma istemem: senedimi isterim. (Çıkar.)
+SALARİNO: Bu, insanlar arasında yaşamış, dünyanın en yüzsüz iti.
+ANTONİO: Bırakın onu; boş yalvarmalarla artık peşinden gitmeyeceğim. Canımı istiyor; sebebini de iyi biliyorum: bana dert yanan pek çok kişiyi onun senetlerinin cezasından kurtardım; onun için benden nefret ediyor.
+SALARİNO: Eminim Dük bu cezanın geçerli olmasına asla izin vermeyecek.
+ANTONİO: Dük kanunun işleyişini engelleyemez: yabancıların Venedik'te bizimle sahip olduğu haklar tanınmazsa devletin adaleti büyük yara alır; çünkü şehrin ticareti de kazancı da bütün uluslardan gelir. Onun için siz gidin. Bu dertler, bu kayıplar beni öyle eritti ki yarın kanlı alacaklıma bir libre et ayırabilsem iyi. Haydi gardiyan, yürü. Tanrı vere de Bassanio borcunu ödeyişimi görmeye gelsin, gerisi umurumda değil! (Çıkarlar.)
+
+4. Sahne: Portia'nın planı
+(Belmont. Portia'nın evinde bir oda.)
+(Portia, Nerissa, Lorenzo, Jessica ve Balthasar girer.)
+LORENZO: Hanımefendi, yüzünüze karşı söylüyorum ama tanrısal dostluk üstüne soylu ve doğru bir anlayışınız var; bu da en çok kocanızın yokluğuna böyle katlanmanızda görülüyor. Ama bu onuru kime gösterdiğinizi, ne kadar gerçek bir soyluya yardım gönderdiğinizi, kocanız lordumu ne kadar seven biri olduğunu bilseydiniz, eminim bu işle her zamanki cömertliğinizin size duyuracağından çok daha fazla gurur duyardınız.
+PORTİA: İyilik ettiğim için hiç pişman olmadım, şimdi de olmayacağım. Çünkü birlikte konuşup vakit geçiren, ruhları eşit bir sevgi boyunduruğu taşıyan dostlarda yüz hatlarında da, tavırlarda da, ruhta da bir benzerlik olmalı. Bu da bana şunu düşündürüyor: kocamın can dostu olan bu Antonio kocama benziyor olmalı. Öyleyse, ruhumun bir benzerini cehennemi bir sefaletten kurtarıp satın almak için harcadığım şey ne kadar az! Bu, kendimi övmeye fazla yaklaşıyor; onun için bu kadarı yeter, başka şeyler dinleyin. Lorenzo, kocam dönene dek evimin idaresini, yönetimini ellerinize bırakıyorum. Bana gelince, Tanrı'ya gizli bir adak adadım: Nerissa'nın kocası ve benim lordum dönene kadar, yanımda yalnızca o, dua ve düşünce içinde yaşayacağım. İki mil ötede bir manastır var; orada kalacağız. Sevgimin ve biraz da zorunluluğun şimdi üstünüze yüklediği bu görevi geri çevirmemenizi isterim.
+LORENZO: Hanımefendi, bütün yüreğimle; her güzel buyruğunuza uyacağım.
+PORTİA: Adamlarım ne istediğimi zaten biliyorlar; Lord Bassanio'nun ve benim yerimize sizi ve Jessica'yı tanıyacaklar. Yeniden görüşene dek hoşça kalın.
+LORENZO: Güzel düşünceler ve mutlu saatler sizinle olsun!
+JESSİCA: Hanımefendiye gönlünce mutluluklar dilerim.
+PORTİA: Dileğiniz için teşekkür ederim; ben de aynısını size dilemekten mutluluk duyarım. Hoşça kalın, Jessica. (Jessica ile Lorenzo çıkar.) Şimdi, Balthasar, seni her zaman dürüst ve sadık bulduğum gibi yine öyle bulayım. Al şu mektubu, Padova'ya bir insanın gösterebileceği bütün hızla git; bunu kuzenimin, Doktor Bellario'nun eline teslim et. Bak, sana ne notlar, ne giysiler verirse, rica ederim, düşünce hızıyla Venedik'e yolcu taşıyan salın iskelesine getir. Sözle vakit kaybetme, hemen yola çık; ben senden önce orada olurum.
+BALTHASAR: Hanımım, elimden gelen bütün hızla gidiyorum. (Çıkar.)
+PORTİA: Haydi Nerissa; elimde senin henüz bilmediğin bir iş var: kocalarımız bizi düşünmeden önce onları göreceğiz.
+NERİSSA: Onlar bizi görecekler mi?
+PORTİA: Görecekler, Nerissa; ama öyle bir kılıkta ki, bizde eksik olan şeyle donanmış olduğumuzu sanacaklar. Seninle istediğin kadar bahse girerim: ikimiz de genç erkekler gibi giyindiğimizde, ikimizin daha yakışıklı delikanlısı ben olacağım; hançerimi daha yiğit bir zarafetle takacağım, erkekle oğlan arası, kamış gibi çatlak bir sesle konuşacağım, iki kırıtkan adımı bir erkek adımına çevireceğim, kavgalardan palavracı, yakışıklı bir delikanlı gibi söz açacağım, tuhaf yalanlar uyduracağım: saygıdeğer hanımların sevgimi nasıl istediğini, ben yüz vermeyince nasıl hastalanıp öldüklerini; elimden ne gelir? Sonra pişman olacağım, yine de keşke onları öldürmeseydim diyeceğim. Bunun gibi yirmi küçük yalan anlatacağım, herkes benim okulu bırakalı bir yılı aştığına yemin edecek. Kafamda bu palavracı delikanlıların bin tane ham oyunu var; hepsini uygulayacağım.
+NERİSSA: Ne, erkeklere mi döneceğiz?
+PORTİA: Tövbe, ne soru bu! Yanında açık saçık yorumlayan biri olsaydı ne derdi! Ama gel, bütün planımı arabama binince anlatırım sana; araba parkın kapısında bizi bekliyor. Onun için çabuk ol, bugün yirmi mil yol almamız gerek. (Çıkarlar.)
+
+5. Sahne: Launcelot'un laf oyunları
+(Aynı yer. Bir bahçe.)
+(Launcelot ile Jessica girer.)
+LAUNCELOT: Evet, gerçekten; çünkü bakın, babanın günahları çocuklarına yüklenir; onun için, inanın bana, sizin için korkuyorum. Size hep açık konuştum, şimdi de bu işteki tahrikatımı açıkça söylüyorum: onun için keyfinizi bozmayın, çünkü gerçekten bence siz lanetlisiniz. Size yararı dokunabilecek tek bir umut var, o da zaten bir çeşit piç umut.
+JESSİCA: Neymiş o umut, söylesene?
+LAUNCELOT: Vallahi, biraz şunu umabilirsiniz: sizi babanız yapmamıştır, siz Yahudi'nin kızı değilsinizdir.
+JESSİCA: Bu gerçekten bir çeşit piç umut olurdu; o zaman da annemin günahları bana ödetilir.
+LAUNCELOT: Öyleyse gerçekten korkarım hem babanızdan hem annenizden lanetlisiniz: Skylla'dan, yani babanızdan kaçarken Kharybdis'e, yani annenize düşüyorum. Eh, iki yoldan da yandınız.
+JESSİCA: Beni kocam kurtaracak; beni Hristiyan yaptı.
+LAUNCELOT: Vallahi o zaman suç onda: zaten yeteri kadar Hristiyandık; birbirimizin yanında ancak sığışacak kadar vardık. Bu Hristiyan yapma işi domuzun fiyatını yükseltecek: hepimiz domuz eti yer olursak, yakında parayla bile közde bir dilim domuz eti bulamayız.
+(Lorenzo girer.)
+JESSİCA: Söylediklerini kocama anlatacağım, Launcelot; işte geliyor.
+LORENZO: Karımı böyle köşelere çekersen yakında seni kıskanmaya başlayacağım, Launcelot.
+JESSİCA: Yok, bizden korkmana gerek yok, Lorenzo: Launcelot'la aramız bozuk. Bana açıkça, Yahudi'nin kızı olduğum için gökte bana merhamet olmadığını söylüyor; sen de, diyor, Yahudileri Hristiyan yaparak domuz etinin fiyatını yükselttiğin için devletin iyi bir üyesi değilmişsin.
+LORENZO: Ben bunun hesabını devlete, senin Mağribi kadının karnını şişirmenin hesabını vereceğinden daha iyi veririm: Mağribi kadın senden gebe, Launcelot.
+LAUNCELOT: Mağribi kadının aklın alacağından fazla şişmesi büyük iş doğrusu; ama namuslu bir kadından eksikse, demek yüz karası da sandığımdan fazlaymış.
+LORENZO: Her ahmak sözcüklerle nasıl da oynuyor! Bence zekânın en güzel süsü yakında susmak olacak, konuşmak da papağanlardan başka kimsede övülmeyecek. Gir içeri, bana bak; söyle, yemek için hazırlansınlar.
+LAUNCELOT: O iş tamam, efendim; hepsinin iştahı yerinde.
+LORENZO: Aman Tanrım, ne laf ebesisin! Öyleyse yemeği hazırlasınlar de.
+LAUNCELOT: O da tamam, efendim; geriye bir tek "örtmek" kaldı.
+LORENZO: Sen mi örteceksin öyleyse, efendim?
+LAUNCELOT: O da olmaz, efendim; başımı örtmem, haddimi bilirim.
+LORENZO: Yine her fırsatta laf dalaşı! Zekânın bütün servetini bir anda mı sergilemek istiyorsun? Rica ederim, düz bir adamı düz anlamıyla anla: arkadaşlarının yanına git, sofraya örtüyü örtsünler, yemeği getirsinler, biz de yemeğe geliriz.
+LAUNCELOT: Sofraya gelince efendim, o getirilecek; yemeğe gelince efendim, o örtülecek; sizin yemeğe gelmenize gelince efendim, eh, keyfiniz nasıl isterse, aklınıza nasıl eserse öyle olsun. (Çıkar.)
+LORENZO: Ah şu sağduyu, sözleri nasıl da yerli yerine oturtmuş! Ahmak belleğine bir ordu dolusu güzel söz dikmiş; ben de onun gibi süslenmiş, ondan daha iyi yerlerde duran nice ahmak bilirim ki, bir cinas uğruna asıl konuyu hiçe sayarlar. Nasılsın, Jessica? Şimdi, tatlım, söyle bakalım fikrini: Lord Bassanio'nun karısını nasıl buldun?
+JESSİCA: Anlatılamayacak kadar beğendim. Lord Bassanio'nun doğru bir hayat sürmesi çok yerinde olur; çünkü karısında böyle bir nimet bulmakla cennetin sevinçlerini yeryüzünde buluyor; yeryüzünde bunun hakkını vermezse, akla uygun olan cennete hiç gitmemesidir. Hem iki tanrı göksel bir oyun oynasa da bahse iki dünyalı kadın koysa, biri de Portia olsa, ötekinin yanına bir şey daha eklemek gerekir; çünkü bu zavallı, kaba dünyada onun bir eşi yok.
+LORENZO: Onun karısı ne ise, ben de sana öyle bir kocayım.
+JESSİCA: Yok, onu da bir bana sor.
+LORENZO: Birazdan sorarım; önce yemeğe gidelim.
+JESSİCA: Yok, iştahım varken izin ver seni öveyim.
+LORENZO: Yok, rica ederim, onu sofra sohbetine sakla; o zaman ne dersen de, başka şeylerin arasında onu da sindiririm.
+JESSİCA: Peki, seni ballandırıp sofraya süreceğim. (Çıkarlar.)
+
+4. Perde
+
+1. Sahne: Bir libre et davası
+(Venedik. Bir mahkeme salonu.)
+(Dük, Venedik'in ileri gelenleri, Antonio, Bassanio, Gratiano, Salerio ve başkaları girer.)
+DÜK: Ne o, Antonio burada mı?
+ANTONİO: Buradayım, efendimiz, emrinize hazırım.
+DÜK: Senin için üzgünüm: taş gibi bir hasma, acıma nedir bilmeyen, içinde bir zerre merhamet bulunmayan, insanlıktan çıkmış bir alçağa cevap vermeye geldin.
+ANTONİO: Duydum ki efendimiz onun bu katı tutumunu yumuşatmak için çok zahmete girmişsiniz; ama o inadından dönmediğine ve hiçbir kanuni yol beni onun kininin elinden kurtaramadığına göre, ben de onun öfkesine sabrımı karşı koyuyorum; onun bütün zulmüne, bütün hıncına dinginlik içinde katlanmaya hazırım.
+DÜK: Biriniz gidip Yahudi'yi mahkemeye çağırsın.
+SALERİO: Kapıda bekliyor; geliyor, lordum.
+(Shylock girer.)
+DÜK: Yer açın, karşımızda dursun. Shylock, herkes düşünüyor, ben de öyle düşünüyorum: sen bu kin oyununu yalnızca son ana kadar sürdürüyorsun; sonra da, deniyor ki, şimdi gösterdiğin tuhaf zalimlikten daha tuhaf bir merhamet ve pişmanlık göstereceksin. Şimdi bu zavallı tacirin etinden bir libre olan cezayı istiyorsun; ama o zaman yalnızca bu cezadan vazgeçmekle kalmayacak, insanca bir yumuşaklık ve sevgiyle anaparanın yarısını da bağışlayacaksın; son zamanlarda sırtına üst üste yığılan kayıplarına acıyan bir gözle bakacaksın. O kayıplar kral gibi bir taciri bile ezmeye yeter; tunçtan göğüslerden, çakmaktaşından sert yüreklerden, kibarlık nedir bilmeyen inatçı Türkler ve Tatarlardan bile onun hâline acıma koparır. Hepimiz yumuşak bir cevap bekliyoruz, Yahudi.
+SHYLOCK: Niyetimi efendimize bildirdim; kutsal Şabat'ımız üzerine, senedimin hakkını ve cezasını alacağıma yemin ettim. Bunu bana vermezseniz, bunun tehlikesi fermanınızın ve şehrinizin özgürlüğünün başına yıkılsın. Bana soracaksınız: neden üç bin duka almaktansa bir parça leş etini istiyorum? Buna cevap vermeyeceğim. Ama diyelim ki keyfim böyle: cevap oldu mu? Ya evimi bir fare rahatsız ediyorsa ve ben onu zehirletmek için on bin duka vermek istiyorsam? Ne o, cevabınızı aldınız mı? Kimi insanlar ağzı açık kızarmış domuz başını sevmez; kimi bir kedi görünce çıldırır; kimi de gayda burnundan ötmeye başladı mı çişini tutamaz. Çünkü hoşlanmak ya da tiksinmek, tutkunun hanımıdır; onu sevdiğine ya da iğrendiğine göre yönetir. Şimdi cevabınıza gelelim: Biri neden ağzı açık domuz başına katlanamaz, öteki neden zararsız, işe yarar bir kediye, bir başkası neden yünlü bir gaydaya, bunun sağlam bir sebebi gösterilemez; ama ister istemez, kendisi rahatsız olduğu için başkasını da rahatsız edecek kadar utanç verici bir duruma düşer. Ben de böyle, sebep gösteremem, göstermek de istemem; Antonio'ya karşı içime yerleşmiş bir kin, belli bir tiksinti duyuyorum, bundan başka sebep yok; onun için de kaybettiren bir davayı böyle sürdürüyorum. Cevabınızı aldınız mı?
+BASSANİO: Bu cevap değil, seni duygusuz adam; zalimliğinin gidişini haklı çıkarmaya yetmez.
+SHYLOCK: Seni cevaplarımla memnun etmek zorunda değilim.
+BASSANİO: Herkes sevmediği şeyi öldürür mü?
+SHYLOCK: Öldürmek istemediği şeyden nefret eden var mı?
+BASSANİO: Her kırgınlık ilk anda nefret değildir.
+SHYLOCK: Ne yani, bir yılan seni iki kere mi soksun istersin?
+ANTONİO: Rica ederim, Yahudi'yle tartıştığını unutma: Bu, gidip kumsalda durup denize her zamanki yüksekliğinden insin diye emretmekle bir. Kurda, koyunu kuzusu için neden melettiğini sormakla bir. Dağdaki çamlara, göğün rüzgârları onları sarstığında yüksek tepelerini sallamasınlar, ses çıkarmasınlar diye yasak koymakla bir. Dünyanın en zor işine girişmek de şunu yumuşatmaya çalışmakla bir (ondan daha katı ne var ki?): onun Yahudi yüreğini. Bunun için yalvarırım sana, başka teklif yapma, başka yola başvurma; kısaca, dosdoğru, bana hükmüm verilsin, Yahudi'ye de istediği.
+BASSANİO: Senin üç bin dukana karşılık işte altı bin.
+SHYLOCK: Altı bin dukanın her dukası altı parçaya bölünse, her parçası da bir duka olsa, yine almazdım; senedimi isterim.
+DÜK: Sen hiç merhamet etmezken, merhamet bulmayı nasıl umarsın?
+SHYLOCK: Hiçbir haksızlık etmediğime göre hangi yargıdan korkayım? Aranızda satın alınmış nice köle var; onları eşekleriniz, köpekleriniz, katırlarınız gibi en aşağı, en kölece işlerde kullanıyorsunuz, çünkü onları satın aldınız. Size desem ki: Onları azat edin, mirasçılarınızla evlendirin; neden yük altında ter döküyorlar? Yatakları sizinki kadar yumuşak olsun, damakları sizin yediklerinizle tatlansın. Cevap verirsiniz: "Köleler bizim." Ben de size aynı cevabı veriyorum: Ondan istediğim bir libre et pahalıya satın alındı; benimdir, alacağım da. Bunu bana vermezseniz, yazıklar olsun kanununuza! Venedik'in kararlarında hiçbir güç yok demektir. Hüküm istiyorum: cevap verin, alacak mıyım?
+DÜK: Bu davayı çözmek için çağırttığım bilgin bir hukuk doktoru, Bellario, bugün buraya gelmezse, yetkimle bu mahkemeyi dağıtabilirim.
+SALERİO: Lordum, dışarıda doktordan mektuplar getiren bir haberci bekliyor; Padova'dan yeni geldi.
+DÜK: Mektubu bize getirin; haberciyi çağırın.
+BASSANİO: Neşelen, Antonio! Hadi, dostum, cesaretini yitirme! Benim yüzümden tek damla kanını kaybetmene izin vermem; Yahudi önce benim etimi, kanımı, kemiklerimi, hepsini alır.
+ANTONİO: Ben sürünün hasta koçuyum, ölüme en layık olanı. En cılız meyve yere ilk düşer; bırak ben de öyle düşeyim. Sana bundan iyi bir iş düşmez, Bassanio: yaşamaya devam et ve mezar taşımın yazısını sen yaz.
+(Nerissa, yargıcın kâtibi kılığında girer.)
+DÜK: Padova'dan mı geldiniz, Bellario'nun yanından mı?
+NERİSSA: İkisinden de, lordum. Bellario efendimizi selamlıyor. (Bir mektup sunar.)
+BASSANİO: Bıçağını neden öyle hırsla biliyorsun?
+SHYLOCK: Şu müflisten senedin cezasını kesip almak için.
+GRATİANO: Bıçağını pabucunun tabanında değil, kara tabiatında biliyorsun, katı yürekli Yahudi; ama hiçbir maden, cellat baltası bile, senin keskin kininin yarısı kadar keskin olamaz. Hiçbir yakarış seni delip geçemez mi?
+SHYLOCK: Hayır, senin aklının yetip de edebileceği hiçbir yakarış.
+GRATİANO: Ah, lanet olsun sana, lanetlere sığmaz köpek! Seni yaşattığı için adalet suçlu sayılsın. Senin yüzünden neredeyse imanımdan şaşıp Pisagor'la aynı fikre varacağım: hayvanların ruhu insan bedenine geçermiş. Senin it ruhun bir kurdun ruhuydu; o kurt insan öldürdüğü için asıldı, uğursuz ruhu darağacından uçup, sen kutsanmamış ananın karnında yatarken senin içine girdi. Çünkü isteklerin kurt gibi kanlı, aç ve doymak bilmez.
+SHYLOCK: Sövüp sayarak senedimin mührünü sökemedikçe, böyle bağırıp yalnızca ciğerlerini yorarsın. Aklını toparla, delikanlı, yoksa çaresiz bir yıkıma uğrayacak. Burada kanun için duruyorum.
+DÜK: Bellario'nun bu mektubu mahkememize genç ve bilgin bir hukuk doktorunu salık veriyor. Nerede o?
+NERİSSA: Hemen yakında bekliyor; onu kabul edip etmeyeceğinizi öğrenmek istiyor.
+DÜK: Seve seve. Üç dört kişi gidip onu saygıyla buraya getirsin. Bu arada mahkeme Bellario'nun mektubunu dinlesin.
+KÂTİP: (Okur.) Efendimiz bilsinler ki mektubunuzu aldığımda çok hastaydım; ama habercinizin geldiği anda, Romalı genç bir hukuk doktoru dostça beni ziyarete gelmişti; adı Balthasar. Ona Yahudi ile tacir Antonio arasındaki anlaşmazlığı anlattım; birlikte birçok kitap karıştırdık. Benim görüşümü biliyor; bu görüş, onun yeterince övemeyeceğim büyük bilgisiyle daha da güçlenmiş olarak, ısrarım üzerine onunla birlikte geliyor, benim yerime efendimizin isteğini yerine getirmek için. Yalvarırım, yaşının küçüklüğü ona gereken saygıyı göstermenize engel olmasın; çünkü bu kadar genç bir bedende bu kadar yaşlı bir baş görmedim. Onu lütufkâr kabulünüze bırakıyorum; sınandığında kendini benim övgümden daha iyi tanıtacaktır.
+DÜK: Bilgin Bellario'nun yazdıklarını duydunuz. İşte, sanırım, doktor da geldi.
+(Portia, hukuk doktoru kılığında girer.)
+DÜK: Elinizi verin. Yaşlı Bellario'nun yanından mı geliyorsunuz?
+PORTİA: Evet, lordum.
+DÜK: Hoş geldiniz; yerinizi alın. Bugün mahkemedeki davanın konusu olan anlaşmazlığı biliyor musunuz?
+PORTİA: Davayı baştan sona öğrendim. Burada tacir hangisi, Yahudi hangisi?
+DÜK: Antonio, yaşlı Shylock, ikiniz de öne çıkın.
+PORTİA: Adınız Shylock mu?
+SHYLOCK: Adım Shylock.
+PORTİA: Açtığınız dava tuhaf türden; yine de öyle bir düzene oturuyor ki, bu yolda ilerlediğiniz sürece Venedik kanunu size karşı çıkamaz. Siz onun elindesiniz, değil mi?
+ANTONİO: Evet, öyle diyor.
+PORTİA: Senedi kabul ediyor musunuz?
+ANTONİO: Ediyorum.
+PORTİA: O hâlde Yahudi merhamet etmeli.
+SHYLOCK: Neden etmek zorundaymışım? Onu söyleyin bana.
+PORTİA: Merhametin özü zorlamaya gelmez; gökten yere yağan yumuşak yağmur gibi damlar. İki kere kutsanmıştır: vereni de kutsar, alanı da. En güçlüde en güçlüdür; tahttaki krala tacından daha çok yakışır. Asası dünyevi gücü, korkuyu ve görkemi gösterir; kralların dehşeti, korkusu orada oturur. Ama merhamet asanın hükmünden üstündür; kralların yüreğinde taht kurar, Tanrı'nın kendi sıfatıdır. Dünyadaki güç de, merhamet adaleti tatlandırdığında Tanrı'nınkine en çok benzer. Bunun için, Yahudi, dayandığın adalet olsa da şunu düşün: adaletin yolundan gidilse, hiçbirimiz kurtuluş görmezdik. Biz merhamet için dua ederiz; o dua da hepimize merhamet etmeyi öğretir. Bu kadarını, dayandığın adaleti yumuşatmak için söyledim; sen yine bunun peşinden gidersen, Venedik'in bu katı mahkemesi şuradaki tacirin aleyhine hüküm vermek zorunda kalır.
+SHYLOCK: Yaptıklarımın vebali benim boynuma! Kanunu istiyorum, senedimin cezasını, hakkımı.
+PORTİA: Parayı ödeyecek gücü yok mu?
+BASSANİO: Var; işte mahkemenin önünde onun yerine ödüyorum; hatta iki katını. Bu yetmezse, ellerim, başım, yüreğim karşılığında on katını ödemeye söz veririm. Bu da yetmezse, demek ki kötülük doğruluğu eziyor. Size yalvarırım, bir kereliğine kanunu yetkinizle bükün: büyük bir doğru için küçük bir yanlış yapın ve bu zalim şeytanın isteğine gem vurun.
+PORTİA: Olmaz; Venedik'te konmuş bir kararı değiştirebilecek hiçbir güç yoktur. Bu, emsal diye kayda geçer ve aynı örnekle nice yanlış devletin içine doluşur. Olamaz.
+SHYLOCK: Yargıya bir Daniel gelmiş! Evet, bir Daniel! Ah bilge genç yargıç, sana ne saygı duyuyorum!
+PORTİA: Lütfen, senede bir bakayım.
+SHYLOCK: İşte, pek saygıdeğer doktor, işte burada.
+PORTİA: Shylock, sana paranın üç katı teklif ediliyor.
+SHYLOCK: Bir yemin, bir yemin var, göğe yemin ettim: Ruhuma yalan yemin günahını mı yükleyeyim? Hayır, bütün Venedik'i verseler bile.
+PORTİA: Evet, bu senedin vadesi geçmiş, cezası işlemiş; buna göre Yahudi kanunen tacirin yüreğine en yakın yerden kendi eliyle kesilecek bir libre et isteyebilir. Merhametli ol: paranın üç katını al, senedi yırtmamı söyle.
+SHYLOCK: Ancak senette yazdığı gibi ödendiğinde. Değerli bir yargıç olduğunuz anlaşılıyor; kanunu biliyorsunuz, yorumunuz çok sağlamdı. Sizden, layıkıyla direği olduğunuz kanun adına istiyorum: hükme geçin. Ruhum üzerine yemin ederim, insan dilinde beni değiştirecek güç yok. Senedimin arkasındayım.
+ANTONİO: Mahkemeden bütün yüreğimle hükmü vermesini rica ediyorum.
+PORTİA: Öyleyse şöyle: Göğsünüzü onun bıçağına hazırlamalısınız.
+SHYLOCK: Ah soylu yargıç! Ah eşsiz genç adam!
+PORTİA: Çünkü kanunun amacı ve niyeti, burada senede göre ödenmesi gerektiği görülen cezayla tamamen bağdaşıyor.
+SHYLOCK: Çok doğru. Ah bilge ve dürüst yargıç! Göründüğünüzden ne kadar daha yaşlısınız!
+PORTİA: Öyleyse göğsünüzü açın.
+SHYLOCK: Evet, göğsünü; senet böyle diyor, değil mi, soylu yargıç? "Yüreğine en yakın yerden": sözler tam bunlar.
+PORTİA: Öyle. Eti tartacak terazi var mı burada?
+SHYLOCK: Hazır ettim.
+PORTİA: Shylock, masrafı senden olmak üzere bir cerrah bulundur, yaralarını sarsın, kan kaybından ölmesin.
+SHYLOCK: Senette böyle yazıyor mu?
+PORTİA: Öyle açıkça yazmıyor; ama ne çıkar? İnsanlık için bu kadarını yapsan iyi olur.
+SHYLOCK: Bulamıyorum; senette yok.
+PORTİA: Siz, tacir, söyleyecek bir şeyiniz var mı?
+ANTONİO: Pek az: hazırım, kendimi buna iyice hazırladım. Elini ver, Bassanio; elveda! Senin yüzünden bu hâle düştüm diye üzülme; çünkü Talih burada bana her zamankinden daha iyi davranıyor. Onun huyudur: zavallı adamı servetinden uzun yaşatır, çökmüş gözlerle, kırışmış alınla yoksul bir yaşlılık seyrettirir. Böyle süründüren bir sefalet cezasından beni kurtarıyor. Saygıdeğer karına benden selam söyle; Antonio'nun nasıl öldüğünü anlat ona. Seni nasıl sevdiğimi söyle, ölümümden sonra hakkımda iyi konuş; hikâye bitince de ona sor, bakalım, Bassanio'nun bir zamanlar bir dostu var mıymış, yok muymuş, o karar versin. Sen yalnızca dostunu kaybedeceğine üzül; o da senin borcunu ödediğine hiç üzülmüyor. Çünkü Yahudi yeterince derin keserse, borcu hemen, bütün yüreğimle öderim.
+BASSANİO: Antonio, evlendiğim kadın bana canım kadar değerli; ama canım da, karım da, bütün dünya da gözümde senin canından üstün değil. Seni kurtarmak için hepsini kaybetmeye, evet, hepsini burada bu şeytana kurban etmeye razıyım.
+PORTİA: Karınız yanınızda olup bu teklifinizi duysa, size pek teşekkür etmezdi.
+GRATİANO: Benim de bir karım var, yemin ederim, onu seviyorum; keşke cennette olsaydı da bu it ruhlu Yahudi'yi değiştirsin diye bir güce yalvarabilseydi.
+NERİSSA: İyi ki bunu onun arkasından söylüyorsunuz; yoksa bu dilek evinizin huzurunu kaçırırdı.
+SHYLOCK: Hristiyan kocalar işte böyledir. Benim bir kızım var; keşke Barabbas soyundan biri onun kocası olsaydı da bir Hristiyan olmasaydı! (Kendi kendine.) Vakit kaybediyoruz; lütfen hükme geçin.
+PORTİA: O tacirin etinden bir libre senindir: mahkeme onu sana veriyor, kanun da onu sana tanıyor.
+SHYLOCK: Ah adil yargıç!
+PORTİA: Ve bu eti onun göğsünden keseceksin: kanun buna izin veriyor, mahkeme de onu sana veriyor.
+SHYLOCK: Ah bilgin yargıç! Hüküm bu! Hadi, hazırlan!
+PORTİA: Biraz bekle; bir şey daha var. Bu senet sana burada bir damla bile kan vermiyor; sözler açıkça "bir libre et" diyor. Al o hâlde senedini, al bir libre etini; ama keserken bir damla Hristiyan kanı akıtırsan, toprakların da malın da Venedik kanunlarına göre Venedik devletine geçer.
+GRATİANO: Ah dürüst yargıç! Dikkat et, Yahudi: ah bilgin yargıç!
+SHYLOCK: Kanun bu mu?
+PORTİA: Kanunun maddesini kendin görürsün. Madem adalet istiyorsun, emin ol, adalet alacaksın, hem de istediğinden fazlasını.
+GRATİANO: Ah bilgin yargıç! Dikkat et, Yahudi: bilgin bir yargıç!
+SHYLOCK: O hâlde teklifi kabul ediyorum; senedin üç katını ödeyin, Hristiyan da gitsin.
+BASSANİO: İşte para.
+PORTİA: Yavaş! Yahudi adaletin hepsini alacak. Yavaş! Acele yok: cezadan başka hiçbir şey almayacak.
+GRATİANO: Ah Yahudi! Dürüst bir yargıç, bilgin bir yargıç!
+PORTİA: Bunun için eti kesmeye hazırlan. Hiç kan akıtma; bir libre etten ne az ne çok kes, tam bir libre. Tam bir libreden fazla ya da az kesersen, fark ister eti azıcık hafifletecek ya da ağırlaştıracak kadar, ister bir zavallı dirhemin yirmide biri kadar olsun, hatta terazi yalnızca bir kıl payı oynasın, ölürsün, bütün malın da devlete geçer.
+GRATİANO: İkinci bir Daniel, bir Daniel, Yahudi! Şimdi seni kündeye getirdim, imansız.
+PORTİA: Yahudi neden duraksıyor? Al cezanı.
+SHYLOCK: Anaparamı verin de gideyim.
+BASSANİO: Senin için hazır tutuyorum; işte burada.
+PORTİA: O, açık mahkemede reddetti; yalnızca adaleti ve senedini alacak.
+GRATİANO: Bir Daniel, yine diyorum, ikinci bir Daniel! Sağ ol, Yahudi, bu sözü bana sen öğrettin.
+SHYLOCK: Yalnızca anaparamı bile alamayacak mıyım?
+PORTİA: Cezadan başka hiçbir şey alamazsın, Yahudi; onu da kendi sorumluluğunla alırsın.
+SHYLOCK: Öyleyse şeytan hayrını görsün! Burada daha fazla durup tartışmam.
+PORTİA: Dur, Yahudi: kanunun senin üstünde bir hakkı daha var. Venedik kanunlarında şu yazılıdır: Bir yabancının, doğrudan ya da dolaylı yollarla herhangi bir yurttaşın canına kastettiği kanıtlanırsa, kastettiği kişi onun malının yarısına el koyar; öbür yarısı devletin hazinesine geçer; suçlunun canı ise, başka hiç kimsenin sözü geçmeksizin, yalnızca Dük'ün merhametine kalır. Derim ki sen tam bu durumdasın; çünkü olanlardan açıkça görülüyor ki sen dolaylı yoldan, hem de doğrudan, sanığın canına kastettin; benim az önce saydığım tehlikeye düştün. Diz çök öyleyse, Dük'ten merhamet dile.
+GRATİANO: Kendini asmak için izin dile; ama servetin devlete geçtiğine göre bir ip parası bile kalmadı sana; bunun için masrafı devletten olmak üzere asılman gerek.
+DÜK: Ruhlarımızın farkını göresin diye, sen istemeden canını bağışlıyorum. Servetinin yarısı Antonio'nun; öbür yarısı devletindir, o da alçakgönüllülük gösterirsen bir para cezasına inebilir.
+PORTİA: Evet, devletin payı, Antonio'nunki değil.
+SHYLOCK: Hayır, canımı da alın, her şeyi alın; onu bağışlamayın. Evimi ayakta tutan direği alırsanız evimi de almış olursunuz; geçimimi sağlayan araçları alırsanız canımı da almış olursunuz.
+PORTİA: Ona ne merhamet gösterebilirsiniz, Antonio?
+GRATİANO: Bedava bir ip; başka hiçbir şey, Tanrı aşkına.
+ANTONİO: Lordum Dük ve bütün mahkeme, malının yarısı için konan para cezasını kaldırmayı uygun görürse, ben razıyım; yeter ki öbür yarısını işletmeme izin versin, o da ölünce kızını yakınlarda kaçıran beyefendiye kalsın. Ancak bu iyiliğe karşılık iki şart daha var: biri, hemen Hristiyan olsun; öbürü, öldüğü gün elinde ne varsa hepsini damadı Lorenzo ile kızına bağışladığını burada, mahkemede kayda geçirsin.
+DÜK: Bunu yapacak; yoksa az önce burada verdiğim bağışı geri alırım.
+PORTİA: Razı mısın, Yahudi? Ne diyorsun?
+SHYLOCK: Razıyım.
+PORTİA: Kâtip, bir bağış senedi hazırla.
+SHYLOCK: Rica ederim, buradan gitmeme izin verin; iyi değilim. Senedi arkamdan gönderin, imzalarım.
+DÜK: Git, ama imzala.
+GRATİANO: Vaftizde iki vaftiz baban olacak; ben yargıç olsaydım, on tane daha olurdu, seni vaftiz kurnasına değil, darağacına götürsünler diye. (Shylock çıkar.)
+DÜK: Efendim, sizi akşam yemeğine evime davet ediyorum.
+PORTİA: Efendimiz, alçakgönüllülükle bağışlamanızı dilerim: bu gece Padova'ya doğru yola çıkmam gerek, hemen yola koyulsam iyi olur.
+DÜK: Vaktiniz olmamasına üzüldüm. Antonio, bu beyefendinin emeğini ödüllendir; çünkü bence ona çok borçlusun. (Dük ve maiyeti çıkar.)
+BASSANİO: Çok değerli efendim, dostum da ben de bugün sizin bilgeliğiniz sayesinde ağır cezalardan kurtulduk; buna karşılık Yahudi'ye borçlu olunan üç bin dukayı nazik zahmetinize seve seve sunuyoruz.
+ANTONİO: Üstelik size sonsuza dek sevgiyle, hizmetle borçlu kalacağız.
+PORTİA: Gönlü hoş olan, karşılığını almış demektir; ben de sizi kurtardığım için gönlüm hoş, bu yüzden kendimi iyi ödenmiş sayarım. Gönlüm bundan daha paragöz hiç olmadı. Rica ederim, yine karşılaştığımızda beni tanıyın. Size iyilikler dilerim, izninizle.
+BASSANİO: Sevgili efendim, ister istemez sizi biraz daha sıkıştırmalıyım: bizden ücret değil, bir armağan olarak bir hatıra alın. Rica ederim, bana iki şey bağışlayın: beni geri çevirmeyin, kusuruma da bakmayın.
+PORTİA: Beni çok sıkıştırıyorsunuz, öyleyse boyun eğeyim. (Antonio'ya.) Eldivenlerinizi verin, hatırınız için takarım. (Bassanio'ya.) Sevginizin hatırına da şu yüzüğü sizden alayım. Elinizi geri çekmeyin; başka bir şey almam. Siz de sevginiz adına bunu benden esirgemezsiniz.
+BASSANİO: Bu yüzük mü, efendim? Ah, bu bir hiç! Bunu size verip kendimi utandıramam.
+PORTİA: Bundan başka hiçbir şey istemem; şimdi de gönlüm ona düştü sanki.
+BASSANİO: Bu yüzüğe değerinden çok daha fazlası bağlı. Size Venedik'in en değerli yüzüğünü vereyim, tellal çağırtıp buldurayım; yalnız bunun için, rica ederim, beni bağışlayın.
+PORTİA: Görüyorum, efendim, teklifte pek cömertsiniz: önce bana dilenmeyi öğrettiniz; şimdi de, sanırım, bir dilenciye nasıl cevap verileceğini öğretiyorsunuz.
+BASSANİO: Efendim, bu yüzüğü bana karım verdi; parmağıma takarken de onu ne satacağıma, ne kimseye vereceğime, ne de kaybedeceğime yemin ettirdi.
+PORTİA: Bu bahane birçok erkeğin armağanlarını elde tutmasına yarar. Karınız deli değilse ve bu yüzüğü ne kadar hak ettiğimi bilirse, onu bana verdiniz diye size sonsuza dek düşman kesilmez. Neyse, esen kalın! (Portia ile Nerissa çıkar.)
+ANTONİO: Bassanio, yüzüğü ona ver: onun hak ettiği ile benim sevgim, karının buyruğuyla bir tartıya konsun.
+BASSANİO: Git, Gratiano, koş, ona yetiş; yüzüğü ver, elinden gelirse onu Antonio'nun evine getir. Hadi! Çabuk ol! (Gratiano çıkar.) Gel, sen ve ben de hemen oraya gidelim; sabah erkenden ikimiz birlikte Belmont'a uçarız. Gel, Antonio. (Çıkarlar.)
+
+2. Sahne: Yüzüklerin peşinde
+(Aynı yer. Bir sokak.)
+(Portia ile Nerissa girer.)
+PORTİA: Yahudi'nin evini sorup bul, ona bu senedi ver, imzalasın. Bu gece yola çıkarız, kocalarımızdan bir gün önce evde oluruz. Bu senet Lorenzo'yu çok sevindirecek.
+(Gratiano girer.)
+GRATİANO: Efendim, iyi ki size yetiştim. Lord Bassanio, iyice düşündükten sonra size bu yüzüğü gönderdi ve sizi yemeğe davet ediyor.
+PORTİA: Bu olamaz. Yüzüğünü büyük bir minnetle kabul ediyorum; lütfen ona böyle söyleyin. Bir de, rica ederim, genç kâtibime yaşlı Shylock'un evini gösterin.
+GRATİANO: Gösteririm.
+NERİSSA: Efendim, sizinle konuşmak istiyorum. (Portia'ya, alçak sesle.) Bakalım ben de kocamın yüzüğünü alabilecek miyim; sonsuza dek saklayacağına ona yemin ettirmiştim.
+PORTİA: (Nerissa'ya, alçak sesle.) Alırsın, eminim. Yüzükleri erkeklere verdiklerine dair bol bol yemin billah edecekler; ama biz onlara kafa tutarız, yeminde de onları geçeriz. (Yüksek sesle.) Hadi! Çabuk ol! Nerede bekleyeceğimi biliyorsun.
+NERİSSA: Gelin, efendim, bana bu evi gösterir misiniz? (Çıkarlar.)
+
+5. Perde
+
+1. Sahne: Ay ışığında yüzük kavgası
+(Belmont. Portia'nın evine uzanan ağaçlı yol.)
+(Lorenzo ile Jessica girer.)
+LORENZO: Ay pırıl pırıl parlıyor. Böyle bir gecede, tatlı rüzgâr ağaçları usulca öperken, ağaçlar hiç ses etmezken, böyle bir gecede, sanırım Troilus Troya surlarına tırmandı ve iç çekişlerle ruhunu Yunan çadırlarına, Kressida'nın o gece yattığı yere doğru saldı.
+JESSİCA: Böyle bir gecede Thisbe ürkek adımlarla çiyin üstünden sekti, aslanın kendisini görmeden gölgesini gördü ve dehşet içinde kaçtı.
+LORENZO: Böyle bir gecede Dido elinde bir söğüt dalıyla azgın denizin kıyısında durdu, sevgilisine Kartaca'ya geri dönsün diye el salladı.
+JESSİCA: Böyle bir gecede Medea, yaşlı Aison'u gençleştiren büyülü otları topladı.
+LORENZO: Böyle bir gecede Jessica zengin Yahudi'nin yanından gizlice sıvıştı ve savurgan bir sevgiliyle Venedik'ten ta Belmont'a kadar kaçtı.
+JESSİCA: Böyle bir gecede genç Lorenzo onu çok sevdiğine yemin etti, bir sürü sadakat yeminiyle ruhunu çaldı; ama bir tanesi bile doğru değildi.
+LORENZO: Böyle bir gecede güzel Jessica, küçük bir cadaloz gibi, sevgilisine iftira etti; o da onu bağışladı.
+JESSİCA: Kimse gelmeseydi bu gece yarışında seni yenerdim; ama dinle, bir adamın ayak seslerini duyuyorum.
+(Stephano girer.)
+LORENZO: Gecenin sessizliğinde kim geliyor böyle hızlı?
+STEPHANO: Bir dost.
+LORENZO: Bir dost mu! Ne dostu? Adın ne, söyle bakalım, dostum?
+STEPHANO: Adım Stephano; haber getirdim: hanımım gün ağarmadan burada, Belmont'ta olacak. Yol üstündeki kutsal haçların başında oyalanıyor, diz çöküp mutlu bir evlilik için dua ediyor.
+LORENZO: Yanında kim var?
+STEPHANO: Kutsal bir keşişle nedimesinden başka kimse yok. Sorabilir miyim, efendim döndü mü?
+LORENZO: Dönmedi, ondan haber de almadık. Ama gel içeri girelim, Jessica; ev sahibesi için usulünce bir karşılama hazırlayalım.
+(Launcelot girer.)
+LAUNCELOT: Sola, sola! Vo ha, ho! Sola, sola!
+LORENZO: Kim bağırıyor?
+LAUNCELOT: Sola! Lorenzo Efendi'yi gördünüz mü? Lorenzo Efendi, sola, sola!
+LORENZO: Bırak şu bağırmayı, adam: buradayım.
+LAUNCELOT: Sola! Nerede? Nerede?
+LORENZO: Burada.
+LAUNCELOT: Söyleyin ona, efendimden bir ulak geldi, boynuz borusu ağzına kadar iyi haberle dolu: efendim sabah olmadan burada olacak. (Çıkar.)
+LORENZO: Tatlı canım, girelim içeri, gelmelerini orada bekleyelim. Ama boş ver: ne diye içeri girelim? Dostum Stephano, rica ederim, içeridekilere hanımının yakında geleceğini haber ver; müzisyenlerini de dışarı, açık havaya çıkar. (Stephano çıkar.) Ay ışığı şu yamaçta ne tatlı uyuyor! Burada oturalım, müziğin sesleri kulaklarımıza süzülsün: yumuşak sessizlik de gece de tatlı ahengin dokunuşlarına ne güzel yakışır. Otur, Jessica. Bak, göğün döşemesi baştan başa parlak altın pullarla nasıl kakılmış: gördüğün en küçük yıldız bile dönerken bir melek gibi şarkı söyler, genç gözlü kerubilerin korosuna durmadan eşlik eder. Ölümsüz ruhlarda da böyle bir ahenk vardır; ama bu çürümeye mahkûm çamurdan giysi onu kaba kaba sarıp kapattıkça biz o ahengi duyamayız.
+(Müzisyenler girer.)
+LORENZO: Haydi! Bir ilahiyle Diana'yı uyandırın! En tatlı dokunuşlarla hanımınızın kulağına işleyin, onu müzikle eve çekin. (Müzik çalar.)
+JESSİCA: Tatlı bir müzik duyduğumda hiç neşelenemiyorum.
+LORENZO: Sebebi şu: ruhun dikkat kesiliyor. Bak hele vahşi, yerinde durmaz bir sürüye ya da el değmemiş genç taylara: deli deli sıçrarlar, böğürür, yüksek sesle kişnerler; kanlarının ateşi böyledir. Ama rastlantıyla bir boru sesi duysalar ya da kulaklarına bir ezgi dokunsa, hepsinin birden durduğunu görürsün; vahşi bakışları müziğin tatlı gücüyle uslu bir bakışa döner. Bu yüzden şair, Orpheus'un ağaçları, taşları, selleri peşinden sürüklediğini anlatmıştır; çünkü öyle kütük gibi, katı, öfke dolu bir şey yoktur ki müzik bir süreliğine onun tabiatını değiştirmesin. İçinde müzik olmayan, tatlı seslerin uyumuyla kıpırdamayan adam ihanete, hileye, yağmaya yatkındır; ruhunun kıpırtıları gece gibi donuk, duyguları Erebos gibi karanlıktır. Öyle bir adama güvenilmez. Dinle müziği.
+(Portia ile Nerissa girer.)
+PORTİA: Gördüğümüz şu ışık benim salonumda yanıyor. Şu küçücük mum ışığını ne uzaklara salıyor! İyi bir iş de kötü bir dünyada böyle parlar.
+NERİSSA: Ay parlarken mumu görmüyorduk.
+PORTİA: Büyük parlaklık küçüğünü işte böyle karartır: kralın vekili, kral gelene dek kral gibi parlar; kral gelince onun bütün görkemi, karadaki bir derenin denize dökülmesi gibi boşalıp gider. Müzik! Dinle!
+NERİSSA: Sizin müziğiniz bu, hanımım, evin müzisyenleri.
+PORTİA: Görüyorum ki hiçbir şey yerine ve zamanına bakılmadan iyi sayılmıyor: bana gündüzkünden çok daha tatlı geliyor.
+NERİSSA: O güzelliği ona sessizlik veriyor, hanımım.
+PORTİA: Kimse dinlemezken karga da tarlakuşu kadar tatlı öter; bence bülbül de gündüz, her kaz bağırışırken ötse, çalıkuşundan daha iyi bir müzisyen sayılmazdı. Nice şey ancak mevsiminde tadını bulup hak ettiği övgüye, gerçek kusursuzluğuna erer! Susun! Ay Endymion'la uyuyor, uyandırılmak istemiyor. (Müzik durur.)
+LORENZO: Fena yanılmıyorsam bu ses Portia'nın.
+PORTİA: Kör adamın guguk kuşunu tanıdığı gibi tanıyor beni: kötü sesinden.
+LORENZO: Sevgili hanımefendi, evinize hoş geldiniz.
+PORTİA: Kocalarımızın sağlığı için dua ediyorduk; umarız sözlerimiz onlara uğur getirmiştir. Döndüler mi?
+LORENZO: Henüz dönmediler, hanımefendi; ama önden bir ulak geldi, geleceklerini haber verdi.
+PORTİA: İçeri gir, Nerissa; uşaklarıma söyle, burada olmadığımızdan hiç söz etmesinler; siz de etmeyin, Lorenzo; Jessica, siz de. (Bir boru sesi duyulur.)
+LORENZO: Kocanız yaklaştı; borusunu duyuyorum. Biz dedikoducu değiliz, hanımefendi; hiç korkmayın.
+PORTİA: Bu gece bana hasta düşmüş bir gündüz gibi geliyor; yalnızca biraz daha solgun. Güneşin saklandığı günler nasılsa, öyle bir gün.
+(Bassanio, Antonio, Gratiano ve adamları girer.)
+BASSANİO: Siz güneşin yokluğunda dolaşırsanız, biz de dünyanın öbür yüzündekilerle aynı anda gündüzü yaşarız.
+PORTİA: Işık vereyim ama hafif olmayayım; hafif kadın kocasının başına ağır gelir, Bassanio da benim yüzümden asla öyle olmasın. Ama her şeyi Tanrı düzenlesin! Evinize hoş geldiniz, lordum.
+BASSANİO: Teşekkür ederim, hanımefendi. Dostuma da hoş geldin deyin. İşte o adam, işte Antonio, ona sonsuz borçlu olduğum adam.
+PORTİA: Siz de ona her bakımdan çok borçlu olmalısınız, çünkü duyduğuma göre o sizin için borca girdi.
+ANTONİO: O borçtan da artık tümüyle kurtuldum.
+PORTİA: Efendim, evimize çok hoş geldiniz: bunu sözden başka yollarla göstermem gerek, o yüzden bu laf nezaketini kısa kesiyorum.
+GRATİANO: (Nerissa'ya.) Şu ayın üstüne yemin ederim, bana haksızlık ediyorsun; inan ki yargıcın kâtibine verdim. Madem bu kadar dert ettin, sevgilim, alan adam iğdiş olsun, benden yana hiç sakıncası yok.
+PORTİA: Hey, daha şimdiden kavga mı! Ne oluyor?
+GRATİANO: Altın bir halka yüzünden, bana verdiği değersiz bir yüzük yüzünden; üstündeki söz de tıpkı bıçakçıların bıçak üstüne kazıdığı şiirler gibi: “Sev beni, bırakma beni.”
+NERİSSA: Ne diye sözünden, değerinden bahsediyorsun? Ben onu sana verdiğimde, ölüm saatine kadar takacağına, mezarda bile seninle yatacağına yemin etmiştin. Benim hatırım için değilse bile o ateşli yeminlerinin hatırı için ona saygı gösterip saklamalıydın. Bir yargıcın kâtibine vermiş! Hayır, Tanrı şahidim olsun, o yüzüğü alan kâtibin yüzünde hiç kıl bitmeyecek.
+GRATİANO: Biter, yaşayıp adam olursa.
+NERİSSA: Evet, bir kadın yaşayıp adam olursa.
+GRATİANO: Şu elim üstüne yemin ederim, bir delikanlıya verdim, bir çeşit oğlana, ufak tefek bir oğlana, boyu seninkinden uzun değil; yargıcın kâtibiydi, geveze bir oğlan, ücret diye istedi; gönlüm el vermedi, hayır diyemedim.
+PORTİA: Açık konuşayım, kabahat sizde: karınızın ilk hediyesini böyle hafife alıp elden çıkarmak olur mu? Yeminlerle parmağınıza geçirilmiş, sadakatle etinize perçinlenmiş bir şey. Ben de sevdiğime bir yüzük verdim, ondan asla ayrılmayacağına yemin ettirdim; işte burada duruyor. Onun adına yemin ederim ki dünyanın bütün servetine de olsa onu bırakmaz, parmağından çıkarmaz. Doğrusu, Gratiano, karınıza gereğinden acı bir üzüntü sebebi veriyorsunuz; bana yapılsaydı deliye dönerdim.
+BASSANİO: (Kendi kendine.) En iyisi sol elimi kesip yüzüğü korurken kaybettiğime yemin etmek.
+GRATİANO: Lord Bassanio da yüzüğünü onu isteyen yargıca verdi; doğrusu hak da etmişti; sonra kâtibi, yazı işlerinde epey zahmet çeken oğlan, benimkini istedi. Ne efendi ne adamı, o iki yüzükten başka hiçbir şey almak istemedi.
+PORTİA: Hangi yüzüğü verdiniz, lordum? Umarım benden aldığınızı değil.
+BASSANİO: Kabahatin üstüne bir de yalan ekleyebilseydim inkâr ederdim; ama görüyorsunuz, parmağımda yüzük yok; gitti.
+PORTİA: Sizin yalancı yüreğiniz de dürüstlükten işte öyle yoksun. Tanrı şahidim olsun, o yüzüğü görene kadar yatağınıza girmeyeceğim.
+NERİSSA: Ben de seninkine girmem, benimkini yeniden görene kadar.
+BASSANİO: Tatlı Portia, bilseydiniz kime verdim yüzüğü, bilseydiniz kimin için verdim yüzüğü, anlasaydınız ne uğruna verdim yüzüğü, ne kadar istemeye istemeye bıraktım yüzüğü, kabul edilecek tek şey olunca yüzüğü, öfkenizi bu kadar sert tutmazdınız.
+PORTİA: Bilseydiniz bütün erdemini, tanısaydınız yüzüğü; ya da yarısını bilseydiniz o kadının değerinin, size takarken yüzüğü; ya da bilseydiniz şerefinizin gereğiydi saklamak yüzüğü; o zaman elden çıkarmazdınız yüzüğü. Hangi adam bu kadar akılsız olabilir ki, siz onu biraz olsun hararetle savunmak isteseydiniz, utanmadan, kutsal bir emanet sayılan bir şeyi zorla istesin? Nerissa bana neye inanmam gerektiğini öğretiyor: canımı ortaya koyarım, bir kadın aldı o yüzüğü.
+BASSANİO: Hayır, şerefim üstüne, hanımefendi, ruhum üstüne, hiçbir kadın almadı onu; bir hukuk doktoru aldı. Benden üç bin dukayı geri çevirdi, yüzüğü istedi; ben vermedim, gönlü kırık gitmesine göz yumdum; hem de sevgili dostumun hayatını kurtaran oydu. Ne diyeyim, tatlı hanımefendi? Ardından yollamak zorunda kaldım; utanç ve nezaket beni dört yandan sardı; şerefim nankörlüğün kendisini böylesine lekelemesine izin vermedi. Bağışlayın beni, iyi kalpli hanımefendi; gecenin şu kutsal mumları üstüne yemin ederim, siz orada olsaydınız, sanırım o değerli doktora vereyim diye yüzüğü benden siz isterdiniz.
+PORTİA: O doktor bir daha evimin yakınına bile gelmesin: madem sevdiğim mücevheri, benim için saklayacağınıza yemin ettiğiniz şeyi aldı, ben de sizin kadar cömert olacağım; sahip olduğum hiçbir şeyi ondan esirgemeyeceğim, ne bedenimi ne kocamın yatağını. Onu tanıyacağım, hem de iyice tanıyacağım, bundan eminim. Bir gece bile evden ayrı yatmayın; Argos gibi bekleyin başımda. Beklemezseniz, yalnız kalırsam, henüz bana ait olan namusum üstüne yemin ederim, o doktoru yatak arkadaşım yaparım.
+NERİSSA: Ben de kâtibini; o yüzden beni kendi korumama bırakırken iyi düşün.
+GRATİANO: Öyle yap bakalım; yalnız elime düşmesin; düşerse genç kâtibin kalemini kırarım.
+ANTONİO: Bu kavgaların talihsiz sebebi benim.
+PORTİA: Efendim, siz üzülmeyin; her şeye rağmen hoş geldiniz.
+BASSANİO: Portia, zorunluluktan işlediğim bu kabahati bağışlayın; şu kadar dostun önünde size yemin ederim, kendi güzel gözleriniz üstüne, ki onlarda kendimi görüyorum⁠—
+PORTİA: Şuna da bakın! İki gözümde kendini iki kere görüyor, her gözde bir tane: iki yüzünüzün üstüne yemin edin bakalım, işte size güvenilir bir yemin!
+BASSANİO: Hayır, beni dinleyin: bu kabahati bağışlayın, ruhum üstüne yemin ederim, size verdiğim bir sözü bir daha asla bozmayacağım.
+ANTONİO: Bir zamanlar onun iyiliği için bedenimi ödünç verdim; kocanızın yüzüğünü alan adam olmasaydı, büsbütün mahvolmuştum. Yine kefil olmaya hazırım, bu kez senedin cezası ruhum olsun: kocanız bir daha bile bile sözünü bozmayacak.
+PORTİA: O zaman ona kefil siz olacaksınız. Bunu ona verin, öbüründen daha iyi saklamasını söyleyin.
+ANTONİO: Al, Lord Bassanio; bu yüzüğü saklayacağına yemin et.
+BASSANİO: Tanrım, bu doktora verdiğimin ta kendisi!
+PORTİA: Ondan aldım: bağışlayın beni, Bassanio; çünkü bu yüzük üstüne yemin ederim, doktor benimle yattı.
+NERİSSA: Beni de bağışla, kibar Gratiano'm; çünkü o ufak tefek oğlan, doktorun kâtibi, dün gece bunun karşılığında benimle yattı.
+GRATİANO: Bu da yollar gayet iyiyken yaz ortasında yol onarmaya benziyor. Ne yani, hak etmeden boynuzlu mu olduk?
+PORTİA: Böyle kaba konuşmayın. Hepiniz şaşkına döndünüz: işte bir mektup; vaktiniz olunca okuyun; Padova'dan, Bellario'dan geliyor: orada doktorun Portia, kâtibinin de Nerissa olduğunu göreceksiniz. Lorenzo da şahit, ben sizinle aynı anda yola çıktım, daha şimdi döndüm; evime henüz girmedim. Antonio, hoş geldiniz; size beklediğinizden daha iyi haberlerim var: şu mektubu hemen açın; orada üç kalyonunuzun zengin yükleriyle birden limana vardığını göreceksiniz. Bu mektubu hangi tuhaf tesadüfle bulduğumu bilmeyeceksiniz.
+ANTONİO: Dilim tutuldu.
+BASSANİO: Doktor siz miydiniz de ben tanımadım?
+GRATİANO: Beni boynuzlu yapacak kâtip sen miydin?
+NERİSSA: Evet, ama hiç yapmaya niyeti olmayan kâtip; yaşayıp adam olursa başka.
+BASSANİO: Tatlı doktor, yatak arkadaşım siz olacaksınız: ben yokken karımla siz yatın.
+ANTONİO: Tatlı hanımefendi, bana hem canımı hem malımı geri verdiniz; burada gemilerimin limana sağ salim vardığını kesin olarak okuyorum.
+PORTİA: Ne haber, Lorenzo! Kâtibimin sizin için de güzel müjdeleri var.
+NERİSSA: Evet, hem de ücret almadan veriyorum ona. İşte size ve Jessica'ya, zengin Yahudi'den özel bir bağış senedi: öldüğünde, sahip olduğu her şey sizin olacak.
+LORENZO: Güzel hanımlar, aç insanların yoluna kudret helvası yağdırıyorsunuz.
+PORTİA: Sabah olmak üzere; yine de eminim olanlara tam doyamadınız. İçeri girelim; orada bize yemin ettirip sorguya çekin, biz de her şeyi dürüstçe cevaplayalım.
+GRATİANO: Öyle olsun: Nerissa'mın yemin edeceği ilk sorgu şu: gelecek geceye kadar beklemeyi mi yeğler, yoksa güne iki saat kalmışken şimdi yatmayı mı? Ama gün doğmuş olsa da karanlık olsun isterdim, doktorun kâtibiyle koyun koyuna yatabilmek için. Neyse, yaşadıkça hiçbir şeyden korkmam bu kadar, Nerissa'nın yüzüğü elimde kalsın yeter. (Çıkarlar.)

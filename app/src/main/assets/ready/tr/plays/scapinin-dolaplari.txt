@@ -1,0 +1,829 @@
+1. Perde
+
+1. Sahne: Babanın dönüş haberi
+OKTAV: Ah! Seven bir yürek için ne acı haberler! Ne zor bir çıkmaza düştüm! Silvestre, limanda öğrendin demek, babam dönüyormuş?
+SİLVESTRE: Evet.
+OKTAV: Hem de bu sabah geliyormuş?
+SİLVESTRE: Bu sabah.
+OKTAV: Üstelik beni evlendirmeye kararlı dönüyormuş?
+SİLVESTRE: Evet.
+OKTAV: Senyör Jeront'un bir kızıyla?
+SİLVESTRE: Senyör Jeront'un.
+OKTAV: Ve bu kız bunun için Taranto'dan buraya getirtiliyormuş?
+SİLVESTRE: Evet.
+OKTAV: Bu haberleri amcamdan mı aldın?
+SİLVESTRE: Amcanızdan.
+OKTAV: Babam ona bir mektupla mı bildirmiş?
+SİLVESTRE: Bir mektupla.
+OKTAV: Ve bu amcam, diyorsun, bütün işlerimizden haberdar.
+SİLVESTRE: Bütün işlerimizden.
+OKTAV: Ah, konuşsana! Her sözü ağzından kerpetenle çektirme bana.
+SİLVESTRE: Daha ne söyleyeyim ki! Hiçbir ayrıntıyı unutmuyorsunuz, her şeyi tam da olduğu gibi söylüyorsunuz.
+OKTAV: Hiç değilse bir akıl ver, bu acımasız durumda ne yapmam gerektiğini söyle.
+SİLVESTRE: Doğrusu ben de en az sizin kadar şaşkınım; birinin bana akıl vermesine benim de çok ihtiyacım var.
+OKTAV: Bu lanet dönüş beni öldürdü.
+SİLVESTRE: Beni de en az sizin kadar öldürdü.
+OKTAV: Babam olanları öğrenince başıma ansızın şiddetli bir azar fırtınası kopacak.
+SİLVESTRE: Azar hiçbir şey; keşke ben bu bedelle kurtulsam! Ama bana kalırsa sizin çılgınlıklarınızı daha pahalı ödeyecek olan benim: uzakta bir sopa bulutunun toplandığını görüyorum, gelip benim sırtımda patlayacak.
+OKTAV: Ey Tanrım! İçine düştüğüm bu dertten nasıl çıkacağım!
+SİLVESTRE: Onu içine atlamadan önce düşünecektiniz.
+OKTAV: Ah, vakitsiz öğütlerinle canımı çıkarıyorsun.
+SİLVESTRE: Siz de düşüncesiz işlerinizle benim canımı daha çok çıkarıyorsunuz.
+OKTAV: Ne yapmalıyım? Nasıl bir karar vereyim? Hangi çareye başvurayım?
+
+2. Sahne: Oktav'ın başına gelenler
+SKAPEN: Ne oldu, Senyör Oktav, neyiniz var? Ne var? Bu ne hal? Sizi altüst olmuş görüyorum.
+OKTAV: Ah, zavallı Skapen'im, mahvoldum; umudum kalmadı; dünyanın en bahtsız adamıyım.
+SKAPEN: Nasıl?
+OKTAV: Benimle ilgili hiçbir şey duymadın mı?
+SKAPEN: Hayır.
+OKTAV: Babam Senyör Jeront'la birlikte geliyor, beni evlendirmek istiyorlar.
+SKAPEN: Eee, bunda bu kadar kötü ne var?
+OKTAV: Eyvah! Kaygımın sebebini bilmiyor musun?
+SKAPEN: Hayır; ama hemen öğrenmem yalnızca size bağlı. Ben teselli etmesini bilen bir adamımdır, gençlerin işlerine gönül veren bir adam.
+OKTAV: Ah, Skapen, beni bu sıkıntıdan kurtaracak bir buluş bulabilsen, bir düzen kurabilsen, sana canımdan da fazlasını borçlu olduğumu düşünürdüm.
+SKAPEN: Doğrusunu söylemek gerekirse, bir işe el atmaya karar verdim mi, benim için imkânsız olan pek az şey vardır. Cahil kalabalığın “dolap” adını taktığı o zekâ inceliklerini, o ustaca marifetleri üretmek için Tanrı bana hiç kuşkusuz epey güzel bir yetenek bağışlamış; övünmeden söyleyebilirim ki, düzen ve entrika işlerinde benden usta bir zanaatkâr pek görülmemiştir, bu soylu meslekte benden çok şan kazanan da. Ama doğrusu, bugün değerin hiç kıymeti bilinmiyor; başıma gelen bir işin verdiği kırgınlıktan beri her şeyden el çektim.
+OKTAV: Nasıl? Ne işi, Skapen?
+SKAPEN: Adaletle aramın bozulduğu bir macera.
+OKTAV: Adaletle mi!
+SKAPEN: Evet, aramızda ufak bir anlaşmazlık çıktı.
+SİLVESTRE: Sen ve adalet ha!
+SKAPEN: Evet. Bana çok kötü davrandı; ben de çağın nankörlüğüne öyle içerledim ki bir daha hiçbir şey yapmamaya karar verdim. Neyse. Siz yine de başınızdan geçeni anlatın.
+OKTAV: Biliyorsun Skapen, iki ay önce Senyör Jeront'la babam, ikisinin de çıkarı olan bir ticaret işi için birlikte yolculuğa çıktılar.
+SKAPEN: Biliyorum.
+OKTAV: Leandre'yle beni de babalarımız burada bıraktılar: beni Silvestre'nin gözetimine, Leandre'yi de senin idarene.
+SKAPEN: Evet; ben görevimi pek güzel yerine getirdim.
+OKTAV: Bir süre sonra Leandre genç bir Roman kızla karşılaştı ve ona âşık oldu.
+SKAPEN: Onu da biliyorum.
+OKTAV: Çok yakın dost olduğumuz için bana hemen aşkını açtı ve beni o kızı görmeye götürdü; kızı güzel buldum, doğrusu, ama onun bulmamı istediği kadar değil. Her gün bana ondan başka bir şey anlatmıyordu; her fırsatta güzelliğini, zarafetini abartıyor, zekâsını övüyor, sohbetinin büyüsünden coşkuyla söz ediyordu; kızın en küçük sözlerine varıncaya kadar aktarıyor, bunları bana dünyanın en nükteli sözleri gibi buldurmaya uğraşıyordu. Bazen bana anlattıklarına yeterince duyarlı olmadığım için çıkışıyor, aşk oyunlarına karşı kayıtsızlığım yüzünden durmadan beni kınıyordu.
+SKAPEN: Bunun nereye varacağını hâlâ anlamadım.
+OKTAV: Bir gün, gönlünü kaptırdığı kızı yanlarında tutan insanların evine giderken ona eşlik ediyordum; kenar bir sokaktaki küçük bir evden hıçkırıklara karışmış iniltiler duyduk. Ne olduğunu soruyoruz. Bir kadın iç çekerek, orada yabancı kişilerin acıklı bir halini görebileceğimizi, taş yürekli değilsek bizim de içimizin sızlayacağını söyledi.
+SKAPEN: Bu bizi nereye götürüyor?
+OKTAV: Merakıma yenilip ne olduğuna bakalım diye Leandre'yi sıkıştırdım. Bir odaya giriyoruz; can çekişen yaşlı bir kadın görüyoruz, yanında ağıt yakan bir hizmetçi, bir de gözyaşları içinde eriyen genç bir kız: görülebilecek en güzel, en dokunaklı kız.
+SKAPEN: Vay, vay.
+OKTAV: Bir başkası o halde korkunç görünürdü; çünkü sırtında yalnızca eski püskü, küçük bir etek, düz pamuklu kumaştan bir gecelik yelek vardı; başında da tepesine doğru kıvrılmış sarı bir başlık, saçları da omuzlarına dağınık dökülüyordu. Ama böyleyken bile bin bir alımla parlıyordu, bütün varlığı baştan başa zarafet ve büyüydü.
+SKAPEN: İşin nereye varacağını sezmeye başladım.
+OKTAV: Onu anlattığım halde görseydin, Skapen, sen de hayran kalırdın.
+SKAPEN: Ah, hiç kuşkum yok; görmeden de tam anlamıyla büyüleyici olduğunu pekâlâ anlıyorum.
+OKTAV: Gözyaşları, yüzü çirkinleştiren o itici gözyaşlarından değildi; ağlarken bile insanın içine dokunan bir zarafeti vardı; acısı dünyanın en güzel acısıydı.
+SKAPEN: Hepsini görür gibiyim.
+OKTAV: “Sevgili annem” dediği o can çekişen kadının bedenine sevgiyle kapandıkça herkesi gözyaşlarına boğuyordu; böyle iyi yürekli bir kızı görüp de ruhu yaralanmayan kimse yoktu.
+SKAPEN: Gerçekten de dokunaklı; demek sizi ona âşık eden de bu iyi yürekliliği oldu.
+OKTAV: Ah! Skapen, bir barbar bile ona âşık olurdu.
+SKAPEN: Elbette. Kim kendini tutabilir ki?
+OKTAV: Bu güzel kederlinin acısını hafifletmeye çalıştığım birkaç sözden sonra oradan çıktık; Leandre'ye kızı nasıl bulduğunu sorduğumda, soğuk bir sesle oldukça hoş bulduğunu söyledi. Ondan bu kadar soğuk söz etmesine içerledim ve güzelliğinin ruhumda bıraktığı etkiyi ona açmak istemedim.
+SİLVESTRE: Bu hikâyeyi kısaltmazsanız yarına kadar buradayız. Bırakın da ben iki sözle bitireyim. O andan itibaren yüreği tutuşuyor. Gidip sevimli kederlisini avutmadan yaşayamaz oluyor. Sık sık yaptığı ziyaretleri, anne ölünce kızın başına geçen hizmetçi geri çeviriyor: bizimki umutsuzluk içinde. Sıkıştırıyor, yalvarıyor, yakarıyor; nafile. Ona, kızın malı mülkü, arkası olmasa da namuslu bir aileden geldiğini, onunla evlenmedikçe peşinde dolaşmasına katlanamayacaklarını söylüyorlar. Engeller aşkını büsbütün artırıyor. Kafasında tartıyor, çırpınıyor, düşünüyor, ölçüp biçiyor, kararını veriyor: işte üç gündür onunla evli.
+SKAPEN: Anlıyorum.
+SİLVESTRE: Şimdi buna, iki ay sonra beklenen babanın ansızın dönüşünü ekle; amcanın evliliğimizin sırrını keşfetmesini; bir de onu, Senyör Jeront'un Taranto'da evlendiği söylenen ikinci karısından olma kızla evlendirmek istemelerini.
+OKTAV: Bütün bunların üstüne bir de o sevimli kızın içinde bulunduğu yoksulluğu, benim de ona yardım edecek imkândan yoksun oluşumu koy.
+SKAPEN: Hepsi bu mu? Bir hiç için ikiniz de ne kadar telaşa düşmüşsünüz. Bunda bu kadar korkacak ne var! Sen, bu kadar küçük bir şeyin karşısında tıkanıp kalmaktan utanmıyor musun? Hay şeytan! Anan baban kadar koca adam olmuşsun da kafanda bir kurnazca hile bulamıyor, aklında işlerinizi yoluna koyacak namuslu bir küçük düzen kuramıyor musun? Tüh! Kahrolası sersem! Keşke bir zamanlar bizim ihtiyarları kandırmak bana düşseydi; ikisini de parmağımda oynatırdım. Daha şu kadarcıkken yüz türlü hoş marifetle ad yapmıştım bile.
+SİLVESTRE: Kabul ediyorum, Tanrı bana senin yeteneklerini vermemiş; senin gibi adaletle arayı bozacak aklım da yok.
+OKTAV: İşte sevimli Hiyasint'im geliyor.
+
+3. Sahne: Hiyasint'in gözyaşları ve prova
+HİYASİNT: Ah! Oktav, Silvestre'nin az önce Nerin'e söylediği doğru mu? Baban dönmüş, seni evlendirmek istiyormuş?
+OKTAV: Evet, güzel Hiyasint'im, bu haberler beni acımasızca yaraladı. Ama bu ne? Ağlıyorsun! Neden bu gözyaşları? Söyle bana, bir vefasızlık edeceğimden mi şüpheleniyorsun, sana olan aşkımdan emin değil misin?
+HİYASİNT: Evet Oktav, beni sevdiğinden eminim; ama beni hep seveceğinden emin değilim.
+OKTAV: Seni seven, ömrü boyunca sevmez mi hiç?
+HİYASİNT: Oktav, sizin cinsinizin bizimkinden daha kısa sevdiğini duydum; erkeklerin gösterdiği tutkular, kolayca doğdukları gibi kolayca sönen ateşlermiş.
+OKTAV: Ah! Sevgili Hiyasint'im, demek benim yüreğim öbür erkeklerinkine benzemiyor; çünkü seni mezara dek seveceğimi pekâlâ hissediyorum.
+HİYASİNT: Söylediğini hissettiğine inanmak istiyorum, sözlerinin içten olduğundan da hiç kuşkum yok; ama yüreğinde bana karşı besleyebileceğin o tatlı duygularla savaşacak bir güçten korkuyorum. Seni başka biriyle evlendirmek isteyen bir babaya bağlısın; bu felaket başıma gelirse öleceğimden eminim.
+OKTAV: Hayır, güzel Hiyasint'im, beni sana verdiğim sözü çiğnemeye zorlayabilecek baba yoktur; seni bırakmaktansa gerekirse daha bugün yurdumu bırakmaya razıyım. Bana uygun gördükleri kızdan, görmeden bile korkunç bir tiksinti duymaya başladım; zalimlik olmasın ama, denizin onu buradan sonsuza dek uzak tutmasını isterdim. Ağlama artık, yalvarırım, sevimli Hiyasint'im; gözyaşların beni öldürüyor, onları gördükçe yüreğim deliniyor.
+HİYASİNT: Sen istediğine göre gözyaşlarımı silmeye razıyım; Tanrı benim için neye karar verirse, metanetle bekleyeceğim.
+OKTAV: Tanrı bizden yana olacak.
+HİYASİNT: Sen bana sadık kaldıkça bana karşı olamaz.
+OKTAV: Sadık kalacağım, elbette.
+HİYASİNT: O halde mutlu olacağım.
+SKAPEN: (Kendi kendine) Doğrusu, hiç de aptal değil; fena değil hani.
+OKTAV: (Skapen'i göstererek) İşte, isterse her sıkıntımızda bize harika bir yardımı dokunabilecek bir adam.
+SKAPEN: Bir daha kimsenin işine karışmayacağıma büyük yeminler ettim; ama ikiniz de bana çok yalvarırsanız, belki...
+OKTAV: Ah! Yardımını almak için çok yalvarmak yetiyorsa, bütün yüreğimle yalvarıyorum: gemimizin dümenine geç.
+SKAPEN: (Hiyasint'e) Ya siz, bana bir şey demeyecek misiniz?
+HİYASİNT: Ben de onun gibi, dünyada en çok sevdiğiniz her şey adına yalvarıyorum: aşkımıza yardım edin.
+SKAPEN: Eh, yenik düşmek, biraz insanlık göstermek gerek. Peki, sizin için uğraşacağım.
+OKTAV: İnan ki...
+SKAPEN: Şşt! Siz gidin, içiniz rahat olsun. Siz de babanızın karşısına sağlam durmaya hazırlanın.
+OKTAV: İtiraf edeyim, onunla karşılaşmayı düşündükçe şimdiden titriyorum; yenemediğim doğuştan bir çekingenliğim var.
+SKAPEN: Yine de ilk çarpışmada sağlam görünmeniz gerek, yoksa zayıflığınızdan cesaret alıp sizi çocuk gibi güdmeye kalkar. Haydi, çalışıp kendinize bir duruş verin. Biraz cesaret; size ne derse desin, kararlı yanıt vermeyi düşünün.
+OKTAV: Elimden geleni yapacağım.
+SKAPEN: Hadi, alışmanız için biraz deneyelim. Rolünüzü bir prova edelim, bakalım iyi oynayacak mısınız. Haydi. Kararlı bir yüz, baş dik, bakışlar emin.
+OKTAV: Böyle mi?
+SKAPEN: Biraz daha.
+OKTAV: Şöyle mi?
+SKAPEN: İyi. Farz edin ki ben babanızım, geliyorum; bana, sanki ona konuşuyormuş gibi sağlam yanıt verin. Ne o, darağacı kaçkını, serseri, alçak, benim gibi bir babaya layık olmayan evlat, bunca güzel marifetinden sonra, yokluğumda bana oynadığın o alçak oyundan sonra karşıma çıkmaya nasıl cüret edersin? Emeklerimin karşılığı bu mu, hergele, emeklerimin karşılığı bu mu? Bana borçlu olduğun saygı bu mu? Bana gösterdiğin saygı bu mu? Hadi bakalım. Babanın rızası olmadan söz vermeye, gizli bir evlilik yapmaya küstahlığın yetti ha, düzenbaz? Cevap ver bana, alçak, cevap ver. Görelim bakalım şu güzel gerekçelerini. Ah, hay şeytan, dilinizi yutmuş gibi kaldınız.
+OKTAV: Karşımda babamı duyuyormuşum gibi geliyor da ondan.
+SKAPEN: Eh, evet. Tam da bu yüzden saf saf durmamak gerek.
+OKTAV: Daha kararlı olacağım, sağlam yanıt vereceğim.
+SKAPEN: Kesin mi?
+OKTAV: Kesin.
+SİLVESTRE: İşte babanız geliyor.
+OKTAV: Ey Tanrım! Mahvoldum.
+SKAPEN: Hey, Oktav, durun. Oktav! Kaçtı gitti. Ne zavallı adam! Biz yine de ihtiyarı bekleyelim.
+SİLVESTRE: Ona ne diyeceğim?
+SKAPEN: Sen bırak ben konuşayım, sen yalnızca bana uy.
+
+4. Sahne: Argant'la karşılaşma
+ARGANT: (Kendini yalnız sanarak) Böyle bir şey hiç duyulmuş mu?
+SKAPEN: (Silvestre'ye) İşi öğrenmiş bile; kafasına öyle takmış ki tek başına yüksek sesle konuşuyor.
+ARGANT: (Kendini yalnız sanarak) Ne büyük bir küstahlık!
+SKAPEN: (Silvestre'ye) Biraz dinleyelim.
+ARGANT: (Kendini yalnız sanarak) Bu güzel evlilik için bana ne diyebileceklerini çok merak ediyorum.
+SKAPEN: (Kendi kendine) Onu düşündük bile.
+ARGANT: (Kendini yalnız sanarak) Olanı inkâr etmeye mi kalkışacaklar?
+SKAPEN: Hayır, aklımızdan bile geçmiyor.
+ARGANT: Yoksa bir mazeret bulmaya mı uğraşacaklar?
+SKAPEN: (Kendi kendine) O olabilir işte.
+ARGANT: (Kendini yalnız sanarak) Beni havadan masallarla oyalamaya mı kalkacaklar?
+SKAPEN: Belki.
+ARGANT: Bütün sözleri boşa gidecek.
+SKAPEN: Göreceğiz.
+ARGANT: Beni kandıramayacaklar.
+SKAPEN: Büyük konuşmayalım.
+ARGANT: O darağacı kaçkını oğlumu sağlam bir yere kapatmasını bilirim.
+SKAPEN: Onun çaresine bakarız.
+ARGANT: O alçak Silvestre'ye gelince, onu sopadan geçireceğim.
+SİLVESTRE: Beni unutsa şaşardım doğrusu.
+ARGANT: Ha, ha! Demek buradasın, ailenin akıllı bekçisi, gençlerin güzel yol göstericisi.
+SKAPEN: Efendim, döndüğünüzü görmekten çok mutluyum.
+ARGANT: Günaydın Skapen; emirlerime gerçekten pek güzel uymuşsun, oğlum da yokluğumda pek akıllıca davranmış.
+SKAPEN: Bakıyorum, sağlığınız yerinde?
+ARGANT: Fena değil. (Silvestre'ye) Sesin çıkmıyor, alçak, sesin çıkmıyor.
+SKAPEN: Yolculuğunuz iyi geçti mi?
+ARGANT: Aman, pek iyi geçti. Bırak da biraz rahat rahat azarlayayım.
+SKAPEN: Azarlamak mı istiyorsunuz?
+ARGANT: Evet, azarlamak istiyorum.
+SKAPEN: Kimi, efendim?
+ARGANT: Şu hergeleyi.
+SKAPEN: Neden?
+ARGANT: Yokluğumda olanları duymadın mı?
+SKAPEN: Ufak bir şey duydum gerçi.
+ARGANT: Ne demek ufak bir şey! Böyle bir iş?
+SKAPEN: Bir bakıma haklısınız.
+ARGANT: Böyle bir küstahlık?
+SKAPEN: Doğru.
+ARGANT: Babasının rızası olmadan evlenen bir oğul?
+SKAPEN: Evet, bunda biraz kusur var. Ama bence hiç gürültü çıkarmasanız iyi olur.
+ARGANT: Ben öyle düşünmüyorum, gönlümce gürültü çıkarmak istiyorum. Ne yani? Öfkelenmek için dünyada ne kadar sebep varsa bende olduğunu düşünmüyor musun?
+SKAPEN: Düşünüyorum elbette. İşi öğrenir öğrenmez ben de öfkelendim; sizin adınıza öyle içerledim ki oğlunuzu azarladım bile. Sorun bir ona, nasıl güzel azarladım, ayağının bastığı yeri öpmesi gereken bir babaya gösterdiği saygısızlık yüzünden ona nasıl ders verdim. Siz kendiniz konuşsaydınız bundan iyisini söyleyemezdiniz. Ama ne yaparsınız, sonunda akla uydum; düşündüm ki aslında sanıldığı kadar suçlu değil.
+ARGANT: Ne anlatıyorsun sen? Durup dururken tanımadığı bir kızla evlenmeye kalkmakta sanıldığı kadar suçlu değil mi?
+SKAPEN: Ne yaparsınız? Kaderi onu buna itti.
+ARGANT: Ha, ha, işte dünyanın en güzel gerekçesi. Artık akla gelen her suçu işlemek, aldatmak, çalmak, adam öldürmek, sonra da özür olarak kaderin bizi buna ittiğini söylemek yeter.
+SKAPEN: Aman efendim, sözlerimi fazla filozofça alıyorsunuz. Demek istediğim, kaderin cilvesiyle bu işin içine düştü.
+ARGANT: Peki neden düştü?
+SKAPEN: Onun da sizin kadar akıllı olmasını mı bekliyorsunuz? Gençler gençtir; yalnızca akla uygun şeyler yapacak kadar sağduyuları yoktur. İşte bizim Leandre: bütün derslerime, bütün öğütlerime rağmen o da kendi tarafında sizin oğlunuzdan beterini yapmaya gitti. Siz de bir zamanlar genç olmadınız mı, vaktinizde herkes gibi çılgınlıklar yapmadınız mı, merak ederim doğrusu. Ben duydum ki siz bir zamanlar kadınlar arasında tam bir çapkınmışsınız, o zamanın en cilveli kadınlarıyla gönül eğlendirirmişsiniz; yanına yaklaştığınız hiçbirini de sonuna kadar götürmeden bırakmazmışsınız.
+ARGANT: Doğru, kabul ediyorum; ama ben hep gönül eğlendirmekle yetindim, onun yaptığını yapacak kadar ileri gitmedim.
+SKAPEN: Ne yapmasını isterdiniz? Kendisine gönlü olan genç bir kız görüyor (çünkü bütün kadınlara kendini sevdirmek ona sizden geçme). Kızı büyüleyici buluyor. Ziyaretine gidiyor; tatlı sözler söylüyor, zarafetle iç çekiyor, tutkulu âşığı oynuyor. Kız onun ısrarına boyun eğiyor. O da talihini zorluyor. Derken kızın akrabaları onu kızla basıyor ve silah zoruyla onunla evlenmeye mecbur ediyorlar.
+SİLVESTRE: (Kendi kendine) Şu usta düzenbaza bak!
+SKAPEN: Öldürülmesine razı mı olurdunuz? Evli olmak ölü olmaktan yine de iyidir.
+ARGANT: Bana işin böyle olduğunu söylemediler.
+SKAPEN: (Silvestre'yi göstererek) İsterseniz ona sorun. Size aksini söylemez.
+ARGANT: (Silvestre'ye) Zorla mı evlendirildi?
+SİLVESTRE: Evet, efendim.
+SKAPEN: Size yalan söyler miyim hiç?
+ARGANT: O zaman hemen bir noterin yanına gidip zorlandığını kayda geçirtmeliydi.
+SKAPEN: İşte onu yapmak istemedi.
+ARGANT: Bu evliliği bozmam daha kolay olurdu.
+SKAPEN: Bu evliliği bozmak mı!
+ARGANT: Evet.
+SKAPEN: Bozamayacaksınız.
+ARGANT: Bozamayacak mıyım?
+SKAPEN: Hayır.
+ARGANT: Ne? Babalık haklarım, oğluma yapılan zorbalık gerekçesi benden yana olmayacak mı?
+SKAPEN: Bu, onun kabul etmeyeceği bir şey.
+ARGANT: Kabul etmeyecek mi?
+SKAPEN: Hayır.
+ARGANT: Oğlum mu?
+SKAPEN: Oğlunuz. Korkuya kapılabildiğini, ona bir şeyleri zorla yaptırdıklarını itiraf etmesini mi istiyorsunuz? Bunu itiraf etmeye asla yanaşmaz. Bu, kendini küçük düşürmek, sizin gibi bir babaya layık olmadığını göstermek olur.
+ARGANT: Umurumda değil.
+SKAPEN: Hem kendi onuru hem de sizin onurunuz için, el âleme onunla gönüllü evlendiğini söylemesi gerek.
+ARGANT: Ben de hem kendi onurum hem de onun onuru için aksini söylemesini istiyorum.
+SKAPEN: Hayır, söylemeyeceğinden eminim.
+ARGANT: Söyletirim ben ona.
+SKAPEN: Söylemeyecek, diyorum size.
+ARGANT: Söyleyecek, yoksa onu mirastan men ederim.
+SKAPEN: Siz mi?
+ARGANT: Ben.
+SKAPEN: Güzel.
+ARGANT: Ne demek güzel?
+SKAPEN: Mirastan men etmeyeceksiniz.
+ARGANT: Men etmeyecek miyim?
+SKAPEN: Hayır.
+ARGANT: Hayır mı?
+SKAPEN: Hayır.
+ARGANT: Hoppala! Bu da iyi. Oğlumu mirastan men etmeyecekmişim.
+SKAPEN: Etmeyeceksiniz, diyorum size.
+ARGANT: Kim engel olacak bana?
+SKAPEN: Siz kendiniz.
+ARGANT: Ben mi?
+SKAPEN: Evet. Buna yüreğiniz el vermez.
+ARGANT: Verir.
+SKAPEN: Şaka ediyorsunuz.
+ARGANT: Şaka etmiyorum.
+SKAPEN: Babalık şefkati işini görecek.
+ARGANT: Hiçbir iş görmeyecek.
+SKAPEN: Görecek, görecek.
+ARGANT: Sana söylüyorum, öyle olacak.
+SKAPEN: Boş laf.
+ARGANT: Boş laf deme bana.
+SKAPEN: Aman efendim, ben sizi bilirim, yaradılıştan iyi bir adamsınız.
+ARGANT: Ben iyi falan değilim, istediğimde kötüyümdür. Kanımı kaynatan şu lafı keselim. Git, darağacı kaçkını, git bana o düzenbaz oğlumu bul; ben de başıma geleni anlatmak için Senyör Jeront'un yanına gideyim.
+SKAPEN: Efendim, size bir konuda yararım dokunabilirse, emretmeniz yeter.
+ARGANT: Sağ ol. Ah! Neden biricik oğlum o olmak zorunda! Tanrı'nın elimden aldığı kızım şimdi yanımda olsa da onu mirasçım yapsam!
+
+5. Sahne: Yeni düzen
+SİLVESTRE: Kabul ediyorum, sen büyük adamsın, iş de iyi yola girdi; ama öte yandan geçinmek için paraya sıkıştık, her yandan peşimizde havlayan insanlar var.
+SKAPEN: Sen bana bırak, düzen bulundu. Yalnızca, ihtiyacım olan bir rolü oynayacak, güvenilir bir adam arıyorum kafamda. Dur. Biraz kıpırdama. Şapkanı kabadayı gibi gözüne indir. Tek ayak üstüne dikil. Elini beline koy. Gözlerini öfkeyle belert. Biraz sahne kralı gibi yürü. İşte böyle iyi. Peşimden gel. Yüzünü ve sesini değiştirmenin sırlarını bilirim.
+SİLVESTRE: Yalvarırım, hiç değilse beni adaletle bozuşturma.
+SKAPEN: Hadi, hadi: tehlikeleri kardeş gibi paylaşırız; hem kadırgada üç yıl fazla ya da eksik, soylu bir yüreği durduracak şey değil.
+
+2. Perde
+
+1. Sahne: İki babanın atışması
+JERONT: Evet, elbette; bu havayla bizimkiler bugün burada olur. Taranto'dan gelen bir tayfa da bana, adamımı gemiye binmek üzereyken gördüğünü söyledi. Ama kızım geldiğinde işler tasarladığımız şeye hiç elverişli olmayacak; oğlunuz hakkında demin bana anlattıklarınız da birlikte yaptığımız planları fena halde altüst ediyor.
+ARGANT: Hiç dert etmeyin: bu engeli bütünüyle ortadan kaldıracağıma söz veriyorum, hemen şimdi işe koyuluyorum.
+JERONT: Doğrusu, Senyör Argant, size bir şey söyleyeyim mi? Çocukların terbiyesi, üzerinde sıkı sıkıya durulması gereken bir iştir.
+ARGANT: Elbette. Nereden çıktı bu şimdi?
+JERONT: Şuradan çıktı: gençlerin yoldan çıkması çoğu zaman babalarının onlara verdiği kötü terbiyeden gelir.
+ARGANT: Bazen olur. Ama bununla ne demek istiyorsunuz?
+JERONT: Bununla ne demek istediğimi mi?
+ARGANT: Evet.
+JERONT: Şunu: siz iyi bir baba gibi oğlunuzu adam akıllı terbiye etseydiniz, size bu oyunu oynamazdı.
+ARGANT: Çok güzel. Demek siz kendi oğlunuzu çok daha iyi terbiye ettiniz?
+JERONT: Elbette; bana bunun yakınından geçen bir şey yapsaydı çok üzülürdüm.
+ARGANT: Peki ya iyi bir baba olarak böylesine güzel terbiye ettiğiniz o oğul, benimkinden de beterini yapmışsa? Ha?
+JERONT: Nasıl?
+ARGANT: Nasıl mı? İşte öyle.
+JERONT: Bu ne demek oluyor?
+ARGANT: Şu demek oluyor, Senyör Jeront: başkalarının davranışını yargılamakta bu kadar acele etmemeli; laf etmeye kalkanlar önce kendi evlerine bakmalı, aksayan bir şey var mı yok mu.
+JERONT: Bu bilmeceden bir şey anlamadım.
+ARGANT: Size anlatırlar.
+JERONT: Yoksa oğlum hakkında bir şey mi duydunuz?
+ARGANT: Olabilir.
+JERONT: Ne gibi?
+ARGANT: Sizin Skapen, ben öfkeden köpürürken, işi bana ancak kabaca anlattı; ayrıntısını ondan ya da bir başkasından öğrenirsiniz. Ben hemen bir avukata danışmaya, tutacağım yolları kararlaştırmaya gidiyorum. Hoşça kalın.
+
+2. Sahne: Jeront oğlunu sorguluyor
+JERONT: Ne olabilir bu iş? Onunkinden de beter mi? Bence bundan beteri yapılamaz; babasının rızası olmadan evlenmek, insanın aklına gelebilecek her şeyi aşan bir davranış. Ah, geldin demek.
+LEANDRE: (Ona sarılmak için koşarak) Ah, babacığım, döndüğünüzü görmek beni öyle sevindirdi ki!
+JERONT: (Ona sarılmayı reddederek) Yavaş. Biraz iş konuşalım.
+LEANDRE: İzin verin de size sarılayım, ve...
+JERONT: (Onu yine iterek) Yavaş dedim sana.
+LEANDRE: Ne? Sevincimi size sarılarak göstermeme izin vermiyor musunuz, babacığım?
+JERONT: Evet, seninle çözmemiz gereken bir mesele var.
+LEANDRE: Nedir?
+JERONT: Dur bakayım, yüzünü göreyim.
+LEANDRE: Nasıl?
+JERONT: Gözlerimin içine bak.
+LEANDRE: Evet?
+JERONT: Ne oldu burada bakalım?
+LEANDRE: Ne mi oldu?
+JERONT: Evet. Ben yokken ne yaptın?
+LEANDRE: Ne yapmış olmamı istiyorsunuz, babacığım?
+JERONT: Ne yapmış olmanı isteyen yok; ne yaptığını soruyorum.
+LEANDRE: Ben sizin yakınmanızı gerektirecek hiçbir şey yapmadım.
+JERONT: Hiçbir şey mi?
+LEANDRE: Hayır.
+JERONT: Pek de kararlısın.
+LEANDRE: Çünkü suçsuz olduğumdan eminim.
+JERONT: Ama Skapen bana senden bazı haberler verdi.
+LEANDRE: Skapen mi!
+JERONT: Ha ha, bu ad yüzünü kızarttı.
+LEANDRE: Size benimle ilgili bir şey mi söyledi?
+JERONT: Burası bu işi halletmeye pek uygun bir yer değil; başka yerde inceleriz. Sen eve git. Ben de az sonra geliyorum. Ah, hain, eğer beni rezil edeceksen seni evlatlıktan reddederim; o zaman sonsuza dek gözümün önünden kaybolmaya hazır ol.
+
+3. Sahne: Skapen'in itirafları
+LEANDRE: Bana böyle ihanet etmek ha! Ona açtığım sırları yüz türlü sebepten herkesten önce saklaması gereken bir alçak, gidip hepsini ilk o babama yetiştiriyor. Ah! Tanrı'ya yemin ederim ki bu ihanet cezasız kalmayacak.
+OKTAV: Sevgili Skapen, emeğine ne kadar borçluyum! Ne harika bir adamsın! Seni yardımıma gönderdiğine göre Tanrı bana ne kadar da lütufkâr!
+LEANDRE: Ha ha, işte buradasınız. Sizi bulduğuma çok sevindim, alçak efendi.
+SKAPEN: Efendim, kulunuzum. Bana çok büyük onur veriyorsunuz.
+LEANDRE: (Kılıcını çekerek) Bir de şakacılık taslıyorsunuz. Ah! Ben size öğretirim...
+SKAPEN: (Diz çökerek) Efendim.
+OKTAV: (Leandre ona vurmasın diye araya girerek) Ah, Leandre.
+LEANDRE: Hayır, Oktav, beni tutma, rica ederim.
+SKAPEN: Ah, efendim.
+OKTAV: (Onu tutarak) Ne olursun!
+LEANDRE: (Skapen'e vurmak isteyerek) Bırak da hıncımı alayım.
+OKTAV: Dostluğumuz adına, Leandre, ona el kaldırma.
+SKAPEN: Efendim, ben size ne yaptım?
+LEANDRE: (Ona vurmak isteyerek) Ne mi yaptın, hain!
+OKTAV: (Onu tutarak) Ah, yavaş.
+LEANDRE: Hayır, Oktav, bana yaptığı hainliği şimdi kendi ağzıyla itiraf etsin istiyorum. Evet, alçak, bana oynadığın oyunu biliyorum, demin öğrendim; belki de bu sırrın bana açılacağını hiç sanmıyordun; ama itirafını kendi ağzından duymak istiyorum, yoksa bu kılıcı vücuduna saplarım.
+SKAPEN: Ah! Efendim, buna gerçekten yüreğiniz el verir mi?
+LEANDRE: Konuş öyleyse.
+SKAPEN: Size bir şey mi yaptım, efendim?
+LEANDRE: Evet, alçak; ne olduğunu vicdanın sana çok iyi söylüyor.
+SKAPEN: Emin olun, bilmiyorum.
+LEANDRE: (Ona vurmak için ilerleyerek) Bilmiyor musun!
+OKTAV: (Onu tutarak) Leandre.
+SKAPEN: Peki, efendim, madem istiyorsunuz, itiraf ediyorum: birkaç gün önce size hediye edilen o küçük fıçı İspanyol şarabını arkadaşlarımla ben içtim; fıçıda bir yarık açan, çevresine su döken de bendim, şarap sızıp akmış sanılsın diye.
+LEANDRE: İspanyol şarabımı içen sen miydin, darağacı kaçkını? Bu oyunu bana hizmetçi kız oynadı sanıp onu o kadar azarlamama sebep olan sen miydin?
+SKAPEN: Evet, efendim, affınızı dilerim.
+LEANDRE: Bunu öğrendiğime memnun oldum; ama şimdi söz konusu olan iş bu değil.
+SKAPEN: Bu değil mi, efendim?
+LEANDRE: Hayır, beni çok daha yakından ilgilendiren başka bir iş; onu bana söylemeni istiyorum.
+SKAPEN: Efendim, başka bir şey yaptığımı hatırlamıyorum.
+LEANDRE: (Ona vurmak isteyerek) Konuşmayacak mısın?
+SKAPEN: Ah.
+OKTAV: (Onu tutarak) Sakin ol.
+SKAPEN: Evet, efendim, doğru: üç hafta önce bir akşam, sevdiğiniz genç Roman kıza küçük bir saat götürmem için beni göndermiştiniz. Eve üstüm başım çamur içinde, yüzüm kan içinde döndüm; size beni bir güzel döven, saati de çalan hırsızlara rastladığımı söyledim. Saati alıkoyan bendim, efendim.
+LEANDRE: Saatimi alıkoyan sen miydin?
+SKAPEN: Evet, efendim, saatin kaç olduğunu görebileyim diye.
+LEANDRE: Ha ha, burada güzel şeyler öğreniyorum; gerçekten de pek sadık bir uşağım varmış. Ama sorduğum hâlâ bu değil.
+SKAPEN: Bu değil mi?
+LEANDRE: Hayır, rezil herif, bana itiraf etmeni istediğim başka bir şey daha var.
+SKAPEN: Hay Allah!
+LEANDRE: Çabuk konuş, acelem var.
+SKAPEN: Efendim, bütün yaptıklarım bu kadar.
+LEANDRE: (Skapen'e vurmak isteyerek) Bu kadar mı?
+OKTAV: (Önüne geçerek) Ah.
+SKAPEN: Peki, evet, efendim; altı ay önce bir gece size o kadar sopa atan, kaçarken düştüğünüz bir mahzende neredeyse boynunuzu kırdıran o kurt adamı hatırlarsınız.
+LEANDRE: Eee?
+SKAPEN: O kurt adam bendim, efendim.
+LEANDRE: O kurt adam sen miydin, hain?
+SKAPEN: Evet, efendim, yalnızca sizi korkutmak ve âdetiniz olduğu üzere bizi her gece peşinizde koşturma hevesinizi kırmak için.
+LEANDRE: Demin öğrendiğim her şeyi yeri ve zamanı gelince hatırlamasını bilirim. Ama asıl konuya gelmek istiyorum: babama ne söylediğini itiraf et.
+SKAPEN: Babanıza mı?
+LEANDRE: Evet, düzenbaz, babama.
+SKAPEN: Döndüğünden beri yüzünü bile görmedim.
+LEANDRE: Görmedin mi?
+SKAPEN: Hayır, efendim.
+LEANDRE: Kesin mi?
+SKAPEN: Kesin. Bunu size kendi ağzından söyleteceğim.
+LEANDRE: Oysa ben bunu onun ağzından duydum.
+SKAPEN: İzninizle, doğruyu söylememiş.
+
+4. Sahne: Zerbinet tehlikede
+KARL: Efendim, size aşkınız için kötü bir haber getirdim.
+LEANDRE: Nasıl?
+KARL: Romanlarınız Zerbinet'i sizden almak üzere; o da gözleri yaşlı, hemen gelip size şunu söylememi istedi: onun için sizden istedikleri parayı iki saat içinde götürmeyi düşünmezseniz onu sonsuza dek yitireceksiniz.
+LEANDRE: İki saat içinde mi?
+KARL: İki saat içinde.
+LEANDRE: Ah, Skapen'ciğim, yardımına muhtacım.
+SKAPEN: (Kibirli bir tavırla önünden geçerek) Ah, Skapen'ciğim. Bana ihtiyaç olunca Skapen'ciğim oldum şimdi.
+LEANDRE: Haydi, demin bana söylediklerinin hepsini bağışlıyorum; bana yaptıysan daha beterini de.
+SKAPEN: Hayır, hayır, hiçbir şeyimi bağışlamayın. Kılıcınızı vücuduma saplayın. Beni öldürürseniz pek memnun olurum.
+LEANDRE: Hayır. Asıl ben sana yalvarıyorum: aşkıma yardım et de bana hayat ver.
+SKAPEN: Yok, yok, beni öldürseniz daha iyi edersiniz.
+LEANDRE: Sen benim için çok değerlisin; her işin üstesinden gelen o harika aklını benim için kullanmanı rica ediyorum.
+SKAPEN: Hayır, öldürün beni diyorum size.
+LEANDRE: Ah, ne olursun, bunları artık düşünme de senden istediğim yardımı vermeyi düşün.
+OKTAV: Skapen, onun için bir şey yapmak gerek.
+SKAPEN: Böyle bir hakaretten sonra nasıl yapayım?
+LEANDRE: Öfkemi unutmanı, becerini bana ödünç vermeni rica ediyorum.
+OKTAV: Ben de onun yalvarışına benimkini katıyorum.
+SKAPEN: Bu hakaret içimde kaldı.
+OKTAV: Kırgınlığını bırakmalısın.
+LEANDRE: Aşkımın düştüğü bu acımasız çıkmazda beni yüzüstü mü bırakacaksın, Skapen?
+SKAPEN: Hiç beklenmedik anda gelip bana böyle bir hakarette bulunmak!
+LEANDRE: Haksızım, itiraf ediyorum.
+SKAPEN: Bana alçak, düzenbaz, darağacı kaçkını, rezil demek!
+LEANDRE: Dünyalar kadar pişmanım.
+SKAPEN: Kılıcını vücuduma saplamaya kalkmak!
+LEANDRE: Bütün kalbimle affını diliyorum; dizlerine kapanmak gerekiyorsa, işte kapanıyorum, Skapen, beni bırakmaman için bir kez daha yalvarıyorum.
+OKTAV: Ah, doğrusu, Skapen, buna artık boyun eğmelisin.
+SKAPEN: Kalkın. Bir dahaki sefere bu kadar aceleci olmayın.
+LEANDRE: Benim için çalışacağına söz veriyor musun?
+SKAPEN: Düşünürüz.
+LEANDRE: Ama vaktin daraldığını biliyorsun.
+SKAPEN: Hiç merak etmeyin. Ne kadar lazım size?
+LEANDRE: Beş yüz ekü.
+SKAPEN: Ya size?
+OKTAV: İki yüz altın.
+SKAPEN: Bu parayı babalarınızdan sızdırmak istiyorum. Sizinkine gelince, düzen çoktan hazır; sizinkine gelince de, son derece cimri olsa bile, daha da az zahmet gerekecek; çünkü bilirsiniz, Tanrı'ya şükür, akıl bakımından pek bol nasibi yoktur; size kefilim, istenen her şeye inandırılabilecek türden bir adamdır. Bu sizi gücendirmesin, aranızda en küçük bir benzerlik şüphesi yok; herkesin ne düşündüğünü de iyi bilirsiniz: onun babanız olması yalnızca kâğıt üzerinde.
+LEANDRE: Yavaş ol, Skapen.
+SKAPEN: Peki, peki; bunu da kafaya mı takacağız şimdi, şaka mı ediyorsunuz? Ama Oktav'ın babasının geldiğini görüyorum. Madem karşımıza çıktı, ondan başlayalım. İkiniz de gidin. Siz de Silvestre'nize haber verin, çabucak gelip rolünü oynasın.
+
+5. Sahne: Argant'la pazarlık
+SKAPEN: (Kendi kendine) İşte, kara kara düşünüyor.
+ARGANT: (Kendini yalnız sanarak) Bu kadar akılsızlık, bu kadar düşüncesizlik! Gidip kendini böyle bir işin içine atmak! Ah, ah, terbiyesiz gençlik!
+SKAPEN: Efendim, kulunuzum.
+ARGANT: Merhaba, Skapen.
+SKAPEN: Oğlunuzun işini düşünüyorsunuz.
+ARGANT: Doğrusu bu bana müthiş bir dert oldu.
+SKAPEN: Efendim, hayat dertlerle doludur. İnsanın her an buna hazır olması iyidir; ben de çok zaman önce eski bilgelerden birinin bir sözünü duymuştum, hep aklımda tuttum.
+ARGANT: Neymiş?
+SKAPEN: Bir aile babası evinden azıcık uzak kalmışsa, dönüşünde başına gelebilecek bütün tatsız kazaları zihninden geçirmeliymiş: evinin yandığını, parasının çalındığını, karısının öldüğünü, oğlunun sakat kaldığını, kızının baştan çıkarıldığını gözünün önüne getirmeliymiş; başına gelmediğini gördüğü her şeyi de şansına saymalıymış. Ben de bu dersi küçük felsefemde hep uyguladım; eve her dönüşümde efendilerimin öfkesine, azarlarına, hakaretlerine, kıçıma yiyeceğim tekmelere, sopalara, kayış dayaklarına hazır oldum; başıma gelmeyen her şey için de iyi talihime şükrettim.
+ARGANT: Güzel; ama bizim yapmak istediğimiz evliliği bozan bu yakışıksız evliliğe katlanamam; bozdurmak için de demin avukatlara danıştım.
+SKAPEN: Doğrusu, efendim, bana kulak verirseniz işi başka bir yoldan yoluna koymaya çalışırsınız. Bu memlekette davaların ne olduğunu bilirsiniz; başınızı akıl almaz dertlere sokarsınız.
+ARGANT: Haklısın, görüyorum. Ama başka hangi yol?
+SKAPEN: Sanırım bir tane buldum. Demin dertlenmenize öyle acıdım ki sizi bu kaygıdan kurtaracak bir çare bulmak için kafamı yordum: çünkü namuslu babaların çocukları yüzünden dertlendiğini görünce içim sızlar; zaten öteden beri şahsınıza karşı özel bir yakınlık duyarım.
+ARGANT: Sağ ol.
+SKAPEN: Ben de gidip evlenilen o kızın kardeşini buldum. Mesleği kabadayılık olan, baştan aşağı kılıç darbesinden ibaret adamlardandır; ağızlarından adam pataklamaktan başka laf çıkmaz, bir adam öldürmeyi bir kadeh şarap içmekten fazla vicdan meselesi yapmazlar. Lafı bu evliliğe getirdim; zorla yapıldığı gerekçesiyle bozdurmanın ne kadar kolay olduğunu, babalık sıfatından gelen ayrıcalıklarınızı, hakkınızın, paranızın, dostlarınızın mahkeme karşısında size sağlayacağı desteği gösterdim. Sonunda onu öyle evirip çevirdim ki işi bir miktar parayla halletme önerilerime kulak verdi; ona para verirseniz evliliğin bozulmasına razı olacak.
+ARGANT: Peki ne istedi?
+SKAPEN: Ah, önce gökten yıldızları istedi.
+ARGANT: Ne gibi?
+SKAPEN: Akıl almaz şeyler.
+ARGANT: Yani?
+SKAPEN: Beş altı yüz altından aşağısını ağzına almıyordu.
+ARGANT: Beş altı yüz sıtma nöbeti tutsun onu! İnsanlarla alay mı ediyor?
+SKAPEN: Ben de ona öyle dedim. Böyle önerileri kestirip attım, sizin beş altı yüz altın istenecek bir enayi olmadığınızı ona iyice anlattım. Sonunda, epey konuştuktan sonra görüşmemizin sonucu şuna vardı. Orduya katılmam gereken zaman geldi, dedi. Şu sıralar donanımımı hazırlıyorum; biraz paraya ihtiyacım olduğu için, istemeye istemeye bana önerilene razı oluyorum. Bana bir savaş atı lazım; azıcık makul bir tanesini de altmış altından aşağıya bulamam.
+ARGANT: Peki! Altmış altınsa veriyorum.
+SKAPEN: Koşum takımıyla tabancalar da gerekecek; bu da yirmi altın daha tutar.
+ARGANT: Yirmi altın, bir de altmış, seksen eder.
+SKAPEN: Aynen öyle.
+ARGANT: Çok; ama olsun, buna razıyım.
+SKAPEN: Uşağımın binmesi için de bir at lazım, o da otuz altın tutar.
+ARGANT: Ne, hay şeytan! Defolsun gitsin; beş kuruş alamaz.
+SKAPEN: Efendim.
+ARGANT: Hayır, küstahın biri bu.
+SKAPEN: Uşağı yayan mı gitsin istiyorsunuz?
+ARGANT: Nasıl isterse öyle gitsin, efendisi de.
+SKAPEN: Aman Tanrım! Efendim, ufak tefek şeylere takılmayın. Rica ederim, dava açmaya kalkmayın; mahkemelerin pençesinden kurtulmak için ne gerekirse verin.
+ARGANT: Peki, olsun; şu otuz altını da vermeye karar verdim.
+SKAPEN: Bir de, dedi, yük taşımak için bir katır lazım...
+ARGANT: Ah, katırıyla birlikte cehenneme gitsin; bu kadarı fazla, hâkimin karşısına çıkarız.
+SKAPEN: Ne olursunuz, efendim...
+ARGANT: Hayır, yapmam.
+SKAPEN: Efendim, ufacık bir katır.
+ARGANT: Ona bir eşek bile vermem.
+SKAPEN: Bir düşünün...
+ARGANT: Hayır, dava açmayı yeğlerim.
+SKAPEN: Ah, efendim, siz ne diyorsunuz, neye karar veriyorsunuz? Adaletin dolambaçlarına bir göz atın. Ne kadar temyiz, ne kadar mahkeme kademesi, ne kadar karışık usul var, bir bakın; pençelerinden geçmeniz gereken ne kadar yırtıcı hayvan var: mübaşirler, dava vekilleri, avukatlar, zabıt kâtipleri, savcı yardımcıları, raportörler, hâkimler, bir de onların kâtipleri. Bu adamların içinde, en ufak bir şey için dünyanın en haklı davasına tokat atamayacak tek bir kişi yoktur. Mübaşir sahte tebligat çıkarır, haberiniz bile olmadan mahkûm olursunuz. Dava vekiliniz karşı tarafla anlaşır, sizi peşin paraya satar. Avukatınız da aynı yolla satın alınır, davanız görülürken ortada bulunmaz ya da lafı dolandırıp asıl meseleye hiç girmeyen sözler söyler. Zabıt kâtibi gıyabınızda aleyhinize hükümler, kararlar çıkarır. Raportörün kâtibi belgeleri ortadan kaldırır, ya da raportörün kendisi gördüğünü söylemez. Hem bütün bunları dünyanın en büyük önlemleriyle savuştursanız bile, hâkimlerinizin ya sofu kişilerce ya da sevdikleri kadınlarca aleyhinize dolduruşa getirildiğini görüp şaşkına dönersiniz. Ah, efendim, elinizden gelirse kurtulun o cehennemden. Dava açmak, daha bu dünyadayken lanetlenmektir; bir dava düşüncesi bile beni ta Hint diyarına kaçırmaya yeter.
+ARGANT: Katırı kaça çıkarıyor?
+SKAPEN: Efendim, katır için, kendi atı ve adamının atı için, koşum takımıyla tabancalar için, bir de ev sahibesine olan ufak bir borcu ödemek için, hepsi birden iki yüz altın istiyor.
+ARGANT: İki yüz altın mı?
+SKAPEN: Evet.
+ARGANT: (Öfkeyle sahnede bir aşağı bir yukarı yürüyerek) Haydi, haydi, dava açacağız.
+SKAPEN: İyice bir düşünün...
+ARGANT: Dava açacağım.
+SKAPEN: Gidip kendinizi atmayın...
+ARGANT: Dava açmak istiyorum.
+SKAPEN: Ama dava açmak için de paranız gerekecek. Tebligat için para gerekecek; kayıt harcı için para gerekecek. Vekâletname için, davaya giriş için, danışmalar, dilekçeler ve dava vekilinin gündelikleri için gerekecek. Avukatların danışma ve savunma ücretleri için, dosyayı geri alma hakkı için, yazıların temiz kopyaları için gerekecek. Savcı yardımcılarının raporu için, hüküm harcı için, zabıt kâtibinin kaydı için, ara kararların yazımı, hükümler ve kararlar, denetimler, imzalar ve kâtiplerin çıkaracağı suretler için gerekecek; vermeniz gereken bütün hediyeleri saymıyorum bile. Bu parayı şu adama verin, işten kurtulursunuz.
+ARGANT: Nasıl, iki yüz altın mı?
+SKAPEN: Evet, kârlı çıkarsınız. Bütün mahkeme masraflarının kafamda küçük bir hesabını yaptım; adamınıza iki yüz altın verirseniz en az yüz elli altın cebinizde kalacağını buldum; esirgeyeceğiniz zahmetleri, koşturmaları, dertleri saymıyorum bile. O soytarı avukatların herkesin önünde savurduğu saçmalıklara katlanmaktan başka bir şey olmasa bile, ben dava açmaktansa üç yüz altın vermeyi yeğlerdim.
+ARGANT: Bana vız gelir; avukatlara meydan okuyorum, hakkımda bir şey desinler bakalım.
+SKAPEN: Siz bilirsiniz; ama ben sizin yerinizde olsam davalardan kaçardım.
+ARGANT: İki yüz altın vermem.
+SKAPEN: İşte sözünü ettiğimiz adam geliyor.
+
+6. Sahne: Sahte kabadayı
+SİLVESTRE: Skapen, şu Oktav'ın babası Argant denen adamı bir göster bana.
+SKAPEN: Neden, efendim?
+SİLVESTRE: Beni mahkemeye verip kız kardeşimin evliliğini mahkeme kararıyla bozdurmak istediğini demin öğrendim.
+SKAPEN: Böyle bir niyeti var mı bilmiyorum; ama sizin istediğiniz iki yüz altına razı olmuyor, çok fazla diyor.
+SİLVESTRE: Ölüm aşkına, kelle aşkına, karın aşkına, onu bulursam belini kıracağım, diri diri çarka bağlanacak olsam bile! (Argant görünmemek için titreyerek Skapen'in arkasına saklanır.)
+SKAPEN: Efendim, bu Oktav'ın babası yüreklidir, belki sizden korkmaz.
+SİLVESTRE: O mu? O mu? Kan aşkına, kelle aşkına, burada olsaydı hemen şimdi kılıcı karnına saplardım. Kim bu adam?
+SKAPEN: O değil, efendim, o değil.
+SİLVESTRE: Dostlarından biri olmasın?
+SKAPEN: Hayır, efendim, tam tersine, can düşmanıdır.
+SİLVESTRE: Can düşmanı mı?
+SKAPEN: Evet.
+SİLVESTRE: Vay, vallahi buna çok sevindim. Siz şu beş para etmez Argant'ın düşmanısınız, öyle mi efendim? Ha?
+SKAPEN: Evet, evet, ben size kefilim.
+SİLVESTRE: (Elini sertçe tutarak) Tokalaşalım, tokalaşalım. Size söz veriyorum; namusum üzerine, taşıdığım kılıç üzerine, edebileceğim bütün yeminler üzerine ant içiyorum: gün bitmeden sizi o azılı alçaktan, o beş para etmez Argant'tan kurtaracağım. Bana güvenin.
+SKAPEN: Efendim, bu memlekette şiddete pek göz yumulmaz.
+SİLVESTRE: Hiçbir şey umurumda değil, kaybedecek bir şeyim yok.
+SKAPEN: Elbette tetikte olacaktır; akrabaları, dostları, hizmetkârları var, öfkenize karşı onlardan yardım alacaktır.
+SİLVESTRE: İstediğim de bu, kahretsin! İstediğim de bu. (Kılıcını çeker ve sanki karşısında birkaç kişi varmış gibi dört bir yana saldırır.) Kelle aşkına! Karın aşkına! Ah, şimdi bütün yardımcılarıyla karşıma çıksa! Otuz kişinin ortasında gözümün önüne bir gelse! Hepsi silahlarını kapıp üstüme çullansa! Ne, alçaklar, bana saldırmaya cüret mi ediyorsunuz? Haydi, kahretsin, vur, aman yok. Girişelim. Sağlam dur. Yüklenelim. Ayak sağlam, göz açık. Ah, herifler, ah, ayak takımı, demek bunu istiyorsunuz; size doya doya tattıracağım. Dayanın, alçaklar, dayanın. Haydi. Al şu hamleyi. Şunu da. Bunu. Onu. Ne, geri mi çekiliyorsunuz? Yerinde dur, kahretsin, yerinde dur.
+SKAPEN: Hey, hey, hey, efendim, biz onlardan değiliz.
+SİLVESTRE: Bu da size benimle uğraşmak neymiş öğretsin!
+SKAPEN: Eh, görüyorsunuz, iki yüz altın için ne çok adam ölüyor. Haydi bakalım, size bol şans dilerim.
+ARGANT: (Titreyerek) Skapen.
+SKAPEN: Buyurun?
+ARGANT: İki yüz altını vermeye karar verdim.
+SKAPEN: Sizin adınıza çok sevindim.
+ARGANT: Gidip onu bulalım, para yanımda.
+SKAPEN: Bana vermeniz yeter. Burada olduğunuzdan başka biri sanıldıktan sonra orada görünmeniz şerefinize yakışmaz; üstelik kendinizi tanıtırsanız aklına daha fazlasını istemek gelir diye korkarım.
+ARGANT: Evet; ama paramı nasıl verdiğimi görmek isterdim.
+SKAPEN: Yoksa bana güvenmiyor musunuz?
+ARGANT: Yok, ama...
+SKAPEN: Vallahi, efendim, ya düzenbazın biriyim ya namuslu bir adamım; ikisinden biri. Sizi aldatmak ister miyim hiç? Bu işte sizin ve akraba olmak istediğiniz efendimin çıkarından başka bir çıkarım mı var? Size şüpheli geliyorsam hiçbir şeye karışmam; siz de şu andan itibaren işlerinizi yoluna koyacak başka birini ararsınız.
+ARGANT: Al öyleyse.
+SKAPEN: Hayır, efendim, paranızı bana emanet etmeyin. Başka birini aracı etseniz daha çok sevinirim.
+ARGANT: Aman Tanrım, al.
+SKAPEN: Hayır diyorum size, bana güvenmeyin. Ne bilirsiniz, belki paranızı aşırmak istiyorumdur?
+ARGANT: Al diyorum sana, beni daha fazla uğraştırma. Ama onunla işini sağlama almayı unutma.
+SKAPEN: Siz bana bırakın, karşısında enayi yok.
+ARGANT: Gidip evde seni bekleyeceğim.
+SKAPEN: Mutlaka gelirim. Biri tamam. Şimdi öbürünü bulmak kaldı. Ah, vallahi, işte geliyor. Tanrı onları birbiri ardına ağıma getiriyor sanki.
+
+7. Sahne: Kadırga
+SKAPEN: Ey Tanrım! Ey beklenmedik felaket! Ey zavallı baba! Zavallı Jeront, ne yapacaksın?
+JERONT: Bu kederli yüzle benim hakkımda ne söylüyor?
+SKAPEN: Bana Senyör Jeront'un nerede olduğunu söyleyebilecek kimse yok mu?
+JERONT: Ne var, Skapen?
+SKAPEN: Bu felaketi söylemek için onu nerede bulabilirim?
+JERONT: Ne oluyor peki?
+SKAPEN: Onu bulabilmek için boş yere her yana koşuyorum.
+JERONT: Buradayım.
+SKAPEN: Kimsenin tahmin edemeyeceği bir yere saklanmış olmalı.
+JERONT: Hey, kör müsün, beni görmüyor musun?
+SKAPEN: Ah, efendim, sizi bulmanın imkânı yok.
+JERONT: Bir saattir karşındayım. Ne var peki?
+SKAPEN: Efendim...
+JERONT: Ne?
+SKAPEN: Efendim, oğlunuz...
+JERONT: Eee, oğlum...
+SKAPEN: Dünyanın en tuhaf felaketine uğradı.
+JERONT: Neymiş o?
+SKAPEN: Onu demin, ona söylediğiniz bir şey yüzünden çok üzgün buldum; beni de pek yersiz biçimde işin içine karıştırmışsınız. Bu üzüntüyü dağıtmak için limana gezmeye gittik. Orada, başka pek çok şeyin yanı sıra, epey iyi donatılmış bir Türk kadırgasına gözümüz takıldı. Yakışıklı genç bir Türk bizi içeri davet etti, elini uzattı. Bindik; bize bin türlü nezaket gösterdi, bir ikram sofrası kurdu; görülebilecek en nefis meyvelerden yedik, dünyanın en iyisi bulduğumuz şaraptan içtik.
+JERONT: Bunun neresi bu kadar üzücü?
+SKAPEN: Durun, efendim, asıl şimdi geliyor. Biz yerken kadırgayı denize açtırdı; limandan uzaklaştığını görünce beni bir sandala bindirtti, şimdi de beni size gönderiyor: eğer benimle hemen şimdi beş yüz ekü göndermezseniz oğlunuzu Cezayir'e götürecekmiş.
+JERONT: Ne, hay şeytan, beş yüz ekü mü?
+SKAPEN: Evet, efendim; üstelik bunun için bana yalnızca iki saat verdi.
+JERONT: Ah, o darağacı kaçkını Türk, beni böyle mahvetmek ha!
+SKAPEN: Bu kadar şefkatle sevdiğiniz oğlunuzu zincirden kurtarmanın yollarına hemen bakmak size düşer, efendim.
+JERONT: Ne halt etmeye gitti o kadırgaya?
+SKAPEN: Başına geleceği düşünmemişti.
+JERONT: Git Skapen, çabuk git de o Türk'e söyle, peşine mahkemeyi salacağım.
+SKAPEN: Açık denizde mahkeme ha! Alay mı ediyorsunuz?
+JERONT: Ne halt etmeye gitti o kadırgaya?
+SKAPEN: Kötü bir kader bazen insanı sürükler.
+JERONT: Skapen, şimdi sana düşen, evet sana düşen, sadık bir uşak gibi davranmak.
+SKAPEN: Ne yapayım, efendim?
+JERONT: Gidip o Türk'e oğlumu geri göndermesini söyleyeceksin; ben istediği parayı toplayana kadar da onun yerine sen geçeceksin.
+SKAPEN: Ah, efendim, ne dediğinizin farkında mısınız? O Türk'ün, oğlunuzun yerine benim gibi bir zavallıyı kabul edecek kadar akılsız olduğunu mu sanıyorsunuz?
+JERONT: Ne halt etmeye gitti o kadırgaya?
+SKAPEN: Bu felaketi tahmin etmiyordu. Düşünün, efendim, bana yalnızca iki saat verdi.
+JERONT: Ne istiyor demiştin...
+SKAPEN: Beş yüz ekü.
+JERONT: Beş yüz ekü! Hiç vicdanı yok mu?
+SKAPEN: Tabii canım, bir Türk'te vicdan!
+JERONT: Beş yüz ekünün ne demek olduğunu biliyor mu bari?
+SKAPEN: Evet, efendim, bin beş yüz livre olduğunu biliyor.
+JERONT: Bin beş yüz livre yolda bulunur mu sanıyor, hain?
+SKAPEN: Bunlar söz anlamayan adamlar.
+JERONT: Ama ne halt etmeye gitti o kadırgaya?
+SKAPEN: Doğru; ama ne yapalım! İnsan her şeyi önceden göremiyor. Ne olursunuz, efendim, acele edin.
+JERONT: Al, işte dolabımın anahtarı.
+SKAPEN: Tamam.
+JERONT: Onu açacaksın.
+SKAPEN: Pekâlâ.
+JERONT: Sol tarafta büyük bir anahtar bulacaksın, tavan arasının anahtarı.
+SKAPEN: Evet.
+JERONT: Gidip o büyük sepetteki bütün eski giysileri alacaksın, eskicilere satacaksın, oğlumu da onunla kurtaracaksın.
+SKAPEN: (Anahtarı ona geri vererek) Ah, efendim, rüyada mısınız? Söylediğiniz şeylerin hepsinden yüz frank bile çıkmaz; üstelik bana ne kadar az zaman verildiğini biliyorsunuz.
+JERONT: Ama ne halt etmeye gitti o kadırgaya?
+SKAPEN: Ah, boşuna ne çok laf! Bırakın şu kadırgayı da vaktin daraldığını, oğlunuzu kaybetme tehlikesiyle karşı karşıya olduğunuzu düşünün. Eyvah! Zavallı efendim, belki seni ömrüm boyunca bir daha göremeyeceğim; belki şu konuştuğum anda seni köle olarak Cezayir'e götürüyorlar. Ama Tanrı şahidimdir ki senin için elimden gelen her şeyi yaptım; kurtarılamazsan, bir babanın sevgisizliğinden başka suçlu aramamalı.
+JERONT: Dur, Skapen, gidip o parayı getireyim.
+SKAPEN: Çabuk olun öyleyse, efendim, vakit dolacak diye ödüm kopuyor.
+JERONT: Dört yüz ekü dememiş miydin?
+SKAPEN: Hayır, beş yüz ekü.
+JERONT: Beş yüz ekü mü?
+SKAPEN: Evet.
+JERONT: Ne halt etmeye gitti o kadırgaya?
+SKAPEN: Haklısınız, ama acele edin.
+JERONT: Gezecek başka yer yok muydu?
+SKAPEN: Doğru. Ama çabuk olun.
+JERONT: Ah, lanet olası kadırga!
+SKAPEN: Bu kadırga yüreğine oturdu.
+JERONT: Al, Skapen; bu parayı daha yeni altın olarak aldığımı unutmuşum; bu kadar çabuk elimden alınacağını hiç sanmazdım. (Kesesini ona uzatır ama bırakmaz; heyecanla kolunu bir o yana bir bu yana savurur, Skapen de keseyi almak için kendi kolunu.) Al. Git, oğlumu kurtar.
+SKAPEN: Peki, efendim.
+JERONT: Ama o Türk'e söyle, alçağın teki.
+SKAPEN: Evet.
+JERONT: Bir rezil.
+SKAPEN: Evet.
+JERONT: Sözü senedi olmayan bir adam, bir hırsız.
+SKAPEN: Siz bana bırakın.
+JERONT: Hiçbir hakkı olmadan benden beş yüz ekü sızdırıyor.
+SKAPEN: Evet.
+JERONT: Ölsem de dirilsem de bu parayı ona vermem.
+SKAPEN: Pekâlâ.
+JERONT: Bir gün onu yakalarsam ondan intikamımı almasını bilirim.
+SKAPEN: Evet.
+JERONT: (Keseyi cebine koyar ve gider) Git, git, çabuk oğlumu geri getir.
+SKAPEN: (Arkasından giderek) Hey! Efendim.
+JERONT: Ne var?
+SKAPEN: Hani para nerede?
+JERONT: Sana vermedim mi?
+SKAPEN: Hayır, vermediniz, cebinize geri koydunuz.
+JERONT: Ah, acıdan aklım karıştı.
+SKAPEN: Görüyorum.
+JERONT: Ne halt etmeye gitti o kadırgaya? Ah, lanet olası kadırga! Hain Türk! Şeytanlar alsın seni!
+SKAPEN: Ondan kopardığım beş yüz eküyü hazmedemiyor; ama benimle hesabı kapanmadı: oğlunun yanında bana attığı iftiranın bedelini ona başka bir parayla ödeteceğim.
+
+8. Sahne: Paralar yerini buluyor
+OKTAV: Eee! Skapen, benim için giriştiğin işte başarılı oldun mu?
+LEANDRE: Aşkımı içinde bulunduğu sıkıntıdan kurtarmak için bir şey yapabildin mi?
+SKAPEN: İşte babanızdan kopardığım iki yüz altın.
+OKTAV: Ah, beni ne kadar sevindirdin!
+SKAPEN: Sizin için hiçbir şey yapamadım.
+LEANDRE: (Gitmek isteyerek) Öyleyse gidip ölmeliyim; Zerbinet elimden alınırsa yaşamamın anlamı yok.
+SKAPEN: Hey, hey, yavaş! Ne de hızlı gidiyorsunuz, hay şeytan!
+LEANDRE: (Dönerek) Ne yapayım istiyorsun?
+SKAPEN: Gelin, sizin iş bende.
+LEANDRE: (Geri gelerek) Ah, bana yeniden hayat veriyorsun.
+SKAPEN: Ama bir şartla: bana yaptığı oyun yüzünden babanızdan ufak bir intikam almama izin vereceksiniz.
+LEANDRE: Ne istersen.
+SKAPEN: Tanık önünde söz veriyorsunuz.
+LEANDRE: Evet.
+SKAPEN: Alın, işte beş yüz ekü.
+LEANDRE: Hemen gidip taptığım kızı satın alalım.
+
+3. Perde
+
+1. Sahne: İki kızın dostluğu
+SİLVESTRE: Evet, sevgilileriniz birlikte kalmanıza karar verdiler; biz de bize verdikleri emri yerine getiriyoruz.
+HİYASİNT: Böyle bir emirde hoşuma gitmeyecek hiçbir şey yok. Böyle bir arkadaşlığı sevinçle kabul ediyorum; sevdiğimiz kişiler arasındaki dostluğun ikimizin arasına da yayılması için elimden geleni yaparım.
+ZERBİNET: Teklifi kabul ediyorum; bana dostlukla saldırıldı mı, geri çekilecek biri değilimdir.
+SKAPEN: Peki size aşkla saldırıldığında?
+ZERBİNET: Aşk başka iş; orada tehlike biraz daha büyük, o konuda o kadar cesur değilim.
+SKAPEN: Sanırım efendime karşı şimdi cesursunuz; onun sizin için az önce yaptığı şey, tutkusuna gereken karşılığı verecek yüreği size vermeli.
+ZERBİNET: Ona henüz ancak ölçülü bir güven duyuyorum; az önce yaptığı şey beni tamamen emin kılmaya yetmez. Neşeli bir yaradılışım var, durmadan gülerim; ama gülerken bile bazı konularda ciddiyimdir. Efendiniz beni satın aldı diye bütünüyle onun olacağımı sanıyorsa yanılıyor. Bu ona paradan başka bir şeye de mal olmalı; aşkına onun istediği gibi karşılık verebilmem için, gerekli sayılan bazı törenlerle süslenmiş bir söz vermesi lazım.
+SKAPEN: Zaten o da öyle düşünüyor. Size ancak namusuyla, temiz niyetle talip; aklında başka bir şey olsaydı ben bu işe karışacak adam değildim.
+ZERBİNET: Madem siz söylüyorsunuz, inanmak istiyorum; ama baba tarafında engeller görüyorum.
+SKAPEN: İşleri yoluna koymanın bir çaresini buluruz.
+HİYASİNT: Kaderlerimizin benzerliği dostluğumuzun doğmasına bir kat daha yardım etmeli; ikimiz de aynı kaygılar içindeyiz, ikimiz de aynı talihsizliğe açığız.
+ZERBİNET: Hiç değilse sizin şu üstünlüğünüz var: kimden doğduğunuzu biliyorsunuz. Ortaya çıkarabileceğiniz ailenizin desteği her şeyi düzeltebilir, mutluluğunuzu güvenceye alabilir, olmuş bir evliliğe onay verdirebilir. Bense kim olduğumda hiçbir dayanak bulamıyorum; içinde bulunduğum durum da yalnızca mala mülke bakan bir babanın isteklerini yumuşatacak gibi değil.
+HİYASİNT: Ama sizin de şu üstünlüğünüz var: sevdiğiniz kişiye başka bir kızı vermeye kalkan yok.
+ZERBİNET: Bir sevgilinin gönlünün değişmesi en çok korkulacak şey değil. İnsan fethini koruyacak kadar değeri olduğuna pekâlâ inanabilir. Bu tür işlerde bence en korkulacak şey baba gücüdür; onun karşısında bütün değer hiçbir işe yaramaz.
+HİYASİNT: Ah! Haklı sevgilerin önüne neden engeller çıkmak zorunda? İki yüreği birbirine bağlayan o tatlı zincirlerin önünde hiçbir engel görmeden sevmek ne güzel şeydir!
+SKAPEN: Şaka ediyorsunuz; aşkta rahatlık can sıkıcı bir durgunluktur. Dümdüz giden bir mutluluk insanı bıktırır; hayatta inişler çıkışlar olmalı. İşlere karışan güçlükler ateşi uyandırır, zevkleri artırır.
+ZERBİNET: Aman Skapen, bize şu hikâyeyi bir anlatın; yaşlı cimrinizden para sızdırmak için akıl ettiğiniz o oyunun çok eğlenceli olduğunu söylediler. Biliyorsunuz, bana masal anlatan emeğini boşa harcamaz; ben de karşılığını, aldığım zevki herkese göstererek bol bol öderim.
+SKAPEN: İşte Silvestre, bunu benim kadar iyi anlatır. Benim kafamda küçük bir intikam var; şimdi gidip onun tadını çıkaracağım.
+SİLVESTRE: Durup dururken neden başına bela açmaya uğraşıyorsun?
+SKAPEN: Tehlikeli işlere girişmek hoşuma gidiyor.
+SİLVESTRE: Sana söyledim: beni dinleseydin o niyetinden vazgeçerdin.
+SKAPEN: Evet, ama ben kendimi dinleyeceğim.
+SİLVESTRE: Ne halt edeceksin yine?
+SKAPEN: Sana ne oluyor, ne diye dertleniyorsun?
+SİLVESTRE: Hiç gerek yokken kendine bir sağanak sopa yeme tehlikesine atıldığını görüyorum da ondan.
+SKAPEN: Ne olmuş, benim sırtım öder, seninki değil.
+SİLVESTRE: Doğru, omuzların senin malın, nasıl istersen öyle kullanırsın.
+SKAPEN: Bu tür tehlikeler beni hiç durdurmadı; işlerin sonunu fazla düşündükleri için hiçbir şeye girişmeye cesaret edemeyen o korkak yüreklerden nefret ederim.
+ZERBİNET: Sizin yardımınıza ihtiyacımız olacak.
+SKAPEN: Siz gidin; ben birazdan size katılırım. Beni kendimi ele vermeye, bilinmemesi iyi olan sırları açmaya sürükleyen kişi bunu cezasız yaptı denmeyecek.
+
+2. Sahne: Çuval
+JERONT: Eee Skapen, oğlumun işi ne âlemde?
+SKAPEN: Oğlunuz güvenli bir yerde, efendim; ama asıl şimdi siz dünyanın en büyük tehlikesi içindesiniz. Evinizde olmanızı neler vermezdim.
+JERONT: Nasıl yani?
+SKAPEN: Ben şu an konuşurken sizi öldürmek için her yerde arıyorlar.
+JERONT: Beni mi?
+SKAPEN: Evet.
+JERONT: Kim?
+SKAPEN: Oktav'ın evlendiği kızın ağabeyi. Kız kardeşinin yerine kendi kızınızı koyma niyetinizin, evliliklerini bozdurmaya en çok iten şey olduğunu sanıyor. Bu düşünceyle de umutsuzluğunun acısını sizden çıkarmaya, namusunun öcünü almak için canınızı almaya açıkça karar vermiş. Onun gibi kılıç taşıyan bütün dostları sizi her yanda arıyor, sizi soruyor. Hatta bölüğünden askerlerin orada burada rastladıklarını sorguya çektiğini, evinize çıkan bütün yolları takım takım tuttuğunu gördüm. Yani evinize gidemezsiniz; sağa sola bir adım atsanız ellerine düşersiniz.
+JERONT: Ne yapacağım, zavallı Skapen'im?
+SKAPEN: Bilmiyorum efendim; bu çok kötü bir iş. Sizin için tepeden tırnağa titriyorum ve... Durun. (Arkasını döner, sahnenin ucuna gidip kimse var mı diye bakıyormuş gibi yapar.)
+JERONT: (Titreyerek) Ha?
+SKAPEN: (Geri dönerek) Yok, yok, yok, bir şey değil.
+JERONT: Beni bu dertten kurtaracak bir çare bulamaz mısın?
+SKAPEN: Bir tane aklıma geliyor ama ben de dayaktan ölme tehlikesine girerim.
+JERONT: Ah Skapen, gayretli bir uşak olduğunu göster. Beni yüzüstü bırakma, yalvarırım.
+SKAPEN: Peki öyle olsun. Size karşı öyle bir şefkatim var ki sizi yardımsız bırakmaya dayanamam.
+JERONT: Bunun karşılığını göreceksin, emin ol; şu üstümdeki giysiyi biraz eskittikten sonra sana vermeye söz veriyorum.
+SKAPEN: Durun. İşte sizi kurtarmak için tam zamanında elime geçen bir şey. Şu çuvala girmeniz gerek, ve...
+JERONT: (Birini görür gibi olarak) Ah!
+SKAPEN: Yok, yok, yok, yok, kimse yok. Diyordum ki, şunun içine girmeniz ve hiç kıpırdamamanız gerek. Sizi bir eşya denkiymiş gibi sırtıma alır, düşmanlarınızın arasından geçirip evinize kadar taşırım. Bir kere oraya vardık mı kapıları barikatla kapatır, zorbalığa karşı yardım çağırtırız.
+JERONT: İyi buluş.
+SKAPEN: Dünyanın en iyisi. Görürsünüz. (Kendi kendine) Bu yalanın hesabını bana vereceksin.
+JERONT: Ha?
+SKAPEN: Diyorum ki düşmanlarınız fena aldanacak. İyice dibe kadar girin; ne olursa olsun sakın görünmeyin, sakın kımıldamayın.
+JERONT: Sen merak etme. Nasıl duracağımı bilirim...
+SKAPEN: Saklanın. İşte sizi arayan bir kiralık kabadayı. (Sesini değiştirerek) "Ne yani, şu Jeront'u öldürmek vahtına ermeyecek miyim? Hiçvir hayırseber vana nerede olduğunu göstermeyecek mi?" (Jeront'a, kendi olağan sesiyle) Kıpırdamayın. (Yeniden taklit sesine dönerek) "Kadedis, onu vulacağım, yerin dibine de saklansa!" (Jeront'a, doğal sesiyle) Görünmeyin. (Gaskonya ağzıyla söylenen her şey taklit ettiği adamın, geri kalanı kendisinin sözüdür.) "Hey, çuvallı adam!" Efendim? "Sana vir altın beririm, göster vana Jeront nerede olavilir." Senyör Jeront'u mu arıyorsunuz? "Ebet, mordi, onu arıyorum!" Ne işiniz var onunla, efendim? "Ne işim mi bar?" Evet. "Kadedis, onu sopayla gevertmek istiyorum!" Aman efendim, onun gibilere sopa atılmaz; o, böyle muamele görecek bir adam değildir. "Kim, o kendini veğenmiş Jeront mu? O alçak, o dilenci kılıklı herif mi?" Senyör Jeront, efendim, ne kendini beğenmiştir ne alçaktır ne de dilenci kılıklıdır; lütfen başka türlü konuşun. "Ne, vana böyle tepeden mi vakıyorsun?" Hakarete uğrayan şerefli bir adamı, bana düştüğü gibi savunuyorum. "Yoksa sen o Jeront'un dostlarından mısın?" Evet efendim, dostuyum. "Ha! Kadedis, dostusun demek! Ne âlâ, vravo!" (Çuvala sopayla birkaç kez vurur.) "Al vakalım! İşte onun yerine sana berdiğim!" Ah, ah, ah! Ah, efendim! Ah, ah, efendim! Yavaş! Ah, yavaş, ah, ah, ah! "Hadi, bunu venden ona götür. Adiusias!" Ah! Kahrolası Gaskonyalı! Ah! (Sopayı yemiş gibi inleyip sırtını oynatarak.)
+JERONT: (Başını çuvaldan çıkararak) Ah Skapen, bittim ben.
+SKAPEN: Ah efendim, her yanım un ufak oldu, omuzlarım korkunç acıyor.
+JERONT: Nasıl? Vurduğu benim omuzlarımdı.
+SKAPEN: Yok efendim, vurduğu benim sırtımdı.
+JERONT: Ne demek istiyorsun? Darbeleri gayet iyi hissettim, hâlâ da hissediyorum.
+SKAPEN: Hayır diyorum size, omuzlarınıza kadar inen sadece sopanın ucuydu.
+JERONT: O zaman beni korumak için biraz daha uzağa çekilecektin...
+SKAPEN: (Jeront'un başını yeniden çuvala sokarak) Dikkat edin. İşte bir tane daha geliyor, yabancıya benziyor. (Bu yer de, dil değişikliği ve oyun bakımından Gaskonyalınınki gibidir.) "Pen pütün kün koşmak Pask kipi, ve pen hiç pulamamak şu şeytan Jiront?" İyice saklanın. "Söylemek pana pir, efenti atam, lütfen: sen pilmemek nerede olmak şu Jiront, pen aramak?" Hayır efendim, Jeront'un nerede olduğunu bilmiyorum. "Söylemek pana açık açık, pen istememek püyük şey ondan. Sadece fermek ona pir küçük ikram: sırtına pir tüzine sopa, pir de üç tört küçük kılıç tarpesi köğsünün içinten." Emin olun efendim, nerede olduğunu bilmiyorum. "Pana kelmek, pen körmek pir şey kıpırtamak şu çufal içinte." Affedersiniz efendim, hayır. "Mutlaka olmak pir iş orata, içinte." Hiç de değil efendim. "Pen istemek pir kılıç sokmak şu çufala." Aman efendim, sakın ha! "Köstermek pana pakalım, ne olmak o." Yavaş efendim. "Ne temek, yafaş?" Taşıdığım şeyi görmek size düşmez. "Pen ise istemek körmek, pen!" Göremeyeceksiniz. "Ahi, ne şakalar yapmak!" Bunlar benim eşyalarım. "Köstermek pana, tiyorum sana!" Göstermem. "Sen köstermemek?" Hayır. "Pen fermek pu sopa senin omuzların üstüne." Umurumda değil. "Ha, sen yapmak terpiyesizlik!" Ahi, ahi, ahi; ah, efendim, ah, ah, ah, ah. "Körüşmek üzere! Pu olmak küçük pir ters, sana öğretmek küstahça konuşmamak!" Ah! Kahrolsun şu dili dolanık herif! Ah!
+JERONT: (Başını çuvaldan çıkararak) Ah! Paramparça oldum!
+SKAPEN: Ah! Öldüm!
+JERONT: Hay şeytan, ne diye hep benim sırtıma vuruyorlar?
+SKAPEN: (Jeront'un başını yeniden çuvala sokarak) Dikkat edin, işte yarım düzine asker birden geliyor. (Aynı anda birkaç kişiyi taklit eder.) Haydi, şu Jeront'u bulmaya çalışalım, her yeri arayalım. Adımlarımızı esirgemeyelim. Bütün şehri dolaşalım. Hiçbir yeri unutmayalım. Her yere bakalım. Her köşeyi kolaçan edelim. Nereden gidelim? Şuradan dönelim. Hayır, buradan. Sola. Sağa. Olmaz. Olur. İyice saklanın. Ha, arkadaşlar, işte uşağı. Haydi bakalım alçak, efendinin nerede olduğunu bize göstereceksin. Aman efendiler, bana kötü davranmayın. Haydi, söyle nerede. Konuş. Çabuk ol. Bitirelim şu işi. Acele et. Hemen. Aman efendiler, yavaş. (Jeront başını yavaşça çuvaldan çıkarır ve Skapen'in dolabını fark eder.) Efendini hemen bulmamızı sağlamazsan, üstüne sağanak gibi sopa yağdıracağız. Efendimi size ele vermektense her şeye katlanırım. Seni gebertiriz. Ne isterseniz yapın. Dayak yemeye can atıyorsun. Efendime ihanet etmem. Ha, tadına bakmak mı istiyorsun? Al sana... Oh! (Tam vuracakken Jeront çuvaldan çıkar, Skapen kaçar.)
+JERONT: Ah, alçak! Ah, hain! Ah, cani! Beni böyle mi öldürüyorsun!
+
+3. Sahne: Zerbinet'in hikâyesi
+ZERBİNET: Ha, ha, biraz hava almak istiyorum.
+JERONT: (Kendi kendine, Zerbinet'i görmeden) Bunu bana ödeyeceksin, yemin ederim.
+ZERBİNET: Ha, ha, ha, ha; ne eğlenceli hikâye, ne âlâ bir enayi şu ihtiyar!
+JERONT: Bunda eğlenecek hiçbir şey yok; size de gülmek düşmez.
+ZERBİNET: Ne? Ne demek istiyorsunuz, beyefendi?
+JERONT: Benimle alay etmemeniz gerektiğini söylemek istiyorum.
+ZERBİNET: Sizinle mi?
+JERONT: Evet.
+ZERBİNET: Nasıl? Sizinle alay etmeyi kim düşünüyor ki?
+JERONT: Neden buraya gelip yüzüme gülüyorsunuz?
+ZERBİNET: Bu sizi ilgilendirmez; ben az önce bana anlatılan, duyulabilecek en eğlenceli hikâyeye kendi kendime gülüyorum. Belki işin içinde ben de olduğum içindir, bilmiyorum; ama bir oğlun babasından para koparmak için ona oynadığı şu oyundan daha komik bir şey hiç görmedim.
+JERONT: Bir oğlun babasından para koparmak için ona oynadığı oyun mu?
+ZERBİNET: Evet. Biraz üstelerseniz, size anlatmaya pek hazır olduğumu görürsünüz; bildiğim hikâyeleri anlatmak için doğuştan dilim kaşınır.
+JERONT: Lütfen bana bu hikâyeyi anlatın.
+ZERBİNET: Seve seve. Size anlatmakla büyük bir şey göze almış olmam, zaten uzun süre gizli kalacak bir macera da değil. Kader beni, Roman denen, il il dolaşıp fal bakan, bazen de daha başka pek çok işe bulaşan bir topluluğun arasına düşürdü. Bu şehre geldiğimizde bir genç beni gördü ve bana âşık oldu. O andan sonra peşimden ayrılmaz oldu. Önce, bütün gençler gibi, yalnızca konuşmanın yeteceğini, bize en ufak bir söz söylediklerinde işlerinin bittiğini sanıyordu; ama karşısında bir gurur buldu, bu da ilk düşüncelerini biraz düzeltmesine yol açtı. Tutkusunu beni yanlarında tutanlara açtı; onları da bir miktar para karşılığında beni ona bırakmaya hazır buldu. Ama işin kötüsü, sevgilim, iyi aile çocuklarının çoğunun sık sık düştüğü durumdaydı, yani biraz parasızdı. Bir de babası var ki, zengin olduğu hâlde, katıksız bir cimri, dünyanın en pinti adamı. Durun. Adını hatırlayamaz mıyım? Hay aksi! Bana biraz yardım edin. Bu şehirde son derece cimri diye bilinen birinin adını söyleyemez misiniz?
+JERONT: Hayır.
+ZERBİNET: Adında bir ron... ront var. Or... Oront. Yok. Je... Jeront; evet, Jeront, ta kendisi. İşte benim pintim, buldum, sözünü ettiğim o hasis bu. Hikâyemize dönelim: bizimkiler bugün bu şehirden ayrılmak istedi; sevgilim de babasından para çıkarmak için yanındaki bir uşağın becerisinde yardım bulmasaydı, parasızlıktan beni kaybedecekti. Uşağın adını çok iyi biliyorum. Adı Skapen; eşsiz bir adam, söylenebilecek bütün övgüleri hak ediyor.
+JERONT: Ah, seni alçak seni!
+ZERBİNET: İşte enayisini kandırmak için kullandığı oyun. Ha, ha, ha, ha. Aklıma geldikçe katıla katıla gülmeden edemiyorum. Ha, ha, ha. O cimri köpeğin yanına gitmiş, ha, ha, ha; ona oğluyla limanda gezerken, hi, hi, bir Türk kadırgası gördüklerini, içeri davet edildiklerini söylemiş. Genç bir Türk'ün onlara orada bir şeyler ikram ettiğini. Ah. Onlar yerken kadırganın denize açıldığını; Türk'ün de onu tek başına bir sandalla karaya gönderdiğini, efendisinin babasına, hemen beş yüz ekü göndermezse oğlunu Cezayir'e götüreceğini söyleme emriyle. Ha, ha, ha. Benim hasis, benim pinti, korkunç bir sıkıntıya düşüyor; oğluna duyduğu şefkat cimriliğiyle tuhaf bir savaşa tutuşuyor. Ondan istenen beş yüz ekü, ona saplanan tam beş yüz hançer darbesi, ha, ha, ha. Bu parayı bağrından sökmeye bir türlü razı olamıyor; çektiği eziyet de ona oğlunu geri almak için yüz tane gülünç çare buldurtuyor, ha, ha, ha. Türk'ün kadırgasının peşine denize mahkemeyi salmak istiyor, ha, ha, ha. Vermeye hiç niyeti olmayan parayı toplayana kadar uşağından gidip oğlunun yerine geçmeyi teklif etmesini istiyor, ha, ha, ha. Beş yüz eküyü denkleştirmek için, otuz ekü bile etmeyen dört beş eski giysisini gözden çıkarıyor, ha, ha, ha. Uşak ona her seferinde tekliflerinin saçmalığını anlatıyor, her düşünceye de acı acı bir "Ne halt etmeye gitti o kadırgaya? Ah, lanet olası kadırga! Hain Türk!" eşlik ediyor. Sonunda, bir sürü dolambaçtan, uzun uzun inleyip iç geçirdikten sonra... Ama hikâyeme hiç gülmüyorsunuz gibi geliyor bana. Ne dersiniz?
+JERONT: Derim ki o genç bir darağacı kaçkını, bir küstahtır ve babasına oynadığı oyunun cezasını babasından görecektir. O Roman kız da, buralara gelip iyi aile çocuklarını yoldan çıkarmak neymiş ona gösterecek şerefli bir adama hakaret edecek kadar akılsız, terbiyesiz bir kızdır. O uşak da bir alçaktır ve yarın olmadan Jeront tarafından darağacına gönderilecektir.
+
+4. Sahne: Yanlış kişiye anlatılan hikâye
+SİLVESTRE: Nereye kaçıp gidiyorsunuz böyle? Az önce sevgilinizin babasıyla konuştuğunuzu biliyor musunuz?
+ZERBİNET: Ben de şimdi şüphelendim; hiç düşünmeden kendi hikâyesini tam da onun kendisine anlatmışım.
+SİLVESTRE: Nasıl, kendi hikâyesini mi?
+ZERBİNET: Evet, hikâyeyle doluydum, anlatmak için yanıp tutuşuyordum. Ama ne önemi var? Onun bileceği iş. Bunun yüzünden bizim işlerimizin daha kötü ya da daha iyi olabileceğini sanmıyorum.
+SİLVESTRE: Gevezelik etmeye pek hevesliydiniz; insanın kendi işlerini bile ağzında tutamaması, çenesinin pek düşük olması demektir.
+ZERBİNET: Nasılsa bunu başka birinden öğrenmeyecek miydi?
+
+5. Sahne: Argant'ın öfkesi
+ARGANT: Hey, Silvestre!
+SİLVESTRE: (Zerbinet'e) Eve girin. Efendim beni çağırıyor.
+ARGANT: Demek anlaştınız, alçak; sen, Skapen ve oğlum, beni dolandırmak için anlaştınız; ben de buna katlanacağımı mı sanıyorsunuz?
+SİLVESTRE: Vallahi efendim, Skapen sizi dolandırıyorsa ben ellerimi yıkarım; emin olun, bu işte hiçbir parmağım yok.
+ARGANT: Bu işi göreceğiz, darağacı kaçkını, bu işi göreceğiz; kimsenin beni enayi yerine koymasına izin vermem.
+
+6. Sahne: İki dolandırılmış baba
+JERONT: Ah, Senyör Argant, karşınızda felaketin altında ezilmiş bir adam görüyorsunuz.
+ARGANT: Siz de karşınızda korkunç bir yıkım içinde bir adam görüyorsunuz.
+JERONT: O darağacı kaçkını Skapen, bir dolapla beş yüz eküyü elimden aldı.
+ARGANT: Aynı darağacı kaçkını Skapen, yine bir dolapla iki yüz altını benim elimden aldı.
+JERONT: Beş yüz eküyü elimden almakla da yetinmedi, bana söylemeye utandığım bir muamele yaptı. Ama bunu bana ödeyecek.
+ARGANT: Bana oynadığı oyunun hesabını vermesini istiyorum.
+JERONT: Ben de ondan herkese ibret olacak bir öç almaya niyetliyim.
+SİLVESTRE: (Kendi kendine) Tanrı vere de bütün bunlardan bana bir pay düşmesin!
+JERONT: Ama hepsi bu değil, Senyör Argant; bir felaket hep başka bir felaketin habercisidir. Bugün, tek tesellim olan kızıma kavuşma umuduyla seviniyordum; şimdi adamımdan öğrendim ki uzun zaman önce Taranto'dan ayrılmış, oradakiler de bindiği gemiyle birlikte öldüğünü sanıyorlarmış.
+ARGANT: Ama izin verirseniz sorayım: onu neden Taranto'da tuttunuz da yanınızda olmasının sevincini kendinize tattırmadınız?
+JERONT: Bunun için nedenlerim vardı; aile çıkarları beni şimdiye kadar bu ikinci evliliği çok gizli tutmaya zorladı. Ama ne görüyorum?
+
+7. Sahne: Sütanne
+JERONT: Ah, sen misin, sütanne?
+NERİN: (Dizlerine kapanarak) Ah, Senyör Pandolf, ne...
+JERONT: Bana Jeront de, artık o adı kullanma. Taranto'da sizin aranızda o adı almamı gerektiren nedenler ortadan kalktı.
+NERİN: Eyvah! Sizi burada aramaya gelirken bu ad değişikliği bize ne sıkıntılar, ne kaygılar çektirdi!
+JERONT: Kızım nerede, annesi nerede?
+NERİN: Kızınız buraya uzak değil, efendim. Ama onu size göstermeden önce, sizi bulamadığım için onunla birlikte düştüğüm kimsesizlik içinde onu evlendirdiğim için sizden af dilemem gerek.
+JERONT: Kızım evli ha!
+NERİN: Evet, efendim.
+JERONT: Kiminle?
+NERİN: Oktav adında bir gençle; Senyör Argant diye birinin oğlu.
+JERONT: Tanrım!
+ARGANT: Ne rastlantı!
+JERONT: Götür bizi, çabuk götür bizi onun yanına.
+NERİN: Şu eve girmeniz yeter.
+JERONT: Önden yürü. Ardımdan gelin, ardımdan gelin, Senyör Argant.
+SİLVESTRE: İşte gerçekten şaşırtıcı bir macera!
+
+8. Sahne: Skapen'e haber
+SKAPEN: Eee Silvestre, bizimkiler ne yapıyor?
+SİLVESTRE: Sana iki haberim var. Birincisi, Oktav'ın işi yoluna girdi. Bizim Hiyasint, Senyör Jeront'un kızı çıktı; babaların tedbirle kararlaştırdığını tesadüf gerçekleştirdi. İkinci haber de şu: iki ihtiyar sana korkunç tehditler savuruyor, özellikle de Senyör Jeront.
+SKAPEN: Bir şey değil. Tehditler bana hiç zarar vermedi; onlar başımızın çok üstünden geçip giden bulutlardır.
+SİLVESTRE: Kendine dikkat et: oğullar babalarıyla barışabilir, sen de tuzakta kalakalırsın.
+SKAPEN: Sen merak etme, öfkelerini yatıştırmanın bir yolunu bulurum, ve...
+SİLVESTRE: Çekil, işte çıkıyorlar.
+
+9. Sahne: Baba ile kız
+JERONT: Haydi kızım, evime gidelim. Annen de seninle birlikte orada olsaydı sevincim tam olacaktı.
+ARGANT: İşte Oktav da tam zamanında geldi.
+
+10. Sahne: Oktav'ın direnişi
+ARGANT: Gel oğlum, evliliğinin bu mutlu sonucuna bizimle birlikte sevin. Tanrı...
+OKTAV: (Hiyasint'i görmeden) Hayır baba, bütün evlilik teklifleriniz hiçbir işe yaramayacak. Size karşı maskemi indirmem gerek; kime bağlandığımı size zaten söylemişler.
+ARGANT: Evet; ama sen bilmiyorsun ki...
+OKTAV: Bilmem gereken her şeyi biliyorum.
+ARGANT: Sana diyorum ki Senyör Jeront'un kızı...
+OKTAV: Senyör Jeront'un kızı benim için hiçbir zaman hiçbir şey olmayacak.
+JERONT: Ama o kız zaten...
+OKTAV: Hayır efendim, affınızı dilerim, kararımı verdim.
+SİLVESTRE: Dinleyin...
+OKTAV: Hayır, sus, hiçbir şey dinlemem.
+ARGANT: Karın...
+OKTAV: Hayır diyorum size baba, sevgili Hiyasint'imi bırakmaktansa ölürüm. (Sahneyi geçip onun yanına giderek) Evet, ne yaparsanız yapın, işte söz verdiğim kadın bu; onu ömrümün sonuna kadar seveceğim, başka bir kadın istemiyorum.
+ARGANT: Ee, iyi ya! Sana verilen de o işte. Şu sersem şeytana bakın, hep kendi bildiğini okuyor!
+HİYASİNT: Evet Oktav, işte babamı buldum, dertlerimiz bitti.
+JERONT: Haydi bize gidelim; konuşmak için orası buradan daha iyi.
+HİYASİNT: Ah babacığım, size yalvarırım, gördüğünüz bu sevgili insandan beni ayırmayın; öyle değerli biridir ki onu tanıdığınızda siz de saygı duyacaksınız.
+JERONT: Ağabeyinin sevdiği, biraz önce de yüzüme karşı benim hakkımda bin türlü saçmalık söyleyen birini evimde tutmamı mı istiyorsun?
+ZERBİNET: Beyefendi, lütfen beni bağışlayın. Siz olduğunuzu bilseydim öyle konuşmazdım; sizi yalnızca ününüzden tanıyordum.
+JERONT: Nasıl, yalnızca ünümden mi?
+HİYASİNT: Babacığım, ağabeyimin ona duyduğu tutkuda hiçbir kötülük yok, onun namusuna ben kefilim.
+JERONT: Pek âlâ. Bir de oğlumu onunla evlendirmemi istersiniz herhalde? Kim olduğu bilinmeyen, sokak sokak dolaşan bir kız!
+
+11. Sahne: Bilezik
+LEANDRE: Baba, soyu sopu, malı mülkü olmayan, kim olduğu bilinmeyen birini sevdiğim için yakınmayın. Onu kendilerinden satın aldığım kişiler bana az önce onun bu şehirden, namuslu bir aileden olduğunu, onu dört yaşındayken buradan kaçıranların kendileri olduğunu açıkladılar; bana şu bileziği de verdiler, ailesini bulmamıza yardım edebilir.
+ARGANT: Ah! Bu bileziğe bakılırsa, bu benim kızım; söylediğiniz yaşta kaybettiğim kızım.
+JERONT: Sizin kızınız mı?
+ARGANT: Evet, o; beni emin kılabilecek bütün izleri görüyorum.
+HİYASİNT: Tanrım! Ne olağanüstü maceralar!
+
+12. Sahne: Kötü haber
+KARL: Ah, efendiler, korkunç bir kaza oldu.
+JERONT: Ne?
+KARL: Zavallı Skapen...
+JERONT: O bir alçak, onu astıracağım.
+KARL: Ah efendim, bu zahmete girmeniz gerekmeyecek. Bir yapının yanından geçerken başına bir taşçı çekici düşmüş, kafatasını kırmış, beynini açığa çıkarmış. Ölüyor; ölmeden önce sizinle konuşabilmek için buraya getirilmesini rica etti.
+ARGANT: Nerede?
+KARL: İşte orada.
+
+13. Sahne: Skapen'in ölüm döşeği
+SKAPEN: (İki adam tarafından taşınarak, başı ağır yaralanmış gibi bezlerle sarılı) Ahi, ahi, efendiler, beni görüyorsunuz... Ahi, beni ne berbat bir hâlde görüyorsunuz. Ahi. Gücendirmiş olabileceğim herkesten af dilemeye gelmeden ölmek istemedim. Ahi. Evet efendiler, son nefesimi vermeden önce bütün yüreğimle yalvarırım, yapmış olabileceğim her şeyi bağışlayın; özellikle de Senyör Argant ile Senyör Jeront. Ahi.
+ARGANT: Ben seni bağışlıyorum; git, huzur içinde öl.
+SKAPEN: En çok gücendirdiğim sizsiniz efendim, hani şu sopalarla...
+JERONT: Daha fazla konuşma, ben de seni bağışlıyorum.
+SKAPEN: Çok büyük bir cüret ettim, şu sopaları hani ben...
+JERONT: Bırakalım bunu.
+SKAPEN: Ölürken, şu sopalar yüzünden anlatılmaz bir acı duyuyorum, hani...
+JERONT: Aman Tanrım, sus.
+SKAPEN: O uğursuz sopalar, hani size...
+JERONT: Sus diyorum sana, her şeyi unutuyorum.
+SKAPEN: Ah, ne iyilik! Ama efendim, şu sopaları gerçekten yürekten mi bağışlıyorsunuz, hani...
+JERONT: Eh, evet. Artık hiçbir şeyden söz etmeyelim; her şeyi bağışlıyorum, oldu bitti.
+SKAPEN: Ah efendim, bu sözü duyunca içim bir rahatladı.
+JERONT: Evet; ama seni öleceğin şartıyla bağışlıyorum.
+SKAPEN: Nasıl efendim?
+JERONT: Kurtulursan sözümü geri alırım.
+SKAPEN: Ahi, ahi. İşte baygınlıklarım yine başladı.
+ARGANT: Senyör Jeront, sevincimizin hatırına onu şartsız bağışlamalısınız.
+JERONT: Peki.
+ARGANT: Haydi birlikte yemeğe gidelim, sevincimizin tadını daha iyi çıkaralım.
+SKAPEN: Ben de ölmeyi beklerken beni masanın ucuna taşısınlar.

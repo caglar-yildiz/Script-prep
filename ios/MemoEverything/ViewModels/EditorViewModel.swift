@@ -2,7 +2,7 @@ import Combine
 import MemoCore
 import UIKit
 
-/// The text editor: typing or pasting a text, checking the unsure lines of a scan, saving it.
+/// A new text with its role and name, and the plain text editor with the check of unsure scanned lines.
 final class EditorViewModel: ObservableObject, AppFeature {
     weak var app: AppViewModel!
 
@@ -22,6 +22,107 @@ final class EditorViewModel: ObservableObject, AppFeature {
     @Published var reviewIndex = 0
     /// Pages left after an import that reached the text limit; offered in the editor.
     @Published var remainingPages: RemainingPages?
+
+    // MARK: - A new text: the role and its name
+
+    /// What there is to know about the import, such as pages read from a scan.
+    @Published var newTextNotice = ""
+    /// The name was made from the file's name.
+    @Published var nameTidied = false
+
+    /// A text that is not in the library yet: which role is yours, and what is it called?
+    func openNewText(title: String, text: String, kind: TextCategory) {
+        session.scriptId = nil
+        session.scriptTitle = title
+        session.script = text
+        session.category = kind
+        session.sectionIndex = -1
+        rehearsal.reviewBase = nil
+        session.languagePicked = false
+        titleError = nil
+        if let detected = LanguageGuess.guess(text) {
+            session.language = detected
+        }
+        readNewText()
+        // Back from here never returns to the page the text was written on.
+        show(.newText, remember: screen != .editor)
+    }
+
+    private func readNewText() {
+        let parsed = session.parseScript(session.script)
+        session.fullScene = parsed
+        session.scene = parsed
+        session.ensureRole()
+    }
+
+    func clearImportNotes() {
+        remainingPages = nil
+        reviewItems = []
+        reviewIndex = 0
+        newTextNotice = ""
+        nameTidied = false
+    }
+
+    func editNewText() {
+        session.savedTitle = session.scriptTitle
+        session.savedScript = session.script
+        fillEditor()
+        editorReturn = .newText
+        show(.editor)
+    }
+
+    func pickKind(_ kind: TextCategory) {
+        session.category = kind
+        readNewText()
+    }
+
+    func leaveNewText() {
+        alert(L("discard_title"), L("discard_message"), [
+            DialogButton(label: L("discard_confirm"), role: .destructive) {
+                self.clearImportNotes()
+                self.returnToLibrary()
+            },
+            DialogButton(label: L("keep_editing"), role: .cancel),
+        ])
+    }
+
+    func saveNewText() {
+        let title = JText.trim(session.scriptTitle)
+        titleError = nil
+        if title.isEmpty {
+            titleError = L("script_name_required")
+            return
+        }
+        guard let parsed = session.fullScene, !parsed.roles.isEmpty else {
+            notifyKey("invalid_scene")
+            return
+        }
+        clearImportNotes()
+        let script = session.script
+        let id = library.save(id: nil, title: title, text: script, category: session.category, language: session.language)
+        session.scriptId = id
+        session.scriptTitle = title
+        session.savedTitle = title
+        session.savedScript = script
+        app.hideKeyboard()
+        if session.category.hasRoles {
+            session.pickRole(session.role)
+        }
+        if session.shareAfterSave {
+            session.shareAfterSave = false
+            home.openEnsemble(share: id)
+            return
+        }
+        if session.severalSections {
+            app.openFresh(.sections)
+            return
+        }
+        session.rememberSection()
+        app.startOver()
+        rehearsal.run(.practice)
+    }
+
+    // MARK: - The editor
 
     func openEditor(id: String?, title: String, text: String) {
         session.scriptId = id
@@ -49,12 +150,40 @@ final class EditorViewModel: ObservableObject, AppFeature {
     func editCurrent() {
         session.savedTitle = session.scriptTitle
         session.savedScript = session.script
+        fillEditor()
+        editorReturn = screen
+        show(.editor)
+    }
+
+    /// The plain text page of the line editor.
+    func openTextTab(return target: Screen) {
+        session.savedTitle = session.scriptTitle
+        session.savedScript = session.script
+        fillEditor()
+        editorReturn = target
+        show(.editor, remember: false)
+    }
+
+    private func fillEditor() {
         editorTitle = session.scriptTitle
         editorText = session.script
         titleError = nil
         textError = nil
-        editorReturn = screen
-        show(.editor)
+    }
+
+    /// Saves what was typed as plain text before another way of editing it opens.
+    func keepEditorText() -> Bool {
+        let typed = JText.trim(editorText)
+        if session.parseScript(typed).roles.isEmpty {
+            textError = L("invalid_scene")
+            return false
+        }
+        let title = JText.trim(editorTitle)
+        if !title.isEmpty {
+            session.scriptTitle = title
+        }
+        lines.edits.append((session.savedScript, session.role))
+        return session.saveText(typed)
     }
 
     func pickEditorLanguage() {
@@ -80,13 +209,15 @@ final class EditorViewModel: ObservableObject, AppFeature {
     }
 
     private func exitEditor() {
-        remainingPages = nil
-        reviewItems = []
-        if editorReturn != .home && session.fullScene != nil {
-            show(editorReturn)
+        if editorReturn == .newText {
+            // The text itself stays; only what was typed here is dropped.
+            session.script = session.savedScript
+            readNewText()
         } else {
-            returnToLibrary()
+            clearImportNotes()
         }
+        app.hideKeyboard()
+        app.back()
     }
 
     func clearEditorText() {
@@ -100,58 +231,13 @@ final class EditorViewModel: ObservableObject, AppFeature {
         }
     }
 
-    func previewEditor() {
-        showParsePreview(session.parseScript(editorText))
-    }
-
-    func showParsePreview(_ parsed: ScriptScene, notice: String = "") {
-        let scanned = notice.isEmpty ? "" : notice + "\n\n"
-        if !session.category.hasRoles {
-            alert(L("solo_preview_title"), scanned + L("solo_preview_count", parsed.lines.count),
-                  [DialogButton(label: L("ok"), role: .cancel)])
-            return
-        }
-        var summary = scanned + L("parse_preview_counts", parsed.sections.count, parsed.lines.count) + "\n\n"
-        if parsed.roles.isEmpty {
-            summary += L("invalid_scene")
-        } else {
-            summary += L("parse_preview_roles", parsed.roles.joined(separator: ", "))
-        }
-        for section in parsed.sections where !section.title.isEmpty {
-            summary += "\n" + section.title
-        }
-        var buttons = [DialogButton(label: L("ok"), role: .cancel)]
-        if screen == .editor && !parsed.roles.isEmpty {
-            buttons.append(DialogButton(label: L("roles_edit")) {
-                self.then { self.editEditorRoles() }
-            })
-        }
-        alert(L("parse_preview"), summary, buttons)
-    }
-
-    /// Renames or merges characters in the text open in the editor, before it is saved.
-    func editEditorRoles() {
-        lines.showRoles(session.parseScript(editorText)) { lines, from, to in
-            let before = self.editorText
-            let text = ScriptScene.toText(lines)
-            if JText.length(text) > Self.maxScriptLength {
-                self.notifyKey("import_too_long")
-                return nil
-            }
-            self.editorText = text
-            self.session.script = text
-            self.showSnackbar(L("role_renamed", from, to), action: L("undo")) {
-                self.editorText = before
-                self.session.script = before
-            }
-            return self.session.parseScript(text)
-        }
-    }
-
     // MARK: - Unsure lines
 
     /// Shows an unsure line next to its picture from the page, to correct it in the text.
     func reviewLine(_ index: Int) {
+        if screen == .newText {
+            editNewText()
+        }
         guard screen == .editor else {
             return
         }
@@ -191,74 +277,64 @@ final class EditorViewModel: ObservableObject, AppFeature {
 
     // MARK: - Saving
 
-    /// Saves this part of a long PDF and imports the pages that did not fit as the next text.
+    /// Saves the pages read so far as a text of its own, then reads the ones that did not fit.
     func saveAndImportRest() {
-        let title = JText.trim(editorTitle)
-        let candidate = JText.trim(editorText)
-        guard let rest = remainingPages, !title.isEmpty, !candidate.isEmpty else {
-            saveEditor(rehearse: false)
+        let title = JText.trim(session.scriptTitle)
+        guard let rest = remainingPages, !title.isEmpty else {
+            saveNewText()
             return
         }
-        if session.scriptId == nil && !session.languagePicked, let detected = LanguageGuess.guess(candidate) {
-            session.language = detected
-        }
-        library.save(id: session.scriptId, title: title, text: candidate, category: session.category,
-                     language: session.language)
+        library.save(id: nil, title: title, text: session.script, category: session.category, language: session.language)
         notifyKey("saved")
-        remainingPages = nil
-        reviewItems = []
+        clearImportNotes()
         session.scriptId = nil
         show(.source)
         importer.startImport(rest.url, pdf: true, firstPage: rest.firstPage, lastPage: rest.lastPage)
     }
 
-    func saveEditor(rehearse: Bool) {
-        remainingPages = nil
-        reviewItems = []
+    func saveEditor() {
         titleError = nil
         textError = nil
-        let title = JText.trim(editorTitle)
-        if title.isEmpty {
-            titleError = L("script_name_required")
-            return
-        }
         let candidate = JText.trim(editorText)
         if candidate.isEmpty {
             textError = L("script_text_required")
             return
         }
+        guard let id = session.scriptId else {
+            // Written here or corrected after an import: next come the role and the name.
+            app.hideKeyboard()
+            if editorReturn == .newText {
+                session.script = candidate
+                readNewText()
+                show(.newText)
+            } else {
+                openNewText(title: session.scriptTitle, text: candidate, kind: NewText.kind(candidate))
+            }
+            return
+        }
+        let title = JText.trim(editorTitle)
+        if title.isEmpty {
+            titleError = L("script_name_required")
+            return
+        }
         let parsed = session.parseScript(candidate)
-        if (rehearse || session.shareAfterSave) && parsed.roles.isEmpty {
+        if editorReturn != .home && parsed.roles.isEmpty {
             textError = L(session.category.hasRoles ? "invalid_scene" : "script_text_required")
             return
         }
-        if session.scriptId == nil && !session.languagePicked, let detected = LanguageGuess.guess(candidate) {
-            session.language = detected
-        }
-        session.scriptId = library.save(id: session.scriptId, title: title, text: candidate,
-                                        category: session.category, language: session.language)
+        library.save(id: id, title: title, text: candidate, category: session.category, language: session.language)
         session.scriptTitle = title
         session.script = candidate
         session.savedTitle = title
         session.savedScript = candidate
         editorTitle = title
         editorText = candidate
-        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
-        if session.shareAfterSave {
-            session.shareAfterSave = false
-            let id = session.scriptId
+        app.hideKeyboard()
+        notifyKey("saved")
+        if editorReturn == .home {
             returnToLibrary()
-            home.openEnsemble(share: id)
-            return
-        }
-        if rehearse || (editorReturn != .home && !parsed.roles.isEmpty) {
-            if !rehearse {
-                notifyKey("saved")
-            }
-            session.beginScript(parsed)
         } else {
-            notifyKey("saved")
-            returnToLibrary()
+            session.beginScript(parsed)
         }
     }
 }

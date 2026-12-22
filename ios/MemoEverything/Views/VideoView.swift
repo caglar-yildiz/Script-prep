@@ -416,7 +416,7 @@ struct VideoView: View {
             }
             if recorder.countdown > 0 {
                 Text("\(recorder.countdown)")
-                    .font(.system(size: 96, weight: .medium))
+                    .font(.app(96, .medium))
                     .foregroundColor(.white)
                     .shadow(color: .black, radius: 8)
             }
@@ -464,103 +464,124 @@ struct VideoView: View {
         .statusBarHidden(false)
     }
 
+    private static let panel = Color(hex: 0x111015, alpha: 0.9)
+
+    /// The prompter: whose line it is, how far, the line and what follows. A tap goes on.
     private var top: some View {
-        VStack(alignment: .leading, spacing: 8) {
+        let lines = recorder.setup.lines
+        let index = recorder.position
+        let finished = index >= lines.count
+        let mine = !finished && recorder.isMine(index)
+        return VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 8) {
-                IconButton(icon: "ic_close", label: L("action_close"), tint: .white, background: Color.black.opacity(0.2)) {
-                    close()
-                }
-                Text(recorder.setup.title)
-                    .font(.system(size: 16, weight: .medium))
-                    .foregroundColor(.white)
+                IconButton(icon: "ic_close", label: L("action_close"), tint: .white) { close() }
+                Styled(role(index), .subtitle, mine || finished ? Palette.accent : Palette.violet)
                     .lineLimit(1)
-                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .frame(maxWidth: .infinity)
                 if recorder.recording {
                     Chip(label: String(format: "● %02d:%02d", recorder.elapsed / 60, recorder.elapsed % 60),
                          foreground: .white, background: Color(hex: 0xD93A3A, alpha: 0.8))
+                } else {
+                    Styled(L("line_progress", min(index + 1, lines.count), lines.count), .label, .white)
+                        .frame(minWidth: 48, alignment: .trailing)
                 }
             }
-            prompter
-        }
-        .padding(EdgeInsets(top: 8, leading: 12, bottom: 24, trailing: 12))
-        .background(LinearGradient(colors: [Color.black.opacity(0.8), .clear], startPoint: .top, endPoint: .bottom)
-            .ignoresSafeArea())
-    }
-
-    private var prompter: some View {
-        let lines = recorder.setup.lines
-        let index = recorder.position
-        return Button(action: { if recorder.recording { recorder.advance() } }) {
-            VStack(alignment: .leading, spacing: 0) {
-                if index >= lines.count {
-                    Styled(L("video_finished_role"), .overline, Palette.accent)
-                    Serif(L("video_finished_line"), 23, .white).padding(.top, 6)
-                } else {
-                    let mine = recorder.isMine(index)
-                    let line = lines[index]
-                    Styled(recorder.setup.hasRoles ? (mine ? L("your_turn", line.role) : line.role) : L("solo_your_turn"),
-                           .overline, mine ? Palette.accent : Palette.violet)
-                    Text(line.text)
-                        .font(.system(size: 23, weight: mine ? .bold : .regular, design: .serif))
-                        .foregroundColor(.white.opacity(mine ? 1 : 0.9))
+            .padding(.leading, -12)
+            Button(action: { if recorder.recording { recorder.advance() } }) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(finished ? L("video_finished_line") : lines[index].text)
+                        .font(.text(27, .medium))
+                        .lineSpacing(3)
+                        .foregroundColor(.white)
                         .lineLimit(7)
-                        .multilineTextAlignment(.leading)
-                        .padding(.top, 6)
+                        .minimumScaleFactor(0.7)
                     if index + 1 < lines.count {
-                        let next = recorder.setup.hasRoles ? lines[index + 1].role + " · " + lines[index + 1].text
-                            : lines[index + 1].text
-                        Text(L("video_up_next", next))
-                            .font(.system(size: 14))
-                            .foregroundColor(.white.opacity(0.7))
+                        Styled(L("video_then", recorder.setup.hasRoles
+                            ? name(index + 1) + ": " + lines[index + 1].text : lines[index + 1].text), .body, .white.opacity(0.8))
                             .lineLimit(2)
-                            .padding(.top, 10)
                     }
                 }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
-            .padding(EdgeInsets(top: 14, leading: 18, bottom: 16, trailing: 18))
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Color.black.opacity(0.7)))
+            .buttonStyle(.plain)
+            .padding(.top, 4)
         }
-        .buttonStyle(.plain)
+        .padding(EdgeInsets(top: 8, leading: 22, bottom: 22, trailing: 22))
+        .background(BottomRounded(radius: 28).fill(Self.panel).ignoresSafeArea(edges: .top))
+    }
+
+    private func name(_ index: Int) -> String {
+        RoleNames.proper(recorder.setup.lines[index].role, locale: recorder.setup.language.locale)
+    }
+
+    private func role(_ index: Int) -> String {
+        guard index < recorder.setup.lines.count else {
+            return L("video_finished_role")
+        }
+        guard recorder.setup.hasRoles else {
+            return L("solo_your_turn")
+        }
+        return L(recorder.isMine(index) ? "turn_mine" : "turn_partner", name(index))
     }
 
     private var bottom: some View {
-        VStack(spacing: 12) {
-            if recorder.recording {
-                MemoButton(L("video_next_line"), icon: "ic_next", kind: .primary, action: recorder.advance)
-            }
-            Text(L(recorder.recording ? "video_hint_recording" : "video_hint"))
-                .font(.system(size: 14))
-                .foregroundColor(Palette.textSecondary)
+        VStack(spacing: 0) {
+            Styled(L(recorder.recording ? "video_hint_recording" : "video_hint"), .caption, Palette.textSecondary)
                 .multilineTextAlignment(.center)
-            HStack(spacing: 36) {
-                IconButton(icon: "ic_switch_camera", label: L("video_switch_camera"), tint: .white,
-                           background: Color.white.opacity(0.25), size: 52, action: recorder.switchCamera)
-                    .opacity(recorder.recording ? 0.4 : 1)
-                    .disabled(recorder.recording)
+            if recorder.recording {
+                MemoButton(L("video_next_line"), icon: "ic_next", kind: .primary, fill: true, action: recorder.advance)
+                    .padding(.top, 10)
+            }
+            HStack(spacing: 0) {
+                tool(recorder.partnerAudio ? "ic_volume" : "ic_volume_off",
+                     recorder.partnerAudio ? "video_partner_on" : "video_partner_off", action: recorder.togglePartnerAudio)
+                    .opacity(recorder.setup.hasRoles ? 1 : 0)
+                    .disabled(!recorder.setup.hasRoles)
+                    .accessibilityHidden(!recorder.setup.hasRoles)
                 Button(action: recorder.toggleRecording) {
                     ZStack {
                         Circle().strokeBorder(Color.white, lineWidth: 4)
-                        RoundedRectangle(cornerRadius: recorder.recording ? 8 : 29, style: .continuous)
-                            .fill(Color(hex: 0xE5484D))
-                            .frame(width: recorder.recording ? 30 : 58, height: recorder.recording ? 30 : 58)
+                        RoundedRectangle(cornerRadius: recorder.recording ? 8 : 31, style: .continuous)
+                            .fill(Color(hex: 0xF4503A))
+                            .frame(width: recorder.recording ? 30 : 62, height: recorder.recording ? 30 : 62)
                     }
-                    .frame(width: 76, height: 76)
+                    .frame(width: 80, height: 80)
                     .animation(.easeInOut(duration: 0.2), value: recorder.recording)
                 }
                 .accessibilityLabel(L(recorder.recording ? "video_stop" : "video_record"))
-                IconButton(icon: recorder.partnerAudio ? "ic_volume" : "ic_volume_off",
-                           label: L(recorder.partnerAudio ? "video_partner_on" : "video_partner_off"), tint: .white,
-                           background: Color.white.opacity(0.25), size: 52, action: recorder.togglePartnerAudio)
-                    .opacity(recorder.setup.hasRoles ? 1 : 0)
-                    .disabled(!recorder.setup.hasRoles)
+                tool("ic_switch_camera", "video_flip_short", action: recorder.switchCamera)
+                    .opacity(recorder.recording ? 0.4 : 1)
+                    .disabled(recorder.recording)
             }
-            .padding(.top, 4)
+            .padding(.top, 12)
         }
-        .padding(EdgeInsets(top: 32, leading: 20, bottom: 20, trailing: 20))
+        .padding(EdgeInsets(top: 16, leading: 20, bottom: 16, trailing: 20))
         .frame(maxWidth: .infinity)
-        .background(LinearGradient(colors: [Color.black.opacity(0.8), .clear], startPoint: .bottom, endPoint: .top)
-            .ignoresSafeArea())
+        .background(Self.panel.ignoresSafeArea(edges: .bottom))
+    }
+
+    private func tool(_ icon: String, _ label: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            VStack(spacing: 6) {
+                Icon(name: icon, color: .white, size: 26)
+                Styled(L(label), .label, .white).multilineTextAlignment(.center).lineLimit(2)
+            }
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+}
+
+/// A panel that comes down from the top edge, round at its lower corners.
+struct BottomRounded: Shape {
+    let radius: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        Path(UIBezierPath(roundedRect: rect, byRoundingCorners: [.bottomLeft, .bottomRight],
+                          cornerRadii: CGSize(width: radius, height: radius)).cgPath)
     }
 }
 

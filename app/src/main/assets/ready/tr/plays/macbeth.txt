@@ -1,0 +1,834 @@
+1. Perde
+
+1. Sahne: Issız yerde üç cadı
+(Issız bir yer.)
+(Gök gürler, şimşek çakar. Üç cadı girer.)
+BİRİNCİ CADI: Üçümüz yine ne zaman buluşalım: Gök gürlerken mi, şimşekte mi, yağmurda mı, bilelim?
+İKİNCİ CADI: Bu kargaşa bitince, Savaş hem yenilip hem kazanılınca.
+ÜÇÜNCÜ CADI: O da güneş batmadan olacak.
+BİRİNCİ CADI: Yeri neresi?
+İKİNCİ CADI: Fundalığın orta yeri.
+ÜÇÜNCÜ CADI: Macbeth'le buluşmanın yeri.
+BİRİNCİ CADI: Geliyorum, Boz Kedi!
+İKİNCİ CADI: Kurbağa çağırıyor.
+ÜÇÜNCÜ CADI: Hemen.
+HEPSİ: Güzel çirkindir, çirkin güzel; Sisle kirli havada süzül, gel. (Çıkarlar.)
+
+2. Sahne: Yaralı çavuşun haberi
+(Forres yakınında bir ordugâh.)
+(İçeride savaş gürültüsü. Duncan, Malcolm, Donalbain, Lennox ve maiyetleri girer; kanlar içinde bir çavuşla karşılaşırlar.)
+DUNCAN: Kim bu kanlı adam? Hâline bakılırsa isyanın son durumunu anlatabilir.
+MALCOLM: Bu, iyi ve yürekli bir asker gibi dövüşüp beni esir düşmekten kurtaran çavuş. Selam, yiğit dostum! Ayrıldığında çarpışma ne durumdaydı, krala anlat.
+ÇAVUŞ: Sonu belirsizdi; birbirine sarılıp yüzme becerisini boğan iki bitkin yüzücü gibiydiler. Acımasız Macdonwald —asi olmaya layık biri, çünkü doğanın çoğalan bütün alçaklıkları onun üstüne üşüşür— batı adalarından yaya askerlerle ve baltalı paralı askerlerle besleniyordu; talih de onun lanetli davasına gülümseyip bir asinin fahişesi gibi görünüyordu. Ama hepsi boşunaydı: çünkü yiğit Macbeth —bu adı hak ediyor— talihi hiçe saydı, kanlı kıyımdan dumanı tüten kılıcını savurdu, yiğitliğin gözdesi gibi yolunu yara yara o kölenin karşısına dikildi; ne elini sıktı ne ona veda etti, onu göbeğinden çenesine kadar yardı ve başını burçlarımıza dikti.
+DUNCAN: Ah, yiğit kuzenim! Değerli adam!
+ÇAVUŞ: Güneşin doğduğu yerden nasıl gemi batıran fırtınalar, korkunç gök gürültüleri koparsa, avuntunun geleceği sanılan o pınardan da öyle dert kabardı. Dinleyin, İskoçya Kralı, dinleyin: yiğitlikle silahlanan adalet, hoplayıp zıplayan o yaya askerleri topuklarına güvenip kaçmaya zorlar zorlamaz, Norveçli lord fırsatı kollayıp parlatılmış silahlarla, taze askerlerle yeni bir saldırı başlattı.
+DUNCAN: Bu, komutanlarımızı, Macbeth'le Banquo'yu yıldırmadı mı?
+ÇAVUŞ: Evet; serçelerin kartalı, tavşanın aslanı yıldırdığı kadar. Doğrusunu söylemem gerekirse, çifte barutla tıka basa doldurulmuş toplar gibiydiler; düşmana iki katının iki katı darbe indirdiler. Dumanı tüten yaralarda yıkanmak mı istediler, yoksa akıllarda yeni bir Golgota mı bırakmak, bilemem. Ama gücüm kesiliyor; yaralarım yardım diye bağırıyor.
+DUNCAN: Sözlerin de sana yaraların kadar yakışıyor; ikisi de onur kokuyor. Gidin, ona cerrah bulun. (Çavuş, yanındakilerle çıkar.) Kim geliyor?
+(Ross girer.)
+MALCOLM: Değerli Ross beyi.
+LENNOX: Gözlerinden nasıl bir telaş okunuyor! Tuhaf şeyler söyleyecek birinin bakışı böyle olur.
+ROSS: Tanrı kralı korusun!
+DUNCAN: Nereden geliyorsun, değerli bey?
+ROSS: Fife'tan, yüce kralım; Norveç bayraklarının göğe meydan okuyup halkımızı korkuyla üşüttüğü yerden. Norveç Kralı'nın kendisi, korkunç bir orduyla, o en sadakatsiz hainin, Cawdor beyinin yardımıyla uğursuz bir çarpışma başlattı; ta ki Bellona'nın güveyi, zırhlara bürünmüş, onun karşısına dikilip ona kendi gücüyle denk çıkana dek: kılıca karşı kılıç, kola karşı kol; o azgın ruhu dizginledi. Kısacası, zafer bizim oldu.
+DUNCAN: Büyük mutluluk!
+ROSS: Öyle ki Norveç Kralı Sweno şimdi barış diliyor. Aziz Colme Adası'nda hazinemize on bin taler ödemedikçe ölülerini gömmesine bile izin vermedik.
+DUNCAN: O Cawdor beyi bir daha gönlümüzdeki güveni aldatamayacak. Git, hemen ölüm cezasını bildir; onun eski unvanıyla da Macbeth'i selamla.
+ROSS: Yapılmasını sağlarım.
+DUNCAN: Onun kaybettiğini soylu Macbeth kazandı. (Çıkarlar.)
+
+3. Sahne: Fundalıkta kehanet
+(Forres yakınında bir fundalık.)
+(Gök gürler. Üç cadı girer.)
+BİRİNCİ CADI: Neredeydin, bacım?
+İKİNCİ CADI: Domuz öldürüyordum.
+ÜÇÜNCÜ CADI: Bacım, ya sen?
+BİRİNCİ CADI: Bir denizcinin karısının kucağında kestane vardı, Çiğniyordu, çiğniyordu, çiğniyordu. “Ver bana,” dedim: “Defol, cadı!” diye bağırdı o semiz kıçlı uyuz kadın. Kocası Halep'e gitti, Kaplan gemisinin kaptanı: Ama bir kalbura binip oraya giderim, Kuyruksuz bir fare olup girerim, Ederim, ederim, ona neler ederim!
+İKİNCİ CADI: Sana bir rüzgâr vereyim ben.
+BİRİNCİ CADI: Sağ ol, iyisin sen.
+ÜÇÜNCÜ CADI: Bir tane de ben.
+BİRİNCİ CADI: Öteki rüzgârların hepsi bende, Estikleri limanlar da bende, Denizcinin pusulasında Bildikleri bütün yönler de. Saman gibi kurutacağım onu: Ne gece ne gündüz uyku Konmayacak saçak gibi göz kapağına; Lanetli biri gibi yaşayacak: Dokuz kere dokuz yorgun hafta Eriyip bitecek, sararıp solacak; Gemisi batmayacak, ama Fırtınalarda savrulup duracak. Bak, bende ne var.
+İKİNCİ CADI: Göster bana, göster bana.
+BİRİNCİ CADI: Bir kılavuzun başparmağı bende, Eve dönerken batmış denizde. (İçeride davul.)
+ÜÇÜNCÜ CADI: Davul, davul çalıyor! Macbeth geliyor!
+HEPSİ: Kader bacıları, el ele, Denizin, karanın ulakları, Böyle döneriz, döner dururuz: Üç kez sana, üç kez bana, Üç kez daha: dokuz tamam. Sus! Büyü kuruldu.
+(Macbeth ile Banquo girer.)
+MACBETH: Hem bu kadar çirkin hem bu kadar güzel bir gün görmedim.
+BANQUO: Forres'e daha ne kadar var? Kim bunlar, böyle buruşuk, kılık kıyafetleri böyle yabani; dünyada yaşayanlara benzemiyorlar ama yine de dünyanın üstündeler? Yaşıyor musunuz? Yoksa insanın soru sorabileceği bir şey misiniz? Beni anlıyor gibisiniz: her biriniz aynı anda çatlak parmağını o kuru dudaklarına koyuyor. Kadın olmalısınız, ama sakallarınız sizi kadın saymamı engelliyor.
+MACBETH: Konuşun, konuşabiliyorsanız: nesiniz siz?
+BİRİNCİ CADI: Selam olsun, Macbeth! Selam sana, Glamis beyi!
+İKİNCİ CADI: Selam olsun, Macbeth! Selam sana, Cawdor beyi!
+ÜÇÜNCÜ CADI: Selam olsun, Macbeth! Sen ileride kral olacaksın!
+BANQUO: Dostum, neden irkiliyorsun? Kulağa bu kadar güzel gelen şeylerden neden korkar gibisin? Gerçek adına söyleyin, hayal misiniz, yoksa gerçekten dışarıdan göründüğünüz şey misiniz? Soylu yoldaşımı hem şimdiki unvanıyla selamlıyorsunuz hem de soylu bir servetin, kraliyet umudunun büyük kehanetiyle; o da kendinden geçmiş görünüyor. Bana bir şey söylemiyorsunuz. Zamanın tohumlarının içine bakıp hangi tanenin büyüyeceğini, hangisinin büyümeyeceğini söyleyebiliyorsanız bana da söyleyin; ben ne iyiliğinizi dilenirim ne nefretinizden korkarım.
+BİRİNCİ CADI: Selam!
+İKİNCİ CADI: Selam!
+ÜÇÜNCÜ CADI: Selam!
+BİRİNCİ CADI: Macbeth'ten küçük, ama daha büyük.
+İKİNCİ CADI: Onun kadar mutlu değil, ama çok daha mutlu.
+ÜÇÜNCÜ CADI: Kral olmasan da kralların babası olacaksın. Selam olsun size, Macbeth ile Banquo!
+BİRİNCİ CADI: Banquo ile Macbeth, selam olsun size!
+MACBETH: Durun, yarım konuşanlar, bana daha fazlasını söyleyin. Sinel'in ölümüyle Glamis beyi olduğumu biliyorum; ama Cawdor nereden çıktı? Cawdor beyi yaşıyor, hem de varlıklı bir soylu olarak; kral olmaksa, tıpkı Cawdor olmak gibi, inanılır şeylerin ufkunda bile değil. Söyleyin, bu tuhaf haberi nereden aldınız? Ya da neden bu kavruk fundalıkta yolumuzu böyle kehanetli bir selamla kesiyorsunuz? Konuşun, emrediyorum. (Cadılar kaybolur.)
+BANQUO: Suyun olduğu gibi toprağın da kabarcıkları var; bunlar da onlardan. Nereye kayboldular?
+MACBETH: Havaya; beden gibi görünen şey, rüzgâra karışan nefes gibi eridi. Keşke kalsalardı!
+BANQUO: Konuştuğumuz şeyler gerçekten burada mıydı? Yoksa aklı esir alan o delilik kökünden mi yedik?
+MACBETH: Çocukların kral olacak.
+BANQUO: Sen kral olacaksın.
+MACBETH: Cawdor beyi de: öyle demediler mi?
+BANQUO: Aynı ezgiyle, aynı sözlerle. Kim geliyor?
+(Ross ile Angus girer.)
+ROSS: Macbeth, kral zaferinin haberini sevinçle aldı. Asilerle savaşta kendini nasıl tehlikeye attığını okuyunca hayranlığıyla övgüsü yarışa girdi: hangisi sana düşer, hangisi ona, bilemedi. Buna dili tutulmuşken aynı günün geri kalanını gözden geçirdi ve seni yiğit Norveç saflarının ortasında buldu; kendi yarattığın o tuhaf ölüm görüntülerinden hiç korkmadan. Ulak ardına ulak dolu gibi yağdı; her biri krallığının büyük savunmasında gösterdiğin yiğitliğin övgülerini taşıyıp onun önüne döktü.
+ANGUS: Biz, yüce efendimizden sana teşekkür getirmeye geldik; ödülünü vermeye değil, yalnızca seni onun huzuruna götürmeye.
+ROSS: Daha büyük bir onurun teminatı olarak, onun adına sana Cawdor beyi dememi buyurdu. Bu yeni unvanla, selam sana, en değerli bey! Çünkü o artık senin.
+BANQUO: Ne, şeytan doğru söyleyebilir mi?
+MACBETH: Cawdor beyi yaşıyor: beni neden ödünç giysilerle giydiriyorsunuz?
+ANGUS: Bey olan adam hâlâ yaşıyor; ama kaybetmeyi hak ettiği hayatını ağır bir hükmün altında taşıyor. Norveçlilerle mi birleşti, asiyi gizli yardımla, destekle mi besledi, yoksa ikisiyle birden ülkesinin yıkımına mı çalıştı, bilmiyorum; ama itiraf edilmiş, kanıtlanmış, idamlık ihanetleri onu devirdi.
+MACBETH: (Kendi kendine.) Glamis, bir de Cawdor beyi! En büyüğü arkadan geliyor. (Ross ile Angus'a.) Zahmetiniz için teşekkürler. (Banquo'ya.) Çocuklarının kral olacağını ummuyor musun? Bana Cawdor beyliğini verenler onlara da bundan azını vaat etmedi.
+BANQUO: Buna sonuna kadar güvenirsen, Cawdor beyliğinin de ötesinde, içinde taç için bir ateş yakabilir. Ama tuhaf: karanlığın araçları çoğu zaman bizi felaketimize çekmek için bize gerçekler söyler; dürüst ufak tefek şeylerle bizi kazanır, en derin sonuçta bize ihanet etmek için. Dostlar, bir sözüm var, rica ederim.
+MACBETH: (Kendi kendine.) İki gerçek söylendi; krallık konulu büyük oyunun mutlu ön sözleri gibi. —Teşekkür ederim, beyler. (Kendi kendine.) Bu doğaüstü kışkırtma kötü olamaz, iyi de olamaz. Kötüyse, neden bir gerçekle başlayıp bana başarının teminatını verdi? Ben Cawdor beyiyim. İyiyse, neden öyle bir fikre boyun eğiyorum ki onun korkunç görüntüsü saçlarımı diken diken ediyor, yerinde oturan yüreğimi doğaya aykırı biçimde kaburgalarıma vurduruyor? Şimdiki korkular, korkunç hayallerden hafiftir. Cinayeti henüz yalnızca bir hayal olan düşüncem, insan olarak tek parça varlığımı öyle sarsıyor ki her gücüm kuruntular içinde boğuluyor; olmayandan başka hiçbir şey yok.
+BANQUO: Bakın, yoldaşımız nasıl kendinden geçti.
+MACBETH: (Kendi kendine.) Talih beni kral yapmak istiyorsa, ben kılımı kıpırdatmadan da taç giydirebilir.
+BANQUO: Yeni onurlar geldi ona; yeni giysilerimiz gibi, alışkanlıkla oturmadıkça bedene uymuyorlar.
+MACBETH: (Kendi kendine.) Ne gelecekse gelsin; zaman akar, en zorlu günün de saati dolar.
+BANQUO: Değerli Macbeth, seni bekliyoruz.
+MACBETH: Bağışlayın; kafam unutulmuş şeylerle uğraşıyordu. Nazik beyler, zahmetleriniz bir deftere yazıldı; her gün sayfasını açıp okuyorum. Krala doğru gidelim. Olanları düşün; daha çok vaktimiz olunca, aradaki zaman bunu tartmışken, birbirimize yüreğimizi açıkça söyleyelim.
+BANQUO: Seve seve.
+MACBETH: O zamana kadar yeter. Gelin, dostlar. (Çıkarlar.)
+
+4. Sahne: Cumberland Prensi
+(Forres. Saray.)
+(Borular çalar. Duncan, Malcolm, Donalbain, Lennox ve maiyet girer.)
+DUNCAN: Cawdor idam edildi mi? Bu işle görevlendirilenler daha dönmedi mi?
+MALCOLM: Hükümdarım, daha dönmediler. Ama onun ölümünü gören biriyle konuştum. Anlattığına göre ihanetlerini açık yüreklilikle itiraf etmiş, majestelerinin bağışlamasını dilemiş, derin bir pişmanlık göstermiş. Hayatında hiçbir şey ona, hayattan ayrılışı kadar yakışmamış. Ölmeyi önceden çalışmış biri gibi ölmüş; sahip olduğu en değerli şeyi önemsiz bir ıvır zıvırmış gibi bir kenara atmış.
+DUNCAN: Zihnin nasıl kurulduğunu yüzden okuyacak bir sanat yok. O, sonsuz güven beslediğim bir adamdı.
+(Macbeth, Banquo, Ross ve Angus girer.)
+DUNCAN: Ey en değerli kuzenim! Nankörlüğümün günahı demin bile üstüme ağır geliyordu. Sen öyle ileridesin ki ödülün en hızlı kanadı bile sana yetişmekte yavaş kalıyor. Keşke daha az hak etseydin de teşekkürü de ödülü de ölçüsünce verebilseydim! Söyleyecek bir tek şey kalıyor: hak ettiğin, her şeyin ödeyebileceğini de aşıyor.
+MACBETH: Borçlu olduğum hizmet ve sadakat, yapılırken kendi karşılığını öder. Majestelerinin payı, görevlerimizi kabul etmektir; görevlerimiz de tahtınıza ve devletinize karşı çocukların ve hizmetkârların görevidir: sizin sevginiz ve onurunuz için her şeyi yaparak, yalnızca yapmaları gerekeni yaparlar.
+DUNCAN: Hoş geldin. Seni dikmeye başladım; boy atıp gelişmen için çalışacağım. Soylu Banquo, sen de ondan az hak etmedin, ondan az yaptığın da bilinmemeli; gel, seni kucaklayayım, yüreğime bastırayım.
+BANQUO: Orada büyürsem, hasat sizindir.
+DUNCAN: Bolluktan şımaran taşkın sevinçlerim, keder damlalarında saklanmak istiyor. Oğullarım, akrabalarım, beyler, ve siz, yerleri bize en yakın olanlar, bilin ki tahtımızı en büyük oğlumuz Malcolm'a bırakacağız; onu bundan böyle Cumberland Prensi ilan ediyoruz. Bu onur yalnız onu süslemeyecek; soyluluk nişanları, yıldızlar gibi, hak eden herkesin üstünde parlayacak. Şimdi buradan Inverness'e; sana borcumuz daha da artsın.
+MACBETH: Sizin için harcanmayan dinlenme, yorgunluktur. Önden ben gideyim de geldiğinizi haber verip karımın kulağını sevindireyim. Saygıyla izninizi istiyorum.
+DUNCAN: Değerli Cawdor'ım!
+MACBETH: (Kendi kendine.) Cumberland Prensi! Bu bir basamak: ya üstünde tökezleyip düşeceğim ya da üstünden atlayacağım, çünkü yolumun üstünde. Yıldızlar, saklayın ateşlerinizi; ışık görmesin kara, derin isteklerimi. Göz, elin yaptığını görmesin; ama yine de olsun o iş, yapıldığında gözün görmekten korktuğu iş. (Çıkar.)
+DUNCAN: Doğru, değerli Banquo; o gerçekten o kadar yiğit. Onun övgüleriyle doyuyorum; bu benim için bir şölen. Peşinden gidelim; özeni onu bizi karşılamak için önden götürdü. Eşi olmayan bir akraba. (Borular çalar. Çıkarlar.)
+
+5. Sahne: Leydi Macbeth'in mektubu
+(Inverness. Macbeth'in şatosu.)
+(Leydi Macbeth, bir mektup okuyarak girer.)
+LEYDİ MACBETH: “Benimle zafer günü karşılaştılar; en güvenilir kaynaktan öğrendim ki içlerinde ölümlülerin bilgisinden fazlası var. Onlara daha çok soru sormak için yanıp tutuşurken havaya dönüştüler, havada kayboldular. Bunun şaşkınlığıyla kendimden geçmiş dururken kraldan ulaklar geldi; beni ‘Cawdor beyi’ diye selamladılar. Bu kader bacıları da daha önce beni bu unvanla selamlamış, ‘Selam sana, ileride kral olacak olan!’ diyerek beni gelecek zamana göndermişti. Bunu sana, büyüklükteki en sevgili ortağıma, bildirmeyi uygun gördüm; sana vaat edilen büyüklükten habersiz kalıp sevinç payını kaçırmayasın. Bunu yüreğine koy; elveda.” Glamis'sin, Cawdor'sun; ve sana vaat edilen şey olacaksın. Ama senin yaradılışından korkuyorum: insan iyiliğinin sütüyle fazla dolu, en kısa yolu tutamaz. Büyük olmak istiyorsun; hırssız da değilsin, ama hırsın yanında olması gereken kötülükten yoksunsun. Yükseklerde istediğini temiz yoldan istiyorsun; hile yapmak istemiyorsun, ama haksız yoldan kazanmayı da istiyorsun. Büyük Glamis, öyle bir şeyi istiyorsun ki o sana “Onu istiyorsan böyle yapmalısın” diye bağırıyor; yapmaktan korktuğun, ama yapılmasın da demediğin bir şey. Çabuk gel buraya, ruhumu kulağına dökeyim; seni altın çemberden alıkoyan her şeyi dilimin yiğitliğiyle kamçılayayım; kader de doğaüstü yardım da seni onunla taçlandırmak istiyor gibi.
+(Bir ulak girer.)
+LEYDİ MACBETH: Ne haber getirdin?
+ULAK: Kral bu gece buraya geliyor.
+LEYDİ MACBETH: Bunu söylediğine göre delisin! Efendin onunla değil mi? Öyle olsaydı, hazırlık yapılsın diye haber verirdi.
+ULAK: Bağışlayın, hanımefendi, doğru: beyimiz geliyor. Arkadaşlarımdan biri onu geride bırakıp geldi; soluktan ölecek gibiydi, haberini söyleyecek kadar ancak nefesi kalmıştı.
+LEYDİ MACBETH: Ona iyi bakın; büyük haber getirdi. (Ulak çıkar.) Duncan'ın burçlarımın altına uğursuz gelişini gaklayarak haber veren kuzgunun bile sesi kısılmış. Gelin, ey ölümcül düşüncelere hizmet eden ruhlar, beni burada kadınlıktan soyun; tepemden tırnağıma kadar beni en korkunç zalimlikle ağzına kadar doldurun! Kanımı koyulaştırın; pişmanlığa giden yolu, geçidi tıkayın ki doğanın vicdan yoklamaları amansız amacımı sarsmasın, amacımla sonucu arasına barış sokmasın! Gelin kadın göğüslerime, sütümü alıp öd yapın, ey cinayet hizmetkârları, görünmez bedenlerinizle doğanın kötülüğüne nerede hizmet ediyorsanız! Gel, koyu gece, cehennemin en kara dumanına bürün ki keskin bıçağım açtığı yarayı görmesin, gökler de karanlığın örtüsünden bakıp “Dur, dur!” diye bağırmasın!
+(Macbeth girer.)
+LEYDİ MACBETH: Büyük Glamis! Değerli Cawdor! O gelecekteki ‘selam olsun’ sayesinde ikisinden de büyük! Mektupların beni bu cahil şimdinin ötesine taşıdı; şu anda geleceği hissediyorum.
+MACBETH: Sevgilim, Duncan bu gece buraya geliyor.
+LEYDİ MACBETH: Ya ne zaman gidiyor?
+MACBETH: Yarın, niyeti öyle.
+LEYDİ MACBETH: Ah, o yarını güneş asla görmeyecek! Yüzün, beyim, insanların tuhaf şeyler okuyabileceği bir kitap gibi. Zamanı aldatmak için zamana benze; gözünde, elinde, dilinde “hoş geldin” taşı; masum çiçek gibi görün, ama altındaki yılan ol. Gelecek olanın icabına bakmak gerek; bu gecenin büyük işini de bana bırakacaksın. O iş, gelecekteki bütün gecelerimize, günlerimize yalnız bizim olan bir egemenlik ve hükümranlık getirecek.
+MACBETH: Bunu sonra konuşuruz.
+LEYDİ MACBETH: Sen yalnızca yüzünü açık tut; yüz değiştiren hep korkuyor demektir. Gerisini bana bırak. (Çıkarlar.)
+
+6. Sahne: Duncan şatonun önünde
+(Macbeth'in şatosunun önü.)
+(Obualar çalar, meşaleler. Duncan, Malcolm, Donalbain, Banquo, Lennox, Macduff, Ross, Angus ve maiyet girer.)
+DUNCAN: Bu şatonun yeri pek hoş; hava, hafif ve tatlı, ince duyularımıza kendini sevdiriyor.
+BANQUO: Yazın bu konuğu, tapınakları mesken tutan kırlangıç, sevgiyle kurduğu yuvalarıyla, göklerin nefesinin burada gönül çelen bir koku taşıdığını gösteriyor: ne bir çıkıntı var, ne bir korniş, ne bir payanda, ne elverişli bir köşe ki bu kuş oraya asılı yatağını, yavru beşiğini kurmamış olsun. Gördüm ki onların en çok ürediği, en çok uğradığı yerde hava incedir.
+(Leydi Macbeth girer.)
+DUNCAN: Bakın, bakın, saygıdeğer ev sahibemiz! Bizi izleyen sevgi bazen başımıza dert olur, ama yine de sevgi diye ona teşekkür ederiz. Bundan şunu öğrenin: size verdiğimiz zahmet için Tanrı'dan bizi ödüllendirmesini dileyin, yüklediğimiz yük için de bize teşekkür edin.
+LEYDİ MACBETH: Bütün hizmetimiz, her noktada iki kez yapılsa, sonra bir iki katı daha yapılsa, majestelerinin evimize yüklediği o derin, geniş onurlarla yarışmaya kalksa, zavallı, tek başına bir çaba olurdu. Eskiden verdiğiniz onurlar ve onlara yeni eklenen payeler için, size dua eden keşişleriniz olarak kalıyoruz.
+DUNCAN: Cawdor beyi nerede? Topuklarının dibinde onu izledik; ondan önce varıp konağını hazırlamak niyetindeydik. Ama iyi at sürüyor; mahmuzu kadar keskin büyük sevgisi de onu bizden önce evine ulaştırdı. Güzel ve soylu ev sahibemiz, bu gece konuğunuzuz.
+LEYDİ MACBETH: Hizmetkârlarınız kendilerini, adamlarını ve sahip olduklarını her zaman size emanet bir hesap olarak tutar; majesteleri ne zaman isterse hesabını verip size ait olanı size geri vermek için.
+DUNCAN: Elinizi verin; beni ev sahibime götürün. Onu çok seviyoruz, ona lütuflarımızı sürdüreceğiz. İzninizle, ev sahibemiz. (Çıkarlar.)
+
+7. Sahne: Macbeth'in kararı
+(Macbeth'in şatosu.)
+(Obualar çalar, meşaleler. Bir sofracıbaşı ile tabaklar ve sofra takımları taşıyan birkaç uşak girer, sahneden geçer. Sonra Macbeth girer.)
+MACBETH: Yapıldığında bitmiş olsaydı, çabuk yapılması iyi olurdu. Bu suikast sonucu bağlasa, onun sonuyla başarıyı yakalasa; bu darbe burada her şeyin başı ve sonu olabilse, burada, zamanın bu kıyısında, bu sığlığında, öteki hayatı göze alırdık. Ama böyle işlerde hükmü hep burada yeriz: kanlı dersler öğretiriz, öğretilen dersler de dönüp onu bulanın başına bela olur. Bu şaşmaz adalet, zehirlediğimiz kadehteki karışımı bizim dudaklarımıza uzatır. O burada iki kat güvenle duruyor: önce ben onun akrabası ve tebaasıyım, ikisi de bu işe karşı güçlü sebepler; sonra ev sahibiyim: katiline kapıyı kapamam gerekir, bıçağı kendim taşımam değil. Üstelik bu Duncan gücünü öyle yumuşak başlılıkla kullandı, yüce görevinde öyle temiz kaldı ki erdemleri, borazan sesli melekler gibi, onu ortadan kaldırmanın derin lanetine karşı haykıracak. Ve acıma, fırtınaya binmiş çıplak, yeni doğmuş bir bebek gibi, ya da havanın görünmez atlarına binmiş göklerin kerubileri gibi, bu korkunç işi her gözün içine üfleyecek; öyle ki gözyaşları rüzgârı boğacak. Niyetimin böğrünü dürtecek bir mahmuzum yok; yalnızca atına sıçrarken kendini aşıp öbür yana düşen bir hırs var.
+(Leydi Macbeth girer.)
+MACBETH: Ne oldu? Ne haber?
+LEYDİ MACBETH: Yemeğini neredeyse bitirdi. Sen neden salondan çıktın?
+MACBETH: Beni sordu mu?
+LEYDİ MACBETH: Sorduğunu bilmiyor musun?
+MACBETH: Bu işte daha ileri gitmeyeceğiz. Son zamanlarda beni onurlandırdı; her türden insandan altın değerinde övgüler kazandım. Bunları şimdi, en yeni parlaklıklarıyla giymek gerek, hemen bir kenara atmak değil.
+LEYDİ MACBETH: Kendini giydirdiğin umut sarhoş muydu? O zamandan beri uyudu mu? Şimdi de, öyle gönüllüce yaptığı şeye böyle yeşil, böyle solgun bakmak için mi uyanıyor? Bundan böyle senin sevgini de böyle sayacağım. Arzunda nasılsan eyleminde ve yiğitliğinde de öyle olmaktan korkuyor musun? Hayatın süsü saydığın şeye sahip olmak isteyip de kendi gözünde bir korkak olarak mı yaşayacaksın? “İsterdim”in ardından hep “Cesaret edemem” diyerek, atasözündeki zavallı kedi gibi?
+MACBETH: Yeter, rica ederim. Bir erkeğe yakışan her şeyi yapmaya cesaretim var; daha fazlasına cüret eden erkek değildir.
+LEYDİ MACBETH: Öyleyse hangi hayvandı bu işi bana açmanı sağlayan? Buna cesaret ettiğinde erkektin; olduğundan fazlası olmak içinse çok daha erkek olurdun. O zaman ne vakit uygundu ne yer, sen yine de ikisini de yaratmak istiyordun. Şimdi kendiliklerinden oldular, ama elverişli olmaları seni bozuyor. Ben çocuk emzirdim; beni emen bebeği sevmenin ne tatlı olduğunu bilirim: o yüzüme gülümserken, sen buna nasıl yemin ettiysen ben de öyle yemin etmiş olsaydım, memeyi kemiksiz dişetlerinden çeker, beynini parçalardım.
+MACBETH: Ya başaramazsak?
+LEYDİ MACBETH: Başaramazsak mı! Sen cesaretini sonuna kadar ger, başaramamak olmaz. Duncan uyuyunca —günün zorlu yolculuğu onu derin bir uykuya çağıracaktır zaten— iki oda uşağını şarapla, kadehle öyle alt ederim ki beynin bekçisi hafıza bir buhara döner, aklın kabı bir imbikten ibaret kalır. Şaraba bulanmış bedenleri domuz gibi bir uykuda, ölü gibi yatarken, sen ve ben korumasız Duncan'a neler yapamayız? Bizim bu büyük kıyımımızın suçunu yüklenecek o sünger gibi oda uşaklarına neler yıkmayız?
+MACBETH: Yalnız erkek çocuk doğur; çünkü senin o yılmaz özünden erkekten başka bir şey yoğrulmamalı. Onun odasında uyuyan o iki adamı kana bulayıp kendi hançerlerini kullandığımızda, bunu onların yaptığına inanılmaz mı?
+LEYDİ MACBETH: Onun ölümü üzerine acımızı, feryadımızı göklere çıkardığımızda, başka türlü inanmaya kim cüret eder?
+MACBETH: Kararımı verdim; bu korkunç iş için bedenimin her gücünü geriyorum. Haydi, en güzel yüzle zamanı aldatalım: sahte yürek ne biliyorsa, sahte yüzle saklayalım. (Çıkarlar.)
+
+2. Perde
+
+1. Sahne: Havadaki hançer
+(Macbeth'in şatosunun avlusu.)
+(Banquo ile önünde meşale taşıyan Fleance girer.)
+BANQUO: Gece ne kadar ilerledi, oğlum?
+FLEANCE: Ay battı; saatin çaldığını duymadım.
+BANQUO: Ay da on ikide batar.
+FLEANCE: Bence daha geç, babacığım.
+BANQUO: Dur, al şu kılıcımı. Göklerde tutumluluk var; mumlarının hepsini söndürmüşler. Şunu da al. Kurşun gibi ağır bir uyku çöküyor üstüme, ama yine de uyumak istemiyorum. Ey merhametli güçler, dinlenirken doğanın kapı açtığı o lanetli düşünceleri dizginleyin içimde!
+(Macbeth ile elinde meşale olan bir uşak girer.)
+BANQUO: Kılıcımı ver. Kim o?
+MACBETH: Bir dost.
+BANQUO: Ne, dostum, daha yatmadın mı? Kral yattı. Bu gece alışılmadık derecede keyifliydi; senin hizmetkârlarına bol bol armağan gönderdi. Şu elmasla da karını onurlandırıyor, ona "en nazik ev sahibemiz" diyor. Sonra ölçüsüz bir hoşnutluk içinde odasına çekildi.
+MACBETH: Hazırlıksız yakalandık; isteğimiz eksiklerimizin kölesi oldu. Yoksa onu gönlümüzce ağırlardık.
+BANQUO: Her şey yolunda. Dün gece düşümde üç kader bacısını gördüm. Sana söyledikleri bir parça doğru çıktı.
+MACBETH: Onları düşünmüyorum bile. Yine de bir saat bulabilirsek, sen de vakit ayırırsan, o iş üstüne birkaç söz etmek isterim.
+BANQUO: Sen ne zaman uygun görürsen.
+MACBETH: Vakti gelince benim yanımda durursan, bu sana onur getirecek.
+BANQUO: Onu artırmaya çalışırken onurumdan hiçbir şey yitirmeyeceksem, yüreğimi temiz, bağlılığımı lekesiz tutabileceksem, öğüdüne kulak veririm.
+MACBETH: O zamana dek rahat uyu!
+BANQUO: Sağ ol, dostum; sana da! (Banquo ile Fleance çıkarlar.)
+MACBETH: Git, hanımına söyle, içkim hazır olunca çanı çalsın. Sen de yat. (Uşak çıkar.) Önümde gördüğüm şu, bir hançer mi, sapı elime dönük? Gel, seni kavrayayım. Tutamıyorum seni, ama hâlâ görüyorum. Ey uğursuz görüntü, gözle görüldüğün gibi elle tutulmaz mısın? Yoksa yalnızca aklın hançeri misin, ateşler içindeki beynin yarattığı sahte bir şey mi? Hâlâ görüyorum seni, şimdi çektiğim şu hançer kadar elle tutulur biçimde. Bana gideceğim yolu gösteriyorsun; kullanacağım alet de tam böyle bir şeydi. Ya gözlerim öbür duyularımın maskarası oldu, ya da hepsinden değerli. Hâlâ görüyorum seni; namlunda, sapında kan damlaları var, az önce yoktu. Böyle bir şey yok. Gözlerime bunu gösteren, bu kanlı iş. Şimdi dünyanın yarısında doğa ölü gibi; kötü düşler perdeli uykuyu kandırıyor; büyücülük solgun Hekate'ye adaklar sunuyor. Ve kurumuş cinayet, nöbetçisi kurdun nöbet çağrısı gibi ulumasıyla uyanmış, işte böyle sinsi adımlarla, Tarquinius'un ırza geçmeye giden adımlarıyla, amacına doğru bir hayalet gibi süzülüyor. Ey sağlam, sarsılmaz toprak, adımlarımı duyma, nereye gittiklerini duyma; yoksa taşların bile nerede olduğumu gevezelik eder de şu ana yakışan dehşeti zamanın elinden alır. Ben burada tehdit savurdukça o yaşıyor; sözler, işin ateşini soğuk nefesiyle söndürüyor. (Bir çan çalar.) Gidiyorum, iş bitti sayılır; çan beni çağırıyor. Duyma onu, Duncan; çünkü bu, seni cennete ya da cehenneme çağıran bir ölüm çanı. (Çıkar.)
+
+2. Sahne: Uykuyu öldüren eller
+(Aynı yer.)
+(Leydi Macbeth girer.)
+LEYDİ MACBETH: Onları sarhoş eden şey beni cesur yaptı; onları söndüren şey bana ateş verdi. Dinle! Sus! Çığlık atan baykuştu, idam gecesi çan çalan o uğursuz bekçi; en sert iyi geceyi o diler. İşin başında şimdi. Kapılar açık; tıka basa doymuş oda uşakları horlayarak görevleriyle alay ediyor. İçkilerine ilaç kattım; ölümle doğa şimdi başlarında çekişiyor: yaşayacaklar mı, ölecekler mi.
+MACBETH: (İçeriden.) Kim var orada? Hey!
+LEYDİ MACBETH: Eyvah, korkarım uyandılar, iş de yapılmadı. Bizi mahveden işin kendisi değil, yarıda kalmış denemesi. Dinle! Hançerlerini hazır koydum; görmemesi imkânsız. Uyurken babama benzemeseydi, ben yapardım.
+(Macbeth girer.)
+LEYDİ MACBETH: Kocam!
+MACBETH: İşi yaptım. Bir ses duymadın mı?
+LEYDİ MACBETH: Baykuşun çığlığını, cırcır böceklerinin ötüşünü duydum. Sen bir şey demedin mi?
+MACBETH: Ne zaman?
+LEYDİ MACBETH: Şimdi.
+MACBETH: Ben inerken mi?
+LEYDİ MACBETH: Evet.
+MACBETH: Dinle! İkinci odada kim yatıyor?
+LEYDİ MACBETH: Donalbain.
+MACBETH: Acıklı bir manzara bu. (Ellerine bakarak.)
+LEYDİ MACBETH: "Acıklı manzara" demek de budalalık.
+MACBETH: Biri uykusunda güldü, biri "Cinayet!" diye bağırdı; birbirlerini uyandırdılar. Durdum, dinledim; ama dualarını okuyup yeniden uykuya daldılar.
+LEYDİ MACBETH: Orada iki kişi birlikte yatıyor.
+MACBETH: Biri "Tanrı bizi korusun!" dedi, öbürü "Amin"; sanki beni bu cellat elleriyle görmüşler gibi. Korkularını dinlerken, onlar "Tanrı bizi korusun!" dediğinde ben "Amin" diyemedim.
+LEYDİ MACBETH: Bunu bu kadar derin düşünme.
+MACBETH: Ama neden "Amin" diyemedim? Kutsanmaya en çok benim ihtiyacım vardı, ama "Amin" boğazımda kaldı.
+LEYDİ MACBETH: Bu işler böyle düşünülmemeli; yoksa bizi delirtir.
+MACBETH: Bir ses duydum sanki, bağırıyordu: "Artık uyku yok! Macbeth uykuyu öldürüyor." O masum uyku; kaygının dağılmış ipliğini ören uyku; her günün hayatının ölümü, yorgun emeğin banyosu, yaralı ruhların merhemi, büyük doğanın sofrasındaki ikinci yemek, hayat şöleninin en büyük besini—
+LEYDİ MACBETH: Ne demek istiyorsun?
+MACBETH: Bütün eve bağırıp duruyordu: "Artık uyku yok!" "Glamis uykuyu öldürdü; bu yüzden Cawdor artık uyumayacak; Macbeth artık uyumayacak."
+LEYDİ MACBETH: Kimdi öyle bağıran? Ah, değerli bey, böyle hasta bir kafayla düşünüp soylu gücünü gevşetiyorsun. Git biraz su bul, elindeki bu pis tanığı yıka. Bu hançerleri oradan neden getirdin? Orada durmaları gerek. Götür onları; uyuyan oda uşaklarını da kana bula.
+MACBETH: Bir daha gitmem. Yaptığımı düşünmeye korkuyorum; bir daha bakmaya cesaretim yok.
+LEYDİ MACBETH: Ne gevşek irade! Ver hançerleri bana. Uyuyanlar da ölüler de resimden ibarettir; boyalı şeytandan korkan, çocuk gözüdür. Kanıyorsa, uşakların yüzlerini onun kanıyla boyarım; suç onların yüzünde görünmeli. (Çıkar. İçeride kapı vurulur.)
+MACBETH: Nereden geliyor bu vuruş? Neyim var benim, her ses beni dehşete düşürüyor? Bu eller ne? Ha! Gözlerimi oyuyorlar. Büyük Neptün'ün bütün okyanusu bu kanı elimden temizleyebilir mi? Hayır; asıl bu elim uçsuz bucaksız denizleri al kana boyar, yeşili kırmızı yapar.
+(Leydi Macbeth yeniden girer.)
+LEYDİ MACBETH: Ellerim seninkilerle aynı renkte; ama böyle bembeyaz, korkak bir yürek taşımaktan utanırım. (İçeride kapı vurulur.) Güney kapısında bir vuruş duyuyorum. Odamıza çekilelim. Biraz su bizi bu işten arındırır. Ne kadar kolay, değil mi! Sarsılmazlığın seni yalnız bıraktı. (İçeride kapı vurulur.) Dinle! Yine vuruyorlar. Geceliğini giy; olur da bizi çağırırlarsa, uyanık kaldığımız anlaşılmasın. Düşüncelerinde böyle zavallıca kaybolma.
+MACBETH: Yaptığım işle yüzleşeceksem, kendimi hiç tanımasam daha iyi. (İçeride kapı vurulur.) Uyandır Duncan'ı vuruşunla! Keşke uyandırabilsen! (Çıkarlar.)
+
+3. Sahne: Kapıcı ve kanlı sabah
+(Aynı yer.)
+(İçeride kapı vurulur. Bir kapıcı girer.)
+KAPICI: İşte buna kapı çalmak derim! Bir adam cehennem kapısının kapıcısı olsa, anahtarı çevirmekten eli kopardı. (İçeride kapı vurulur.) Tak, tak, tak! Kim o, Belzebub adına? İşte bolluk bekleyip kendini asan bir çiftçi: tam vaktinde geldin; yanına bol mendil al, burada epey terleyeceksin. (İçeride kapı vurulur.) Tak, tak! Kim o, öbür şeytanın adına? Doğrusu, sözü iki yana çeken biri: terazinin iki kefesine de yemin edip ikisine de karşı çıkabilen; Tanrı aşkına bolca ihanet etmiş, ama göğe karşı sözü iki yana çekememiş. Gel içeri, sözü iki yana çeken, gel. (İçeride kapı vurulur.) Tak, tak, tak! Kim o? Doğrusu, bir İngiliz terzisi: Fransız pantolonundan kumaş çaldığı için gelmiş buraya. Gel içeri, terzi; burada ütünü bol bol kızdırabilirsin. (İçeride kapı vurulur.) Tak, tak! Bir dakika rahat yok! Sen de kimsin? Ama burası cehennem olmak için fazla soğuk. Daha fazla şeytan kapıcılığı yapmayacağım. Sonsuz şenlik ateşine giden çuha çiçekli yoldan geçen her meslekten birkaç kişiyi içeri alayım demiştim. (İçeride kapı vurulur.) Geliyorum, geliyorum! Kapıcıyı unutmayın, rica ederim. (Kapıyı açar.)
+(Macduff ile Lennox girer.)
+MACDUFF: Dostum, o kadar geç mi yattın ki bu kadar geç kalkıyorsun?
+KAPICI: Doğrusu efendim, ikinci horoz ötene kadar içip eğlendik. İçki de, efendim, üç şeyi pek kışkırtır.
+MACDUFF: İçki özellikle hangi üç şeyi kışkırtır?
+KAPICI: Elbette, efendim: burun kızarmasını, uykuyu ve çişi. Şehveti ise, efendim, hem kışkırtır hem söndürür: isteği kışkırtır ama işi bitirir. Bu yüzden çok içki, şehvete karşı sözü iki yana çeken biri sayılabilir: onu yapar da yıkar da; ateşler de söndürür de; heveslendirir de hevesini kaçırır da; kaldırır, kaldıramaz; sonunda da sözü iki yana çekip onu uykuya daldırır, yalancı çıkarıp yere devirir, bırakır gider.
+MACDUFF: Bence dün gece içki seni de yalancı çıkarıp devirmiş.
+KAPICI: Devirdi ya, efendim, hem de tam gırtlağımdan yakaladı. Ama ben de yalanının hesabını sordum; ondan güçlü olduğumdan, arada bir bacaklarımdan kaldırsa da, sonunda bir yolunu bulup onu devirdim, hepsini dışarı çıkardım.
+MACDUFF: Efendin kalktı mı?
+(Macbeth girer.)
+MACDUFF: Kapıyı çalmamız onu uyandırdı; işte geliyor.
+LENNOX: Günaydın, soylu efendim.
+MACBETH: İkinize de günaydın.
+MACDUFF: Kral kalktı mı, değerli bey?
+MACBETH: Daha değil.
+MACDUFF: Erkenden yanına gelmemi emretmişti; saati neredeyse kaçırdım.
+MACBETH: Sizi ona götüreyim.
+MACDUFF: Biliyorum, bu sizin için sevinçli bir zahmet; ama yine de zahmet.
+MACBETH: Sevdiğimiz iş acıya ilaçtır. Kapı bu.
+MACDUFF: Cesaret edip uyandırayım; bana verilen görev bu. (Çıkar.)
+LENNOX: Kral bugün buradan gidiyor mu?
+MACBETH: Gidiyor; öyle kararlaştırmıştı.
+LENNOX: Gece çok azgındı. Yattığımız yerde bacalarımız yıkıldı; derler ki havada ağıtlar duyulmuş, tuhaf ölüm çığlıkları; bu kederli zamana yeni yumurtadan çıkmış korkunç yangınları, karışık olayları dehşetli seslerle haber veren kehanetler. Karanlığın kuşu bütün gece bağırıp durdu; kimileri toprağın ateşler içinde titrediğini söylüyor.
+MACBETH: Sert bir geceydi.
+LENNOX: Genç aklım bunun bir benzerini hatırlamıyor.
+(Macduff yeniden girer.)
+MACDUFF: Ah dehşet, dehşet, dehşet! Ne dil ne yürek seni kavrayabilir, adını koyabilir!
+MACBETH VE LENNOX: Ne oldu?
+MACDUFF: Kargaşa en büyük eserini yarattı! En kutsal şeyleri çiğneyen cinayet, Tanrı'nın kutsadığı tapınağı kırıp açtı ve yapının canını çaldı oradan!
+MACBETH: Ne diyorsunuz? Canını mı?
+LENNOX: Majestelerini mi demek istiyorsunuz?
+MACDUFF: Odaya yaklaşın da yeni bir Gorgon'la gözlerinizi kör edin. Konuşmamı istemeyin; görün, sonra kendiniz konuşun. (Macbeth ile Lennox çıkarlar.) Uyanın, uyanın! Tehlike çanını çalın. Cinayet! İhanet! Banquo! Donalbain! Malcolm! Uyanın! Ölümün sahtesi bu kuş tüyü uykuyu silkip atın da ölümün kendisine bakın! Kalkın, kalkın da kıyamet gününün suretini görün! Malcolm! Banquo! Mezarlarınızdan kalkar gibi kalkın, hayaletler gibi yürüyün de bu dehşete yaraşın! Çalın çanı! (Çan çalar.)
+(Leydi Macbeth girer.)
+LEYDİ MACBETH: Ne oluyor, böyle korkunç bir boru evin uyuyanlarını toplantıya çağırıyor? Söyleyin, söyleyin!
+MACDUFF: Ah, nazik hanımefendi, benim söyleyeceklerimi duymak size göre değil: bir kadının kulağında tekrarlanırsa, düştüğü anda öldürür.
+(Banquo girer.)
+MACDUFF: Ah Banquo, Banquo, kral efendimiz öldürüldü!
+LEYDİ MACBETH: Eyvah! Ne, bizim evimizde mi?
+BANQUO: Her yerde fazla zalimce olurdu. Sevgili Duff, ne olur, sözünü geri al, öyle olmadığını söyle.
+(Macbeth ile Lennox, Ross'la birlikte yeniden girer.)
+MACBETH: Bu olaydan bir saat önce ölseydim, kutlu bir ömür sürmüş olurdum; çünkü bu andan sonra ölümlü hayatta ciddi hiçbir şey kalmadı. Her şey oyuncak; ün de lütuf da öldü. Hayatın şarabı çekildi; bu mahzene övünecek yalnız tortusu kaldı.
+(Malcolm ile Donalbain girer.)
+DONALBAİN: Ne ters gitti?
+MACBETH: Ters giden sizsiniz, haberiniz yok. Kanınızın pınarı, başı, kaynağı durdu; asıl kaynağı durdu.
+MACDUFF: Kral babanız öldürüldü.
+MALCOLM: Ah, kim öldürdü?
+LENNOX: Görünüşe bakılırsa oda uşakları yapmış: elleri, yüzleri kana bulanmıştı; hançerleri de öyle, onları silinmemiş halde yastıklarının üstünde bulduk. Gözleri dönmüş, akılları başlarından gitmişti; hiç kimsenin canı onlara emanet edilemezdi.
+MACBETH: Ah, yine de öfkeme kapılıp onları öldürdüğüme pişmanım.
+MACDUFF: Neden öyle yaptınız?
+MACBETH: Kim aynı anda hem akıllı hem şaşkın, hem ölçülü hem öfkeli, hem sadık hem tarafsız olabilir? Hiç kimse. Taşkın sevgimin aceleliği, durup düşünen aklı geride bıraktı. Burada Duncan yatıyordu, gümüş teni altın kanıyla işlenmiş; açılmış yaraları, yıkımın yağma için girsin diye doğada açılmış bir gedik gibiydi. Orada da katiller, mesleklerinin rengine bulanmış, hançerleri edepsizce pıhtılı kana bürünmüş. Sevecek bir yüreği, o yürekte de sevgisini gösterecek cesareti olan kim kendini tutabilirdi?
+LEYDİ MACBETH: Beni buradan götürün, hey!
+MACDUFF: Hanımefendiyle ilgilenin.
+MALCOLM: (Donalbain'e, alçak sesle.) Bu meseleye en çok sahip çıkması gereken bizken, neden dilimizi tutuyoruz?
+DONALBAİN: (Malcolm'a, alçak sesle.) Burada ne söyleyebiliriz ki? Kaderimiz bir burgu deliğine saklanmış, her an fırlayıp bizi yakalayabilir. Gidelim buradan; gözyaşlarımız daha demlenmedi.
+MALCOLM: (Donalbain'e, alçak sesle.) Güçlü acımız da daha harekete geçmedi.
+BANQUO: Hanımefendiyle ilgilenin. (Leydi Macbeth'i taşıyıp çıkarırlar.) Açıkta titreyen çıplak zaaflarımızı örttükten sonra buluşalım; bu kanlı işi sorgulayıp derinine inelim. Korkular, kuşkular sarsıyor bizi. Ben Tanrı'nın büyük elindeyim; oradan, hain kinin henüz ortaya çıkmamış amacına karşı savaşırım.
+MACDUFF: Ben de.
+HEPSİ: Hepimiz öyle.
+MACBETH: Hemen erkekçe donanalım, salonda buluşalım.
+HEPSİ: Kabul. (Malcolm ile Donalbain dışında hepsi çıkar.)
+MALCOLM: Ne yapacaksın? Onlarla bir arada durmayalım. İçten duyulmayan bir acıyı göstermek, sahte adamın kolayca yaptığı bir iştir. Ben İngiltere'ye gidiyorum.
+DONALBAİN: Ben de İrlanda'ya. Ayrı düşen talihimiz ikimizi de daha güvende tutar. Bulunduğumuz yerde insanların gülüşlerinde hançer var: kanca yakın olan, kana daha yakın.
+MALCOLM: Atılan bu öldürücü ok henüz yere düşmedi; en güvenli yolumuz hedeften kaçmak. Hemen atlara; vedalaşma inceliklerine takılmayalım, sıvışıp gidelim. Merhametin kalmadığı yerde, kendini çalıp kaçan hırsız haklı sayılır. (Çıkarlar.)
+
+4. Sahne: Şatonun önünde kara alametler
+(Macbeth'in şatosunun dışı.)
+(Ross ile yaşlı bir adam girer.)
+YAŞLI ADAM: Yetmiş yılı iyi hatırlarım; bu süre içinde korkunç saatler, tuhaf şeyler gördüm; ama bu acı gece, eskiden bildiklerimin hepsini önemsiz kıldı.
+ROSS: Ah, iyi yürekli baba, görüyorsun: gökler, insanın yaptığından rahatsızmış gibi, onun kanlı sahnesini tehdit ediyor. Saate bakılırsa gündüz; ama kara gece, yol alan lambayı boğuyor. Canlı ışığın yeryüzünün yüzünü öpmesi gerekirken karanlığın onu gömmesi, gecenin üstünlüğünden mi, yoksa gündüzün utancından mı?
+YAŞLI ADAM: Doğaya aykırı, tıpkı yapılan iş gibi. Geçen salı, göğün en yükseğinde gururla süzülen bir şahini, fare avlayan bir baykuş kovalayıp öldürdü.
+ROSS: Duncan'ın atları da—çok tuhaf ama kesin bir şey—güzel, hızlı, soylarının gözdeleri, birden yabanileştiler; ahırlarını kırıp fırladılar, söz dinlemeye direndiler, sanki insanlığa savaş açacaklarmış gibi.
+YAŞLI ADAM: Birbirlerini yediler diyorlar.
+ROSS: Yediler; bakan gözlerim şaştı kaldı. İşte iyi Macduff geliyor.
+(Macduff girer.)
+ROSS: Dünya ne âlemde şimdi, efendim?
+MACDUFF: Ne, görmüyor musunuz?
+ROSS: Bu kanlıdan da öte işi kimin yaptığı biliniyor mu?
+MACDUFF: Macbeth'in öldürdükleri.
+ROSS: Eyvah, kara gün! Ne yarar umabilirlerdi ki?
+MACDUFF: Satın alınmışlar. Kralın iki oğlu Malcolm ile Donalbain gizlice kaçıp gitmişler; bu da kuşkuyu onların üstüne çekiyor.
+ROSS: Yine doğaya aykırı! Ey kendi hayatının kaynağını yiyip bitiren savurgan hırs! O zaman hükümdarlık büyük olasılıkla Macbeth'e geçecek.
+MACDUFF: Çoktan seçildi bile; taç giymek için Scone'a gitti.
+ROSS: Duncan'ın cesedi nerede?
+MACDUFF: Colmekill'e götürüldü, atalarının kutsal mezarlığına, kemiklerinin bekçisine.
+ROSS: Siz de Scone'a gidecek misiniz?
+MACDUFF: Hayır, kuzenim, ben Fife'a gidiyorum.
+ROSS: Ben yine de oraya gideceğim.
+MACDUFF: Peki, umarım orada işlerin iyi yapıldığını görürsünüz. Hoşça kalın! Eski giysilerimiz yenilerinden rahat olmasın da!
+ROSS: Hoşça kal, baba.
+YAŞLI ADAM: Tanrı'nın bereketi sizinle olsun; kötüden iyi, düşmandan dost yapmak isteyenlerle de! (Çıkarlar.)
+
+3. Perde
+
+1. Sahne: Banquo'ya kurulan tuzak
+(Forres. Saray.)
+(Banquo girer.)
+BANQUO: Artık elinde: kral, Cawdor, Glamis, hepsi; kader kadınlarının söz verdiği gibi. Korkarım, bunun için çok çirkin oynadın. Ama onlar bunun senin soyunda kalmayacağını, benimse birçok kralın kökü ve babası olacağımı söylediler. Onlardan gerçek çıkıyorsa —ki senin üstünde, Macbeth, sözleri parlıyor— sende doğru çıkan bu gerçekler adına, neden benim de kâhinlerim olmasınlar, neden beni de umutlandırmasınlar? Ama sus! Yeter.
+(Tören borusu. Kral olarak Macbeth, kraliçe olarak Leydi Macbeth, Lennox, Ross, soylular, hanımlar ve hizmetkârlar girer.)
+MACBETH: İşte baş konuğumuz.
+LEYDİ MACBETH: Onu unutmuş olsaydık, büyük şölenimizde bir boşluk kalırdı; hiç yakışık almazdı.
+MACBETH: Bu gece büyük bir akşam yemeği veriyoruz, efendim; sizin de gelmenizi rica edeceğim.
+BANQUO: Majesteleri bana emretsin yeter; görevlerim size çözülmez bir bağla sonsuza dek bağlıdır.
+MACBETH: Bu öğleden sonra atla bir yere mi gidiyorsunuz?
+BANQUO: Evet, iyi lordum.
+MACBETH: Yoksa bugünkü mecliste her zaman ağırbaşlı ve hayırlı olmuş iyi öğüdünüzü isterdik; ama yarına bırakalım. Uzağa mı gidiyorsunuz?
+BANQUO: Şimdiden akşam yemeğine kadarki vakti dolduracak kadar uzağa, lordum. Atım daha hızlı gitmezse, bir iki karanlık saat için geceden borç almam gerekecek.
+MACBETH: Şölenimizi kaçırmayın.
+BANQUO: Kaçırmam, lordum.
+MACBETH: Duyduğumuza göre kanlı kuzenlerimiz İngiltere'ye ve İrlanda'ya yerleşmişler; babalarını zalimce öldürdüklerini itiraf etmiyor, dinleyenlerin kafasını tuhaf uydurmalarla dolduruyorlarmış. Ama onu yarın konuşuruz; o zaman ikimizi birden bekleyen devlet işleri de olacak. Haydi atınıza; akşam dönene dek hoşça kalın. Fleance da sizinle geliyor mu?
+BANQUO: Evet, iyi lordum; vakit daralıyor, gitmemiz gerek.
+MACBETH: Atlarınız hızlı olsun, ayakları sağlam; sizi onların sırtına emanet ediyorum. Güle güle. (Banquo çıkar.) Akşam yediye kadar herkes kendi vaktinin efendisi olsun. Sonra bir araya gelmenin tadı daha güzel çıksın diye biz de akşam yemeğine kadar yalnız kalacağız. O zamana dek Tanrı sizinle olsun! (Macbeth ile bir hizmetkâr dışında herkes çıkar.) Bana bak, bir sözüm var: o adamlar emrimizi bekliyor mu?
+HİZMETKÂR: Bekliyorlar, lordum; saray kapısının dışındalar.
+MACBETH: Getir onları huzurumuza. (Hizmetkâr çıkar.) Böyle olmak hiçbir şey değil; güvenle böyle olmak gerek.— Banquo'dan korkum derinlere saplanmış. Onun soylu yaratılışında korkulacak bir şey hüküm sürüyor. Çok şeye cüret eder; o yılmaz yüreğinin yanında bir de yiğitliğini güvenle davranmaya yönelten bir aklı var. Varlığından korktuğum ondan başka kimse yok. Onun yanında koruyucu ruhum ezilip azar işitiyor; derler ya, Marcus Antonius'unki de Sezar'ın yanında öyleydi. Bacılar beni ilk kez kral diye andıklarında onları azarladı, kendisine de konuşmalarını istedi. Onlar da bir kâhin gibi onu bir kral soyunun babası diye selamladılar. Benim başıma meyvesiz bir taç koydular, elime kısır bir asa tutuşturdular; benden olmayan bir el onu oradan koparıp alacak, hiçbir oğlum ardımdan gelmeyecek. Eğer böyleyse, Banquo'nun soyu için kirlettim aklımı; onlar için öldürdüm lütufkâr Duncan'ı; huzurumun kabına kin döktüm, yalnız onlar için; ölümsüz cevherimi insanlığın ortak düşmanına verdim, onları kral yapmak için, Banquo'nun tohumunu kral yapmak için! Bu olacağına, gel kader, er meydanına çık, benimle ölümüne dövüş! Kim var orada!
+(Hizmetkâr iki katille yeniden girer.)
+MACBETH: Şimdi kapıya git, biz çağırana kadar orada bekle. (Hizmetkâr çıkar.) Dün değil miydi birlikte konuştuğumuz?
+BİRİNCİ KATİL: Dündü, majesteleri.
+MACBETH: Pekâlâ; sözlerimi düşündünüz mü? Bilin ki geçmişte sizi talihin altında böyle ezen oydu; siz bunu suçsuz olan bizden bildiniz. Son görüşmemizde bunu size kanıtladım, tek tek gösterdim: nasıl oyalandığınızı, nasıl engellendiğinizi, kimlerin araç olduğunu, kimlerin onlarla iş çevirdiğini; yarım akıllı birine, aklı oynamış birine bile "Bunu Banquo yaptı" dedirtecek her şeyi.
+BİRİNCİ KATİL: Bunu bize anlattınız.
+MACBETH: Anlattım, daha da ileri gittim; şimdi ikinci buluşmamızın konusu bu. Sabrınız yaradılışınıza o kadar mı hâkim ki bunu öylece geçip gidebiliyorsunuz? İncil'le o kadar mı yoğruldunuz ki ağır eliyle sizi mezara kadar eğen, soyunuzu sonsuza dek dilenci eden bu iyi adam ve onun soyu için dua edesiniz?
+BİRİNCİ KATİL: Biz de erkeğiz, hükümdarım.
+MACBETH: Evet, listede erkek diye geçersiniz; av köpeklerine, tazılara, melezlere, spanyellere, sokak köpeklerine, uzun tüylü kucak köpeklerine, su köpeklerine, kurt melezlerine hep köpek dendiği gibi. Ama değerlerine göre tutulan defter hızlıyı, yavaşı, kurnazı, bekçiyi, avcıyı ayırır; her birini cömert doğanın içine koyduğu yeteneğe göre ayırır. Böylece her biri, hepsini bir tutan listeden ayrı, kendine özgü bir ad alır. Erkekler de öyle. Şimdi, o defterde bir yeriniz varsa, erkekliğin en kötü sırasında değilseniz, söyleyin. Ben de göğsünüze öyle bir iş koyayım ki yapıldığında düşmanınızı ortadan kaldırsın, sizi yüreğimize, sevgimize bağlasın. Çünkü o yaşadıkça sağlığımız hastalıklı; o ölürse kusursuz olur.
+İKİNCİ KATİL: Hükümdarım, ben dünyanın alçak darbeleri, tokatları yüzünden öyle öfkelenmiş biriyim ki dünyaya inat ne yapacağımı umursamıyorum.
+BİRİNCİ KATİL: Ben de felaketlerden öyle bıkmış, talihle öyle hırpalanmış biriyim ki hayatımı her şansa yatırırım: ya düzelsin ya da ondan kurtulayım.
+MACBETH: İkiniz de biliyorsunuz ki Banquo düşmanınızdı.
+BİRİNCİ VE İKİNCİ KATİL: Doğru, lordum.
+MACBETH: Benim de düşmanım; hem öyle kanlı bir yakınlıkta ki varlığının her dakikası hayatımın en can alıcı yerine saplanıyor. Onu açıkça gücümle gözümün önünden silip atabilir, gerekçe olarak da isteğimi gösterebilirdim; ama yapmamalıyım. Hem onun hem benim dostum olan bazı kişiler var; sevgilerini kaybetmemeliyim, kendi elimle yere serdiğim adamın düşüşüne ağlamalıyım. İşte bu yüzden, birçok ağır sebeple, işi herkesin gözünden saklayarak sizin yardımınızı istiyorum.
+İKİNCİ KATİL: Bize ne emrederseniz yapacağız, lordum.
+BİRİNCİ KATİL: Canımız pahasına da olsa—
+MACBETH: Yürekliliğiniz yüzünüzden okunuyor. En geç bir saat içinde size nerede pusuya yatacağınızı bildireceğim; işin tam vaktini, tam ânını haber vereceğim. Çünkü bu gece yapılmalı, saraydan biraz uzakta; şunu hiç aklınızdan çıkarmayın: benim temiz kalmam gerek. Ve onunla birlikte —işte hiçbir pürüz, hiçbir yama kalmasın diye— ona eşlik eden oğlu Fleance da, ki onun yok olması benim için babasınınki kadar önemli, o karanlık saatin kaderini paylaşmalı. Gidin, kendi aranızda karar verin; birazdan yanınıza geleceğim.
+BİRİNCİ VE İKİNCİ KATİL: Kararımızı verdik, lordum.
+MACBETH: Hemen sizi çağıracağım; içeride bekleyin. (Katiller çıkar.) İş karara bağlandı. Banquo, ruhun uçup cenneti bulacaksa, bu gece bulacak. (Çıkar.)
+
+2. Sahne: Aklı akrep dolu kral
+(Saray.)
+(Leydi Macbeth ile bir uşak girer.)
+LEYDİ MACBETH: Banquo saraydan ayrıldı mı?
+UŞAK: Evet, hanımefendi, ama bu gece dönüyor.
+LEYDİ MACBETH: Krala söyle, boş bir vakti olursa birkaç söz için onu bekliyorum.
+UŞAK: Söylerim, hanımefendi. (Çıkar.)
+LEYDİ MACBETH: Elde bir şey yok, her şey harcandı: dileğimize kavuştuk ama huzur yok. Yok ettiğimiz şey olmak, yıkımın içinde kuşkulu bir sevinçle yaşamaktan daha güvenli.
+(Macbeth girer.)
+LEYDİ MACBETH: Ne oldu, lordum! Neden yalnız kalıyorsun? Neden en acıklı hayalleri kendine arkadaş edip, düşündüğün kişilerle birlikte çoktan ölmesi gereken düşünceleri besliyorsun? Çaresi olmayan şeye aldırmamalı: olan oldu.
+MACBETH: Yılanı yaraladık, öldürmedik. Yarası kapanıp yine eskisi gibi olacak; bizim zavallı kötülüğümüz de onun eski dişinin tehlikesi altında kalacak. Ama varsın her şeyin düzeni çözülsün, iki dünya da acı çeksin; yeter ki yemeğimizi korkuyla yemeyelim, her gece bizi sarsan bu korkunç düşlerin azabı içinde uyumayalım. Kendi huzurumuz için huzura gönderdiğimiz ölülerle olmak, aklın işkence tezgâhında huzursuz bir çılgınlıkla yatmaktan iyidir. Duncan mezarında; hayatın nöbet nöbet gelen ateşinden sonra rahat uyuyor. İhanet elinden geleni yaptı: ne çelik, ne zehir, ne içerideki kötülük, ne dışarıdan toplanan ordu, hiçbir şey artık ona dokunamaz.
+LEYDİ MACBETH: Haydi; iyi lordum, o sert bakışlarını yumuşat; bu gece konuklarının arasında parlak ve neşeli ol.
+MACBETH: Öyle olacağım, sevgilim; sen de öyle ol, ne olur. Aklını Banquo'ya ver; onu hem gözünle hem dilinle yücelt. Ne güvensiz bir zaman: onurlarımızı bu dalkavuk sularda yıkamak, yüzlerimizi yüreklerimize maske yapıp ne olduklarını gizlemek zorundayız.
+LEYDİ MACBETH: Bunu bırakmalısın.
+MACBETH: Ah, aklım akreplerle dolu, karıcığım! Biliyorsun, Banquo da onun Fleance'ı da yaşıyor.
+LEYDİ MACBETH: Ama doğa onlara hayatı sonsuza dek kiralamadı.
+MACBETH: Hâlâ bir teselli var; onlara saldırılabilir. Öyleyse sevin: yarasa manastır duvarları arasındaki uçuşunu bitirmeden, kara Hekate'nin çağrısıyla kabuk kanatlı böcek uykulu vızıltısıyla gecenin esneyen çanını çalmadan, korkunç ünü olacak bir iş yapılacak.
+LEYDİ MACBETH: Ne yapılacak?
+MACBETH: Sen hiç bilme, masum kal, civcivim; iş bitince alkışlarsın. Gel, gözleri diken gece, acıyan günün yumuşak gözünü bağla; kanlı, görünmez elinle beni solgun tutan o büyük senedi boz, paramparça et! Işık koyulaşıyor; karga, kargaların yuvalandığı ormana kanat çırpıyor. Günün iyi şeyleri boyun büküp uyuklamaya başlıyor; gecenin kara uşakları avlarına uyanıyor. Sözlerime şaşırıyorsun; ama sakin ol: kötülükle başlanan iş kötülükle güçlenir. Haydi, ne olur, benimle gel. (Çıkarlar.)
+
+3. Sahne: Banquo'nun ölümü
+(Sarayın yakınında bir park.)
+(Üç katil girer.)
+BİRİNCİ KATİL: Peki seni bize katılmaya kim gönderdi?
+ÜÇÜNCÜ KATİL: Macbeth.
+İKİNCİ KATİL: Ondan kuşkulanmamıza gerek yok; görevimizi, ne yapacağımızı bize verilen talimata tıpatıp uygun anlatıyor.
+BİRİNCİ KATİL: Öyleyse bizimle dur. Batıda günden hâlâ birkaç çizgi parıldıyor; geç kalmış yolcu vaktinde hana yetişmek için atını mahmuzluyor. Beklediğimiz adam da yaklaşıyor.
+ÜÇÜNCÜ KATİL: Dinleyin! At sesi duyuyorum.
+BANQUO: (İçeriden.) Hey, bize bir ışık verin!
+İKİNCİ KATİL: Demek o: beklenenlerin listesindeki ötekiler zaten sarayda.
+BİRİNCİ KATİL: Atlarını dolaştırıyorlar.
+ÜÇÜNCÜ KATİL: Neredeyse bir mil; ama o da herkes gibi buradan saray kapısına kadar genellikle yürür.
+İKİNCİ KATİL: Işık, ışık!
+(Banquo ile elinde meşaleyle Fleance girer.)
+ÜÇÜNCÜ KATİL: Bu o.
+BİRİNCİ KATİL: Hazır olun.
+BANQUO: Bu gece yağmur yağacak.
+BİRİNCİ KATİL: Yağsın öyleyse! (Banquo'ya saldırırlar.)
+BANQUO: Ah, ihanet! Kaç, Fleance'ım, kaç, kaç, kaç! Öcümü alabilirsin. Ah, köle! (Ölür. Fleance kaçar.)
+ÜÇÜNCÜ KATİL: Işığı kim söndürdü?
+BİRİNCİ KATİL: Yapılacak bu değil miydi?
+ÜÇÜNCÜ KATİL: Yalnız biri yerde; oğlu kaçtı.
+İKİNCİ KATİL: İşimizin en iyi yarısını kaybettik.
+BİRİNCİ KATİL: Neyse, gidelim, ne kadarının yapıldığını söyleyelim. (Çıkarlar.)
+
+4. Sahne: Şölende hayalet
+(Aynı yer. Saraydaki salon.)
+(Bir şölen hazırlanmıştır. Macbeth, Leydi Macbeth, Ross, Lennox, soylular ve hizmetkârlar girer.)
+MACBETH: Yerlerinizi bilirsiniz; oturun. Baştan sona hepinize yürekten hoş geldiniz.
+SOYLULAR: Teşekkürler, majesteleri.
+MACBETH: Biz de topluluğa karışıp alçakgönüllü ev sahibini oynayacağız. Ev sahibemiz tahtında kalıyor; ama uygun zamanda ondan da hoş geldin dilemesini isteyeceğiz.
+LEYDİ MACBETH: Benim yerime bütün dostlarımıza sen söyle, kralım; çünkü yüreğim hoş geldiklerini söylüyor.
+(Birinci Katil kapıda görünür.)
+MACBETH: Bak, onlar da yürekten teşekkürle karşılıyor seni. İki yan eşit; ben burada, ortada oturacağım. Bol bol eğlenin; birazdan sofranın çevresinde bir kadeh dolaştıracağız. (Kapıya yaklaşarak.) Yüzünde kan var.
+BİRİNCİ KATİL: Banquo'nun kanıdır öyleyse.
+MACBETH: Senin dışında olsun, onun içinde olacağına. İşi bitti mi?
+BİRİNCİ KATİL: Lordum, boğazı kesildi; o işi ben yaptım.
+MACBETH: Boğaz kesenlerin en iyisisin sen; ama aynısını Fleance'a yapan da iyidir. Onu da sen yaptıysan, eşin yok demektir.
+BİRİNCİ KATİL: Kralım, Fleance kaçtı.
+MACBETH: Öyleyse nöbetim yine geliyor. Yoksa kusursuz olacaktım: mermer gibi bütün, kaya gibi sağlam, beni saran hava gibi geniş ve sınırsız. Ama şimdi kapatıldım, kısıldım, hapsedildim, küstah kuşkulara, korkulara bağlandım. Ama Banquo güvende mi?
+BİRİNCİ KATİL: Evet, iyi lordum: bir hendekte güvende yatıyor; başında yirmi derin yarık var, en küçüğü bile insanı öldürmeye yeter.
+MACBETH: Bunun için sağ ol. Büyük yılan orada yatıyor; kaçan yavrunun yaradılışı zamanla zehir üretecek, ama şimdilik dişi yok. Git artık; yarın seni yine kendimiz dinleriz. (Katil çıkar.)
+LEYDİ MACBETH: Kralım, konuklarına ilgi göstermiyorsun. Sofra kurulurken sık sık "hoş geldiniz" denmezse, şölen parayla satılmış gibi olur. Yalnız karın doyurmaksa, en iyisi evde yemek; dışarıda yemeğin tuzu biberi törendir; o olmazsa buluşma çıplak kalır.
+MACBETH: Tatlı hatırlatıcım! Haydi, iyi sindirim iştahın ardından gelsin, sağlık da ikisinin peşinden!
+LENNOX: Majesteleri oturmaz mı? (Banquo'nun hayaleti girer ve Macbeth'in yerine oturur.)
+MACBETH: Banquo'muzun lütufkâr varlığı burada olsaydı, ülkemizin bütün onuru şimdi bir çatı altında toplanmış olurdu. Umarım ona bir kaza yüzünden acımam gerekmez de kayıtsızlığı yüzünden sitem ederim!
+ROSS: Onun yokluğu, efendim, verdiği sözü suçlu çıkarıyor. Majesteleri kral varlığıyla bizi onurlandırmaz mı?
+MACBETH: Masa dolu.
+LENNOX: Burada ayrılmış bir yer var, efendim.
+MACBETH: Nerede?
+LENNOX: Burada, iyi lordum. Majestelerini sarsan nedir?
+MACBETH: Hanginiz yaptı bunu?
+SOYLULAR: Neyi, iyi lordum?
+MACBETH: Benim yaptığımı söyleyemezsin: kanlı saçlarını bana doğru sallama.
+ROSS: Beyler, kalkın; majesteleri rahatsız.
+LEYDİ MACBETH: Oturun, değerli dostlar; lordum sık sık böyle olur, gençliğinden beri böyledir. Lütfen yerinizde kalın; nöbet geçicidir, bir anda yine iyileşir. Ona çok dikkat ederseniz onu gücendirir, sıkıntısını uzatırsınız. Yemeğinize bakın, ona aldırmayın. Sen erkek misin?
+MACBETH: Evet, hem de yürekli bir erkek; şeytanı bile dehşete düşürecek şeye bakmaya cesaret eden.
+LEYDİ MACBETH: Ne saçmalık! Bu, korkunun ta kendi resmi: bu, seni Duncan'a götürdüğünü söylediğin havada çizilmiş hançer. Ah, gerçek korkunun taklitçisi olan bu irkilmeler, bu sıçramalar, kış ateşi başında, büyükannesinden duydum diye anlatılan bir kadın hikâyesine çok yakışırdı. Utanç verici! Neden böyle yüzünü buruşturuyorsun? Ne de olsa baktığın bir tabure, o kadar.
+MACBETH: Ne olur, bak oraya! Gör! Bak! İşte! Ne diyorsun? Neyse, bana ne? Başını sallayabiliyorsan konuş da. Kemiklikler, mezarlarımız gömdüklerimizi geri gönderecekse, anıtlarımız çaylakların midesi olsun. (Hayalet kaybolur.)
+LEYDİ MACBETH: Ne, budalalıktan erkekliğin mi kalmadı?
+MACBETH: Burada durduğum ne kadar gerçekse, onu gördüm.
+LEYDİ MACBETH: Yazıklar olsun, utan!
+MACBETH: Kan daha önce de döküldü, eski zamanlarda, insan yasası toplumu arındırıp yumuşatmadan önce; evet, sonra da kulağın duyamayacağı kadar korkunç cinayetler işlendi. Bir zamanlar beyni dışarı akınca adam ölür, iş orada biterdi; ama şimdi başlarında yirmi ölümcül yarayla yeniden kalkıyor, bizi taburelerimizden itiyorlar. Bu, öyle bir cinayetten de tuhaf.
+LEYDİ MACBETH: Değerli lordum, soylu dostların seni arıyor.
+MACBETH: Unuttum. Bana şaşmayın, en değerli dostlarım; bende tuhaf bir rahatsızlık var, beni tanıyanlar için hiçbir şey değil. Haydi, sevgi ve sağlık hepinize; sonra oturacağım. Bana şarap verin; tam doldurun. Bütün sofranın sevincine içiyorum, bir de yokluğunu duyduğumuz sevgili dostumuz Banquo'ya. Keşke burada olsaydı! Hepinize ve ona içiyoruz; herkes herkese!
+SOYLULAR: Bağlılığımız ve kadehimiz sizin için.
+(Hayalet yeniden girer.)
+MACBETH: Defol! Çekil gözümün önünden! Toprak seni saklasın! Kemiklerinde ilik yok, kanın soğuk; dik dik baktığın o gözlerde görüş yok!
+LEYDİ MACBETH: Değerli beyler, bunu alışılmış bir şey sayın; başka bir şey değil. Yalnız vaktin tadını kaçırıyor.
+MACBETH: Bir erkek neye cesaret ederse, ben de ederim. Yaklaş istersen azgın bir Rus ayısı gibi, zırhlı bir gergedan ya da Hirkanya kaplanı gibi; o kılık dışında her kılığa gir, sağlam sinirlerim asla titremez. Ya da yeniden diril, kılıcınla beni ıssız bir yere çağır; o zaman titrersem, beni bir kız çocuğunun oyuncak bebeği diye ilan et. Defol, korkunç gölge! Sahte suret, defol! (Hayalet kaybolur.) İşte böyle; o gidince yine erkeğim. Lütfen oturun.
+LEYDİ MACBETH: Neşeyi kaçırdın, bu güzel toplantıyı akıl almaz bir kargaşayla bozdun.
+MACBETH: Böyle şeyler olur da bir yaz bulutu gibi üstümüzden geçer mi, hiç şaşırtmadan? Siz beni kendi yaradılışıma bile yabancı kılıyorsunuz; böyle görüntülere bakıp yanaklarınızın doğal kırmızılığını koruyabiliyorsunuz, benimkiyse korkudan bembeyaz kesilmiş.
+ROSS: Ne görüntüleri, lordum?
+LEYDİ MACBETH: Rica ederim, konuşmayın; gittikçe kötüleşiyor; soru onu çileden çıkarıyor. Hemen iyi geceler: çıkış sıranıza bakmayın, hemen gidin.
+LENNOX: İyi geceler; majesteleri daha iyi olsun!
+LEYDİ MACBETH: Hepinize gönülden iyi geceler! (Macbeth ile Leydi Macbeth dışında herkes çıkar.)
+MACBETH: Kan ister; derler ki kan kan ister. Taşların yerinden oynadığı, ağaçların konuştuğu görülmüştür. Kâhinler, çözülen gizli bağlar, saksağanlar, dağ kargaları, ekin kargaları en gizli kan dökücüyü bile ortaya çıkarmıştır. Gece ne kadar ilerledi?
+LEYDİ MACBETH: Sabahla çekişiyor neredeyse; hangisi hangisi belli değil.
+MACBETH: Buna ne dersin: Macduff büyük çağrımıza rağmen gelmiyor.
+LEYDİ MACBETH: Ona haber mi gönderdin, lordum?
+MACBETH: Kulağıma çalındı; ama göndereceğim. Hiçbirinin evi yok ki orada parayla tuttuğum bir uşak olmasın. Yarın, hem de erkenden, kader bacılarına gideceğim: daha fazlasını söyleyecekler; çünkü artık en kötüyü en kötü yoldan öğrenmeye kararlıyım. Kendi iyiliğim için her şey önümden çekilecek. Kanın içine öyle derin girdim ki artık durup geri dönmek, karşıya geçmek kadar yorucu olur. Kafamda tuhaf şeyler var, ellerimle yapacağım; onları tartıp düşünmeden önce yapmak gerek.
+LEYDİ MACBETH: Sende bütün canlıların tuzu eksik: uyku.
+MACBETH: Gel, uyuyalım. Kendimi böyle tuhaf aldatışım, sert alıştırma isteyen bir acemi korkusundan. Biz bu işte henüz toyuz. (Çıkarlar.)
+
+5. Sahne: Hekate'nin öfkesi
+(Bir fundalık.)
+(Gök gürler. Üç cadı girer, Hekate'yle karşılaşırlar.)
+BİRİNCİ CADI: Ne o, Hekate! Öfkeli görünüyorsunuz.
+HEKATE: Haksız mıyım, siz kocakarılar, küstah, haddini aşan arsızlar? Nasıl cüret ettiniz, ne yüzle Macbeth'le iş tutmaya bilmeceyle, ölümle? Ben, büyülerinizin hanımı, her kötülüğün gizli kurucusu, payıma düşeni yapmaya çağrılmadım, sanatımızın şanını göstermeye davet almadım? Daha kötüsü, ne yaptıysanız huysuz bir oğul içindi yalnız; kinci, öfkeli; o da herkes gibi sizi değil, kendi çıkarını sevdi. Ama şimdi telafi edin: gidin hemen, Akheron çukurunda sabah erkenden buluşalım; o da oraya gelecek, kaderini öğrenmek isteyecek. Kaplarınızı, büyülerinizi hazırlayın, tılsımları, ne varsa hepsini alın. Ben havaya uçuyorum; bu geceyi kara, ölümcül bir sona adayacağım. Öğleden önce büyük iş görülecek: ayın köşesinde bir damla sallanıyor, buğulu, derin; yere düşmeden onu yakalayacağım ben. Büyü hileleriyle damıtılınca öyle yapma ruhlar çıkaracak ki ortaya, yanılsamalarının gücüyle onu sürükleyecekler yıkımına. Kaderi tepecek, ölümle alay edecek, umudunu akıldan, lütuftan, korkudan üstün tutacak. Hepiniz bilirsiniz: ölümlülerin baş düşmanı, kendini güvende sanmaktır. (İçeride müzik ve şarkı: 'Gel artık, gel artık' vb.) Dinleyin! Çağrılıyorum; bakın, küçük ruhum sisli bir bulutta oturmuş, beni bekliyor. (Çıkar.)
+BİRİNCİ CADI: Haydi, acele edelim; o yakında yine döner. (Çıkarlar.)
+
+6. Sahne: Lennox'ın alayı
+(Forres. Saray.)
+(Lennox ile başka bir soylu girer.)
+LENNOX: Önceki sözlerim düşüncelerinize denk düştü, o kadar; gerisini siz yorumlayabilirsiniz. Ben yalnız şunu diyorum: işler tuhaf yürütüldü. Lütufkâr Duncan'a Macbeth acıdı; elbette, o öldükten sonra. Yiğitler yiğidi Banquo da gece pek geç saatte gezindi; isterseniz onu Fleance öldürdü diyebilirsiniz, çünkü Fleance kaçtı. İnsanlar da gece pek geç saatte gezmemeli. Malcolm'la Donalbain'in lütufkâr babalarını öldürmesinin ne canavarca bir şey olduğunu kim düşünmeden edebilir? Lanetli suç! Macbeth'i nasıl da üzdü! İçkinin kölesi, uykunun tutsağı olan o iki suçluyu dindar bir öfkeyle hemen parçalamadı mı? Soylu bir iş değil miydi bu? Evet, akıllıca da; çünkü o adamların suçu inkâr ettiğini duymak yaşayan her yüreği öfkelendirirdi. Demek ki, diyorum, her şeyi iyi yürüttü. Bence Duncan'ın oğulları onun kilidi altında olsaydı —Tanrı'nın izniyle olmayacaklar— bir babayı öldürmenin ne demek olduğunu görürlerdi; Fleance da görürdü. Ama susalım! Açık konuştuğu için ve zorbanın şölenine gitmediği için Macduff'ın gözden düştüğünü duyuyorum. Efendim, nerede kaldığını söyleyebilir misiniz?
+SOYLU: Bu zorbanın doğuştan hakkını elinden aldığı Duncan'ın oğlu İngiliz sarayında yaşıyor; dindar Edward onu öyle bir lütufla karşıladı ki talihin kötülüğü onun yüksek saygınlığından hiçbir şey eksiltmiyor. Macduff da oraya gitti; kutsal kraldan, Northumberland'ı ve savaşçı Siward'ı ayaklandırmak için yardım dilemeye. Öyle ki bunların yardımıyla —yukarıda Tanrı da işi onaylarsa— sofralarımıza yeniden yemek, gecelerimize uyku verebilelim; şölenlerimizi, ziyafetlerimizi kanlı bıçaklardan kurtarabilelim; içtenlikle bağlılık gösterip özgürce onur görebilelim. Şimdi bunların hepsinin hasretini çekiyoruz. Bu haber kralı öyle öfkelendirdi ki bir savaş girişimine hazırlanıyor.
+LENNOX: Macduff'a haber gönderdi mi?
+SOYLU: Gönderdi; Macduff kesin bir "Ben mi? Hayır, efendim" deyince asık suratlı ulak sırtını döndü ve "Bu cevabı bana yüklediğin vakte pişman olacaksın" der gibi mırıldandı.
+LENNOX: Bu da onu dikkatli olmaya, aklının elverdiği kadar uzak durmaya pekâlâ yöneltebilir. Kutsal bir melek İngiltere sarayına uçsun da o varmadan haberini açsın; lanetli bir elin altında acı çeken bu ülkemize çabuk bir bereket dönsün!
+SOYLU: Dualarımı onunla gönderiyorum. (Çıkarlar.)
+
+4. Perde
+
+1. Sahne: Cadıların kazanı
+(Bir mağara. Ortada kaynayan bir kazan.)
+(Gök gürler. Üç cadı girer.)
+BİRİNCİ CADI: Benekli kedi üç kez miyavladı.
+İKİNCİ CADI: Üç artı bir kez kirpi inledi.
+ÜÇÜNCÜ CADI: Harpier bağırıyor: 'Vakit tamam, vakit tamam!'
+BİRİNCİ CADI: Kazanın çevresinde dönün; Zehirli bağırsakları atın içine. Kurbağa, soğuk taşın altında Otuz bir gün, otuz bir gece Uyurken ter ter zehir topladın; Büyülü çömlekte ilk sen kayna!
+HEPSİ: Çifte çifte emek, bela; Yan, ey ateş! Kazan, kayna!
+İKİNCİ CADI: Bataklık yılanından bir dilim, Kazanda kaynasın, pişsin; Semender gözü, kurbağa parmağı, Yarasa tüyü, köpek dili, Engerek dili, kör yılanın iğnesi, Kertenkele bacağı, baykuş yavrusunun kanadı, Güçlü bir bela büyüsü olsun diye Cehennem çorbası gibi kayna, fokurda.
+HEPSİ: Çifte çifte emek, bela; Yan, ey ateş! Kazan, kayna!
+ÜÇÜNCÜ CADI: Ejder pulu, kurt dişi, Cadı mumyası, tuzlu denizin Obur köpekbalığının midesi, gırtlağı, Karanlıkta sökülmüş baldıran kökü, Küfreden bir Yahudi'nin ciğeri, Keçi ödü, ay tutulurken Kesilmiş porsuk filizleri, Bir Türk'ün burnu, bir Tatar'ın dudakları, Bir sokak kadınının hendekte doğurduğu, Doğarken boğulmuş bebeğin parmağı: Çorbayı koyulaştırın, yapış yapış olsun; Bir de kaplan işkembesi katın, Kazanımızın malzemesi tamam olsun.
+HEPSİ: Çifte çifte emek, bela; Yan, ey ateş! Kazan, kayna!
+İKİNCİ CADI: Bir babun kanıyla soğutun, Büyü o zaman sağlam olsun, tutsun.
+(Hekate, öteki üç cadının yanına girer.)
+HEKATE: Ah, aferin! Emeğinizi övüyorum; Kazançtan herkes payını alacak: Şimdi kazanın çevresinde şarkı söyleyin, Halka olmuş cinler, periler gibi, Ne attıysanız büyüleyin. (Müzik ve şarkı: 'Kara ruhlar' vb.) (Hekate geri çekilir.)
+İKİNCİ CADI: Başparmaklarım karıncalanıyor: Bu yana kötü bir şey geliyor. Açılın, kilitler, Kim çalarsa girsin!
+(Macbeth girer.)
+MACBETH: Ne oluyor, sizi gizli, kara, gece yarısı cadıları! Ne yapıyorsunuz?
+HEPSİ: Adı olmayan bir iş.
+MACBETH: Uğraştığınız sanatın adına buyuruyorum size, nereden öğrenirseniz öğrenin, bana cevap verin: rüzgârları çözüp kiliselere karşı savaştırsanız da; köpüklü dalgalar gemileri birbirine katıp yutsa da; başağa durmuş ekinler yatsa, ağaçlar devrilse de; şatolar bekçilerinin başına yıkılsa da; saraylar, piramitler başlarını temellerine eğse de; doğanın tohum hazinesi altüst olup yıkımın kendisi bile bıkana dek birbirine karışsa da: sorduğuma cevap verin.
+BİRİNCİ CADI: Konuş.
+İKİNCİ CADI: Sor.
+ÜÇÜNCÜ CADI: Cevap vereceğiz.
+BİRİNCİ CADI: Söyle: bizim ağzımızdan mı duymak istersin, yoksa efendilerimizin ağzından mı?
+MACBETH: Çağırın onları; göreyim onları.
+BİRİNCİ CADI: Dökün dokuz yavrusunu yiyen Domuzun kanını; katilin Darağacından sızan yağı Atın aleve.
+HEPSİ: Gel, ister yüce ister alçak; Kendini, işini göster ustaca!
+(Gök gürler. Birinci Görüntü: miğferli bir baş.)
+MACBETH: Söyle bana, sen bilinmeyen güç—
+BİRİNCİ CADI: Aklındakini biliyor o: Dinle onu, ama sen bir şey söyleme.
+BİRİNCİ GÖRÜNTÜ: Macbeth! Macbeth! Macbeth! Macduff'tan sakın; Fife beyinden sakın. Bırak beni. Yeter. (Yere iner.)
+MACBETH: Her neysen, iyi uyarın için sağ ol; korkumun telini tam yerinden çaldın. Ama bir söz daha—
+BİRİNCİ CADI: O buyruk dinlemez. İşte bir başkası, ilkinden daha güçlü.
+(Gök gürler. İkinci Görüntü: kanlı bir çocuk.)
+İKİNCİ GÖRÜNTÜ: Macbeth! Macbeth! Macbeth!
+MACBETH: Üç kulağım olsa üçüyle de dinlerdim seni.
+İKİNCİ GÖRÜNTÜ: Kanlı ol, gözü pek ol, kararlı ol; insanın gücüne gül geç: kadından doğan hiç kimse Macbeth'e zarar veremez. (Yere iner.)
+MACBETH: Öyleyse yaşa, Macduff: senden ne korkum olabilir? Ama yine de işimi iki kat sağlama alacağım, kaderden senet alacağım: yaşamayacaksın. Böylece solgun yürekli korkuya yalan söylüyorsun diyebilirim, gök gürlese de uyuyabilirim.
+(Gök gürler. Üçüncü Görüntü: başında taç, elinde ağaç olan bir çocuk.)
+MACBETH: Nedir bu, bir kral soyundan doğmuş gibi yükselen, bebek alnına hükümdarlığın yuvarlak doruğunu takmış olan?
+HEPSİ: Dinle, ama ona bir şey söyleme.
+ÜÇÜNCÜ GÖRÜNTÜ: Aslan yürekli ol, mağrur ol; kim kızar, kim söylenir, nerede fesat kuranlar var, aldırma: büyük Birnam Ormanı yüksek Dunsinane Tepesi'ne yürüyüp ona karşı gelmedikçe Macbeth asla yenilmeyecek. (Yere iner.)
+MACBETH: Bu asla olmayacak. Kim ormanı askere alabilir, ağaca toprağa bağlı kökünü sökmesini buyurabilir? Tatlı kehanetler! İyi! İsyanın başı, Birnam Ormanı ayağa kalkmadıkça sen de kalkma; yüce yerdeki Macbeth'imiz doğanın verdiği ömrü sonuna dek yaşayacak, nefesini zamana ve ölümlülerin geleneğine ödeyecek. Yine de yüreğim bir şeyi öğrenmek için çarpıyor: söyleyin bana, sanatınız bu kadarını söyleyebiliyorsa: Banquo'nun soyu bir gün bu krallıkta hüküm sürecek mi?
+HEPSİ: Daha fazlasını bilmeye çalışma.
+MACBETH: Bunu öğreneceğim: benden esirgerseniz üstünüze sonsuz bir lanet çöksün! Bilmek istiyorum. Bu kazan neden batıyor? Bu ses ne? (Obualar çalar.)
+BİRİNCİ CADI: Göster!
+İKİNCİ CADI: Göster!
+ÜÇÜNCÜ CADI: Göster!
+HEPSİ: Gözüne görünün, yüreğini yakın; Gölge gibi gelin, gölge gibi çıkın!
+(Sekiz kralın gösterisi; sonuncusunun elinde bir ayna var; arkalarından Banquo'nun hayaleti gelir.)
+MACBETH: Banquo'nun ruhuna fazla benziyorsun sen; in aşağı! Tacın gözbebeklerimi dağlıyor. Senin saçın da, ey altın taçlı öteki alın, ilkininkine benziyor. Üçüncüsü de öncekine benziyor. Pis cadılar! Bunu bana neden gösteriyorsunuz? Bir dördüncü! Fırlayın yuvanızdan, gözlerim! Ne, bu soy kıyamet gününün gürlemesine dek mi uzayacak? Bir tane daha! Yedinci! Daha fazlasını görmeyeceğim. Ama işte sekizincisi çıkıyor, elinde bir ayna; bana daha nicelerini gösteriyor; kimini görüyorum, çifte küreler, üçlü asalar taşıyor. Korkunç manzara! Şimdi görüyorum, doğruymuş; çünkü saçları kana bulanmış Banquo bana gülümsüyor, onları kendi soyu diye gösteriyor. (Görüntüler kaybolur.) Ne, öyle mi bu?
+BİRİNCİ CADI: Evet, efendim, hepsi böyle: ama neden Macbeth böyle şaşkın şaşkın duruyor? Gelin, bacılar, keyfini yerine getirelim, En güzel eğlencelerimizi gösterelim: Ben havayı büyüleyip ses vereyim, Siz de tuhaf halkanızda dans edin; Bu büyük kral gönülden desin ki Hizmetimiz onu hakkıyla ağırladı. (Müzik. Cadılar dans eder, sonra Hekate'yle birlikte kaybolurlar.)
+MACBETH: Nerede onlar? Gittiler mi? Bu uğursuz saat takvimde sonsuza dek lanetli dursun! Dışarıdaki, gir içeri!
+(Lennox girer.)
+LENNOX: Efendimiz ne buyurur?
+MACBETH: Kader bacılarını gördünüz mü?
+LENNOX: Hayır, lordum.
+MACBETH: Yanınızdan geçmediler mi?
+LENNOX: Hayır, gerçekten, lordum.
+MACBETH: Üstünde uçtukları hava zehirlensin; onlara güvenen herkes lanetlensin! Dörtnala giden atların sesini duydum: kimdi gelen?
+LENNOX: İki üç kişi, lordum; size Macduff'ın İngiltere'ye kaçtığı haberini getirdiler.
+MACBETH: İngiltere'ye kaçmış!
+LENNOX: Evet, iyi lordum.
+MACBETH: Zaman, korkunç işlerimin önüne geçiyorsun: iş de onunla birlikte yürümezse uçarı niyete asla yetişilmez. Bu andan sonra yüreğimin ilk doğanları elimin de ilk doğanları olacak. Hemen şimdi, düşüncelerime işlerle taç giydirmek için, düşünülsün ve yapılsın: Macduff'ın şatosunu baskınla alacağım; Fife'ı ele geçireceğim; karısını, bebeklerini, soyundan gelen bütün talihsiz canları kılıçtan geçireceğim. Budala gibi böbürlenmek yok; bu niyet soğumadan bu işi yapacağım. Ama artık görüntü yok!—Nerede bu beyler? Gelin, beni onların yanına götürün. (Çıkarlar.)
+
+2. Sahne: Fife'ta katliam
+(Fife. Macduff'ın şatosu.)
+(Leydi Macduff, oğlu ve Ross girer.)
+LEYDİ MACDUFF: Ne yapmıştı da ülkeden kaçtı?
+ROSS: Sabırlı olmalısınız, hanımefendi.
+LEYDİ MACDUFF: Onda sabır yoktu: kaçması delilikti. İşlerimiz bizi hain yapmazsa korkularımız yapar.
+ROSS: Bilemezsiniz, aklından mı yaptı, korkusundan mı.
+LEYDİ MACDUFF: Akıl! Karısını, bebeklerini, konağını, unvanlarını, kendisinin kaçtığı bir yerde bırakıp gitmek mi? Bizi sevmiyor; içinde doğanın verdiği o duygu yok. Zavallı çalıkuşu, kuşların en küçüğü, yavruları yuvadayken baykuşa karşı dövüşür. Hepsi korku, sevgiden eser yok; kaçış böylesine her mantığa aykırıyken akıl da bir o kadar az.
+ROSS: Sevgili kuzenim, rica ederim, kendinize hâkim olun. Kocanıza gelince, o soylu, akıllı, sağduyulu biridir; zamanın sarsıntılarını en iyi o bilir. Daha fazlasını söylemeye cesaret edemem; ama zalim zamanlar bunlar: hain olduğumuz hâlde kendimiz bilmiyoruz; korkularımız yüzünden söylentilere inanıyoruz ama neden korktuğumuzu bilmiyoruz; vahşi, azgın bir denizde her yöne savrulup duruyoruz. Size veda ediyorum. Çok geçmeden yine burada olurum. İşler en kötüye varınca ya durur ya da yükselip eski hâline döner. Güzel yeğenim, Tanrı seni korusun!
+LEYDİ MACDUFF: Babası var, ama babasız.
+ROSS: Ben öyle budalayım ki daha fazla kalırsam bu benim için yüz karası, sizin için sıkıntı olur. Hemen gidiyorum. (Çıkar.)
+LEYDİ MACDUFF: Oğlum, baban öldü. Şimdi ne yapacaksın? Nasıl yaşayacaksın?
+OĞUL: Kuşlar nasıl yaşıyorsa öyle, anne.
+LEYDİ MACDUFF: Ne, solucanla, sinekle mi?
+OĞUL: Ne bulursam onunla, demek istiyorum; onlar da öyle yapıyor.
+LEYDİ MACDUFF: Zavallı kuş! Ne ağdan korkarsın ne ökseden, ne çukurdan ne kapandan.
+OĞUL: Neden korkayım, anne? Zavallı kuşlar için kurmazlar onları. Babam ölmedi, sen ne dersen de.
+LEYDİ MACDUFF: Evet, öldü. Babayı nereden bulacaksın?
+OĞUL: Peki sen kocayı nereden bulacaksın?
+LEYDİ MACDUFF: Ne var, her pazarda kendime yirmi tane satın alırım.
+OĞUL: O zaman yeniden satmak için alırsın.
+LEYDİ MACDUFF: Bütün aklınla konuşuyorsun; yine de, doğrusu, senin yaşına göre yeterince akıllısın.
+OĞUL: Babam hain miydi, anne?
+LEYDİ MACDUFF: Evet, öyleydi.
+OĞUL: Hain ne demek?
+LEYDİ MACDUFF: Yemin edip yalan söyleyen kişi.
+OĞUL: Böyle yapanların hepsi hain mi?
+LEYDİ MACDUFF: Böyle yapan herkes haindir, asılması gerekir.
+OĞUL: Yemin edip yalan söyleyenlerin hepsi asılmalı mı?
+LEYDİ MACDUFF: Hepsi.
+OĞUL: Onları kim asacak?
+LEYDİ MACDUFF: Dürüst adamlar elbette.
+OĞUL: O zaman yalancılarla yeminciler budala; çünkü dürüst adamları dövüp asacak kadar çok yalancı, yeminci var.
+LEYDİ MACDUFF: Tanrı yardımcın olsun, zavallı maymunum! Ama babayı nereden bulacaksın?
+OĞUL: Ölmüş olsaydı ona ağlardın; ağlamıyorsan, bu bana çabucak yeni bir baba bulacağımın iyi bir işareti.
+LEYDİ MACDUFF: Zavallı geveze, neler söylüyorsun!
+(Bir ulak girer.)
+ULAK: Tanrı sizi korusun, güzel hanımefendi! Siz beni tanımazsınız, ama ben sizin şerefli konumunuzu iyi bilirim. Korkarım yakınınıza bir tehlike geliyor. Sıradan bir adamın öğüdünü dinlerseniz, burada bulunmayın; küçüklerinizle birlikte gidin buradan. Sizi böyle korkutmak, bence, fazla acımasızca; ama size daha kötüsünü yapmak amansız bir zulüm olur, o da başınıza gelmek üzere. Gökler sizi korusun! Daha fazla kalmaya cesaret edemem. (Çıkar.)
+LEYDİ MACDUFF: Nereye kaçayım? Ben kimseye kötülük etmedim. Ama şimdi hatırlıyorum: bu dünyadayım; burada kötülük etmek çoğu zaman övülür, iyilik etmekse kimi zaman tehlikeli bir budalalık sayılır. Öyleyse, eyvah, neden 'Kimseye kötülük etmedim' diyerek o kadınca savunmaya sığınıyorum?
+(Katiller girer.)
+LEYDİ MACDUFF: Bu yüzler de ne?
+BİRİNCİ KATİL: Kocanız nerede?
+LEYDİ MACDUFF: Umarım senin gibilerin onu bulabileceği kadar kutsallıktan uzak bir yerde değildir.
+BİRİNCİ KATİL: O bir hain.
+OĞUL: Yalan söylüyorsun, seni keçe saçlı alçak!
+BİRİNCİ KATİL: Seni yumurta! (Onu bıçaklar.) Hain yavrusu!
+OĞUL: Beni öldürdü, anne. Kaç, yalvarırım! (Ölür.) (Leydi Macduff 'Cinayet!' diye bağırarak çıkar. Katiller peşinden çıkarlar.)
+
+3. Sahne: Malcolm'ın sınavı
+(İngiltere. Kralın sarayının önü.)
+(Malcolm ile Macduff girer.)
+MALCOLM: Gidip ıssız bir gölgelik arayalım, orada dertli göğüslerimizi ağlaya ağlaya boşaltalım.
+MACDUFF: Gelin, bunun yerine ölümcül kılıcı sıkı tutalım, yürekli erkekler gibi yıkılmış yurdumuzun başında duralım. Her yeni sabah yeni dullar uluyor, yeni yetimler ağlıyor, yeni acılar göğün yüzüne çarpıyor; gök de İskoçya'yla birlikte acı duymuş gibi yankılanıyor, aynı acı heceleriyle haykırıyor.
+MALCOLM: İnandığıma ağlarım; bildiğime inanırım; düzeltebileceğimi de zamanı dost bulduğumda düzeltirim. Söyledikleriniz belki öyledir. Adını anmak bile dilimizi yakan bu zorba bir zamanlar dürüst sanılırdı; siz onu çok sevdiniz; size henüz dokunmadı. Ben gencim; ama beni ona sunarak onun gözünde bir şeyler kazanabilirsiniz; öfkeli bir tanrıyı yatıştırmak için zayıf, zavallı, masum bir kuzuyu kurban etmek de akıllıca olur.
+MACDUFF: Ben hain değilim.
+MALCOLM: Ama Macbeth hain. İyi, erdemli bir yaradılış bile bir kralın buyruğu karşısında yolundan sapabilir. Ama sizden af dilerim: siz neyseniz öylesiniz, düşüncelerim sizi değiştiremez. En parlakları düşmüş olsa da melekler hâlâ parlak. Çirkin olan her şey güzelliğin yüzünü takınmak istese de, güzellik yine güzellik gibi görünmek zorunda.
+MACDUFF: Umutlarımı yitirdim.
+MALCOLM: Belki de tam benim kuşkularımı bulduğum yerde. Neden karınızı, çocuğunuzu, o değerli sebepleri, o güçlü sevgi düğümlerini öyle korumasız bırakıp veda bile etmeden ayrıldınız? Rica ederim, kuşkularım sizin onursuzluğunuz sayılmasın, benim kendimi korumam sayılsın. Ben ne düşünürsem düşüneyim, siz gerçekten dürüst olabilirsiniz.
+MACDUFF: Kana, kana, zavallı ülke! Büyük zorbalık, temelini sağlam at, çünkü iyilik sana karşı durmaya cesaret edemiyor; haksızlıklarını giy üstüne; unvanın onaylandı! Elveda, lordum: zorbanın avucundaki bütün topraklar, üstüne zengin Doğu da verilse, senin sandığın alçak olmazdım.
+MALCOLM: Gücenmeyin: bunu sizden kesin bir korkuyla söylemiyorum. Bence ülkemiz boyunduruğun altında batıyor; ağlıyor, kanıyor; her yeni gün yaralarına yeni bir yarık ekleniyor. Bir de düşünüyorum ki benim hakkım için kalkacak eller olur; burada da lütufkâr İngiltere Kralı bana binlerce iyi asker önerdi. Ama bütün bunlara rağmen, zorbanın başını ayağımla ezdiğimde ya da kılıcımın ucuna taktığımda, zavallı ülkemin yine de eskisinden çok kötülüğü olacak; onun yerine geçenin elinde her zamankinden çok, her zamankinden türlü türlü acı çekecek.
+MACDUFF: Kim olacakmış o?
+MALCOLM: Kendimi kastediyorum: içime kötülüğün bütün ayrıntılarının öyle aşılandığını biliyorum ki, bunlar açığa çıktığında kara Macbeth kar gibi temiz görünecek, zavallı devlet de onu benim sınırsız kötülüklerimle karşılaştırıp bir kuzu sayacak.
+MACDUFF: Korkunç cehennemin ordularından bile kötülükte Macbeth'i geçecek kadar lanetli bir şeytan çıkamaz.
+MALCOLM: Kanlı olduğunu kabul ediyorum; şehvet düşkünü, açgözlü, yalancı, düzenbaz, öfkesi ani, kötü niyetli; adı olan her günahın tadı var onda. Ama benim şehvetimin dibi yok, hiç yok: eşleriniz, kızlarınız, hanımlarınız, genç kızlarınız şehvetimin sarnıcını dolduramaz; arzum, isteğime karşı duran bütün namus engellerini çiğner geçer. Böyle birinin hüküm sürmesindense Macbeth'inki iyidir.
+MACDUFF: İnsan doğasında sınırsız ölçüsüzlük bir zorbalıktır; nice mutlu tahtın vaktinden önce boşalmasına, nice kralın düşmesine yol açmıştır. Ama yine de sizin olanı almaktan korkmayın: zevklerinizi geniş bir bolluk içinde gizlice sürdürebilir, yine de soğuk görünebilirsiniz; zamanın gözünü böyle bağlayabilirsiniz. İstekli hanımlarımız yeterince var; içinizdeki akbaba, büyüklüğün böyle eğilimli olduğunu görüp kendini ona adayacak o kadar kadını yiyip bitirecek kadar obur olamaz.
+MALCOLM: Bunun yanı sıra, kötü huylarla yoğrulmuş yaradılışımda öyle doymak bilmez bir açgözlülük büyüyor ki, kral olsam topraklarını almak için soyluları öldürürüm; birinin mücevherlerini, ötekinin evini isterim; elimdekiler çoğaldıkça bu, beni daha çok acıktıran bir sos olur; iyilere, sadıklara karşı haksız kavgalar uydurur, servetleri için onları yok ederim.
+MACDUFF: Bu açgözlülük daha derine işler, yaz gibi gelip geçen şehvetten daha zararlı bir kökle büyür; öldürülen krallarımızın kılıcı o olmuştur. Yine de korkmayın: İskoçya'nın, yalnız sizin malınız olan, isteğinizi dolduracak bolluğu var. Öteki erdemlerinizle tartılınca bütün bunlara katlanılabilir.
+MALCOLM: Ama bende hiç erdem yok: krala yakışan erdemlerin, adalet, doğruluk, ölçülülük, kararlılık, cömertlik, sebat, merhamet, alçakgönüllülük, bağlılık, sabır, cesaret, metanet gibi erdemlerin hiçbirinin tadı yok bende; ama her ayrı suçun bütün çeşitleri bende bol bol var, her birini türlü yollarla işlerim. Hayır, gücüm olsa uzlaşmanın tatlı sütünü cehenneme dökerim, dünyanın barışını altüst eder, yeryüzündeki bütün birliği birbirine katarım.
+MACDUFF: Ey İskoçya, İskoçya!
+MALCOLM: Böyle biri yönetmeye layıksa söyleyin: ben anlattığım gibiyim.
+MACDUFF: Yönetmeye layık mı! Hayır, yaşamaya bile layık değil. Ey zavallı ulus, kanlı asalı, hakkı olmayan bir zorbanın elinde, sağlıklı günlerini ne zaman yeniden göreceksin, mademki tahtının en gerçek varisi kendi ağzıyla kendini lanetliyor, kendi soyuna küfrediyor? Senin kral baban çok kutsal bir kraldı; seni doğuran kraliçe ayakta durduğundan çok diz çökerdi, yaşadığı her gün ölürdü. Elveda! Kendine yüklediğin bu kötülükler beni İskoçya'dan sürdü. Ey göğsüm, umudun burada bitiyor!
+MALCOLM: Macduff, dürüstlüğün çocuğu olan bu soylu tutkun ruhumdan kara kuşkuları sildi, düşüncelerimi senin doğruluğunla, onurunla barıştırdı. Şeytanca Macbeth beni bu tür tuzaklarla eline geçirmeye çok uğraştı; ölçülü akıl da beni fazla saf bir aceleden alıkoyuyor. Ama yukarıdaki Tanrı aramızda hakem olsun! Çünkü şu andan itibaren kendimi senin yönetimine bırakıyorum, kendimi kötülediğim sözleri geri alıyorum; kendime yüklediğim lekeleri, suçlamaları burada reddediyorum, hepsi benim yaradılışıma yabancı. Ben henüz kadın tanımadım, hiç yeminimi bozmadım, kendi malımı bile pek istemedim, hiçbir zaman sözümden dönmedim, şeytanı bile arkadaşına ele vermem; doğruluktan hayattan aldığım kadar zevk alırım. İlk yalanım kendime karşı söylediklerimdi. Gerçekte ne isem, senin ve zavallı ülkemin buyruğundadır. Sen buraya gelmeden önce yaşlı Siward on bin savaşçıyla, hazır olarak, oraya doğru yola çıkmak üzereydi. Şimdi birlikte gideceğiz; haklı davamız gibi iyiliğin şansı da bizden yana olsun! Neden susuyorsun?
+MACDUFF: Bu kadar hoş ve nahoş şeyi bir anda bağdaştırmak zor.
+(Bir hekim girer.)
+MALCOLM: Peki; sonra konuşuruz.—Kral dışarı çıkıyor mu, söyler misiniz?
+HEKİM: Evet, efendim; bir sürü zavallı can onun şifasını bekliyor. Hastalıkları hekimliğin en büyük çabasını yeniyor; ama o dokununca—gökler onun eline öyle bir kutsallık vermiş ki—hemen iyileşiyorlar.
+MALCOLM: Sağ olun, doktor. (Hekim çıkar.)
+MACDUFF: Sözünü ettiği hastalık ne?
+MALCOLM: Ona 'illet' derler. Bu iyi kralın çok mucizevi bir işi; İngiltere'de kaldığımdan beri onu sık sık bunu yaparken gördüm. Göğe nasıl yalvarıyor, en iyi kendisi bilir; ama tuhaf bir derde uğramış, şişmiş, yara bere içindeki, görene acı veren, cerrahların umut kestiği insanları, kutsal dualarla boyunlarına altın bir sikke asarak iyileştiriyor. Derler ki bu şifa veren kutsamayı kendisinden sonra gelecek krallara da bırakacakmış. Bu tuhaf erdemin yanı sıra kutsal bir kehanet yeteneği de var; tahtının çevresinde, onun lütufla dolu olduğunu söyleyen türlü türlü kutsamalar dolaşıyor.
+(Ross girer.)
+MACDUFF: Bakın, kim geliyor?
+MALCOLM: Bir yurttaşım; ama yine de tanıyamadım.
+MACDUFF: Her zaman nazik kuzenim, hoş geldiniz.
+MALCOLM: Şimdi tanıdım. Yüce Tanrım, bizi birbirimize yabancı kılan sebebi bir an önce ortadan kaldır!
+ROSS: Amin, efendim.
+MACDUFF: İskoçya hâlâ eskisi gibi ayakta mı?
+ROSS: Eyvah, zavallı ülke! Kendini tanımaktan bile korkuyor. Ona artık anamız denemez, mezarımız denir; orada hiçbir şey bilmeyenden başka kimsenin gülümsediği görülmez; havayı yırtan iç çekişler, iniltiler, çığlıklar çıkar ama kimse aldırmaz; şiddetli acı orada sıradan bir kendinden geçme gibi görünür; ölü için çalan çanın kimin için çaldığını pek soran olmaz; iyi insanların hayatı şapkalarındaki çiçeklerden önce söner, hastalanmadan ölürler.
+MACDUFF: Ah, fazla ince, ama fazla doğru bir anlatım!
+MALCOLM: En yeni acı ne?
+ROSS: Bir saatlik acıyı anlatanı yuhalarlar: her dakika yeni bir acı doğuruyor.
+MACDUFF: Karım nasıl?
+ROSS: İyi.
+MACDUFF: Ya bütün çocuklarım?
+ROSS: Onlar da iyi.
+MACDUFF: Zorba onların huzurunu bozmadı mı?
+ROSS: Hayır; ben ayrılırken hepsi huzur içindeydi.
+MACDUFF: Sözünüzü esirgemeyin: ne durumda?
+ROSS: Ağır bir yük gibi taşıdığım haberleri buraya getirmek için yola çıktığımda, birçok değerli adamın ayaklandığına dair bir söylenti dolaşıyordu; zorbanın ordusunun harekete geçtiğini gördüğüm için buna daha çok inandım. Şimdi yardım zamanı: sizin İskoçya'da görünmeniz asker yaratır, kadınlarımızı bile korkunç dertlerinden kurtulmak için savaştırır.
+MALCOLM: İçleri rahat olsun: oraya geliyoruz. Lütufkâr İngiltere Kralı bize iyi Siward'ı ve on bin asker verdi; Hristiyan dünyasında ondan daha yaşlı, daha iyi asker yoktur.
+ROSS: Keşke bu teselliye aynısıyla karşılık verebilsem! Ama bende öyle sözler var ki, ıssız çölde, hiçbir kulağın yakalayamayacağı bir yerde haykırılmalı.
+MACDUFF: Neyle ilgili? Genel davayla mı? Yoksa tek bir yüreğe düşen özel bir acı mı?
+ROSS: Dürüst olup da bu acıdan pay almayan yürek yoktur; ama asıl büyük payı yalnız size düşüyor.
+MACDUFF: Benimse, benden saklamayın, hemen söyleyin.
+ROSS: Kulaklarınız dilimden sonsuza dek nefret etmesin; çünkü onlara şimdiye dek duydukları en ağır sesi duyuracak.
+MACDUFF: Hım! Tahmin ediyorum.
+ROSS: Şatonuz baskına uğradı; karınız, bebekleriniz vahşice boğazlandı. Nasıl olduğunu anlatmak, öldürülmüş bu geyiklerin yığınına sizin ölümünüzü de eklemek olur.
+MALCOLM: Merhametli Tanrım! Ne o, dostum! Şapkanı gözlerine indirme; acıyı söze dök: konuşmayan keder taşkın yüreğe fısıldar, 'Kırıl!' der.
+MACDUFF: Çocuklarım da mı?
+ROSS: Karınız, çocuklarınız, uşaklarınız, bulunabilen herkes.
+MACDUFF: Ve ben oradan uzaktaydım! Karım da mı öldürüldü?
+ROSS: Söyledim.
+MALCOLM: Teselli bul: büyük öcümüzden ilaç yapalım, bu ölümcül acıyı iyileştirelim.
+MACDUFF: Onun çocuğu yok. Bütün güzel yavrularım mı? Hepsi mi dediniz? Ah, cehennem çaylağı! Hepsi mi? Ne, bütün güzel civcivlerim, anneleriyle birlikte, tek bir amansız pençe darbesiyle mi?
+MALCOLM: Buna erkek gibi karşı dur.
+MACDUFF: Duracağım; ama bunu bir insan gibi de duymalıyım. Benim için en değerli olan böyle varlıkların bir zamanlar olduğunu hatırlamadan edemem. Gökler bakıyordu da onlardan yana çıkmadı mı? Günahkâr Macduff, hepsi senin yüzünden vuruldu! Ben bir hiçim; onların kendi suçları yüzünden değil, benim suçlarım yüzünden ölüm indi canlarına. Gökler şimdi onlara huzur versin!
+MALCOLM: Bu, kılıcının bileği taşı olsun: acı öfkeye dönüşsün; yüreği köreltme, kızıştır onu.
+MACDUFF: Ah, gözlerimle kadın gibi ağlayabilirim, dilimle de böbürlenebilirim! Ama ey merhametli gökler, bütün beklemeleri kısa kesin; bu İskoçya'nın iblisini benimle yüz yüze getirin; onu kılıcımın erimine koyun; elimden kurtulursa, gökler onu da bağışlasın!
+MALCOLM: İşte erkekçe bir ses. Gel, krala gidelim; ordumuz hazır; eksiğimiz yalnızca izin almak. Macbeth silkelenmeye olgunlaştı; yukarıdaki güçler de silahlarını kuşanıyor. Bulabildiğin kadar teselli bul: sabaha hiç ulaşmayan gece uzundur. (Çıkarlar.)
+
+5. Perde
+
+1. Sahne: Uyurgezer kraliçe
+(Dunsinane. Şatoda bir bekleme odası.)
+(Bir hekim ile bir nedime girer.)
+HEKİM: İki gecedir sizinle birlikte nöbet tutuyorum, ama anlattıklarınızın doğru olduğunu göremedim. En son ne zaman uykusunda yürüdü?
+NEDİME: Majesteleri savaşa gittiğinden beri onu birkaç kez gördüm: yatağından kalkıyor, geceliğini üstüne atıyor, dolabının kilidini açıyor, kâğıt çıkarıyor, katlıyor, üstüne yazıyor, okuyor, sonra mühürlüyor ve yine yatağına dönüyor. Ama bütün bu süre boyunca derin bir uykuda.
+HEKİM: Doğada büyük bir karışıklık bu: hem uykunun nimetini almak hem de uyanıkmış gibi iş görmek! Bu uykulu çırpınış sırasında, yürümesinden ve yaptığı öteki işlerden başka, ne söylediğini duydunuz hiç?
+NEDİME: Onun ardından benim tekrarlamayacağım şeyler, efendim.
+HEKİM: Bana söyleyebilirsiniz; hem söylemeniz çok da yerinde olur.
+NEDİME: Ne size ne de başka birine; sözümü doğrulayacak bir tanığım yok.
+(Leydi Macbeth elinde bir mumla girer.)
+NEDİME: Bakın, işte geliyor! Hep böyle yapar; canıma yemin ederim, derin uykuda. Onu izleyin; saklanın.
+HEKİM: O ışığı nereden buldu?
+NEDİME: Başucunda duruyordu. Yanında hep ışık bulunur; emri böyle.
+HEKİM: Bakın, gözleri açık.
+NEDİME: Evet, ama görmüyorlar.
+HEKİM: Şimdi ne yapıyor? Bakın, ellerini nasıl ovuşturuyor.
+NEDİME: Bu onun alışkanlığıdır, ellerini yıkıyormuş gibi yapar. Çeyrek saat boyunca bunu sürdürdüğünü gördüm.
+LEYDİ MACBETH: Burada hâlâ bir leke var.
+HEKİM: Dinleyin! Konuşuyor. Ağzından çıkanları yazacağım, aklımda daha sağlam kalsın.
+LEYDİ MACBETH: Çık, lanet leke! Çık, diyorum!—Bir: iki: hah, öyleyse yapmanın vakti geldi.—Cehennem karanlık!—Ayıp, lordum, ayıp! Hem askersin hem korkuyorsun, öyle mi? Kim bilirse bilsin, neden korkalım, kimse gücümüzden hesap soramazken?—Ama o yaşlı adamın içinde bu kadar kan olacağını kim düşünürdü?
+HEKİM: Bunu duydunuz mu?
+LEYDİ MACBETH: Fife beyinin bir karısı vardı: şimdi nerede?—Ne, bu eller hiç temizlenmeyecek mi?—Yeter artık, lordum, yeter: bu irkilmelerinle her şeyi berbat ediyorsun.
+HEKİM: Vah, vah; bilmemeniz gereken şeyler öğrendiniz.
+NEDİME: Söylememesi gereken şeyleri o söyledi, ondan eminim. Neler bildiğini Tanrı bilir.
+LEYDİ MACBETH: Kan kokusu hâlâ burada. Arabistan'ın bütün kokuları bu küçük eli güzel koklatamaz. Ah, ah, ah!
+HEKİM: Ne iç çekiş bu! Yüreği ağır bir yük altında.
+NEDİME: Bütün bir bedenin onuru uğruna bile böyle bir yüreği göğsümde taşımak istemezdim.
+HEKİM: İyi, iyi, iyi—
+NEDİME: Tanrı vere de iyi olsun, efendim.
+HEKİM: Bu hastalık benim hekimliğimi aşar. Yine de uykusunda yürüyüp yatağında dindarca ölen insanlar bilirim.
+LEYDİ MACBETH: Ellerini yıka, geceliğini giy; öyle solgun bakma.—Sana bir daha söylüyorum: Banquo gömüldü; mezarından çıkamaz.
+HEKİM: Demek öyle?
+LEYDİ MACBETH: Yatağa, yatağa! Kapı çalınıyor. Gel, gel, gel, gel, elini ver bana. Olan oldu, geri alınmaz.—Yatağa, yatağa, yatağa! (Çıkar.)
+HEKİM: Şimdi yatağa mı gidecek?
+NEDİME: Hemen.
+HEKİM: Dışarıda çirkin fısıltılar dolaşıyor. Doğaya aykırı işler doğaya aykırı dertler doğurur; hasta zihinler sırlarını sağır yastıklarına döker. Ona hekimden çok bir din adamı gerek. Tanrım, Tanrım, hepimizi bağışla! Ona göz kulak olun; kendine zarar verebileceği her şeyi yanından uzaklaştırın ve gözünüzü üstünden ayırmayın. Hadi, iyi geceler. Aklımı allak bullak etti, gözlerimi şaşkına çevirdi. Düşünüyorum, ama söylemeye cesaret edemiyorum.
+NEDİME: İyi geceler, değerli doktor. (Çıkarlar.)
+
+2. Sahne: Beyler Birnam'a yürüyor
+(Dunsinane yakınında kırlar.)
+(Davul ve bayraklarla Menteith, Caithness, Angus, Lennox ve askerler girer.)
+MENTEİTH: İngiliz ordusu yakında; başlarında Malcolm, dayısı Siward ve iyi yürekli Macduff var. İçlerinde öç ateşi yanıyor. Onların yürek yakan davaları ölmüş bir adamı bile kanlı, korkunç bir savaşa kaldırır.
+ANGUS: Onlarla Birnam Ormanı yakınında buluşmamız iyi olur; o yoldan geliyorlar.
+CAİTHNESS: Donalbain kardeşinin yanında mı, bilen var mı?
+LENNOX: Kesinlikle değil, efendim. Bütün soyluların listesi bende. Siward'ın oğlu orada, bir de daha yüzü tüylenmemiş bir sürü delikanlı; erkekliklerini ilk kez şimdi ilan ediyorlar.
+MENTEİTH: Zorba ne yapıyor?
+CAİTHNESS: Koca Dunsinane'i sıkı sıkı tahkim ediyor. Kimi deli olduğunu söylüyor; ondan daha az nefret edenler buna yiğitçe bir öfke diyor. Ama şu kesin: hastalıklı davasını düzen kemerinin içine sığdıramıyor.
+ANGUS: Şimdi gizli cinayetlerinin ellerine yapıştığını hissediyor. Şimdi her dakika patlayan isyanlar, yeminini bozduğunu yüzüne vuruyor. Emrindekiler yalnızca emirle kıpırdıyor, sevgiyle değil. Şimdi unvanının üstünde bol bol sarktığını hissediyor, ufacık bir hırsızın üstündeki dev cübbesi gibi.
+MENTEİTH: İçinde ne varsa orada bulunduğu için kendini lanetlerken, onun hırpalanmış duyuları geri teperse, irkilirse, kim suçlayabilir?
+CAİTHNESS: Hadi, yürüyelim de itaatimizi gerçekten borçlu olduğumuz yere sunalım. Hasta ülkenin ilacıyla buluşalım ve onunla birlikte, yurdumuzu arındırmak için kanımızın her damlasını dökelim.
+LENNOX: Ya da ne kadarı gerekiyorsa o kadarını: yeter ki hükümdar çiçeği çiy bulsun, yabani otlar boğulsun. Birnam'a doğru yürüyelim. (Yürüyerek çıkarlar.)
+
+3. Sahne: Hasta bir zihin
+(Dunsinane. Şatoda bir oda.)
+(Macbeth, hekim ve hizmetkârlar girer.)
+MACBETH: Bana artık haber getirmeyin; bırakın hepsi kaçsın! Birnam Ormanı Dunsinane'e taşınmadıkça korkuya bulaşmam. Malcolm denen oğlan da ne ki? O da kadından doğmadı mı? İnsanın başına gelecek her şeyi bilen ruhlar bana şöyle bildirdi: “Korkma, Macbeth; kadından doğan hiçbir erkeğin sana gücü yetmeyecek.” Kaçın öyleyse, hain beyler, gidin keyif düşkünü İngilizlere karışın! Beni yöneten akıl, taşıdığım yürek ne kuşkuyla bükülür ne korkuyla sarsılır.
+(Bir uşak girer.)
+MACBETH: Şeytan seni kapkara lanetlesin, kaymak suratlı mankafa! Bu kaz bakışını nereden buldun?
+UŞAK: On bin—
+MACBETH: Kaz mı, alçak?
+UŞAK: Asker, efendim.
+MACBETH: Git, yüzünü çiz de korkunu kırmızıya boya, seni ciğersiz oğlan. Ne askeri, soytarı? Ruhun kahrolsun! Senin o bez gibi yanakların korku öğütlüyor. Ne askeri, peynir suyu suratlı?
+UŞAK: İngiliz ordusu, izninizle.
+MACBETH: Çek şu yüzünü buradan. (Uşak çıkar.) Seyton!—Yüreğim bulanıyor, görünce—Seyton, diyorum!—Bu saldırı ya beni sonsuza dek tahtımda tutacak ya da hemen şimdi tahtımdan indirecek. Yeterince yaşadım. Hayatımın yolu güze vardı: kuru, sararmış yaprağa. Yaşlılığın yanında olması gereken şeyleri, onuru, sevgiyi, itaati, dost kalabalığını artık bekleyemem. Onların yerine lanetler var, yüksek sesle değil ama derinden; dudakta saygı, boş nefes; zavallı yürek bunları seve seve reddetmek ister ama cesaret edemez. Seyton!
+(Seyton girer.)
+SEYTON: Ne buyurursunuz, lordum?
+MACBETH: Başka ne haber var?
+SEYTON: Bildirilenlerin hepsi doğrulandı, lordum.
+MACBETH: Etim kemiklerimden doğranıp kopana kadar dövüşeceğim. Zırhımı ver.
+SEYTON: Daha gerek yok.
+MACBETH: Giyeceğim. Daha çok atlı gönder; çevreyi baştan başa tarasınlar; korkudan söz edenleri assınlar. Zırhımı ver. Hastan nasıl, hekim?
+HEKİM: O kadar hasta değil, lordum; ama üst üste gelen hayaller onu huzursuz ediyor, dinlenmesine engel oluyor.
+MACBETH: Onu bundan iyileştir. Hasta bir zihne çare bulamaz mısın? Belleğe kök salmış bir acıyı söküp atamaz mısın, beyne yazılmış dertleri silemez misin? Tatlı bir unutuş ilacıyla, yüreğe çöken o tehlikeli yükten tıkanmış göğsü temizleyemez misin?
+HEKİM: Bunun çaresini hasta kendisi bulmalı.
+MACBETH: Hekimliği köpeklere at; ben istemem. Hadi, zırhımı giydir; asamı ver. Seyton, adam gönder. Hekim, beyler benden kaçıyor. Hadi, çabuk ol. Hekim, ülkemin idrarına bakıp hastalığını bulabilsen, onu temizleyip eski sağlığına kavuşturabilsen, seni öyle alkışlardım ki yankısı bile alkışlardı.—Çıkar şunu, diyorum.—Hangi ravent, hangi sinameki, hangi müshil şu İngilizleri buradan süpürüp atar? Onların haberini aldın mı?
+HEKİM: Evet, iyi lordum; krallara yaraşır hazırlığınız bize de bir şeyler duyuruyor.
+MACBETH: Onu arkamdan getir. Ölümden de yıkımdan da korkmam, Birnam Ormanı Dunsinane'e gelmedikçe.
+HEKİM: (Kendi kendine.) Şu Dunsinane'den bir kurtulup çıksam, kazanç uğruna bile buraya bir daha zor dönerim. (Çıkarlar.)
+
+4. Sahne: Birnam Ormanı'nın dalları
+(Birnam Ormanı yakınında kırlar.)
+(Davul ve bayraklarla Malcolm, yaşlı Siward ve oğlu, Macduff, Menteith, Caithness, Angus, Lennox, Ross ve askerler yürüyerek girer.)
+MALCOLM: Akrabalarım, umarım yatak odalarının güvende olacağı günler yakındır.
+MENTEİTH: Hiç kuşkumuz yok.
+SİWARD: Önümüzdeki şu orman hangisi?
+MENTEİTH: Birnam Ormanı.
+MALCOLM: Her asker kendine bir dal kessin ve önünde taşısın. Böylece ordumuzun sayısını gizleriz, gözcüleri de bizim hakkımızda yanıltırız.
+ASKERLER: Yapılacak.
+SİWARD: Öğrendiğimiz tek şey şu: kendinden emin zorba hâlâ Dunsinane'de kalıyor ve önünde kuşatmaya oturmamıza katlanacak.
+MALCOLM: Bütün umudu bu. Çünkü fırsat bulunan her yerde büyük küçük herkes ona başkaldırdı. Yanında kalanlar yalnızca zorla tutulanlar; onların da yüreği başka yerde.
+MACDUFF: Yargılarımız gerçek sonucu beklesin; biz şimdi var gücümüzle askerliğimizi yapalım.
+SİWARD: Neyimiz olduğunu, neyi borçlu olduğumuzu bize kesin olarak bildirecek zaman yaklaşıyor. Kuruntular belirsiz umutları anlatır; kesin sonuca ise kılıç darbeleri karar verir. O sonuca doğru, savaş ilerlesin! (Yürüyerek çıkarlar.)
+
+5. Sahne: Yarın, yarın ve yarın
+(Dunsinane. Şatonun içi.)
+(Davul ve bayraklarla Macbeth, Seyton ve askerler girer.)
+MACBETH: Sancaklarımızı dış surlara asın. Hâlâ aynı haykırış: “Geliyorlar!” Şatomuzun gücü kuşatmaya güler geçer. Bırakın burada yatsınlar, açlık ve sıtma onları yiyip bitirene dek. Bizim yanımızda olması gerekenler onlara katılıp güç vermeseydi, karşılarına gözü pek çıkardık, sakal sakala, onları geri, evlerine kadar sürerdik. (İçeriden kadınların çığlığı duyulur.) Nedir bu gürültü?
+SEYTON: Kadınların çığlığı, iyi lordum. (Çıkar.)
+MACBETH: Korkunun tadını neredeyse unuttum. Bir zaman vardı, gece duyulan bir çığlıkla duyularım buz keserdi; korkunç bir hikâye dinlerken saçlarım, canlıymış gibi kalkar, dikilirdi. Dehşetle karnımı doyurdum artık. Kanlı düşüncelerimin artık tanıdığı korkunçluk beni bir kez bile irkiltemez.
+(Seyton yeniden girer.)
+MACBETH: Neydi o çığlık?
+SEYTON: Kraliçe öldü, lordum.
+MACBETH: Daha sonra ölmeliydi; böyle bir söz için elbet bir zaman gelirdi. Yarın, yarın ve yarın; günden güne bu küçük adımlarla sürünür gider, yazılı zamanın son hecesine kadar. Bütün dünlerimiz budalalara tozlu ölümün yolunu aydınlattı. Sön, sön, kısa mum! Hayat yürüyen bir gölgeden başka bir şey değil; zavallı bir oyuncu, sahnedeki saatinde çalım satar, kendini yer bitirir, sonra sesi bir daha duyulmaz. Hayat, bir budalanın anlattığı bir masal: gürültü ve öfke dolu, hiçbir anlamı olmayan.
+(Bir ulak girer.)
+MACBETH: Dilini kullanmaya geldin; anlat çabuk.
+ULAK: Lütufkâr lordum, gördüm dediğim şeyi bildirmem gerek, ama nasıl söyleyeceğimi bilmiyorum.
+MACBETH: Peki, söyle, efendim.
+ULAK: Tepede nöbetimi tutarken Birnam'a doğru baktım; az sonra, bana öyle geldi ki, orman yürümeye başladı.
+MACBETH: Yalancı köle!
+ULAK: Öyle değilse öfkenize katlanayım. Üç mil ötede onun geldiğini görebilirsiniz; diyorum ya, yürüyen bir koru.
+MACBETH: Yalan söylüyorsan, ilk ağaca diri diri asılacaksın, açlık seni kurutana dek. Sözün doğruysa, sen de bana aynısını yapsan umurumda olmaz. Kararlılığımın dizginini çekiyorum; gerçek gibi yalan söyleyen şeytanın iki yana çekilen sözünden kuşkulanmaya başlıyorum: “Korkma, Birnam Ormanı Dunsinane'e gelmedikçe”; ve şimdi bir orman Dunsinane'e doğru geliyor. Silah başına, silah başına, dışarı! Bunun dediği gerçekse, ne buradan kaçmak var ne burada beklemek. Güneşten bıkmaya başladım; dünyanın düzeni şimdi yıkılsın istiyorum. Tehlike çanını çalın! Es, rüzgâr! Gel, yıkım! Hiç değilse sırtımızda zırhla öleceğiz. (Çıkarlar.)
+
+6. Sahne: Yürüyen orman
+(Dunsinane. Şatonun önü.)
+(Davul ve bayraklarla Malcolm, yaşlı Siward, Macduff ve ellerinde dallarla orduları girer.)
+MALCOLM: Artık yeterince yakınız. Yapraklı siperlerinizi atın, kim olduğunuzu gösterin. Siz, değerli dayım, kuzenim olan o çok soylu oğlunuzla birlikte ilk birliğimize önderlik edeceksiniz. Değerli Macduff ile biz de kalan ne iş varsa, düzenimize göre üstleneceğiz.
+SİWARD: Hoşça kalın. Bu gece zorbanın ordusunu bir bulalım; dövüşemezsek yenilmeyi hak ederiz.
+MACDUFF: Bütün borularımızı konuşturun, hepsine nefes verin; o gürültücü kan ve ölüm habercilerine. (Çıkarlar.)
+
+7. Sahne: Genç Siward'ın ölümü
+(Savaş alanının başka bir yeri.)
+(Savaş gürültüsü. Macbeth girer.)
+MACBETH: Beni bir kazığa bağladılar; kaçamam, kazığa bağlı ayı gibi her saldırıya karşı dövüşmeliyim. Kadından doğmamış olan kim? Korkmam gereken öyle biri, başkası değil.
+(Genç Siward girer.)
+GENÇ SİWARD: Adın ne?
+MACBETH: Duyunca korkacaksın.
+GENÇ SİWARD: Hayır; cehennemdeki bütün adlardan daha yakıcı bir ad taşısan da.
+MACBETH: Adım Macbeth.
+GENÇ SİWARD: Şeytanın kendisi bile kulağıma bundan daha nefret dolu bir ad söyleyemezdi.
+MACBETH: Hayır, bundan daha korkuncunu da.
+GENÇ SİWARD: Yalan söylüyorsun, iğrenç zorba; yalan söylediğini kılıcımla kanıtlayacağım. (Dövüşürler; genç Siward öldürülür.)
+MACBETH: Sen kadından doğmuştun. Kadından doğan bir erkeğin savurduğu kılıçlara gülerim, silahlarla alay ederim. (Çıkar.)
+(Savaş gürültüsü. Macduff girer.)
+MACDUFF: Gürültü o yandan geliyor. Zorba, göster yüzünü! Seni benim darbem olmadan öldürürlerse, karımın ve çocuklarımın hayaletleri peşimi hiç bırakmaz. Kolları mızrak taşımak için kiralanmış zavallı paralı askerlere vuramam. Ya sen, Macbeth, ya da kılıcımı, ağzı hiç çentiklenmeden, iş görmemiş olarak kınına geri sokarım. Orada olmalısın; bu büyük şakırtıya bakılırsa, en ünlülerden biri orada boy gösteriyor. Onu bana buldur, talih! Başka bir şey dilemem. (Çıkar. Savaş gürültüsü.)
+(Malcolm ile yaşlı Siward girer.)
+SİWARD: Bu yoldan, lordum. Şato direnmeden teslim oldu. Zorbanın adamları iki taraftan da dövüşüyor; soylu beyler savaşta yiğitçe çarpışıyor. Gün neredeyse kendini sizin ilan ediyor; yapacak pek bir iş kalmadı.
+MALCOLM: Karşımıza öyle düşmanlar çıktı ki kılıçlarını bizden yana savuruyorlar.
+SİWARD: Şatoya girin, lordum. (Çıkarlar. Savaş gürültüsü.)
+
+8. Sahne: Selam sana, İskoçya Kralı
+(Savaş alanının başka bir yeri.)
+(Macbeth girer.)
+MACBETH: Neden Romalı budala gibi kendi kılıcımın üstüne düşüp öleyim? Ortada canlılar gördükçe, yaralar onlara daha çok yakışır.
+(Macduff girer.)
+MACDUFF: Dön, cehennem köpeği, dön!
+MACBETH: Bütün insanlar içinde bir senden kaçındım. Ama çekil git; ruhum senin kanınla zaten fazlasıyla yüklü.
+MACDUFF: Sözüm yok: sesim kılıcımda. Seni hiçbir sözün anlatamayacağı kadar kanlı alçak! (Dövüşürler.)
+MACBETH: Boşuna uğraşıyorsun. Keskin kılıcınla kesilmez havayı yaralaman da beni kanatman kadar kolaydır. Kılıcını yaralanabilen başlara indir; benim büyülü bir canım var, kadından doğan birine teslim olmaz.
+MACDUFF: Büyünden umudunu kes. Hâlâ hizmet ettiğin melek sana söylesin: Macduff anasının karnından vaktinden önce yarılarak çıkarıldı.
+MACBETH: Bunu bana söyleyen dil lanetlensin, çünkü içimdeki erkeğin en iyi yanını sindirdi! Bizimle iki anlamlı oyun oynayan, verdikleri sözü kulağımıza tutup umudumuza bozan bu hokkabaz iblislere bir daha kimse inanmasın. Seninle dövüşmeyeceğim.
+MACDUFF: Öyleyse teslim ol, korkak; yaşa da çağın seyirlik şeyi, herkesin bakıp durduğu şey ol. Seni en nadir canavarlarımız gibi bir direğe resmedip altına şunu yazacağız: “İşte zorbayı burada görebilirsiniz.”
+MACBETH: Teslim olmayacağım: genç Malcolm'ın ayaklarının dibinde toprağı öpmek, ayak takımının lanetleriyle zincirli ayı gibi hırpalanmak için değil. Birnam Ormanı Dunsinane'e gelmiş olsa da, sen kadından doğmamış olarak karşıma dikilsen de, sonuna kadar deneyeceğim. Savaş kalkanımı bedenimin önüne atıyorum. Vur, Macduff! İlk “Dur, yeter!” diyen lanetlensin! (Dövüşerek çıkarlar. Savaş gürültüsü.)
+(Geri çekilme borusu. Borular çalar. Davul ve bayraklarla Malcolm, yaşlı Siward, Ross, öteki beyler ve askerler girer.)
+MALCOLM: Keşke aramızda olmayan dostlar da sağ salim gelseler.
+SİWARD: Kimi gidecek elbet; ama burada gördüklerime bakılırsa, böyle büyük bir gün ucuza alındı.
+MALCOLM: Macduff yok, sizin soylu oğlunuz da.
+ROSS: Oğlunuz, lordum, askerlik borcunu ödedi. Ancak erkek olana dek yaşadı: yiğitliğini, geri adım atmadan dövüştüğü yerde kanıtlar kanıtlamaz da bir erkek gibi öldü.
+SİWARD: Öldü mü yani?
+ROSS: Evet, savaş alanından da getirildi. Acınızı onun değerine göre ölçmemelisiniz, yoksa acınızın sonu gelmez.
+SİWARD: Yaraları önünde miydi?
+ROSS: Evet, alnında.
+SİWARD: Öyleyse Tanrı'nın askeri olsun! Saçlarım kadar oğlum olsaydı, hiçbirine bundan güzel bir ölüm dilemezdim. Böylece ölüm çanı da çalınmış oldu.
+MALCOLM: O daha çok yası hak ediyor; ben de onun için o yası tutacağım.
+SİWARD: Daha fazlasını hak etmiyor. İyi gittiğini, hesabını ödediğini söylüyorlar. Tanrı onunla olsun! İşte daha yeni bir avuntu geliyor.
+(Macduff, elinde Macbeth'in başıyla yeniden girer.)
+MACDUFF: Selam sana, kral! Çünkü artık öylesin. Bak, işte gaspçının lanetli başı. Zaman artık özgür. Seni krallığının incileriyle çevrili görüyorum; onlar benim selamımı içlerinden söylüyor. Şimdi seslerinin benimkiyle birlikte yükselmesini istiyorum: Selam sana, İskoçya Kralı!
+HEPSİ: Selam sana, İskoçya Kralı! (Borular çalar.)
+MALCOLM: Her birinizin sevgisinin hesabını görüp sizinle ödeşmek için fazla zaman harcamayacağız. Beylerim, akrabalarım, bundan böyle kontsunuz: İskoçya'nın bu onurla andığı ilk kontlar sizsiniz. Zamanla yeniden dikilmesi gereken başka işler de var: zorbalığın uyanık tuzaklarından kaçıp yabancı ülkelerde sürgün yaşayan dostlarımızı yurda çağırmak; bu ölü kasabın ve onun iblis gibi kraliçesinin—kendi zorba eliyle canına kıydığı sanılıyor—zalim uşaklarını ortaya çıkarmak. Bunu ve bizi bekleyen başka ne gerekiyorsa, Yüce Lütuf'un lütfuyla, ölçüsünce, vaktinde ve yerinde yapacağız. Hepinize birden ve her birinize ayrı ayrı teşekkür ederiz; sizi Scone'da taç giyişimizi görmeye çağırırız. (Borular çalar. Çıkarlar.)

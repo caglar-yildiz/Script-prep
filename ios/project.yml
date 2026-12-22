@@ -36,6 +36,13 @@ targets:
       # The privacy manifest must be copied into the app; listed on its own so it always is.
       - path: MemoEverything/PrivacyInfo.xcprivacy
         buildPhase: resources
+      # The ready plays, scenes and monologues and the typefaces are shared with the Android app.
+      - path: ../app/src/main/assets/ready
+        type: folder
+        buildPhase: resources
+      - path: ../app/src/main/assets/fonts
+        type: folder
+        buildPhase: resources
     postBuildScripts:
       # The Firebase project for ensemble rehearsal (see ios/README.md) is optional: copied when present.
       - name: Copy the Firebase project file

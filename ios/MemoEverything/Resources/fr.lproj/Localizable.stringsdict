@@ -38,42 +38,6 @@
 			<string>%d textes importés</string>
 		</dict>
 	</dict>
-	<key>ensemble_member_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d membre</string>
-			<key>many</key>
-			<string>%d membres</string>
-			<key>other</key>
-			<string>%d membres</string>
-		</dict>
-	</dict>
-	<key>hint_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d indice</string>
-			<key>many</key>
-			<string>%d indices</string>
-			<key>other</key>
-			<string>%d indices</string>
-		</dict>
-	</dict>
 	<key>jump_to_turn</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -126,24 +90,6 @@
 			<string>%d répliques</string>
 			<key>other</key>
 			<string>%d répliques</string>
-		</dict>
-	</dict>
-	<key>missed_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d manquée</string>
-			<key>many</key>
-			<string>%d manquées</string>
-			<key>other</key>
-			<string>%d manquées</string>
 		</dict>
 	</dict>
 	<key>ocr_review_message</key>
@@ -212,7 +158,7 @@
 			<string>%d pages photographiées</string>
 		</dict>
 	</dict>
-	<key>retry_count</key>
+	<key>ready_monologue_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
 		<string>%#@count@</string>
@@ -223,11 +169,47 @@
 			<key>NSStringFormatValueTypeKey</key>
 			<string>d</string>
 			<key>one</key>
-			<string>%d reprise</string>
+			<string>%1$d monologue</string>
 			<key>many</key>
-			<string>%d reprises</string>
+			<string>%1$d monologues</string>
 			<key>other</key>
-			<string>%d reprises</string>
+			<string>%1$d monologues</string>
+		</dict>
+	</dict>
+	<key>ready_play_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%1$d pièce</string>
+			<key>many</key>
+			<string>%1$d pièces</string>
+			<key>other</key>
+			<string>%1$d pièces</string>
+		</dict>
+	</dict>
+	<key>ready_scene_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%1$d scène</string>
+			<key>many</key>
+			<string>%1$d scènes</string>
+			<key>other</key>
+			<string>%1$d scènes</string>
 		</dict>
 	</dict>
 	<key>role_count</key>
@@ -296,6 +278,24 @@
 			<string>%d réplique n’a pas pu être enregistrée ; la raison est dans les notes du metteur en scène</string>
 			<key>other</key>
 			<string>%d répliques n’ont pas pu être enregistrées ; la raison est dans les notes du metteur en scène</string>
+		</dict>
+	</dict>
+	<key>team_members</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d membre</string>
+			<key>many</key>
+			<string>%d membres</string>
+			<key>other</key>
+			<string>%d membres</string>
 		</dict>
 	</dict>
 	<key>trial_days</key>

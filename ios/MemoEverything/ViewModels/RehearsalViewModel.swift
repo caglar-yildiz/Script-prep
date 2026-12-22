@@ -9,6 +9,10 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
     weak var app: AppViewModel!
 
     private static let resumePrefix = "resume_"
+    /// The text rehearsed last, for the card on the first screen.
+    private static let lastKey = "last_rehearsed"
+    /// Whether a shared text is read by the cast's recordings.
+    private static let teamPrefix = "team_recordings_"
     private static let handsFreeKey = "hands_free"
     private static let turnCueMillis = 180
     private static let lineSaid = 0.6
@@ -26,6 +30,8 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
     private let deviceVoice = DeviceVoiceController()
     private let handsFree = HandsFreeController()
     private let turnCue = TurnCue()
+    /// What the waves and the lit words follow.
+    let meter = SpeechMeter()
 
     @Published var position = 0
     @Published var mode: RehearsalMode = .practice
@@ -78,16 +84,59 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
 
     // MARK: - Setup
 
-    func showVisibilityOptions() {
-        let values = LineVisibility.allCases
-        choose(L("visibility_choose"), values.map { L($0.labelKey) },
-               selected: values.firstIndex(of: lineVisibility)) { index in
-            self.lineVisibility = values[index]
+    func setVisibility(_ value: LineVisibility) {
+        lineVisibility = value
+        revealLine = false
+    }
+
+    static func visibilityName(_ value: LineVisibility) -> String {
+        switch value {
+        case .full: return L("show_all")
+        case .hint: return L("show_first_word")
+        case .initials: return L("show_initials")
+        case .hidden: return L("show_none")
         }
     }
 
-    func setMode(_ value: RehearsalMode) {
+    /// The names of the four choices, in their order.
+    static var visibilityNames: [String] {
+        LineVisibility.allCases.map(visibilityName)
+    }
+
+    /// One of the actor's own lines, to show what a choice leaves of it.
+    var visibilityExample: String {
+        let lines = scene.lines
+        let start = min(position, max(0, lines.count - 1))
+        guard let line = lines.indices.first(where: { $0 >= start && lines[$0].role == session.role }) else {
+            return ""
+        }
+        let text = lines[line].text
+        guard text.count > 70 else {
+            return text
+        }
+        let cut = text.prefix(60)
+        return cut + text.dropFirst(60).prefix { !$0.isWhitespace } + "…"
+    }
+
+    /// Starts the open text from its first line.
+    func run(_ value: RehearsalMode) {
         mode = value
+        startRehearsal()
+    }
+
+    /// The same run once more, from the first line.
+    func restart() {
+        resetReport()
+        moveTo(0, autoPlay: true)
+    }
+
+    /// Films the scene; for everyone else it is what Premium offers.
+    func film() {
+        if premium {
+            openVideo()
+        } else {
+            subscription.showPaywall("selftape_title")
+        }
     }
 
     func startRehearsal() {
@@ -116,11 +165,23 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
             // Starting over keeps the old place until the new run moves past the first line.
             return
         }
-        let saved: [String: Any] = ["section": session.sectionIndex, "position": position, "total": scene.lines.count,
+        defaults.set(session.castKey, forKey: Self.lastKey)
+        let saved: [String: Any] = ["section": session.sectionIndex, "position": position,
+                                    "title": session.sectionIndex >= 0 ? session.currentSectionTitle : "", "total": scene.lines.count,
                                     "role": session.role ?? "", "mode": mode.rawValue]
         if let data = try? JSONSerialization.data(withJSONObject: saved) {
             defaults.set(String(decoding: data, as: UTF8.self), forKey: resumeKey)
         }
+    }
+
+    var lastRehearsed: String? {
+        defaults.string(forKey: Self.lastKey)
+    }
+
+    /// Where a text was left, as saved; nil when its last run ended or there was none.
+    func savedPlace(_ id: String) -> [String: Any]? {
+        defaults.string(forKey: Self.resumePrefix + id)?.data(using: .utf8)
+            .flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }
     }
 
     /// The saved place in this text, or nil when there is none or the text no longer has it.
@@ -179,6 +240,27 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
             ? RehearsalOptions.nextOwnLine(scene.lines, selectedRole: session.role, after: position) : -1
     }
 
+    /// How many lines someone waits for their next one while others read; 0 on their turn or when none is left.
+    var linesToTurn: Int {
+        isMyTurn ? 0 : max(0, nextTurn() - position)
+    }
+
+    /// Goes to three lines before the actor's next one, to hear the cues.
+    func jumpToTurn() {
+        let next = nextTurn()
+        if next > position {
+            moveTo(next - 3, autoPlay: true)
+        }
+    }
+
+    /// The current line when a studio voice reads it, which someone can ask to be said another way.
+    var fixableLine: ScriptScene.Line? {
+        guard premium, position < scene.lines.count, studio.studioAudio(scene.lines[position]) != nil else {
+            return nil
+        }
+        return scene.lines[position]
+    }
+
     func playCurrent() {
         guard rehearsalActive, screen == .rehearsal, position < scene.lines.count else {
             return
@@ -209,8 +291,11 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
             let id = "line-\(nextUtterance())"
             activeUtterance = id
             let voice = part.flatMap { $0.voice.isEmpty ? nil : $0.voice } ?? settings.defaultVoice(language)
-            deviceVoice.speak(line.text, language: language, voice: voice, pitch: part?.tone.pitch ?? 1,
-                              rate: (part?.pace.rate ?? 1) * settings.readingSpeed) { ok in
+            let rate = (part?.pace.rate ?? 1) * settings.readingSpeed
+            meter.begin(line.text, speed: rate)
+            deviceVoice.speak(line.text, language: language, voice: voice, pitch: part?.tone.pitch ?? 1, rate: rate,
+                              started: { [meter] in meter.started() },
+                              reached: { [meter] end in meter.reached(end) }) { ok in
                 self.finishSpeech(id, failed: !ok)
             }
         }
@@ -330,6 +415,7 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
         cancelSpeech()
         let id = "preview-\(nextUtterance())"
         activePreview = id
+        neural.onPlay = nil
         neural.speak(text, language: language.code, speaker: speaker, speed: speed) { ok in
             self.finishSpeech(id, failed: !ok)
         }
@@ -340,15 +426,36 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
     /// The cast member's recording of a line in a shared text, if one is on this device.
     func castRecording(_ line: ScriptScene.Line) -> URL? {
         guard let scriptId = session.scriptId, scriptId.hasPrefix(EnsembleRules.localPrefix),
-              let fullScene = session.fullScene else {
+              usesTeamRecordings, let fullScene = session.fullScene else {
             return nil
         }
         if castRecordings == nil || castRecordingsFor != scriptId {
             let production = String(scriptId.dropFirst(EnsembleRules.localPrefix.count))
-            castRecordings = EnsembleRules.Voices.load(directory: EnsembleRecordings.directory(production), scene: fullScene)
+            castRecordings = EnsembleRules.Voices.load(directory: EnsembleRecordings.directory(production), scene: fullScene,
+                                                       cast: EnsembleRecordings.cast(production))
             castRecordingsFor = scriptId
         }
         return castRecordings?.find(line)
+    }
+
+    /// Whether the open text is shared with a group.
+    var sharedText: Bool {
+        session.category.hasRoles && session.scriptId?.hasPrefix(EnsembleRules.localPrefix) == true
+    }
+
+    /// Whether a shared text is read by the cast's recordings, or by the voices picked in the app.
+    var usesTeamRecordings: Bool {
+        guard let id = session.scriptId else {
+            return true
+        }
+        return defaults.object(forKey: Self.teamPrefix + id) as? Bool ?? true
+    }
+
+    func toggleTeamRecordings() {
+        if let id = session.scriptId {
+            defaults.set(!usesTeamRecordings, forKey: Self.teamPrefix + id)
+            objectWillChange.send()
+        }
     }
 
     /// The ensemble screen has synced: the cast's recordings are read again.
@@ -380,6 +487,8 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
         activeUtterance = id
         recordingSpeaking = !studioLine
         studioSpeaking = studioLine
+        meter.begin(position < scene.lines.count ? scene.lines[position].text : "", speed: settings.readingSpeed)
+        meter.follow(player)
         player.play()
         return true
     }
@@ -414,8 +523,10 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
         recordingSpeaking = false
         studioSpeaking = false
         let part = cast.currentCast()[line.role]
-        neural.speak(line.text, language: session.language.code, speaker: part?.speaker ?? 0,
-                     speed: (part?.pace.rate ?? 1) * settings.readingSpeed) { ok in
+        let speed = (part?.pace.rate ?? 1) * settings.readingSpeed
+        meter.begin(line.text, speed: speed)
+        neural.onPlay = { [meter] samples, rate in meter.playing(samples, rate: rate) }
+        neural.speak(line.text, language: session.language.code, speaker: part?.speaker ?? 0, speed: speed) { ok in
             self.finishSpeech(id, failed: !ok)
         }
         prefetchAhead()
@@ -619,6 +730,7 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
 
     private func startListening() {
         listenerBridge.target = position
+        handsFree.onSound = { [meter] buffer in meter.microphone(buffer) }
         handsFree.start(listenerBridge, locale: session.language.locale)
     }
 
@@ -718,7 +830,7 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
             return L("listening_paused")
         }
         let heard = JText.trim(heardSoFar + " " + partialHeard)
-        return heard.isEmpty ? L("listening") : L("listening") + "\n" + L("heard", heard)
+        return heard.isEmpty ? L("listening") : L("heard", heard)
     }
 }
 

@@ -26,6 +26,8 @@ final class HandsFreeController {
     private var token = 0
     private var best = ""
     private var timer: Timer?
+    /// Gets the sound as it comes in, on the audio thread.
+    var onSound: ((AVAudioPCMBuffer) -> Void)?
 
     static var isAvailable: Bool {
         SFSpeechRecognizer()?.isAvailable ?? false
@@ -84,8 +86,10 @@ final class HandsFreeController {
             target.onFailure(permanent: false)
             return
         }
+        let sound = onSound
         input.installTap(onBus: 0, bufferSize: 1024, format: format) { buffer, _ in
             request.append(buffer)
+            sound?(buffer)
         }
         do {
             engine.prepare()

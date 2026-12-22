@@ -2,7 +2,7 @@ import Combine
 import MemoCore
 import UIKit
 
-/// Importing a text from a PDF, a file or page photos; the result opens in the editor.
+/// Importing a text from a PDF, a file or page photos; then come the role and the name of the new text.
 final class ImportViewModel: ObservableObject, AppFeature {
     weak var app: AppViewModel!
 
@@ -103,7 +103,7 @@ final class ImportViewModel: ObservableObject, AppFeature {
 
     /// A long PDF often holds more than the play, or the play starts late: ask which pages to read.
     private func choosePages(_ url: URL, _ source: PdfSource, _ selectedCategory: TextCategory, _ narrator: String) {
-        if importCancelled || screen != .source || session.category != selectedCategory {
+        if importCancelled || screen != .source {
             source.close()
             finishImport()
             return
@@ -131,17 +131,17 @@ final class ImportViewModel: ObservableObject, AppFeature {
         finishImport()
     }
 
-    /// Runs on the import thread: parses the result and opens it in the editor.
+    /// Runs on the import thread: works out what kind of text it is and opens it as a new text.
     private func deliverImport(_ result: ImportResult, pdf: URL?, category selectedCategory: TextCategory,
                                narrator: String) {
-        let isPdf = pdf != nil || result.photos || result.converted
-        let preview = isPdf ? selectedCategory.parse(result.text, narrator: narrator) : nil
+        let kind = NewText.kind(result.text)
+        let locale = Strings.locale
         // Only unsure lines that made it into the text are worth checking.
         let unsure = (importReview?.items ?? []).filter { OcrText.locate(result.text, $0.text, from: 0) != nil }
         DispatchQueue.main.async {
             let wanted = !self.importCancelled
             self.finishImport()
-            guard wanted, self.screen == .source, self.session.category == selectedCategory else {
+            guard wanted, self.screen == .source else {
                 return
             }
             let editor = self.editor
@@ -149,13 +149,10 @@ final class ImportViewModel: ObservableObject, AppFeature {
             editor.reviewIndex = 0
             editor.remainingPages = pdf != nil && result.cutShort
                 ? RemainingPages(url: pdf!, firstPage: result.lastPage + 1, lastPage: result.requestedLastPage) : nil
-            let title = JText.trim(result.title)
-            editor.openEditor(id: nil, title: title.isEmpty ? L("imported_title") : title, text: result.text)
-            self.session.savedScript = ""
-            self.session.savedTitle = ""
-            if let preview {
-                editor.showParsePreview(preview, notice: self.importNotice(result))
-            }
+            editor.newTextNotice = self.importNotice(result)
+            let title = NewText.tidyName(result.title, locale: locale)
+            editor.nameTidied = !title.isEmpty && title != JText.trim(result.title)
+            editor.openNewText(title: title.isEmpty ? L("imported_title") : title, text: result.text, kind: kind)
         }
     }
 

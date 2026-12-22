@@ -19,7 +19,9 @@ oradaki `src/` klasöründe; bu liste `dist/` içindeki yayımlanmış sayfalard
   okur ve bekler. Ses dosyaları sitenin `static/audio/{en,tr,it}/` klasöründe (her dilde bir sahne, Ece ile Mert ve karşılıkları).
 - Gizlilik, şartlar ve destek linkleri bu depodaki worker sayfalarına gider (`memo-studio.cayildiz01.workers.dev`); İtalyancası yok.
 
-Uygulamaya hazır bir metin kitaplığı ya da ısınma ekranı eklenirse aşağıdaki içerik oradan alınabilir. Telif durumu
+Oyunlar, sahneler ve tiratlar artık uygulamanın **Hazır metin** sekmesinde de var (`app/src/main/assets/ready/`, Türkçe,
+İngilizce ve İtalyanca; öbür dillerde İngilizcesi görünür). iOS aynı dosyaları kullanır. Site değişince bu dosyalar kendiliğinden
+değişmez, `tools/ready-texts` ile yeniden üretilmeleri gerekir. Isınma programları uygulamada yok; içerik oradan alınabilir. Telif durumu
 her metnin altında "Kaynak" satırında yazar; kendi çevirilerimiz henüz bir oyuncunun sesli okumasından geçmedi.
 
 ## Türkçe (`/tr/`)

@@ -6,7 +6,6 @@ import static com.scriptprep.app.Ui.TEXT_SECONDARY;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
@@ -77,7 +76,7 @@ final class Splash {
         name.setGravity(Gravity.CENTER);
         words.addView(name, Ui.matchWidth());
         TextView tagline = ui.serif(activity.getString(R.string.memo_tagline), 19, TEXT_SECONDARY);
-        tagline.setTypeface(Typeface.SERIF, Typeface.ITALIC);
+        tagline.setTypeface(Ui.SERIF_ITALIC);
         tagline.setGravity(Gravity.CENTER);
         words.addView(tagline, ui.spaced(8));
 

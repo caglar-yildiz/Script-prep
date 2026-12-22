@@ -215,17 +215,15 @@ final class VoiceCastViewModel: ObservableObject, AppFeature {
         objectWillChange.send()
     }
 
-    /// The engine row's value: the chosen voice and how far its preparation is.
-    var voiceEngineValue: String {
-        switch voiceEngine {
-        case .device: return L("voice_engine_device") + "\n" + L("voice_engine_device_detail")
-        case .ai: return L("ai_voice_title") + "\n" + L("voice_engine_ai_detail")
-        case .studio:
-            let ready = studio.studioReady
-            let detail = premium && session.category.hasRoles ? L("studio_ready", ready, studio.studioTotal)
-                : session.scriptId == nil && ready > 0 ? L("studio_sample") : L("voice_engine_studio_detail")
-            return L("studio_title") + "\n" + detail
+    /// Which voice reads, and how far the studio is with this scene.
+    var engineSummary: String {
+        if voiceEngine == .studio && premium && session.category.hasRoles {
+            return L("studio_title") + "\n" + L("studio_ready", studio.studioReady, studio.studioTotal)
         }
+        if voiceEngine == .studio && session.scriptId == nil {
+            return L("studio_title")
+        }
+        return L(useAiVoice ? "ai_voice_title" : "voice_engine_device")
     }
 
     // MARK: - AI voice

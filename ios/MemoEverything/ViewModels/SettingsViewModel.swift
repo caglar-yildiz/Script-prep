@@ -23,20 +23,13 @@ final class SettingsViewModel: ObservableObject, AppFeature {
         return value > 0.5 && value < 2 ? value : 1
     }
 
-    func speedLabel(_ value: Float) -> String {
-        let name = value < 0.9 ? "speed_slow" : value < 1.1 ? "speed_normal" : value < 1.4 ? "speed_fast" : "speed_faster"
-        return L(name) + " · " + formatNumber(Double(value), maxFractionDigits: 2) + "×"
+    static func speedName(_ value: Float) -> String {
+        L(value < 0.9 ? "speed_slow" : value < 1.1 ? "speed_normal" : value < 1.4 ? "speed_fast" : "speed_faster")
     }
 
-    func showSpeedOptions() {
-        var selected = 1
-        for (i, speed) in Self.speeds.enumerated() where abs(speed - readingSpeed) < 0.01 {
-            selected = i
-        }
-        choose(L("speed_title"), Self.speeds.map(speedLabel), selected: selected) { index in
-            self.defaults.set(Self.speeds[index], forKey: Self.speedKey)
-            self.objectWillChange.send()
-        }
+    func setSpeed(_ index: Int) {
+        defaults.set(Self.speeds[index], forKey: Self.speedKey)
+        objectWillChange.send()
     }
 
     var turnCueOn: Bool {

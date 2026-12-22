@@ -4,11 +4,8 @@ import static com.scriptprep.app.Ui.ACCENT;
 import static com.scriptprep.app.Ui.ACCENT_CONTAINER;
 import static com.scriptprep.app.Ui.BACKGROUND;
 import static com.scriptprep.app.Ui.DANGER;
-import static com.scriptprep.app.Ui.ON_ACCENT_CONTAINER;
 import static com.scriptprep.app.Ui.SURFACE;
 import static com.scriptprep.app.Ui.SURFACE_HIGHEST;
-import static com.scriptprep.app.Ui.TEAL;
-import static com.scriptprep.app.Ui.TEAL_CONTAINER;
 import static com.scriptprep.app.Ui.TEXT;
 import static com.scriptprep.app.Ui.TEXT_SECONDARY;
 import static com.scriptprep.app.Ui.TEXT_TERTIARY;
@@ -117,7 +114,7 @@ public final class RecordLinesActivity extends Activity {
     private boolean resumed;
     private MediaPlayer player;
     private TextView timer;
-    private View level;
+    private final SpeechMeter meter = new SpeechMeter();
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
@@ -125,11 +122,9 @@ public final class RecordLinesActivity extends Activity {
                 long elapsed = SystemClock.elapsedRealtime() - recordingStarted;
                 timer.setText(getString(R.string.record_timer, clock(elapsed), clock(EnsembleRecordings.MAX_MILLIS)));
                 int now = sampleLevel();
-                if (level != null) {
-                    // A square root makes quiet speech visible too.
-                    level.setScaleX((float) Math.sqrt(Math.min(1.0, now / 32767.0)));
-                }
-                main.postDelayed(this, 250);
+                // Shows the voice coming in, so a take that hears nothing is noticed while recording.
+                meter.microphone(SpeechMeter.loudness(now / 32767f));
+                main.postDelayed(this, 80);
             }
         }
     };
@@ -424,7 +419,6 @@ public final class RecordLinesActivity extends Activity {
 
     private void render() {
         timer = null;
-        level = null;
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setBackgroundColor(BACKGROUND);
@@ -433,7 +427,7 @@ public final class RecordLinesActivity extends Activity {
         bar.setGravity(Gravity.CENTER_VERTICAL);
         bar.setPadding(ui.dp(8), ui.dp(6), ui.dp(8), ui.dp(6));
         bar.setMinimumHeight(ui.dp(60));
-        bar.addView(ui.iconButton(R.drawable.ic_back, getString(R.string.action_back), TEXT, 0, 48,
+        bar.addView(ui.iconButton(R.drawable.ic_close, getString(R.string.action_close), TEXT, 0, 48,
             view -> finish()));
         TextView label = ui.text(getString(R.string.record_title), Type.TITLE, TEXT);
         label.setSingleLine(true);
@@ -441,6 +435,9 @@ public final class RecordLinesActivity extends Activity {
         LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, -2, 1);
         labelParams.leftMargin = ui.dp(4);
         bar.addView(label, labelParams);
+        if (!takes.isEmpty()) {
+            bar.addView(ui.text(getString(R.string.line_progress, index + 1, takes.size()), Type.LABEL, TEXT_SECONDARY));
+        }
         bar.addView(ui.iconButton(R.drawable.ic_list, getString(R.string.record_show_scene), TEXT, 0, 48,
             view -> showScene()));
         column.addView(bar, Ui.matchWidth());
@@ -490,92 +487,97 @@ public final class RecordLinesActivity extends Activity {
 
     private void renderTake(LinearLayout content, LinearLayout footer) {
         Take take = takes.get(index);
-        int recorded = recordedCount();
-        content.addView(ui.text(title, Type.OVERLINE, ACCENT), ui.spaced(8));
-        content.addView(ui.text(getString(R.string.record_progress, recorded, takes.size()),
-            Type.BODY, TEXT_SECONDARY), ui.spaced(6));
-        LinearLayout progress = ui.progress(recorded, takes.size());
+        LinearLayout progress = ui.progress(recordedCount(), takes.size());
+        progress.setContentDescription(getString(R.string.record_progress, recordedCount(), takes.size()));
         LinearLayout.LayoutParams progressParams = new LinearLayout.LayoutParams(-1, ui.dp(6));
-        progressParams.topMargin = ui.dp(10);
+        progressParams.topMargin = ui.dp(content.getChildCount() > 0 ? 16 : 4);
         content.addView(progress, progressParams);
 
-        // Cue
         if (take.cue != null) {
-            LinearLayout cue = ui.card(SURFACE, null);
-            cue.addView(ui.text(getString(R.string.record_cue, take.cue.role), Type.OVERLINE, TEXT_TERTIARY));
-            TextView cueText = ui.serif(take.cue.text, 17, TEXT_SECONDARY);
-            cue.addView(cueText, ui.spaced(6));
-            content.addView(cue, ui.spaced(20));
+            String who = RoleNames.proper(take.cue.role, Locale.getDefault());
+            android.text.SpannableString cue = new android.text.SpannableString(who + ": " + take.cue.text);
+            cue.setSpan(new android.text.style.ForegroundColorSpan(Ui.VIOLET), 0, who.length() + 1, 0);
+            TextView cueText = ui.text(cue, Type.BODY_LARGE, TEXT_SECONDARY);
+            cueText.setMaxLines(4);
+            cueText.setEllipsize(TextUtils.TruncateAt.START);
+            content.addView(cueText, ui.spaced(18));
         }
-
-        // The actor's line
-        LinearLayout own = ui.card(ACCENT_CONTAINER, null);
-        own.addView(ui.text(getString(R.string.record_your_line, take.line.role, index + 1, takes.size()),
-            Type.OVERLINE, ON_ACCENT_CONTAINER));
-        own.addView(ui.serif(take.line.text, 22, TEXT), ui.spaced(8));
-        content.addView(own, ui.spaced(take.cue == null ? 20 : 10));
+        content.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1));
+        TextView you = ui.text(getString(R.string.record_you, RoleNames.proper(take.line.role, Locale.getDefault())),
+            Type.SUBTITLE, ACCENT);
+        content.addView(you, ui.spaced(20));
+        TextView line = ui.serif(take.line.text, take.line.text.length() > 200 ? 24 : 32, TEXT);
+        line.setTypeface(Ui.SERIF_MEDIUM);
+        line.setLineSpacing(0, 1.12f);
+        content.addView(line, ui.spaced(10));
+        content.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1));
 
         File mine = recordings.mine(productionId, take.key);
         boolean has = mine != null;
-        LinearLayout status = new LinearLayout(this);
-        status.setGravity(Gravity.CENTER_VERTICAL);
-        String statusText;
-        if (state == State.RECORDING) {
-            statusText = getString(R.string.record_recording);
-        } else if (uploading.contains(take.key)) {
-            statusText = getString(R.string.record_uploading);
-        } else {
-            statusText = getString(has ? R.string.record_saved : R.string.record_missing);
-        }
-        status.addView(ui.chip(statusText, has || state == State.RECORDING ? TEAL : TEXT_SECONDARY,
-            has || state == State.RECORDING ? TEAL_CONTAINER : SURFACE_HIGHEST));
-        content.addView(status, ui.spaced(14));
-
-        // Footer: record controls, then navigation
-        if (state == State.RECORDING) {
-            timer = ui.text(getString(R.string.record_timer, clock(0), clock(EnsembleRecordings.MAX_MILLIS)), Type.TITLE, DANGER);
+        boolean active = state == State.RECORDING;
+        if (active) {
+            timer = ui.text(getString(R.string.record_timer, clock(0), clock(EnsembleRecordings.MAX_MILLIS)),
+                Type.TITLE, DANGER);
             timer.setGravity(Gravity.CENTER);
-            footer.addView(timer, Ui.matchWidth());
-            // Shows the voice coming in, so a take that hears nothing is noticed while recording.
-            level = new View(this);
-            level.setBackgroundColor(TEAL);
-            level.setPivotX(0);
-            level.setScaleX(0);
-            LinearLayout.LayoutParams levelParams = new LinearLayout.LayoutParams(-1, ui.dp(4));
-            levelParams.topMargin = ui.dp(8);
-            footer.addView(level, levelParams);
-            footer.addView(ui.button(getString(R.string.record_stop), R.drawable.ic_stop, Kind.PRIMARY,
-                view -> stopRecording(true)), ui.spaced(10));
-            main.post(tick);
-            return;
+            content.addView(timer, ui.spaced(12));
+            content.addView(new WaveView(this, meter, WaveView.Motion.LISTENING, ACCENT), waveSize());
         }
-        if (has) {
-            LinearLayout row = new LinearLayout(this);
-            boolean playing = state == State.PLAYING;
-            row.addView(ui.button(getString(playing ? R.string.stop_line : R.string.record_listen),
-                playing ? R.drawable.ic_stop : R.drawable.ic_play, Kind.TONAL,
-                view -> togglePlay(mine)), new LinearLayout.LayoutParams(0, -2, 1));
-            LinearLayout.LayoutParams again = new LinearLayout.LayoutParams(0, -2, 1);
-            again.leftMargin = ui.dp(8);
-            row.addView(ui.button(getString(R.string.record_again), R.drawable.ic_mic, Kind.PRIMARY,
-                view -> startRecording()), again);
-            footer.addView(row, Ui.matchWidth());
-            footer.addView(ui.button(getString(R.string.action_delete), R.drawable.ic_delete, Kind.TEXT,
-                view -> confirmDelete(take)), ui.spaced(4));
-        } else {
-            footer.addView(ui.button(getString(R.string.record_start), R.drawable.ic_mic, Kind.PRIMARY,
-                view -> startRecording()), Ui.matchWidth());
+        FrameLayout record = ui.iconButton(active ? R.drawable.ic_stop : R.drawable.ic_mic,
+            getString(active ? R.string.record_stop : has ? R.string.record_again : R.string.record_start),
+            Ui.ON_ACCENT, active ? DANGER : ACCENT, 104, view -> {
+                if (state == State.RECORDING) {
+                    stopRecording(true);
+                } else {
+                    startRecording();
+                }
+            });
+        View glyph = record.getChildAt(0);
+        glyph.setLayoutParams(new FrameLayout.LayoutParams(ui.dp(44), ui.dp(44), Gravity.CENTER));
+        LinearLayout.LayoutParams recordParams = new LinearLayout.LayoutParams(ui.dp(104), ui.dp(104));
+        recordParams.gravity = Gravity.CENTER_HORIZONTAL;
+        recordParams.topMargin = ui.dp(20);
+        content.addView(record, recordParams);
+        TextView hint = ui.text(getString(active ? R.string.record_tap_stop : uploading.contains(take.key)
+            ? R.string.record_uploading : has ? R.string.record_done_again : R.string.record_tap),
+            Type.BODY_LARGE, TEXT_SECONDARY);
+        hint.setGravity(Gravity.CENTER);
+        hint.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        content.addView(hint, ui.spaced(12));
+        if (has && !active) {
+            LinearLayout delete = ui.button(getString(R.string.action_delete), R.drawable.ic_delete, Kind.TEXT,
+                view -> confirmDelete(take));
+            LinearLayout.LayoutParams deleteParams = ui.wrapSpaced(2);
+            deleteParams.gravity = Gravity.CENTER_HORIZONTAL;
+            content.addView(delete, deleteParams);
         }
 
-        LinearLayout navigation = new LinearLayout(this);
-        navigation.setGravity(Gravity.CENTER_VERTICAL);
-        navigation.addView(ui.button(getString(R.string.previous_line), R.drawable.ic_previous, Kind.TEXT,
-            index > 0 ? view -> go(index - 1) : null), new LinearLayout.LayoutParams(0, -2, 1));
-        navigation.addView(ui.button(getString(R.string.record_next), R.drawable.ic_next, Kind.TEXT,
-            index < takes.size() - 1 ? view -> go(index + 1) : null), new LinearLayout.LayoutParams(0, -2, 1));
-        navigation.getChildAt(0).setAlpha(index > 0 ? 1f : 0.4f);
-        navigation.getChildAt(1).setAlpha(index < takes.size() - 1 ? 1f : 0.4f);
-        footer.addView(navigation, ui.spaced(6));
+        boolean playing = state == State.PLAYING;
+        LinearLayout row = new LinearLayout(this);
+        addStep(row, R.string.record_previous_short, R.drawable.ic_previous, !active && index > 0, () -> go(index - 1));
+        addStep(row, playing ? R.string.record_stop : R.string.record_listen, playing ? R.drawable.ic_stop
+            : R.drawable.ic_play, !active && has, () -> togglePlay(mine));
+        addStep(row, R.string.record_next_short, R.drawable.ic_next, !active && index < takes.size() - 1,
+            () -> go(index + 1));
+        footer.addView(row, Ui.matchWidth());
+        if (active) {
+            main.post(tick);
+        }
+    }
+
+    private LinearLayout.LayoutParams waveSize() {
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, ui.dp(56));
+        params.topMargin = ui.dp(8);
+        return params;
+    }
+
+    private void addStep(LinearLayout row, int label, int icon, boolean enabled, Runnable action) {
+        LinearLayout button = ui.button(getString(label), icon, Kind.TONAL, view -> action.run());
+        button.setPadding(ui.dp(6), ui.dp(10), ui.dp(6), ui.dp(10));
+        button.setEnabled(enabled);
+        button.setAlpha(enabled ? 1f : 0.4f);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
+        params.leftMargin = row.getChildCount() > 0 ? ui.dp(8) : 0;
+        row.addView(button, params);
     }
 
     private void go(int target) {

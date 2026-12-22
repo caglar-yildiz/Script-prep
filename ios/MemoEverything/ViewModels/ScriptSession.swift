@@ -8,6 +8,8 @@ final class ScriptSession: ObservableObject, AppFeature {
     weak var app: AppViewModel!
 
     private static let rolePrefix = "role_"
+    /// The scene someone works on, so the text opens there the next time.
+    private static let sectionPrefix = "section_"
 
     @Published var category: TextCategory = .roleRehearsal
     /// Language of the open text.
@@ -41,20 +43,40 @@ final class ScriptSession: ObservableObject, AppFeature {
         savedScript = ""
         fullScene = nil
         editor.editorReturn = .home
+        lines.edits.removeAll()
     }
 
     // MARK: - Sections
 
     func beginScript(_ parsed: ScriptScene) {
         fullScene = parsed
-        sectionIndex = -1
-        scene = parsed
+        // The scene worked on the last time; a text with scenes that was never opened asks for one.
+        let saved = scriptId.flatMap { defaults.object(forKey: Self.sectionPrefix + $0) as? Int }
+        let known = saved.map { $0 >= -1 && $0 < parsed.sections.count } ?? false
+        sectionIndex = known ? saved ?? -1 : -1
+        scene = parsed.forSection(sectionIndex)
         // The role picked the last time this text was open, rather than its first role.
         if let savedRole = defaults.string(forKey: roleKey), parsed.roles.contains(savedRole) {
             role = savedRole
         }
         ensureRole()
-        show(hasNamedSections ? .sections : .setup)
+        app.openFresh(severalSections && !known ? .sections : .setup)
+    }
+
+    func rememberSection() {
+        if let scriptId {
+            defaults.set(sectionIndex, forKey: Self.sectionPrefix + scriptId)
+        }
+    }
+
+    /// ECE → Ece, by the rules of the open text's language.
+    func properName(_ name: String) -> String {
+        RoleNames.proper(name, locale: language.locale)
+    }
+
+    /// Only a text with more than one scene asks which one to work on.
+    var severalSections: Bool {
+        hasNamedSections && (fullScene?.sections.count ?? 0) > 1
     }
 
     var hasNamedSections: Bool {
@@ -64,6 +86,7 @@ final class ScriptSession: ObservableObject, AppFeature {
     func selectSection(_ index: Int) {
         sectionIndex = index
         scene = fullScene?.forSection(index) ?? .empty
+        rememberSection()
         ensureRole()
         show(.setup)
     }
@@ -123,6 +146,10 @@ final class ScriptSession: ObservableObject, AppFeature {
         }
     }
 
+    func savedRole(_ id: String) -> String? {
+        defaults.string(forKey: Self.rolePrefix + id)
+    }
+
     /// An ensemble's role for one of its texts wins over the one last picked on this device.
     func rememberRole(_ value: String, for id: String) {
         role = value
@@ -130,6 +157,11 @@ final class ScriptSession: ObservableObject, AppFeature {
     }
 
     // MARK: - Saving
+
+    /// The longest text a field takes; a ready play that is longer can still be corrected.
+    var textLimit: Int {
+        max(EditorViewModel.maxScriptLength, JText.length(script) + 2000)
+    }
 
     /// Writes edited lines back as the text, saves it and keeps the rehearsal state in step.
     @discardableResult
@@ -143,7 +175,7 @@ final class ScriptSession: ObservableObject, AppFeature {
 
     @discardableResult
     func saveText(_ text: String) -> Bool {
-        if JText.length(text) > EditorViewModel.maxScriptLength {
+        if JText.length(text) > textLimit {
             notifyKey("import_too_long")
             return false
         }

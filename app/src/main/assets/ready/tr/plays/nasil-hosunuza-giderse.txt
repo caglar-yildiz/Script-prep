@@ -1,0 +1,952 @@
+1. Perde
+
+1. Sahne: İki kardeşin kavgası
+(Oliver'ın evinin bahçesi.)
+(Orlando ile Adam girer.)
+ORLANDO: Hatırladığım kadarıyla Adam, iş şöyle oldu: vasiyetle bana ancak zavallı bin altın bıraktı ve senin de dediğin gibi, hayır duasını kaybetmek istemiyorsa beni iyi yetiştirmesini ağabeyime emretti. Benim derdim de işte orada başlıyor. Ağabeyim Jak'ı okulda tutuyor, gelen haberler onun ilerlemesini altın sözlerle anlatıyor. Bana gelince, beni evde köylü gibi tutuyor, daha doğrusu evde tutup hiç bakmıyor; benim soyumdan bir beyefendi için bir öküzün ahırda beslenmesinden farkı olmayan bir şeye bakmak denir mi? Onun atları benden iyi yetiştiriliyor: hem besiyle gürbüz oluyorlar, hem de binicilik öğretiliyor onlara, bunun için de pahalı biniciler tutuluyor. Ama ben, onun kardeşi, yanında boy atmaktan başka hiçbir şey kazanmıyorum; bunun için onun gübre yığınlarındaki hayvanları da ona benim kadar borçludur. Bana bol bol verdiği bu hiçliğin üstüne, doğanın bana verdiği o bir şeyi de tavrıyla elimden almaya çalışıyor sanki: beni ırgatlarıyla bir sofraya oturtuyor, bana bir kardeşin yerini çok görüyor ve elinden geldiğince bu eğitimsizlikle soyluluğumun altını oyuyor. Beni üzen bu, Adam; içimde olduğunu sandığım babamın ruhu da bu köleliğe isyan etmeye başlıyor. Artık buna katlanmayacağım, gerçi bundan kurtulmanın akıllıca bir yolunu da henüz bilmiyorum.
+ADAM: İşte benim efendim, ağabeyiniz geliyor.
+ORLANDO: Bir kenara çekil Adam, beni nasıl hırpalayacağını duyarsın.
+(Oliver girer.)
+OLİVER: Bak hele, beyefendi! Burada ne yapıyorsun?
+ORLANDO: Hiçbir şey; bana bir şey yapmayı öğretmediler ki.
+OLİVER: Öyleyse ne bozuyorsun, beyefendi?
+ORLANDO: Vallahi efendim, Tanrı'nın yaptığını bozmana yardım ediyorum: senin zavallı, değersiz bir kardeşini, aylaklıkla.
+OLİVER: Vallahi efendim, sen daha hayırlı bir işe bak da bir süre yok ol gözümün önünden.
+ORLANDO: Domuzlarını mı güdeyim, onlarla birlikte kabuk mu kemireyim? Hangi mirası har vurup harman savurdum da bu sefalete düştüm?
+OLİVER: Nerede olduğunu biliyor musun sen, beyefendi?
+ORLANDO: Ah, çok iyi biliyorum efendim: burada, senin bahçende.
+OLİVER: Kimin karşısında olduğunu biliyor musun, beyefendi?
+ORLANDO: Evet, karşısında durduğum adamın beni tanıdığından daha iyi biliyorum. Biliyorum ki sen benim en büyük ağabeyimsin; aynı soylu kandan geldiğimize göre sen de beni öyle tanımalısın. Dünyanın töresi, ilk doğan sen olduğun için seni benden üstün sayar; ama aynı gelenek, aramızda yirmi kardeş olsa bile, benim kanımı elimden almaz. Babamdan bende de senin kadar var; gerçi kabul ediyorum, benden önce gelmen seni onun saygınlığına daha yakın kılıyor.
+OLİVER: Ne, velet!
+ORLANDO: Hadi hadi, büyük ağabey, bu işte sen pek toysun.
+OLİVER: Bana el mi kaldırıyorsun, seni soysuz?
+ORLANDO: Ben soysuz değilim; ben Sör Rowland de Boys'un en küçük oğluyum. O benim babamdı ve böyle bir babanın soysuz evlatlar doğurduğunu söyleyen üç kat soysuzdur. Kardeşim olmasaydın, bu sözün için şu öteki elim dilini koparmadan şu elimi gırtlağından çekmezdim. Kendine sövdün sen.
+ADAM: Tatlı efendilerim, sabırlı olun; babanızın hatırası için barışın.
+OLİVER: Bırak beni, diyorum.
+ORLANDO: Canım istemedikçe bırakmayacağım; beni dinleyeceksin. Babam vasiyetinde sana bana iyi bir eğitim vermeni emretti; sen ise beni bir köylü gibi yetiştirdin, beyefendiye yakışan her türlü niteliği benden gizleyip sakladın. Babamın ruhu bende güçleniyor ve artık buna katlanmayacağım. Ya bana bir beyefendiye yakışan uğraşlar ver, ya da babamın vasiyetle bana bıraktığı o kıt payı ver; onunla gider talihimi satın alırım.
+OLİVER: Peki o bitince ne yapacaksın? Dilenecek misin? Neyse beyefendi, gir içeri; seninle daha fazla uğraşmayacağım. Payından bir kısmını alacaksın. Hadi, beni yalnız bırak.
+ORLANDO: Seni, iyiliğim için gerekenden fazla incitmeyeceğim.
+OLİVER: Sen de onunla git, yaşlı köpek.
+ADAM: Ödülüm "yaşlı köpek" mi oldu? Doğru ya, hizmetinizde dişlerimi döktüm. Tanrı eski efendime rahmet eylesin! O böyle bir söz etmezdi. (Orlando ile Adam çıkar.)
+OLİVER: Demek öyle? Bana kafa tutacak kadar serpildin, ha? Senin bu azgınlığının ilacını vereceğim, hem de bin altını filan vermeden. Hey, Dennis!
+(Dennis girer.)
+DENNİS: Beni mi çağırdınız, efendim?
+OLİVER: Dük'ün güreşçisi Charles benimle konuşmaya gelmedi mi?
+DENNİS: Geldi efendim, kapıda bekliyor, sizinle görüşmek için ısrar ediyor.
+OLİVER: Çağır içeri. (Dennis çıkar.) İyi bir yol olacak bu; güreş de yarın.
+(Charles girer.)
+CHARLES: Günaydın efendim.
+OLİVER: Sevgili Mösyö Charles, yeni sarayda yeni ne haber var?
+CHARLES: Sarayda eski haberden başka haber yok efendim: yani eski dük, küçük kardeşi yeni dük tarafından sürgün edildi; üç dört sadık lort da onunla birlikte gönüllü sürgüne gitti. Onların toprakları ve gelirleri yeni dükü zenginleştiriyor, o da bu yüzden dolaşıp gezmelerine seve seve izin veriyor.
+OLİVER: Dük'ün kızı Rosalind de babasıyla birlikte sürgün edildi mi, biliyor musunuz?
+CHARLES: Yok, edilmedi; çünkü Dük'ün kızı, onun kuzeni, beşikten beri birlikte büyüdükleri için onu öyle seviyor ki, ya onunla sürgüne giderdi ya da onsuz kalırsa ölürdü. Rosalind sarayda; amcası onu kendi kızından aşağı sevmiyor. Hiçbir iki hanım birbirini onlar kadar sevmemiştir.
+OLİVER: Eski dük nerede yaşayacak?
+CHARLES: Diyorlar ki şimdiden Arden Ormanı'na yerleşmiş, yanında da bir sürü neşeli adam varmış. Orada İngiltere'nin eski Robin Hood'u gibi yaşıyorlarmış. Her gün birçok genç beyefendinin yanına akın ettiğini, altın çağdaki insanlar gibi günlerini kaygısızca geçirdiklerini söylüyorlar.
+OLİVER: Ne o, yarın yeni dükün huzurunda güreşiyor musunuz?
+CHARLES: Elbette güreşiyorum efendim; size bir konuyu bildirmeye geldim. Gizlice öğrendim ki efendim, küçük kardeşiniz Orlando kılık değiştirip karşıma çıkmaya, benimle bir el güreşmeye niyetliymiş. Yarın efendim, ben şanım için güreşiyorum; elimden bir yeri kırılmadan kurtulan, iyi iş çıkarmış sayılır. Kardeşiniz daha çok genç ve narin; sizin hatırınız için onu yere sermek istemem, ama karşıma çıkarsa kendi onurum için sermek zorundayım. Bu yüzden, size olan sevgimden, bunu size haber vermeye geldim: ya onu bu niyetinden vazgeçirirsiniz, ya da başına gelecek rezilliği sineye çekersiniz; çünkü bunu kendisi aramış olur, benim hiç istemediğim bir şeydir.
+OLİVER: Charles, bana gösterdiğiniz bu sevgi için teşekkür ederim; karşılığını en güzel biçimde vereceğimi göreceksiniz. Kardeşimin bu niyetinden ben de haberdardım, onu bundan el altından vazgeçirmeye çalıştım, ama kararından dönmüyor. Size söyleyeyim Charles: Fransa'nın en dik kafalı delikanlısıdır o; hırs doludur, herkesin iyi yanını kıskanıp onunla yarışır, öz ağabeyi olan bana karşı gizli gizli alçakça dolaplar çevirir. Bu yüzden siz bildiğiniz gibi davranın; parmağını kırmanızla boynunu kırmanız benim için birdir. Hem kendinizi kollasanız iyi olur; çünkü ona en ufak bir hakaret ederseniz ya da o sizin karşınızda parlak bir zafer kazanmazsa, size zehirle tuzak kurar, hain bir oyunla sizi kapana kıstırır, şu ya da bu dolambaçlı yolla canınızı almadan da peşinizi bırakmaz. Çünkü inanın bana, bunu neredeyse gözyaşlarıyla söylüyorum, bugün yaşayanlar arasında bu kadar genç ve bu kadar kötü bir başkası yoktur. Hem ben onun hakkında kardeşçe konuşuyorum; onu size olduğu gibi didik didik anlatsam, benim yüzüm kızarır, ağlarım, siz de sapsarı kesilip şaşakalırsınız.
+CHARLES: Size geldiğime yürekten sevindim. Yarın gelirse hakkını veririm: bir daha kendi ayağıyla yürüyebilirse, bir daha ödül için güreşmem. Tanrı sizi korusun efendim!
+OLİVER: Hoşça kalın, sevgili Charles. (Charles çıkar.) Şimdi şu yiğit oyuncuyu bir kışkırtayım. Umarım sonunu görürüm; çünkü canım, nedenini bilmeden, hiçbir şeyden ondan nefret ettiği kadar nefret etmiyor. Oysa kibar biri; hiç okula gitmedi ama bilgili, soylu düşüncelerle dolu, her türden insan tarafından büyülenircesine seviliyor; gerçekten de herkesin, özellikle de onu en iyi tanıyan kendi adamlarımın gönlünde öyle bir yeri var ki, ben büsbütün hor görülüyorum. Ama bu böyle uzun sürmeyecek; bu güreşçi her şeyi halledecek. Bana kalan, oğlanı oraya gitmeye kışkırtmak; şimdi gidip onu yapacağım. (Çıkar.)
+
+2. Sahne: Güreş
+(Dük'ün sarayının önündeki çimenlik.)
+(Celia ile Rosalind girer.)
+CELİA: Ne olur Rosalind, tatlı kuzenim, neşelen biraz.
+ROSALİND: Sevgili Celia, içimde olandan fazla neşe gösteriyorum zaten; daha da mı neşeli olmamı istiyorsun? Bana sürgün edilmiş bir babayı unutmayı öğretemiyorsan, olağanüstü bir eğlenceyi hatırlamayı da öğretmeye kalkma.
+CELİA: İşte bundan anlıyorum ki beni, benim seni sevdiğim kadar bütün ağırlığıyla sevmiyorsun. Amcam, yani senin sürgün edilmiş baban, senin amcanı, yani babam Dük'ü sürgün etmiş olsaydı ve sen yine yanımda kalsaydın, sevgime senin babanı kendi babam saymayı öğretebilirdim. Sen de öyle yapardın, eğer bana olan sevgin benim sana olan sevgim kadar dosdoğru yoğrulmuş olsaydı.
+ROSALİND: Peki, kendi durumumu unutup senin durumuna sevineceğim.
+CELİA: Biliyorsun, babamın benden başka çocuğu yok, olacağa da benzemiyor. Hem gerçekten, o ölünce onun mirasçısı sen olacaksın; çünkü onun senin babandan zorla aldığını ben sana sevgiyle geri vereceğim. Namusum üzerine, vereceğim; bu yemini bozarsam canavara döneyim. Onun için, tatlı Gülüm, sevgili Gülüm, neşelen.
+ROSALİND: Bundan sonra neşeleneceğim kuzen, eğlenceler uyduracağım. Dur bakayım; âşık olmaya ne dersin?
+CELİA: Olur, ol bakalım, ama eğlence olsun diye. Ama hiçbir erkeği ciddi ciddi sevme; eğlencesine bile, sadece masum bir kızarmayla namusunla sıyrılabileceğin yerden öteye gitme.
+ROSALİND: Öyleyse eğlencemiz ne olsun?
+CELİA: Oturup şu iyi ev kadını Talih'i alaya alalım da çarkının başından kaldıralım onu; armağanları bundan böyle eşit dağıtılsın.
+ROSALİND: Keşke yapabilsek; çünkü onun iyilikleri hep yanlış yerlere gidiyor, o cömert kör kadın en çok da kadınlara verdiği armağanlarda yanılıyor.
+CELİA: Doğru; çünkü güzel yaptıklarını pek namuslu yapmıyor, namuslu yaptıklarını da çok çirkin yapıyor.
+ROSALİND: Yok, şimdi Talih'in işinden Doğa'nın işine geçtin. Talih dünya nimetlerine hükmeder, Doğa'nın çizdiği yüz hatlarına değil.
+(Touchstone girer.)
+CELİA: Değil mi? Doğa güzel bir yaratık yaptığında, o yaratık Talih yüzünden ateşe düşemez mi? Doğa bize Talih'le alay edecek aklı vermiş olsa da, Talih tartışmayı kesip atmak için şu soytarıyı göndermedi mi?
+ROSALİND: Gerçekten de, Talih Doğa'nın bir doğuştan budalasını Doğa'nın aklını kesip atmaya yollayınca, Talih Doğa'ya ağır basıyor demektir.
+CELİA: Belki de bu Talih'in işi değil, Doğa'nın işidir: bizim doğuştan aklımızın böyle tanrıçalar üzerine tartışamayacak kadar kör olduğunu görüp, bize bileği taşı olsun diye bu doğuştan budalayı göndermiştir; çünkü budalanın kalın kafası her zaman akılların bileği taşıdır. Ne o, akıl küpü! Nereye böyle başıboş?
+TOUCHSTONE: Hanımım, babanızın yanına gelmeniz gerek.
+CELİA: Seni haberci mi yaptılar?
+TOUCHSTONE: Hayır, namusum üzerine, ama sizi almaya gönderildim.
+ROSALİND: Bu yemini nereden öğrendin, soytarı?
+TOUCHSTONE: Bir şövalyeden: namusu üzerine yemin edip krepin iyi olduğunu söylerdi, namusu üzerine yemin edip hardalın bir işe yaramadığını söylerdi. Şimdi ben de iddia ederim ki krep bir işe yaramazdı, hardal da iyiydi; ama yine de şövalye yalan yere yemin etmiş olmuyordu.
+CELİA: Bunu o büyük bilgi yığınınla nasıl kanıtlarsın?
+ROSALİND: Evet ya, haydi çıkar şu bilgeliğinin ağızlığını.
+TOUCHSTONE: İkiniz de şöyle öne çıkın: çenenizi sıvazlayın ve sakalınız üzerine yemin edin ki ben bir düzenbazım.
+CELİA: Sakallarımız üzerine, olsaydı eğer, sen bir düzenbazsın.
+TOUCHSTONE: Düzenbazlığım üzerine, olsaydı eğer, ben de düzenbaz olurdum. Ama olmayan bir şey üzerine yemin ederseniz yalan yere yemin etmiş olmazsınız; işte bu şövalye de namusu üzerine yemin ederken öyleydi, çünkü namusu hiç olmamıştı; olduysa da o krepi ya da o hardalı görmeden çok önce yemin ede ede tüketmişti.
+CELİA: Söylesene, kimi kastediyorsun?
+TOUCHSTONE: Babanız ihtiyar Frederick'in sevdiği birini.
+CELİA: Babamın sevgisi ona onur olarak yeter. Yeter! Onun hakkında daha fazla konuşma; bir gün bu dil uzatman yüzünden kırbaç yiyeceksin.
+TOUCHSTONE: Ne yazık ki akıllıların budalaca yaptığını budalalar akıllıca söyleyemiyor.
+CELİA: Doğru söylüyorsun, vallahi; çünkü budalaların o azıcık aklı susturulduğundan beri, akıllıların o azıcık budalalığı pek gösterişli duruyor. İşte Mösyö Le Beau geliyor.
+ROSALİND: Ağzı haber dolu.
+CELİA: Güvercinlerin yavrularını beslediği gibi onları bizim ağzımıza tıkıştıracak.
+ROSALİND: O zaman haberle tıka basa doyurulmuş oluruz.
+CELİA: Daha iyi; pazarda daha çok para ederiz.
+(Le Beau girer.)
+CELİA: Bonjour, Mösyö Le Beau. Ne haber?
+LE BEAU: Güzel prenses, çok güzel bir eğlenceyi kaçırdınız.
+CELİA: Eğlence mi! Ne renk?
+LE BEAU: Ne renk mi, hanımefendi! Size nasıl cevap vereyim?
+ROSALİND: Aklınız ve talihiniz nasıl elverirse.
+TOUCHSTONE: Ya da Kader Tanrıçaları nasıl buyurursa.
+CELİA: İyi dedin; bunu da malayla sıvadın.
+TOUCHSTONE: Yok, ben ağırlığımı korumazsam—
+ROSALİND: O ağır kokunu kaybedersin.
+LE BEAU: Kafamı karıştırıyorsunuz hanımlar. Size çok güzel bir güreşten söz edecektim, görmeyi kaçırdığınız bir güreşten.
+ROSALİND: Anlatın bize güreşin nasıl olduğunu.
+LE BEAU: Başını anlatayım; hanımefendiler isterse sonunu da görebilirler; çünkü en güzel kısmı daha yapılacak, hem de burada, sizin durduğunuz yerde yapmaya geliyorlar.
+CELİA: Peki, başı; o ölüp gömüldü.
+LE BEAU: Yaşlı bir adam geliyor, üç oğluyla—
+CELİA: Bu başlangıca denk eski bir masal ben de anlatabilirim.
+LE BEAU: Üç yakışıklı genç, boyları posları, endamları yerinde.
+ROSALİND: Boyunlarında da birer ilan: "İşbu belgeyle herkese duyurulur ki..."
+LE BEAU: Üçünün en büyüğü Dük'ün güreşçisi Charles'la güreşti; Charles da onu bir anda yere vurdu, üç kaburgasını kırdı, artık yaşayacağından pek umut yok. İkinciye de öyle yaptı, üçüncüye de. İşte orada yatıyorlar; zavallı ihtiyar babaları da başlarında öyle acıklı ağıtlar yakıyor ki, bütün seyirciler ağlayarak ondan yana çıkıyor.
+ROSALİND: Vah vah!
+TOUCHSTONE: Peki hanımların kaçırdığı eğlence ne, mösyö?
+LE BEAU: İşte bu, anlattığım.
+TOUCHSTONE: İnsan her gün böyle biraz daha akıllanıyor: kaburga kırmanın hanımlar için eğlence olduğunu ilk kez duyuyorum.
+CELİA: Ben de, emin ol.
+ROSALİND: Peki böğründe bu kırık müziği dinlemeye can atan başka biri var mı? Kaburga kırılmasına bayılan bir başkası daha? Bu güreşi seyredecek miyiz, kuzen?
+LE BEAU: Burada kalırsanız seyretmek zorundasınız; çünkü güreş için belirlenen yer burası ve güreşe hazırlar.
+CELİA: İşte, geliyorlar galiba. Kalalım da seyredelim.
+(Boru sesi. Dük Frederick, lortlar, Orlando, Charles ve maiyet girer.)
+DÜK FREDERİCK: Haydi bakalım; delikanlı yalvarmalara kulak asmadığına göre, atılganlığının bedelini kendisi ödesin.
+ROSALİND: Şu mu o adam?
+LE BEAU: Ta kendisi, hanımefendi.
+CELİA: Vah, çok genç! Ama yine de kazanacak gibi bir hali var.
+DÜK FREDERİCK: Ne o, kızım, yeğenim! Güreşi seyretmeye mi süzüldünüz buraya?
+ROSALİND: Evet, hükümdarım, izin verirseniz.
+DÜK FREDERİCK: Pek zevk almayacaksınız, ben size söyleyeyim; adamlar arasında öyle fark var ki. Meydan okuyanın gençliğine acıdığım için onu vazgeçirmek isterdim, ama hiç yalvarmaya gelmiyor. Siz konuşun onunla hanımlar, bakın bakalım ikna edebilecek misiniz.
+CELİA: Onu buraya çağırın, sevgili Mösyö Le Beau.
+DÜK FREDERİCK: Çağır; ben uzak durayım.
+LE BEAU: Mösyö meydan okuyan, prensesler sizi çağırıyor.
+ORLANDO: Bütün saygım ve hürmetimle emirlerindeyim.
+ROSALİND: Delikanlı, güreşçi Charles'a siz mi meydan okudunuz?
+ORLANDO: Hayır, güzel prenses; herkese meydan okuyan o. Ben de ötekiler gibi, gençliğimin gücünü onunla sınamaya geldim sadece.
+CELİA: Genç beyefendi, cesaretiniz yaşınıza göre fazla atak. Bu adamın gücünün acımasız kanıtını gördünüz; kendinize kendi gözlerinizle baksanız, kendinizi aklınızla tartsanız, bu macerada başınıza gelebileceklerden duyacağınız korku size daha denk bir iş öğütlerdi. Kendi iyiliğiniz için, canınızı korumanızı ve bu girişimden vazgeçmenizi rica ediyoruz.
+ROSALİND: Vazgeçin, genç efendi; bu yüzden şanınız küçümsenmeyecek. Güreşin yapılmaması için Dük'e biz ricada bulunuruz.
+ORLANDO: Yalvarırım, beni sert düşüncelerinizle cezalandırmayın; gerçi böyle güzel, böyle seçkin hanımlara bir şeyi geri çevirdiğim için kendimi çok suçlu buluyorum. Ama güzel gözleriniz ve iyi dilekleriniz sınavımda bana eşlik etsin. Yenilirsem, hiçbir zaman gözde olmamış birinin utancı olur bu; öldürülürsem, zaten ölmeye razı olan birinin ölümü. Dostlarıma bir haksızlık etmiş olmam, çünkü arkamdan ağlayacak kimsem yok; dünyaya da bir zararım olmaz, çünkü bu dünyada hiçbir şeyim yok. Dünyada sadece bir yer kaplıyorum, ben orayı boşaltınca daha iyi biri doldurabilir.
+ROSALİND: Bende olan o azıcık güç, keşke sizde olsaydı.
+CELİA: Benimki de, onunkine eklensin.
+ROSALİND: Hoşça kalın. Dilerim Tanrı sizin hakkınızda yanıldığımı göstersin!
+CELİA: Yüreğinizin dilekleri sizinle olsun!
+CHARLES: Hani, toprak anasının koynuna yatmaya can atan o yiğit delikanlı nerede?
+ORLANDO: Hazır, efendim; ama onun gönlünde daha mütevazı bir niyet var.
+DÜK FREDERİCK: Yalnızca bir el güreşeceksin.
+CHARLES: Hiç merak etmeyin efendimiz; birincisinden vazgeçirmek için bu kadar dil döktüğünüz adamı ikinciye ikna etmeniz gerekmeyecek.
+ORLANDO: Sonradan benimle alay etmek niyetindeyseniz, önceden alay etmeyecektiniz. Ama haydi, buyurun.
+ROSALİND: Herkül yardımcınız olsun, delikanlı!
+CELİA: Keşke görünmez olsaydım da o güçlü herifi bacağından yakalasaydım. (Güreşirler.)
+ROSALİND: Ah, ne harika bir genç!
+CELİA: Gözümde yıldırım olsaydı, kimin yere düşeceğini bilirdim. (Bağrışma. Charles yere serilir.)
+DÜK FREDERİCK: Yeter, yeter.
+ORLANDO: Hayır, yalvarırım efendimiz; daha ısınmadım bile.
+DÜK FREDERİCK: Nasılsın, Charles?
+LE BEAU: Konuşamıyor, lordum.
+DÜK FREDERİCK: Götürün onu. Adın ne, delikanlı?
+ORLANDO: Orlando, hükümdarım; Sör Rowland de Boys'un en küçük oğlu.
+DÜK FREDERİCK: Keşke başka birinin oğlu olsaydın. Dünya babanı onurlu bir adam sayardı, ama ben onu hep kendime düşman buldum. Başka bir soydan gelseydin, bu işinle beni daha çok memnun ederdin. Ama hoşça kal; yiğit bir gençsin. Keşke bana başka bir babadan söz etseydin. (Dük Frederick, maiyeti ve Le Beau çıkar.)
+CELİA: Ben babam olsaydım, kuzen, böyle yapar mıydım?
+ORLANDO: Sör Rowland'ın oğlu, en küçük oğlu olmakla daha çok gurur duyuyorum; bu adı Frederick'in evlatlık mirasçısı olmak için bile değişmem.
+ROSALİND: Babam Sör Rowland'ı canı gibi severdi, bütün dünya da babamla aynı fikirdeydi. Bu gencin onun oğlu olduğunu önceden bilseydim, böyle bir tehlikeye atılmadan önce ricalarıma gözyaşlarımı da katardım.
+CELİA: Sevgili kuzenim, gidip ona teşekkür edelim, yüreklendirelim onu; babamın kaba ve kıskanç huyu içime dokunuyor. Efendim, bunu hak ettiniz. Aşkta verdiğiniz sözleri, burada her beklentiyi aştığınız kadar hakkıyla tutarsanız, sevgiliniz mutlu olacak.
+ROSALİND: Beyefendi, (Boynundaki zinciri çıkarıp ona verir.) bunu benim için takın; talihle arası bozuk birinden, daha fazlasını verirdi ama eli yetmiyor. Gidelim mi, kuzen?
+CELİA: Evet. Hoşça kalın, yakışıklı beyefendi.
+ORLANDO: Teşekkür ederim bile diyemiyor muyum? İçimdeki en iyi yanlarım yere serildi; burada ayakta duran, ancak bir nişan kuklası, cansız bir kütük.
+ROSALİND: Bizi geri çağırıyor. Gururum da talihimle birlikte yere düştü; ne istediğini sorayım. Seslendiniz mi, efendim? Efendim, iyi güreştiniz; düşmanlarınızdan fazlasını yere serdiniz.
+CELİA: Gelecek misin, kuzen?
+ROSALİND: Geliyorum. Hoşça kalın. (Rosalind ile Celia çıkar.)
+ORLANDO: Hangi tutku dilime bu ağırlıkları bağlıyor? Onunla konuşamıyorum, oysa o konuşmaya çağırdı. Ah zavallı Orlando, sen yere serildin! Ya Charles ya da ondan daha zayıf bir şey alt etti seni.
+(Le Beau yeniden girer.)
+LE BEAU: Sevgili efendim, dost olarak size öğüdüm şu: buradan gidin. Yüksek övgüyü, içten alkışı ve sevgiyi hak etmiş olsanız da, Dük'ün şimdiki hali öyle ki, yaptığınız her şeyi ters yorumluyor. Dük'ün huyu değişkendir; gerçekte nasıl biri olduğunu benim söylememden çok sizin kestirmeniz yakışır.
+ORLANDO: Teşekkür ederim, efendim. Ne olur bana şunu söyleyin: burada güreşte bulunan o iki hanımdan hangisi Dük'ün kızıydı?
+LE BEAU: Tavırlarına bakarsak ikisi de onun kızı değil. Ama gerçekte kısa boylusu onun kızı; öteki sürgün edilen dükün kızı, gaspçı amcası tarafından kendi kızına arkadaşlık etsin diye burada alıkonuyor. İkisinin sevgisi, kız kardeşler arasındaki doğal bağdan da değerlidir. Ama size şunu söyleyebilirim: son zamanlarda bu dük o kibar yeğenine karşı hoşnutsuzluk beslemeye başladı; bunun da halkın onu erdemleri için övmesinden ve iyi babasının hatırı için ona acımasından başka bir gerekçesi yok. Canım üzerine yemin ederim, onun bu hanıma karşı kini yakında patlak verecek. Efendim, hoşça kalın. İleride, bundan daha iyi bir dünyada, sizi daha çok sevmek ve daha yakından tanımak isterim.
+ORLANDO: Size çok minnettarım; hoşça kalın. (Le Beau çıkar.) Demek yağmurdan kaçarken doluya tutulacağım; zorba bir dükten zorba bir ağabeye düşeceğim. Ama ah, ilahi Rosalind! (Çıkar.)
+
+3. Sahne: Rosalind sürgün ediliyor
+(Saraydaki bir oda.)
+(Celia ile Rosalind girer.)
+CELİA: Hey kuzen! Hey Rosalind! Küpid aşkına! Tek bir söz yok mu?
+ROSALİND: Bir köpeğe atacak kadar bile yok.
+CELİA: Yok, senin sözlerin köpeklere harcanmayacak kadar değerli; birkaçını bana at. Hadi, sebeplerle sakat bırak beni.
+ROSALİND: O zaman iki kuzen birden yatağa düşer: biri sebeplerle sakatlanmış, öteki sebepsiz delirmiş.
+CELİA: Peki bütün bunlar baban için mi?
+ROSALİND: Hayır, bir kısmı da çocuklarımın müstakbel babası için. Ah, şu iş günü dünyası ne kadar dikenle dolu!
+CELİA: Onlar sadece pıtrak, kuzen, bayram eğlencesinde sana atılmış. Herkesin yürüdüğü yollardan gitmezsek eteklerimize bile takılırlar.
+ROSALİND: Eteğimden silkip atabilirdim; ama bu pıtraklar yüreğimde.
+CELİA: Kes at onları.
+ROSALİND: Keserdim, ama ben ona kesildim.
+CELİA: Hadi hadi, duygularınla güreş.
+ROSALİND: Ah, onlar benden daha iyi bir güreşçiden yana!
+CELİA: Ah, sana iyi dileklerim! Zamanı gelince sen de bir güreş tutarsın, sırtın yere gelmek pahasına bile. Ama bu şakaları işten çıkarıp ciddi ciddi konuşalım: bu kadar birdenbire, ihtiyar Sör Rowland'ın en küçük oğluna böyle sıkı bir sevgiyle tutulman mümkün mü?
+ROSALİND: Babam Dük, onun babasını candan severdi.
+CELİA: Bundan senin de oğlunu candan sevmen mi çıkar? Bu mantıkla benim de ondan nefret etmem gerek, çünkü babam onun babasından candan nefret ederdi; ama ben Orlando'dan nefret etmiyorum.
+ROSALİND: Hayır, vallahi, benim hatırım için ondan nefret etme.
+CELİA: Niye etmeyeyim? Hak etmiyor mu?
+ROSALİND: Ben onu bunun için seveyim, sen de ben sevdiğim için sev. Bak, Dük geliyor.
+CELİA: Gözleri öfke dolu.
+(Dük Frederick, lortlarla girer.)
+DÜK FREDERİCK: Küçükhanım, en tez elden hazırlan ve sarayımızdan çık git.
+ROSALİND: Ben mi, amca?
+DÜK FREDERİCK: Sen, yeğenim. On gün içinde sarayımıza yirmi mil kadar yakın bir yerde bulunursan, bunun için ölürsün.
+ROSALİND: Yalvarırım efendimiz, suçumun ne olduğunu bilerek gideyim. Kendimle aklım başında konuşuyorsam, kendi arzularımı tanıyorsam, düş görmüyorsam ya da çıldırmamışsam (ki öyle olmadığıma inanıyorum), o zaman, sevgili amcam, henüz doğmamış bir düşüncede bile size karşı bir kusurum olmadı.
+DÜK FREDERİCK: Bütün hainler böyle yapar: aklanmak sözle olsaydı, hepsi Tanrı'nın lütfu kadar masum olurdu. Sana güvenmediğimi bilmen yeter.
+ROSALİND: Ama güvensizliğiniz beni hain yapamaz. Söyleyin bana, bu şüphe neye dayanıyor?
+DÜK FREDERİCK: Babanın kızısın; bu kadarı yeter.
+ROSALİND: Efendimiz onun dükalığını aldığında da öyleydim; efendimiz onu sürgün ettiğinde de öyleydim. İhanet miras kalmaz, lordum; kalsa bile, yakınlarımızdan geçse bile, bana ne? Babam hain değildi. O halde, sevgili hükümdarım, yoksulluğumu hainlik sanacak kadar beni yanlış anlamayın.
+CELİA: Sevgili hükümdarım, beni dinleyin.
+DÜK FREDERİCK: Evet, Celia; onu senin hatırın için alıkoyduk, yoksa babasıyla birlikte o da başını alıp giderdi.
+CELİA: O zaman kalmasını ben rica etmemiştim; bu sizin isteğiniz, sizin acımanızdı. O sıralar onun değerini bilemeyecek kadar küçüktüm; ama şimdi onu tanıyorum. O hainse, ben de hainim: hep birlikte uyuduk, aynı anda kalktık, birlikte öğrendik, birlikte oynadık, birlikte yedik; nereye gittiysek Juno'nun kuğuları gibi hep çift gittik, hiç ayrılmadık.
+DÜK FREDERİCK: O senin için fazla kurnaz. O yumuşaklığı, hatta sessizliği ve sabrı halka bir şeyler söylüyor, halk da ona acıyor. Sen budalanın tekisin: o senin adını çalıyor. O gidince sen daha parlak görünür, daha erdemli gözükürsün. Onun için ağzını açma; onun hakkında verdiğim hüküm kesin ve geri dönülmez: o sürgün edildi.
+CELİA: O hükmü öyleyse bana da verin, hükümdarım: ben onsuz yaşayamam.
+DÜK FREDERİCK: Sen budalanın tekisin. Sen de yeğenim, hazırlığını yap: süreyi aşarsan, namusum üzerine, sözümün bütün yüceliği üzerine, ölürsün. (Dük Frederick ile lortlar çıkar.)
+CELİA: Ah zavallı Rosalind'im, nereye gideceksin? Babanı mı değiştireceksin? Ben sana benimkini veririm. Sana emrediyorum, benden fazla üzülme.
+ROSALİND: Benim daha çok sebebim var.
+CELİA: Yok, kuzen. Ne olur neşelen; bilmiyor musun, Dük beni, kendi kızını sürgün etti?
+ROSALİND: Etmedi ki.
+CELİA: Etmedi mi? Demek Rosalind'de, sana seninle benim bir olduğumuzu öğreten o sevgi yok. Ayrılacak mıyız? Birbirimizden kopacak mıyız, tatlı kızım? Hayır: babam kendine başka bir mirasçı arasın. Onun için benimle birlikte düşün: nasıl kaçacağız, nereye gideceğiz, yanımıza ne alacağız. Bu değişikliği tek başına üstlenmeye, derdini tek başına taşıyıp beni dışarıda bırakmaya kalkma. Çünkü dertlerimize solgun bakan şu gök üzerine yemin ederim, ne dersen de, seninle geleceğim.
+ROSALİND: Peki nereye gideceğiz?
+CELİA: Arden Ormanı'nda amcamı aramaya.
+ROSALİND: Eyvah, bizim gibi genç kızlar için bu kadar uzağa yolculuk etmek ne tehlikeli olur! Güzellik hırsızları altından çabuk kışkırtır.
+CELİA: Ben yoksul, kılıksız giysiler giyer, yüzümü biraz toprak boyasıyla karalarım; sen de öyle yap. Böylece yolumuza gideriz, hiçbir saldırganı da kışkırtmayız.
+ROSALİND: Ben herkesten uzun boylu olduğuma göre, tepeden tırnağa erkek gibi giyinsem daha iyi olmaz mı? Belimde gösterişli bir pala, elimde bir yaban domuzu mızrağı; yüreğimde de ne kadar gizli kadın korkusu varsa yatsın orada, dışımız kabadayı ve savaşçı olur, tıpkı kılık kıyafetiyle göz dağı veren nice erkek korkağın yaptığı gibi.
+CELİA: Erkek olunca sana ne diyeyim?
+ROSALİND: Jüpiter'in kendi sakisinden aşağı bir ad istemem; onun için bana Ganimed demeye bak. Peki sana ne diyeceğiz?
+CELİA: Durumuma uygun bir şey: artık Celia değil, Aliena.
+ROSALİND: Peki kuzen, babanın sarayından şu soytarıyı da kaçırmaya çalışsak? Yolculuğumuzda bize avuntu olmaz mı?
+CELİA: O benimle dünyanın öbür ucuna bile gelir; onu razı etmeyi bana bırak. Haydi gidelim; mücevherlerimizi, paramızı toplayalım, kaçışımdan sonra peşimize düşeceklerden saklanmak için en uygun zamanı, en güvenli yolu düşünelim. Şimdi gönül rahatlığıyla gidiyoruz: sürgüne değil, özgürlüğe. (Çıkarlar.)
+
+2. Perde
+
+1. Sahne: Yaralı geyik
+(Arden Ormanı.)
+(Eski Dük, Amiens ve ormancı kılığında iki üç lort girer.)
+ESKİ DÜK: Söyleyin, sürgün yoldaşlarım, kardeşlerim: eski alışkanlık bu hayatı boyalı gösterişin hayatından daha tatlı kılmadı mı? Bu ormanlar kıskanç saraydan daha güvenli değil mi? Burada yalnızca Âdem'in cezasını çekiyoruz, mevsimlerin değişmesini: kış rüzgârının buz gibi dişini, kaba azarını. O rüzgâr bedenimi ısırıp üstüme estiğinde, soğuktan büzülene dek, gülümser de derim ki: “Bu dalkavukluk değil; bunlar bana ne olduğumu tenimde hissettirerek anlatan danışmanlar.” Felaketin faydaları tatlıdır; tıpkı çirkin, zehirli kara kurbağasının yine de başında değerli bir mücevher taşıması gibi. Kalabalıktan uzak bu hayatımız ağaçlarda dil, akan derelerde kitap, taşlarda vaaz, her şeyde bir iyilik bulur. Ben bunu hiçbir şeye değişmem.
+AMİENS: Ne mutlu size, efendimiz; talihin inadını böyle sakin, böyle tatlı bir dile çevirebiliyorsunuz.
+ESKİ DÜK: Haydi, gidip kendimize geyik avlayalım mı? Ama yine de içime dokunuyor: bu ıssız şehrin yerli yurttaşları olan o zavallı benekli budalaların, kendi topraklarında, çatal uçlu oklarla yuvarlak sağrılarının delinmesi.
+BİRİNCİ LORT: Gerçekten, efendimiz, melankolik Jak da buna üzülüyor; hatta bu konuda, sizi sürgüne gönderen kardeşinizden daha büyük bir gaspçı olduğunuza yemin ediyor. Bugün Lort Amiens ile ben, o, bu ormanda şırıl şırıl akan derenin üstüne eski kökü uzanan bir meşenin altında boylu boyunca yatarken arkasına sessizce sokulduk. Tam oraya, avcının okuyla yaralanmış, sürüsünden ayrı düşmüş zavallı bir geyik can çekişmeye gelmişti. Gerçekten, efendimiz, zavallı hayvan öyle iniltiler çıkarıyordu ki her soluğunda derisi patlayacak gibi geriliyordu; iri, yuvarlak gözyaşları masum burnundan acıklı bir kovalamaca içinde birbiri ardına yuvarlanıyordu. Melankolik Jak'ın gözünü ayırmadığı o tüylü budala, hızlı derenin tam kıyısında durmuş, gözyaşlarıyla dereyi büyütüyordu.
+ESKİ DÜK: Peki Jak ne dedi? Bu manzaradan bir ahlak dersi çıkarmadı mı?
+BİRİNCİ LORT: Ah, çıkarmaz olur mu, bin bir benzetme çıkardı. Önce, zaten dolu dereye gözyaşı dökmesi üstüne: “Zavallı geyik,” dedi, “dünya adamları gibi vasiyetini yapıyorsun: fazlasıyla olana bir fazlasını daha bırakıyorsun.” Sonra, orada yapayalnız, kadife postlu dostlarınca terk edilmiş olmasına: “Doğru,” dedi, “sefalet kalabalığın akışını işte böyle böler.” Derken karnı otla dolmuş, kaygısız bir sürü yanından sekerek geçti, durup ona bir selam bile vermedi. “Hah,” dedi Jak, “geçin gidin, sizi semiz, yağlı kentliler; moda bu işte: ne diye bakacaksınız ki o zavallı, batık iflasçıya?” Böylece ağzına geleni söyleyerek kırın, kentin, sarayın, evet, şu bizim hayatımızın da bedenini delip geçti; hayvanları kendilerine ayrılmış, doğup büyüdükleri yurtta korkutup kırdığımız için bizim düpedüz gaspçı, zorba, hatta daha beter şeyler olduğumuza yemin etti.
+ESKİ DÜK: Onu bu düşüncelere dalmış halde mi bıraktınız?
+İKİNCİ LORT: Evet, efendimiz; hıçkıran geyiğe ağlıyor, üstüne yorumlar yapıyordu.
+ESKİ DÜK: Gösterin bana o yeri; böyle somurtkan nöbetlerindeyken onunla atışmayı severim, çünkü o zaman söyleyecek çok şeyi olur.
+BİRİNCİ LORT: Sizi hemen ona götüreyim. (Çıkarlar.)
+
+2. Sahne: Kaçakların ardından
+(Saraydan bir oda.)
+(Dük Frederick, lortlarla birlikte girer.)
+DÜK FREDERİCK: Hiç kimsenin onları görmemiş olması mümkün mü? Olamaz: sarayımdaki bazı alçaklar bu işe göz yummuş, ortak olmuş.
+BİRİNCİ LORT: Onu gören tek bir kişi bile duymadım. Odasındaki nedimeler onu yatarken görmüşler; sabah erkenden de yatağı hanımlarından yoksun bulmuşlar.
+İKİNCİ LORT: Efendimiz, sık sık güldüğünüz o pasaklı soytarı da kayıp. Prensesin nedimesi Hisperia itiraf ediyor: kızınızla kuzeninin, kaslı Charles'ı daha geçenlerde yere seren güreşçinin meziyetlerini, inceliklerini göklere çıkardıklarını gizlice duymuş. Nereye gittilerse o delikanlının da mutlaka yanlarında olduğuna inanıyor.
+DÜK FREDERİCK: Ağabeyine adam gönderin; o yakışıklı yiğidi buraya getirin. O yoksa ağabeyini bana getirin, kardeşini ona buldurtacağım. Hemen yapın bunu; bu budala kaçakları geri getirene dek aramayı da soruşturmayı da gevşetmeyin. (Çıkarlar.)
+
+3. Sahne: Adam'ın uyarısı
+(Oliver'ın evinin önü.)
+(Orlando ile Adam girer, karşılaşırlar.)
+ORLANDO: Kim var orada?
+ADAM: Ne, genç efendim mi? Ah, soylu efendim! Ah, tatlı efendim! Ah, yaşlı Sör Rowland'ın yadigârı! Ne işiniz var burada? Neden bu kadar erdemlisiniz? Neden insanlar sizi seviyor? Neden bu kadar soylu, güçlü, yiğitsiniz? Huysuz Dük'ün gürbüz pehlivanını yenecek kadar neden gözü karaydınız? Şanınız sizden önce eve fazla çabuk ulaştı. Bilmez misiniz, efendim, bazı insanların meziyetleri onlara düşman gibi hizmet eder? Sizinkiler de öyle: erdemleriniz, soylu efendim, size karşı kutsal, mübarek birer hain. Ah, bu nasıl bir dünya ki güzel olan, onu taşıyanı zehirliyor!
+ORLANDO: Ne oldu, ne var?
+ADAM: Ah, talihsiz genç! Bu kapıdan içeri girmeyin; bu çatının altında bütün meziyetlerinizin düşmanı yaşıyor. Ağabeyiniz... hayır, ağabey değil; ama yine de oğlu... yok, oğlu da değil, ona oğlu demeyeceğim, babası demek üzere olduğum adamın... sizin övüldüğünüzü duymuş. Bu gece her zaman yattığınız odayı, siz içindeyken yakmayı düşünüyor. Bunu beceremezse sizi ortadan kaldırmak için başka yollar bulacak. Onu da, kurduğu tuzakları da kulak misafiri olup duydum. Burası size yer değil; bu ev bir mezbahadan başka bir şey değil: ondan tiksinin, korkun, içine girmeyin.
+ORLANDO: Peki nereye gitmemi istiyorsun, Adam?
+ADAM: Nereye olursa, yeter ki buraya gelmeyin.
+ORLANDO: Ne yani, gidip ekmeğimi dilenmemi mi istiyorsun? Yoksa alçak, azgın bir kılıçla yol kenarında hırsızlıkla geçinmemi mi? Ya bunu yapacağım ya da ne yapacağımı bilemeyeceğim; ama elimden ne gelirse gelsin, bunu yapmayacağım. Yolundan sapmış bir kanın, kana susamış bir ağabeyin kinine boyun eğmeyi yeğlerim.
+ADAM: Öyle yapmayın. Babanızın yanında hizmet ederken tutumla biriktirdiğim beş yüz altınım var; yaşlı kollarım hizmet edemez olduğunda, kimsenin umursamadığı yaşlılığım bir köşeye atıldığında bana sütanne olsun diye saklamıştım. Alın onu; kuzgunları besleyen, evet, serçenin bile rızkını önceden gözeten O, yaşlılığımın tesellisi olsun! İşte altınlar; hepsini size veriyorum. Bırakın uşağınız olayım. Yaşlı görünsem de güçlüyüm, dinçim; çünkü gençliğimde kanıma ateşli, azdırıcı içkiler katmadım, insanı zayıf düşüren, takatini kesen şeylerin peşinden yüzsüzce koşmadım. Bu yüzden yaşlılığım dinç bir kış gibidir: ayazlı ama tatlı. Bırakın sizinle geleyim; bütün işlerinizde, bütün ihtiyaçlarınızda daha genç bir adamın hizmetini görürüm.
+ORLANDO: Ah, iyi yürekli ihtiyar, eski dünyanın sarsılmaz hizmeti sende ne güzel görünüyor; o zamanlar hizmet ücret için değil, görev için terlerdi! Sen bu zamanın modasına uymuyorsun: şimdi kimse terfiden başka bir şey için terlemiyor, terfiyi alınca da hizmetini o elde edişle boğuyor. Seninle öyle değil. Ama zavallı ihtiyar, sen çürük bir ağacı budamaktasın; bütün emeğine, bütün özenine karşılık tek bir çiçek bile veremeyecek bir ağacı. Ama gel, birlikte yola düşelim; gençlikte kazandığın ücreti harcayıp bitirmeden kendimize küçük, sakin bir huzur buluruz elbet.
+ADAM: Efendim, siz önden gidin, ben son nefesime dek, dürüstlükle, sadakatle peşinizden gelirim. On yedi yaşımdan seksenime az kalana dek burada yaşadım; ama artık burada yaşamam. On yedisinde nice kişi kısmetini arar; sekseninde ise her şeye geç kalınmıştır. Yine de talih bana bundan iyi bir ödül veremez: iyi bir ölüm, efendime borçsuz bir ölüm. (Çıkarlar.)
+
+4. Sahne: Arden'e varış
+(Arden Ormanı.)
+(Ganimed kılığında Rosalind, Aliena kılığında Celia ve Touchstone girer.)
+ROSALİND: Ah, Jüpiter, ruhum ne kadar yorgun!
+TOUCHSTONE: Bacaklarım yorgun olmasa ruhum umurumda bile olmazdı.
+ROSALİND: Erkek kılığımı utandırıp bir kadın gibi ağlamak geliyor içimden; ama zayıf cinsi teselli etmeliyim, çünkü ceketle pantolon etekliğin karşısında yiğit görünmek zorunda. Haydi, cesur ol, iyi Aliena!
+CELİA: Ne olur, bana katlanın; daha fazla yürüyemem.
+TOUCHSTONE: Bana kalırsa size katlanmak sizi sırtımda taşımaktan iyidir; gerçi sizi taşısam da pek yük taşımış sayılmazdım, çünkü kesenizde ağırlık yapacak tek kuruş yoktur herhalde.
+ROSALİND: Eh, işte Arden Ormanı.
+TOUCHSTONE: Evet, işte Arden'deyim; budalanın da budalasıyım. Evdeyken daha iyi bir yerdeydim; ama yolcu dediğin halinden memnun olmalı.
+ROSALİND: Evet, memnun ol bakalım, iyi Touchstone.
+(Korin ile Silvius girer.)
+ROSALİND: Bak, kim geliyor; bir genç, bir ihtiyar, ciddi ciddi konuşuyorlar.
+KORİN: Böyle yaparsan seni hep hor görür.
+SİLVİUS: Ah, Korin, onu ne kadar sevdiğimi bir bilsen!
+KORİN: Biraz tahmin ediyorum; ben de vaktiyle sevdim.
+SİLVİUS: Hayır, Korin, sen yaşlısın, tahmin edemezsin; gençliğinde gece yarısı yastığına iç çeken âşıklar kadar sadık bir âşık olsan bile. Ama aşkın hiç benimki gibi olduysa, ki eminim hiçbir erkek böyle sevmemiştir, hayalin seni kaç tane gülünç işe sürükledi?
+KORİN: Binlercesine; hepsini de unuttum.
+SİLVİUS: Ah, demek o kadar yürekten sevmemişsin! Aşkın seni sürüklediği en küçük deliliği bile hatırlamıyorsan, sen sevmemişsin demektir. Ya da benim şimdi yaptığım gibi oturup sevgilini öve öve dinleyenini bıktırmadıysan, sen sevmemişsin demektir. Ya da tutkum beni şimdi nasıl sürüklüyorsa, öyle birdenbire kalabalıktan kopup gitmediysen, sen sevmemişsin demektir. Ah, Febe, Febe, Febe! (Çıkar.)
+ROSALİND: Vah zavallı çoban! Senin yarana bakarken, ne acı talih, kendi yaramı buldum.
+TOUCHSTONE: Ben de kendiminkini. Hatırlıyorum, âşıkken kılıcımı bir taşa vurup kırmış, taşa da “Al bakalım, gece gece Jane Smile'a sokulmanın cezası!” demiştim. Hatırlıyorum, onun çamaşır tokmağını, çatlamış güzel elleriyle sağdığı ineğin memelerini öperdim. Hatırlıyorum, onun yerine bir bezelye kabuğuna kur yapmıştım; ondan bir çift tane alıp ona geri vermiş, gözyaşları içinde “Bunları benim hatırım için takın” demiştim. Biz gerçek âşıklar tuhaf taklalar atarız; ama doğada her şey nasıl ölümlüyse, aşka düşen her yaradılış da öyle ölümüne delirir.
+ROSALİND: Farkında olduğundan daha akıllıca konuşuyorsun.
+TOUCHSTONE: Yok, kendi aklımın farkına ancak ayağım ona takılıp da incik kemiğimi kırınca varırım.
+ROSALİND: Jüpiter, Jüpiter! Bu çobanın sevdası, benim derdimin tıpkısı.
+TOUCHSTONE: Benimkinin de; ama bende biraz bayatladı.
+CELİA: Ne olur, biriniz şu adama sorsun, altın karşılığı bize biraz yiyecek verir mi; açlıktan bayılmak üzereyim.
+TOUCHSTONE: Hey, sen, budala!
+ROSALİND: Sus, budala; o senin akraban değil.
+KORİN: Kim çağırıyor?
+TOUCHSTONE: Senden üstün olanlar, efendi.
+KORİN: Değilse pek zavallı haldeler demektir.
+ROSALİND: Sus diyorum. İyi akşamlar, dostum.
+KORİN: Size de iyi akşamlar, soylu efendim; hepinize de.
+ROSALİND: Rica ederim, çoban, bu ıssız yerde sevgiyle ya da altınla konukseverlik satın alınabiliyorsa, bizi dinlenip karnımızı doyurabileceğimiz bir yere götür. Yolculuktan bitkin düşmüş genç bir kız var burada; yardım bekliyor, bayılmak üzere.
+KORİN: Güzel efendim, ona acıyorum; kendim için değil, onun hatırı için, keşke elimden ona yardım edecek kadar çok şey gelse. Ama ben başka bir adamın çobanıyım, otlattığım koyunların yününü ben kırkmam. Efendim pinti huylu biridir; konukseverlik göstererek cennetin yolunu bulmak pek umurunda değildir. Üstelik kulübesi, sürüleri, otlakları da şimdi satılık; o burada olmadığı için de ağılımızda şu anda yiyebileceğiniz bir şey yok. Ama ne varsa, gelin görün; benim adıma söyleyeyim, baş üstünde yeriniz var.
+ROSALİND: Sürüsünü, otlağını kim satın alacak?
+KORİN: Az önce burada gördüğünüz o genç çoban; ama satın almak hiç umurunda değil.
+ROSALİND: Rica ederim, dürüstlüğe aykırı değilse, kulübeyi, otlağı, sürüyü sen satın al; parasını biz veririz.
+CELİA: Senin ücretini de artırırız. Bu yeri sevdim; burada seve seve vakit geçirebilirim.
+KORİN: Burası satılık, orası kesin. Benimle gelin; toprağı, getirisini, bu hayatı dinleyip de beğenirseniz, size çok sadık bir çoban olurum, altınınızla da çiftliği hemen satın alırım. (Çıkarlar.)
+
+5. Sahne: Yeşil ağacın altında
+(Orman.)
+(Amiens, Jak ve başkaları girer.)
+(Şarkı.)
+AMİENS: Yeşil ağacın altında Kim benimle uzanmak ister, Kim neşeli sesini Tatlı kuşun ötüşüne katar, Gelsin buraya, gelsin buraya, gelsin buraya: Burada yoktur ona Hiçbir düşman Kıştan, sert havadan başka.
+JAK: Daha, daha, ne olur, daha.
+AMİENS: Sizi melankolik yapar, Mösyö Jak.
+JAK: Sağ olsun. Daha, ne olur, daha. Gelincik yumurtayı nasıl emerse, ben de bir şarkıdan öyle melankoli emerim. Daha, ne olur, daha.
+AMİENS: Sesim çatlak; sizi memnun edemeyeceğimi biliyorum.
+JAK: Beni memnun etmenizi istemiyorum; şarkı söylemenizi istiyorum. Haydi, daha; bir kıta daha. Kıta mı diyorsunuz onlara?
+AMİENS: Nasıl isterseniz, Mösyö Jak.
+JAK: Yok, adları umurumda değil; bana borçları yok ki. Söyleyecek misiniz?
+AMİENS: Kendi keyfim için değil, sizin isteğiniz için söylerim.
+JAK: Peki o zaman, bir gün birine teşekkür edersem size ederim; ama iltifat dedikleri şey iki babunun karşılaşmasına benzer. Bir adam bana yürekten teşekkür edince sanki ona bir kuruş vermişim de o da bana dilenci teşekkürü ediyormuş gibi gelir. Haydi, söyleyin; söylemek istemeyenler de dillerini tutsun.
+AMİENS: Peki, şarkıyı bitireyim. Beyler, siz de bu arada sofrayı kurun; Dük bu ağacın altında içecek. Bütün gün sizi arayıp durdu.
+JAK: Ben de bütün gün ondan kaçıp durdum. Benim için fazla tartışmacı. Ben de onun kadar çok şey düşünürüm, ama göğe şükreder, bunlarla övünmem. Haydi, şakıyın, haydi.
+(Şarkı.)
+AMİENS: (Hep birlikte.) Kim hırstan kaçar, Güneşte yaşamayı sever, Yiyeceğini kendi arar, Bulduğuyla yetinirse, Gelsin buraya, gelsin buraya, gelsin buraya: Burada yoktur ona Hiçbir düşman Kıştan, sert havadan başka.
+JAK: Bu ezgiye, dün hayal gücüme inat yazdığım bir kıtayı vereyim size.
+AMİENS: Ben de söylerim.
+JAK: Şöyle gider: Eğer olur da bir gün Biri eşek kesilirse, Bırakıp malını, rahatını, İnatçı keyfine uyarsa, Ducdame, ducdame, ducdame: Burada vardır ona Kendi gibi koca budalalar, Yanıma gelirse eğer.
+AMİENS: Nedir o “ducdame”?
+JAK: Budalaları bir halkada toplanmaya çağıran Yunanca bir büyü sözü. Gidip uyuyayım, uyuyabilirsem; uyuyamazsam Mısır'ın bütün ilk doğanlarına sövüp sayarım.
+AMİENS: Ben de Dük'ü aramaya gideyim; ziyafeti hazır. (Ayrı ayrı çıkarlar.)
+
+6. Sahne: Aç düşen Adam
+(Orman.)
+(Orlando ile Adam girer.)
+ADAM: Sevgili efendim, daha fazla yürüyemem. Ah, açlıktan ölüyorum! İşte buraya uzanıp mezarımın boyunu ölçüyorum. Elveda, iyi efendim.
+ORLANDO: Ne oldu, Adam! Yüreğin bu kadar mı? Biraz yaşa; biraz dayan; biraz neşelen. Bu yabani orman vahşi bir şey çıkarırsa, ya ben ona yem olurum ya da onu sana yem diye getiririm. Ölüme gücünden çok hayalin yakın. Benim hatırım için rahat ol; ölümü bir süre kol boyu uzakta tut. Hemen yanına döneceğim; sana yiyecek bir şey getirmezsem ölmene izin veririm; ama ben dönmeden ölürsen emeğimle alay etmiş olursun. Hah, işte böyle! Yüzün güldü; hemen dönerim. Ama soğuk havada yatıyorsun: gel, seni bir kuytuya taşıyayım. Bu ıssızlıkta canlı bir şey yaşıyorsa, yemek yok diye ölmeyeceksin. Neşelen, iyi Adam! (Çıkarlar.)
+
+7. Sahne: Bütün dünya bir sahne
+(Orman.)
+(Bir sofra kurulmuştur. Eski Dük, Amiens ve haydut kılığında lortlar girer.)
+ESKİ DÜK: Galiba bir hayvana dönüşmüş, çünkü onu hiçbir yerde insan kılığında bulamıyorum.
+BİRİNCİ LORT: Efendimiz, daha az önce buradan gitti; burada bir şarkı dinlerken neşeliydi.
+ESKİ DÜK: Uyumsuzluktan yoğrulmuş o adam müzikten hoşlanmaya başladıysa, yakında gökkürelerin ahengi de bozulur. Gidin, onu bulun; onunla konuşmak istediğimi söyleyin.
+(Jak girer.)
+BİRİNCİ LORT: Kendisi gelerek beni zahmetten kurtardı.
+ESKİ DÜK: Ne o, Mösyö! Bu nasıl hayat, zavallı dostlarınız size kur yaparcasına arkadaşlığınızı dilenmek zorunda kalıyor? Ne, neşeli görünüyorsunuz!
+JAK: Bir soytarı, bir soytarı! Ormanda bir soytarıya rastladım, alacalı bir soytarıya; ne sefil bir dünya! Ekmekle yaşadığım kadar doğru, bir soytarıya rastladım: uzanmış, güneşleniyordu; Talih Hanım'a veryansın ediyordu, hem de ne güzel sözlerle, ne yerinde sözlerle; ama yine de alacalı bir soytarı. “Günaydın, soytarı,” dedim. “Hayır, efendim,” dedi, “gök bana talih göndermedikçe bana soytarı demeyin.” Sonra torbasından bir saat çıkardı, donuk gözlerle ona bakıp pek bilgece: “Saat on,” dedi. “Böylece görüyoruz,” dedi, “dünya nasıl dönüyor: daha bir saat önce dokuzdu, bir saat sonra da on bir olacak; böylece saatten saate olgunlaşır da olgunlaşırız, sonra saatten saate çürür de çürürüz; işte bunun da altında bir hikâye yatar.” Alacalı soytarının zaman üstüne böyle ahlak dersi verdiğini duyunca, soytarılar bu kadar derin düşünceli olur mu diye ciğerlerim horoz gibi ötmeye başladı; onun saatiyle tam bir saat durmadan güldüm. Ah, soylu soytarı! Değerli soytarı! Giyilecek tek şey alacalıdır.
+ESKİ DÜK: Hangi soytarı bu?
+JAK: Ah, değerli soytarı! Bir zamanlar saraylıymış; diyor ki hanımlar genç ve güzelse bunu bilme yeteneğine de sahiptirler. Uzun bir yolculuktan artakalan peksimet kadar kuru beyninin tuhaf köşelerine gözlemler tıkıştırmış, sonra da onları paramparça biçimlerde ortaya döküyor. Ah, keşke ben de bir soytarı olsaydım! Alacalı bir ceket için yanıp tutuşuyorum.
+ESKİ DÜK: Bir tane alacaksınız.
+JAK: Tek dileğim bu, tek kılığım da bu olsun; yeter ki daha sağlam yargılarınızda gür biten “Jak akıllıdır” otunu kökünden ayıklayın. Bir de özgürlüğüm olmalı; rüzgâr kadar geniş bir izin, dilediğimin üstüne eseyim; soytarıların öyle izni vardır. Budalalığım kimi en çok yaralarsa, en çok o gülmek zorunda kalır. Peki neden, efendimiz, neden öyle olmalı? “Neden”i köy kilisesinin yolu kadar açıktır: soytarının pek akıllıca iğnelediği adam, canı yansa bile, iğneyi duymamış gibi yapmazsa pek budalaca davranmış olur; yoksa akıllının budalalığı, soytarının gelişigüzel fırlattığı bakışlarla bile didik didik açılır. Giydirin bana alacamı; içimdekini söyleme izni verin, ben de bu hastalık bulaşmış dünyanın kirli bedenini baştan başa temizleyeyim; yeter ki ilacımı sabırla içsinler.
+ESKİ DÜK: Hadi oradan! Ne yapacağınızı ben bilirim.
+JAK: Ne yapacakmışım ki iyilikten başka? Bir mangırına bahse girerim.
+ESKİ DÜK: Günahı azarlarken en kötü, en çirkin günahı işlersiniz. Çünkü siz de bir zamanlar çapkının tekiydiniz, hayvani şehvetin kendisi kadar azgın; başıboş gezerken kaptığınız bütün o şişkin yaraları, baş vermiş çıbanları şimdi bütün dünyanın üstüne kusarsınız.
+JAK: Kibre karşı bağıran biri, bununla belli birini suçlamış olur mu? Kibir deniz gibi engin akmıyor mu, ta ki onu besleyen servet tükenip çekilene dek? Şehirli kadın prenslere yaraşır serveti layık olmayan omuzlarında taşıyor dediğimde şehirdeki hangi kadının adını vermiş olurum? Hangisi çıkıp “Beni kastediyor” diyebilir, komşusu da tıpkı onun gibiyken? Ya da en aşağılık işi yapan hangi adam, kendisini kastettiğimi sanıp süsünü püsünü benim paramla almadığını söylerse, budalalığını sözlerime uydurmuş olmaz mı? Eee, sonra? Ne olmuş yani? Bakalım dilim ona ne kötülük etmiş: sözüm ona uyuyorsa, kendi kendine kötülük etmiştir; temizse, suçlamam yaban kazı gibi uçar gider, kimse de sahiplenmez. Ama kim geliyor bakın?
+(Orlando, kılıcı çekili girer.)
+ORLANDO: Durun, bir lokma daha yemeyin.
+JAK: Ne, daha hiç yemedim ki.
+ORLANDO: Yemeyeceksiniz de, benim ihtiyacım giderilmeden.
+JAK: Bu horoz hangi cinsten acaba?
+ESKİ DÜK: Söyleyin bakalım, sıkıntınız mı sizi böyle cüretkâr yaptı, yoksa görgüyü hor gören kaba biri misiniz de nezaketten bu kadar yoksun görünüyorsunuz?
+ORLANDO: İlk sözünüzde tam üstüne bastınız: çaresizliğin dikenli ucu kibar nezaket görünüşünü elimden aldı; yoksa ben medeni bir yerde yetiştim, biraz terbiye de gördüm. Ama durun diyorum: ben ve derdim karşılık bulmadan bu meyvelerden birine dokunan ölür.
+JAK: Size tatlı dille karşılık verilmeyecekse, ben öldüm demektir.
+ESKİ DÜK: Ne istiyorsunuz? Zorunuz bizi nezakete zorlayamaz; nezaketinizse zorlar.
+ORLANDO: Açlıktan ölmek üzereyim; verin bana yiyecek.
+ESKİ DÜK: Oturun, yiyin; soframıza hoş geldiniz.
+ORLANDO: Bu kadar nazik mi konuşuyorsunuz? Bağışlayın beni, ne olur: burada her şeyin vahşi olduğunu sanmıştım, o yüzden sert, buyurgan bir yüz takındım. Ama kim olursanız olun, bu ulaşılmaz ıssızlıkta, hüzünlü dalların gölgesinde, ağır ağır sürünen saatleri yitirip boşa geçiren sizler; eğer hiç daha iyi günler gördünüzse, eğer hiç çanların kiliseye çağırdığı bir yerde bulundunuzsa, eğer hiç iyi bir adamın sofrasına oturdunuzsa, eğer hiç gözkapaklarınızdan bir damla yaş sildiyseniz, acımanın da acınmanın da ne olduğunu biliyorsanız, zorumun yerini nezaket alsın. Bu umutla yüzüm kızarıyor, kılıcımı saklıyorum.
+ESKİ DÜK: Doğrudur, daha iyi günler gördük; kutsal çanlarla kiliseye çağrıldık, iyi adamların sofralarına oturduk, kutsal acımanın doğurduğu damlaları gözlerimizden sildik. Öyleyse nezaketle oturun; elimizdeki ne yardım varsa, ihtiyacınızı gidermek için dilediğiniz gibi alın.
+ORLANDO: Öyleyse yemeğinizi biraz bekletin, ben bir dişi geyik gibi gidip yavrumu bulayım, ona yiyecek götüreyim. Yaşlı, zavallı bir adam var; salt sevgiden, ardım sıra nice yorgun adım topalladı. İki zayıflığın, yaşlılıkla açlığın altında ezilen o adam doymadıkça ben bir lokmaya bile dokunmam.
+ESKİ DÜK: Gidin, bulun onu; siz dönene dek hiçbir şeye dokunmayacağız.
+ORLANDO: Sağ olun; bu iyi tesellinizden ötürü Tanrı sizi kutsasın! (Çıkar.)
+ESKİ DÜK: Görüyorsunuz ya, mutsuz olan yalnız biz değiliz: bu geniş, evrensel tiyatro, bizim oynadığımız sahneden çok daha acıklı oyunlar sergiliyor.
+JAK: Bütün dünya bir sahnedir; bütün kadınlar, bütün erkekler de birer oyuncudan başka bir şey değildir. Her birinin girişi vardır, çıkışı vardır; insan ömrü boyunca nice rol oynar ve oyunu yedi perdedir: yedi çağ. Önce bebek: sütninesinin kucağında viyaklar, kusar. Sonra mızmız okul çocuğu: sırtında çantası, sabahın pırıl pırıl yüzüyle, salyangoz gibi sürüne sürüne, istemeye istemeye okula gider. Sonra âşık: ocak gibi yanıp iç çeker, sevgilisinin kaşına yazdığı yanık bir türküyle. Sonra asker: ağzı tuhaf yeminlerle dolu, pars gibi sakallı; onuru üstüne titrer, kavgaya her an hazırdır; şan denen o sabun köpüğünün peşinde topun ağzına bile girer. Sonra yargıç: yuvarlak, güzel göbeğini besili piliçlerle doldurmuş, bakışı sert, sakalı usulünce kesilmiş, ağzı bilgece sözlerle, basmakalıp örneklerle dolu; o da rolünü böyle oynar. Altıncı çağ, kart, sıska, terlikli bir ihtiyara döner: burnunda gözlük, belinde kese; gençliğinden kalma, özenle saklanmış pantolonu kurumuş bacaklarına bir dünya bol gelir; o gür, erkeksi sesi yeniden incecik bir çocuk sesine döner, düdük gibi öter, ıslık çalar. Ve son sahne, bu tuhaf, olaylı hikâyeyi bitiren son sahne: ikinci bir çocukluk, katıksız bir unutuş. Ne diş kalır, ne göz, ne tat... hiçbir şey kalmaz.
+(Orlando, Adam'la birlikte yeniden girer.)
+ESKİ DÜK: Hoş geldiniz. Saygıdeğer yükünüzü indirin de karnını doyursun.
+ORLANDO: Onun adına size çok teşekkür ederim.
+ADAM: Etmeniz de gerek: ben kendi adıma teşekkür etmek için ağzımı zor açabiliyorum.
+ESKİ DÜK: Hoş geldiniz; buyurun, başlayın. Şimdilik başınıza gelenleri sorup sizi rahatsız etmeyeceğim. Biraz müzik yapın; sen de, iyi kuzenim, bir şarkı söyle.
+(Şarkı.)
+AMİENS: Es, es, kış rüzgârı, Değilsin o kadar zalim İnsan nankörlüğü kadar; Dişin o kadar keskin değil, Çünkü görünmezsin, Nefesin sert olsa da. Hey-ho! söyle, hey-ho, yeşil çobanpüskülüne: Dostlukların çoğu yalan, aşkların çoğu delilik: Öyleyse hey-ho, çobanpüskülü! Bu hayat ne şen! Don, don, ey acı gök, Isırmazsın o kadar derinden Unutulan iyilik kadar; Suları dondursan da, İğnen o kadar sivri değil Hatırlanmayan dost kadar. Hey-ho! söyle, hey-ho, yeşil çobanpüskülüne: Dostlukların çoğu yalan, aşkların çoğu delilik: Öyleyse hey-ho, çobanpüskülü! Bu hayat ne şen!
+ESKİ DÜK: Bana içtenlikle fısıldadığınız gibi iyi Sör Rowland'ın oğluysanız, ki gözlerim de onun suretini yüzünüzde aslına uygun, canlı canlı resmedilmiş görüyor, buraya gerçekten hoş geldiniz. Ben babanızı seven Dük'üm. Başınızdan geçenlerin kalanını mağarama gelip anlatın. İyi ihtiyar, sen de efendin gibi baş üstündesin. Koluna girin. Verin elinizi; başınızdan geçenleri bir bir anlatın bana. (Çıkarlar.)
+
+3. Perde
+
+1. Sahne: Dük'ün buyruğu
+(Saraydaki bir oda.)
+(Dük Frederick, lortlar ve Oliver girer.)
+DÜK FREDERİCK: O günden beri görmedin mi? Bana bak, bana bak, bu olamaz. Bende merhamet ağır basmasaydı, sen karşımdayken intikamımı orada olmayan birinden almaya kalkmazdım. Ama dikkat et: kardeşini nerede olursa olsun bul; mumla ara; bir yıl içinde onu ölü ya da diri getir, yoksa ülkemizde bir daha geçim arama. Topraklarına ve kendinin saydığın el konulmaya değer her şeye el koyuyoruz; ta ki kardeşinin ağzından, hakkında düşündüklerimizden aklanana kadar.
+OLİVER: Ah, keşke yüce efendimiz bu konuda yüreğimi bilseydi! Ben hayatım boyunca kardeşimi hiç sevmedim.
+DÜK FREDERİCK: Öyleyse daha da alçaksın. Haydi, atın bunu kapı dışarı; bu işlere bakan görevlilerim de evine ve topraklarına el koysun. Bunu hemen yapın ve yolunu gösterin. (Çıkarlar.)
+
+2. Sahne: Ağaçlardaki şiirler
+(Orman.)
+(Elinde bir kâğıtla Orlando girer.)
+ORLANDO: Asılı kal orada, şiirim, aşkıma tanık ol. Sen de, gecenin üç taçlı kraliçesi, yukarıdaki solgun küreden iffetli gözünle bak; bütün hayatımı yöneten avcı kızının adına bak. Ah Rosalind! Bu ağaçlar benim kitaplarım olacak, düşüncelerimi kabuklarına kazıyacağım; öyle ki bu ormana bakan her göz, senin erdemine her yerde tanıklık edildiğini görsün. Koş, koş, Orlando; her ağaca kazı o güzeli, o iffetliyi, o anlatılmaz kadını. (Çıkar.)
+(ORLANDO: Korin ile Touchstone girer.)
+KORİN: Bu çoban hayatını nasıl buldunuz, Touchstone Efendi?
+TOUCHSTONE: Doğrusu çoban, kendi başına bakılırsa iyi bir hayat; ama çoban hayatı olduğuna bakılırsa beş para etmez. Yalnız bir hayat olduğuna bakılırsa çok hoşuma gidiyor; ama kimsesiz bir hayat olduğuna bakılırsa çok berbat bir hayat. Şimdi, kırlarda geçtiğine bakılırsa pek hoşuma gidiyor; ama sarayda geçmediğine bakılırsa sıkıcı. Kıt kanaat bir hayat olduğu için, bak, huyuma pek uyuyor; ama bolluk olmadığı için de midemi pek bulandırıyor. Sende hiç felsefe var mı, çoban?
+KORİN: Şu kadarını bilirim: insan ne kadar hastalanırsa o kadar rahatsız olur; parası, imkânı ve huzuru olmayanın üç iyi dostu eksiktir; yağmurun işi ıslatmak, ateşin işi yakmaktır; iyi otlak koyunu semirtir; gecenin büyük bir sebebi de güneşin olmayışıdır; ne doğadan ne de öğrenimden akıl edinmemiş olan da ya iyi yetiştirilmediğinden yakınabilir ya da çok kalın kafalı bir soydan gelmiştir.
+TOUCHSTONE: Böylesi saf bir filozoftur. Hiç sarayda bulundun mu, çoban?
+KORİN: Yok, doğrusu.
+TOUCHSTONE: O zaman yandın.
+KORİN: Yok canım, umarım.
+TOUCHSTONE: Doğrusu yandın; kötü pişmiş bir yumurta gibi, tek yanından.
+KORİN: Sarayda bulunmadım diye mi? Sebebini söyleyin.
+TOUCHSTONE: Bak: hiç sarayda bulunmadıysan hiç görgü görmedin demektir; hiç görgü görmediysen görgün kötü olmalı; kötülük günahtır, günah da insanı yakar. Tehlikeli bir durumdasın, çoban.
+KORİN: Hiç de değil, Touchstone. Sarayda görgü sayılan şeyler köyde ne kadar gülünçse, köyün davranışları da sarayda o kadar alay konusudur. Bana sarayda selam vermediğinizi, el öptüğünüzü söylemiştiniz; saraylılar çoban olsaydı, bu incelik pek pis kaçardı.
+TOUCHSTONE: Kanıt, kısaca; haydi, kanıt.
+KORİN: Ee, biz hep koyunlarımızı elleriz, onların postu da bilirsiniz, yağlıdır.
+TOUCHSTONE: Ee, saraylının elleri terlemez mi? Koyunun yağı insanın teri kadar sağlıklı değil mi? Sığ, sığ. Daha iyi bir kanıt diyorum; haydi.
+KORİN: Üstelik ellerimiz serttir.
+TOUCHSTONE: Dudakların daha çabuk hisseder onları. Yine sığ. Daha sağlam bir kanıt, haydi.
+KORİN: Bir de koyunlarımızı tedavi ederken ellerimiz çoğu zaman katrana bulanır; katran öpmemizi mi istersiniz? Saraylının elleri miskle kokulanmıştır.
+TOUCHSTONE: Ah, sığların sığı! Seni kurt yemi seni, güzel bir et parçasının yanında! Bilgeden öğren de iyice düşün: misk, katrandan daha aşağılık soydandır; bir kedinin pis akıntısıdır düpedüz. Kanıtını düzelt, çoban.
+KORİN: Sizin aklınız bana göre fazla saraylı; ben bırakıyorum.
+TOUCHSTONE: Yanık mı kalacaksın? Tanrı yardımcın olsun, sığ adam! Tanrı sana neşter vursun! Daha çiğsin sen.
+KORİN: Efendim, ben dürüst bir emekçiyim: yediğimi kazanırım, giydiğimi edinirim, kimseye kin beslemem, kimsenin mutluluğunu kıskanmam, başkalarının iyiliğine sevinirim, başıma geleni kabullenirim; en büyük gururum da koyunlarımın otladığını, kuzularımın emdiğini görmektir.
+TOUCHSTONE: Bu da senin bir başka saf günahın: koyunlarla koçları bir araya getirmek, ekmeğini hayvanların çiftleşmesinden çıkarmaya kalkmak; çanlı koça çöpçatanlık etmek, bir yaşındaki dişi kuzuyu çarpık kafalı, yaşlı, boynuzlu bir koça, hiç akla sığmayan bir eşleşmeyle teslim etmek. Bunun için yanmazsan, şeytanın kendisi de çoban bulamaz; yoksa nasıl kurtulacağını göremiyorum.
+KORİN: İşte genç Ganimed Efendi geliyor, yeni hanımımın kardeşi.
+(Rosalind elinde bir kâğıtla, okuyarak girer.)
+ROSALİND: Doğudan ta batı Hind'e dek, Rosalind gibi mücevher yok. Değeri rüzgâra bindi, bütün dünyaya taşıdı Rosalind'i. En güzel çizilmiş resimler bile kapkara kalır yanında Rosalind'in. Hiçbir güzelin adı kalmasın dilinde, güzellik yalnız Rosalind'de.
+TOUCHSTONE: Ben size sekiz yıl boyunca böyle kafiye yaparım, öğle yemekleriyle akşam yemekleri ve uyku saatleri hariç. Pazara giden yağcı kadınların tıpış tıpış sırasının ta kendisi bu.
+ROSALİND: Defol, soytarı!
+TOUCHSTONE: Bir tadımlık: Erkek geyik dişisiz sindi mi, gitsin arasın Rosalind'i. Kedi kızışıp damdan indi mi, elbet iner Rosalind de. Kış geldi, giysiler astar giyindi; astar ister ince Rosalind de. Orakçı demetini bağlayıp arabaya bindi mi, arabaya biner Rosalind de. En tatlı cevizin kabuğu en acıdır, dişleyenin hevesi dindi; öyle bir ceviz bilin Rosalind'i. En tatlı gülü kim edindi, aşkın dikenini de buldu, Rosalind'i de. Bu, dizelerin tam aksak tırısı. Neden bunlarla kendinizi zehirliyorsunuz?
+ROSALİND: Sus, ahmak soytarı! Bunları bir ağaçta buldum.
+TOUCHSTONE: Doğrusu, ağaç kötü meyve veriyor.
+ROSALİND: Onu seninle aşılarım, böylece muşmulayla aşılamış olurum. O zaman ülkenin en erkenci meyvesi olur; çünkü sen daha yarı olgunlaşmadan çürürsün, muşmulanın asıl erdemi de budur.
+TOUCHSTONE: Söylediniz; ama akıllıca mı değil mi, orasına orman karar versin.
+(Celia elinde bir yazıyla girer.)
+ROSALİND: Sus! Kız kardeşim okuyarak geliyor; bir kenara çekilin.
+CELİA: (Okur.) Bu yer neden çöl olsun? İnsansız olduğu için mi? Hayır: her ağaca diller asacağım, hepsi uygar sözler söyleyecek. Kimi, insanın yolunu şaşırmış hac yolculuğunu ne kısa sürede bitirdiğini, bir karışlık bir uzanışın bütün ömrünü nasıl içine aldığını anlatacak; kimi de dostla dost arasında bozulan yeminleri. Ama en güzel dallara, ya da her cümlenin sonuna Rosalinda yazacağım; okuyan herkes öğrensin diye ki gök, bütün ruhların özünü küçücük bir bedende göstermek istedi. Bu yüzden Gök, Doğa'ya buyurdu: tek bir beden, dört bir yana saçılmış bütün güzelliklerle dolsun. Doğa da hemen damıttı: Helena'nın yanağını, ama yüreğini değil; Kleopatra'nın heybetini, Atalanta'nın en iyi yanını, kederli Lucretia'nın iffetini. Böylece Rosalind birçok parçadan, göklerin meclisince yaratıldı; birçok yüzden, gözden ve yürekten en değerli dokunuşları alsın diye. Gök istedi ki bu armağanlar onun olsun, ben de onun kölesi olarak yaşayıp öleyim.
+ROSALİND: Ah, sen ne yumuşak huylu bir vaizsin! Cemaatini ne sıkıcı bir aşk vaazıyla bıktırdın da bir kez olsun "Sabredin, iyi insanlar!" demedin!
+CELİA: Ne o! Geri çekilin, dostlar! Çoban, biraz uzaklaş. Sen de onunla git, hadi.
+TOUCHSTONE: Gel, çoban, onurlu bir geri çekilme yapalım; pılımızla pırtımızla değilse de heybemizle heybeciğimizle. (Korin ile Touchstone çıkar.)
+CELİA: Bu dizeleri duydun mu?
+ROSALİND: Ah, evet, hepsini duydum, fazlasını da; çünkü bazılarında dizelerin taşıyabileceğinden çok ayak vardı.
+CELİA: Önemi yok; ayaklar da dizeleri taşıyabilirdi.
+ROSALİND: Evet, ama ayaklar topaldı, dizeler olmadan kendilerini taşıyamıyorlardı; o yüzden dizenin içinde topal topal duruyorlardı.
+CELİA: Peki adının bu ağaçlara nasıl asıldığını, kazındığını duyup da hiç şaşmadın mı?
+ROSALİND: Sen gelmeden önce dokuz günlük şaşkınlığın yedi gününü çoktan atlatmıştım; bak, bir hurma ağacında ne buldum. Pisagor'un zamanından, yani bir İrlanda faresi olduğum o günlerden beri, ki pek hatırlamıyorum, hiç böyle kafiyeye boğulmamıştım.
+CELİA: Bunu kimin yaptığını tahmin ediyor musun?
+ROSALİND: Bir erkek mi?
+CELİA: Hem de boynunda bir zamanlar senin taktığın bir zincirle. Rengin mi değişti?
+ROSALİND: Yalvarırım, kim?
+CELİA: Aman Tanrım, Tanrım! Dostların buluşması ne zor iş; ama dağlar bile depremle yerinden oynar da kavuşur.
+ROSALİND: Yok, ama kim o?
+CELİA: Olur mu böyle şey?
+ROSALİND: Yok, yalvarırım, bütün yalvarışların en ateşlisiyle yalvarıyorum, söyle bana kim o.
+CELİA: Ah, harika, harika, ne harika harika! Bir daha harika, sonra da artık hiçbir haykırışa sığmayacak kadar!
+ROSALİND: Aman, yüzümün rengi! Erkek gibi giyindim diye yaradılışımda da yelekle pantolon var mı sanıyorsun? Bir parmak daha gecikme, Güney Denizi'ni keşfe çıkmak kadar uzun gelir. Yalvarırım, söyle kim o, çabuk, hızlı konuş. Keşke kekeme olsaydın da bu gizli adamı ağzından, dar ağızlı bir şişeden şarap akar gibi dökseydin: ya hepsi birden ya hiç. Yalvarırım, ağzındaki tıpayı çıkar da haberini içeyim.
+CELİA: Sonra da karnına bir erkek koyarsın, öyle mi?
+ROSALİND: Tanrı'nın elinden mi çıkma? Nasıl bir adam? Başı bir şapkaya, çenesi bir sakala değer mi?
+CELİA: Yok, ufacık bir sakalı var sadece.
+ROSALİND: Adam şükrederse Tanrı fazlasını da verir. Sen bana çenesinin kimin olduğunu söylemeyi geciktirmezsen, ben de sakalının uzamasını beklerim.
+CELİA: Genç Orlando o; güreşçinin ayağını da senin yüreğini de aynı anda kaydıran.
+ROSALİND: Yok, şeytan alsın alayı; ciddi bir yüzle, dürüst bir kız gibi konuş.
+CELİA: Vallahi kuzen, o.
+ROSALİND: Orlando mu?
+CELİA: Orlando.
+ROSALİND: Eyvahlar olsun! Şimdi bu yelekle pantolonu ne yapacağım? Onu gördüğünde ne yapıyordu? Ne dedi? Nasıl görünüyordu? Üstünde ne vardı? Burada ne işi var? Beni sordu mu? Nerede kalıyor? Senden nasıl ayrıldı? Onu bir daha ne zaman göreceksin? Tek kelimeyle cevap ver.
+CELİA: Önce bana Gargantua'nın ağzını ödünç vermelisin; o kelime bu çağın boyundaki hiçbir ağza sığmaz. Bu ayrıntıların her birine evet ya da hayır demek, ilmihal sorularına cevap vermekten zor.
+ROSALİND: Peki benim bu ormanda, erkek kılığında olduğumu biliyor mu? Güreştiği gün olduğu kadar taze görünüyor mu?
+CELİA: Bir âşığın sorularını çözmek, zerreleri saymak kadar kolay. Ama onu nasıl bulduğumdan bir tat al, dikkatle dinleyip tadını çıkar. Onu bir ağacın altında buldum, dalından düşmüş bir palamut gibi.
+ROSALİND: Böyle meyve döküyorsa ona Jüpiter'in ağacı demek yerinde olur.
+CELİA: Beni dinleyin, sayın hanımefendi.
+ROSALİND: Devam et.
+CELİA: Orada boylu boyunca yatıyordu, yaralı bir şövalye gibi.
+ROSALİND: Böyle bir manzarayı görmek acı da olsa, toprağa pek yakışmış.
+CELİA: Diline bir "dur" de, yalvarırım; yersiz yere şaha kalkıyor. Avcı gibi giyinmişti.
+ROSALİND: Ah, uğursuzluk! Yüreğimi avlamaya gelmiş.
+CELİA: Şarkımı nakaratsız söylemek isterdim; sen beni makamdan çıkarıyorsun.
+ROSALİND: Kadın olduğumu bilmiyor musun? Düşündüğüm an söylemeliyim. Tatlım, devam et.
+CELİA: Şaşırtıyorsun beni. Dur! Buraya gelen o değil mi?
+(Orlando ile Jak girer.)
+ROSALİND: O! Usulca çekilip izleyelim onu.
+JAK: Arkadaşlığınız için teşekkür ederim; ama vallahi, yalnız kalmayı daha çok isterdim.
+ORLANDO: Ben de öyle; ama yine de usul gereği, ben de size eşlik ettiğiniz için teşekkür ederim.
+JAK: Tanrı'ya emanet olun; olabildiğince az karşılaşalım.
+ORLANDO: Daha da iyi yabancılar olmayı dilerim.
+JAK: Rica ederim, ağaçların kabuklarına aşk şarkıları yazarak onları daha fazla bozmayın.
+ORLANDO: Rica ederim, şiirlerimi kötü okuyarak onları daha fazla bozmayın.
+JAK: Sevgilinizin adı Rosalind mi?
+ORLANDO: Evet, tam öyle.
+JAK: Adını sevmedim.
+ORLANDO: Ona ad konurken sizi memnun etmek kimsenin aklına gelmemişti.
+JAK: Boyu ne kadar?
+ORLANDO: Tam yüreğimin hizasında.
+JAK: Güzel cevaplarla dolusunuz. Kuyumcuların hanımlarıyla tanışıp yüzüklerindeki sözleri ezberlemiş olmayasınız?
+ORLANDO: Hayır; ama size tam duvar örtülerindeki yazılardan cevap veriyorum, siz sorularınızı oradan ezberlediğiniz için.
+JAK: Çevik bir zekânız var; bence Atalanta'nın topuklarından yapılmış. Benimle oturmaz mısınız? İkimiz birlikte hanımımız dünyaya ve bütün sefaletimize söveriz.
+ORLANDO: Dünyada nefes alan kimseyi azarlamam, kendimden başka; çünkü en çok kusuru kendimde bilirim.
+JAK: Sizin en kötü kusurunuz âşık olmak.
+ORLANDO: O kusuru sizin en iyi erdeminize bile değişmem. Sizden bıktım.
+JAK: Vallahi, sizi bulduğumda bir soytarı arıyordum.
+ORLANDO: Dereye düşüp boğuldu; bir bakın, görürsünüz onu.
+JAK: Orada kendi yüzümü görürüm.
+ORLANDO: Ki ben onu ya bir soytarı ya da bir sıfır sayıyorum.
+JAK: Sizinle daha fazla oyalanmayacağım; hoşça kalın, sevgili Sinyor Aşk.
+ORLANDO: Gitmenize sevindim; elveda, sevgili Mösyö Melankoli. (Jak çıkar.)
+ROSALİND: (Celia'ya, alçak sesle) Onunla küstah bir uşak gibi konuşacağım, bu kılığın altında da ona oyun oynayacağım. Bakar mısınız, ormancı?
+ORLANDO: Gayet iyi duyuyorum; ne istiyorsun?
+ROSALİND: Rica etsem, saat kaç?
+ORLANDO: Bana günün hangi vakti olduğunu sormalısın; ormanda saat yok.
+ROSALİND: O zaman ormanda gerçek bir âşık da yok; yoksa her dakika iç geçirmek, her saat inlemek, Zaman'ın tembel ayağını bir saat kadar iyi gösterirdi.
+ORLANDO: Neden Zaman'ın çevik ayağını değil? O da aynı derecede yerinde olmaz mıydı?
+ROSALİND: Hiç de değil, efendim. Zaman, farklı kişilerle farklı adımlarla yürür. Size Zaman'ın kiminle rahvan gittiğini, kiminle tırıs gittiğini, kiminle dörtnala gittiğini, kiminle de olduğu yerde durduğunu söyleyeyim.
+ORLANDO: Söyle bakalım, kiminle tırıs gider?
+ROSALİND: Vallahi, genç bir kızla sert bir tırıs gider; nişanla düğünün yapıldığı gün arasında. Arada bir hafta bile olsa, Zaman'ın adımı öyle serttir ki yedi yıl gibi gelir.
+ORLANDO: Zaman kiminle rahvan gider?
+ROSALİND: Latince bilmeyen bir papazla ve gut hastalığı olmayan bir zenginle. Çünkü biri okuyamadığı için rahat uyur, öteki acı çekmediği için neşeyle yaşar; biri kuru ve yıpratıcı bilginin yükünü taşımaz, öteki ağır ve bıktırıcı yoksulluğun yükünü bilmez. Zaman bunlarla rahvan gider.
+ORLANDO: Kiminle dörtnala gider?
+ROSALİND: Darağacına giden bir hırsızla; çünkü adımını ne kadar ağır atarsa atsın, oraya fazla erken vardığını düşünür.
+ORLANDO: Kiminle olduğu yerde durur?
+ROSALİND: Tatildeki avukatlarla; çünkü iki dava dönemi arasında uyurlar, Zaman'ın nasıl geçtiğini fark etmezler.
+ORLANDO: Nerede oturuyorsun, güzel delikanlı?
+ROSALİND: Şu çoban kızla, kız kardeşimle; burada, ormanın eteğinde, iç eteğin saçağı gibi.
+ORLANDO: Buralı mısın?
+ROSALİND: Şu gördüğünüz tavşan doğduğu yerde nasıl yaşıyorsa öyle.
+ORLANDO: Konuşman, böyle ıssız bir yerde edinilebilecekten biraz daha ince.
+ROSALİND: Bunu bana çok kişi söyledi. Ama aslında bana konuşmayı yaşlı, dindar bir amcam öğretti; gençliğinde şehirliymiş, kur yapmayı da saray usullerini de fazlasıyla bilen biri, çünkü orada âşık olmuş. Ona karşı verdiği nice vaazı dinledim; kadın olmadığım için Tanrı'ya şükrederim, yoksa onun bütün kadın cinsini suçladığı o hafifmeşrep kusurlardan nasibimi alırdım.
+ORLANDO: Onun kadınlara yüklediği başlıca kötülüklerden hatırladıkların var mı?
+ROSALİND: Başlıcası yoktu; hepsi yarım kuruşlar gibi birbirine benzerdi. Her kusur, eşi olan kusur gelip ona denk düşene dek korkunç görünürdü.
+ORLANDO: Lütfen birkaçını anlat.
+ROSALİND: Hayır, ilacımı hasta olmayanlara harcamam. Ormanda dolaşan bir adam var, genç fidanlarımızın kabuklarına "Rosalind" kazıyıp onları hırpalıyor; alıçlara kasideler, böğürtlenlere ağıtlar asıyor, hepsi de güya Rosalind adını tanrılaştırıyor. O hayal tüccarıyla karşılaşsaydım ona iyi bir öğüt verirdim; çünkü aşkın her gün tutan sıtmasına yakalanmış gibi görünüyor.
+ORLANDO: Aşktan böyle titreyen benim; lütfen bana çareni söyle.
+ROSALİND: Üzerinizde amcamın belirtilerinden hiçbiri yok. O bana âşık bir adamı nasıl tanıyacağımı öğretmişti; o hasır kafesin tutsağı olmadığınızdan eminim.
+ORLANDO: Neydi onun belirtileri?
+ROSALİND: Çökük bir yanak, ki sizde yok; gözaltları morarmış, çukura kaçmış bir göz, ki sizde yok; konuşmaya yanaşmayan bir ruh, ki sizde yok; bakımsız bir sakal, ki sizde yok; ama onu bağışlıyorum, çünkü sakal namına sahip olduğunuz şey küçük kardeşin mirası kadar. Sonra çoraplarınızın bağı çözük, şapkanızın kurdelesi sökük, kolunuzun düğmesi açık, ayakkabınızın bağı çözülmüş, üstünüzdeki her şey umursamaz bir perişanlık göstermeliydi. Ama siz öyle bir adam değilsiniz; tersine, kılık kıyafetinizde iğneden ipliğe öyle derli toplusunuz ki başka birinin âşığı olmaktan çok kendinize âşık görünüyorsunuz.
+ORLANDO: Güzel delikanlı, keşke seni sevdiğime inandırabilsem.
+ROSALİND: Beni mi inandırmak! Sevdiğiniz kadını da bir o kadar çabuk inandırırsınız; ki eminim o, inandığını itiraf etmekten çok inanmaya hazırdır. Bu da kadınların vicdanlarını hep yalanladığı noktalardan biridir. Ama doğrusunu söyleyin, Rosalind'in öyle hayranlıkla anıldığı şiirleri ağaçlara asan siz misiniz?
+ORLANDO: Rosalind'in beyaz eli üzerine yemin ederim delikanlı, o benim; o talihsiz adam benim.
+ROSALİND: Peki kafiyelerinizin dediği kadar âşık mısınız?
+ORLANDO: Ne kadar âşık olduğumu ne kafiye anlatabilir ne akıl.
+ROSALİND: Aşk düpedüz bir deliliktir ve size söyleyeyim, deliler gibi karanlık bir odayı ve kırbacı hak eder. Böyle cezalandırılıp tedavi edilmemesinin sebebi de bu çılgınlığın öyle sıradan olması ki, kırbaçlayanlar da âşık. Ama ben onu öğütle iyileştirmeyi bilirim.
+ORLANDO: Hiç böyle birini iyileştirdin mi?
+ROSALİND: Evet, birini, şöyle: beni sevgilisi, gönlünün hanımı sanacaktı; ben de onu her gün bana kur yapmaya oturtuyordum. O zamanlar ben, ay gibi dönek bir delikanlı olarak, üzülür, nazlanır, bir o yana bir bu yana döner, özler, hoşlanır, kibirlenir, kaprislenir, maymunluk eder, sığlaşır, kararsızlaşır, bir gözyaşı dolu, bir gülücük dolu olurdum; her tutkudan biraz, hiçbir tutkudan gerçekten bir şey; çünkü oğlanlarla kadınlar çoğunlukla bu cinstendir. Onu bir sever, bir tiksinirdim; bir ağırlar, bir yüz çevirirdim; şimdi onun için ağlar, sonra yüzüne tükürürdüm. Sonunda talibimi aşkın deli huyundan, gerçek bir delilik huyuna sürükledim: dünyanın akıp giden kalabalığından el etek çekip düpedüz bir manastır köşesinde yaşamaya. Ben onu böyle iyileştirdim; bu yoldan gidip sizin ciğerinizi de sağlıklı bir koyunun yüreği kadar tertemiz yıkamayı üstlenirim, içinde tek bir aşk lekesi kalmayacak.
+ORLANDO: Ben iyileşmek istemem, delikanlı.
+ROSALİND: Bana yalnızca Rosalind deseniz ve her gün ağılıma gelip bana kur yapsanız, sizi iyileştirirdim.
+ORLANDO: Aşkımın sadakati üzerine, yaparım; söyle, nerede o?
+ROSALİND: Benimle gelin, size göstereyim; yolda siz de bana ormanın neresinde yaşadığınızı anlatırsınız. Geliyor musunuz?
+ORLANDO: Bütün yüreğimle, iyi delikanlı.
+ROSALİND: Yok, bana Rosalind demelisiniz. Gel kardeşim, gidiyor muyuz? (Çıkarlar.)
+
+3. Sahne: Ağaç altında nikâh
+(Orman.)
+(Touchstone ile Audrey girer; arkada Jak.)
+TOUCHSTONE: Çabuk gel, sevgili Audrey; keçilerini ben toplarım, Audrey. Ee, nasıl, Audrey? Erkeğin ben miyim artık? Mütevazı yüz hatlarım hoşuna gidiyor mu?
+AUDREY: Yüz hatlarınız mı! Tanrı korusun! Ne hatları!
+TOUCHSTONE: Ben burada seninle ve keçilerinle, en keçi inatlı şair, dürüst Ovidius'un Gotlar arasında olduğu gibiyim.
+JAK: (Kendi kendine) Ah, kötü yere yerleşmiş bilgi! Saman damlı kulübedeki Jüpiter'den beter!
+TOUCHSTONE: İnsanın şiirleri anlaşılmazsa, insanın güzel zekâsına Anlayış denen o çalışkan çocuk eşlik etmezse, bu insanı küçük bir odada kesilen kabarık bir hesaptan daha çok yıkar. Doğrusu, keşke tanrılar seni şiirsel yaratsaydı.
+AUDREY: "Şiirsel" ne demek bilmem; sözde ve işte dürüst bir şey mi? Gerçek bir şey mi?
+TOUCHSTONE: Yok, doğrusu; çünkü en gerçek şiir en uydurma olanıdır. Âşıklar da şiire düşkündür; şiirde ettikleri yeminler için de, âşık olarak uydurdukları söylenebilir.
+AUDREY: Öyleyse tanrıların beni şiirsel yaratmasını mı isterdiniz?
+TOUCHSTONE: İsterdim, doğrusu; çünkü bana namuslu olduğuna yemin ediyorsun. Şair olsaydın, uyduruyorsundur diye biraz umudum olurdu.
+AUDREY: Namuslu olmamı istemez misiniz?
+TOUCHSTONE: Yok, doğrusu, çirkin olsaydın başka; çünkü namusla güzelliği bir araya koymak, şekere bal sosu dökmektir.
+JAK: (Kendi kendine) Ne dolu bir soytarı!
+AUDREY: Neyse, güzel değilim; o yüzden tanrılara dua ediyorum, beni namuslu kılsınlar.
+TOUCHSTONE: Doğrusu, namusu çirkin bir pasaklıya harcamak, iyi eti pis bir tabağa koymaya benzer.
+AUDREY: Ben pasaklı değilim; ama çirkin olduğum için tanrılara şükrederim.
+TOUCHSTONE: Peki, çirkinliğin için tanrılara şükürler olsun! Pasaklılık sonra da gelir. Ama ne olursa olsun, seninle evleneceğim. Bunun için de komşu köyün papazı Sör Oliver Martext'le görüştüm; ormanın bu köşesinde benimle buluşup bizi evlendirmeye söz verdi.
+JAK: (Kendi kendine) Bu buluşmayı görmeyi çok isterim.
+AUDREY: Neyse, tanrılar bize mutluluk versin!
+TOUCHSTONE: Amin. Korkak yürekli biri olsa bu işte tökezleyebilir; çünkü burada ormandan başka tapınak, boynuzlu hayvanlardan başka cemaat yok. Ama ne olmuş? Cesaret! Boynuzlar ne kadar iğrençse o kadar da gereklidir. Derler ki "çok adam malının sonunu bilmez"; doğru; çok adamın güzel boynuzları vardır, sonlarını bilmez. Eh, o da karısının çeyizidir; kendi kazancı değildir. Boynuzlar mı? Öyle ya. Yalnız yoksullarda mı? Yok, yok; en soylu geyiğin boynuzları da en cılız geyiğinki kadar kocamandır. O zaman bekâr adam mutlu mudur? Hayır; surlu bir şehir nasıl bir köyden daha değerliyse, evli adamın alnı da bekârın çıplak alnından daha şereflidir. Savunma bilmek bilmemekten ne kadar iyiyse, boynuz sahibi olmak da yoksun kalmaktan o kadar değerlidir. İşte Sör Oliver geliyor.
+(Sör Oliver Martext girer.)
+TOUCHSTONE: Sör Oliver Martext, hoş geldiniz. İşimizi burada, bu ağacın altında mı halledersiniz, yoksa sizinle kilisenize mi gelelim?
+SÖR OLİVER MARTEXT: Burada kadını verecek kimse yok mu?
+TOUCHSTONE: Ben onu kimseden hediye almam.
+SÖR OLİVER MARTEXT: Doğrusu, onu biri vermeli, yoksa nikâh geçerli olmaz.
+JAK: (Öne çıkarak) Devam edin, devam edin; ben veririm.
+TOUCHSTONE: İyi akşamlar, sayın Mösyö Neydiadınız. Nasılsınız efendim? İyi ki karşılaştık. Son arkadaşlığınız için Tanrı sizden razı olsun. Sizi gördüğüme çok sevindim. Elimde ufak bir oyuncak var işte, efendim. Yok, lütfen şapkanızı takın.
+JAK: Evlenecek misiniz, alacalı?
+TOUCHSTONE: Öküzün boyunduruğu, atın gemi, doğanın çıngırakları nasıl varsa, insanın da arzuları vardır, efendim; güvercinler nasıl gagalaşırsa, evlilik de öyle gagalaşmak ister.
+JAK: Sizin gibi terbiye görmüş bir adam bir dilenci gibi çalı dibinde mi evlenecek? Kiliseye gidin, size evliliğin ne olduğunu anlatabilecek iyi bir papaz bulun. Bu adam sizi ancak lambri tahtası çakar gibi birbirinize çakar; sonra biriniz çekmiş bir tahta çıkar, yaş kereste gibi eğrilir de eğrilir.
+TOUCHSTONE: (Kendi kendine) Bence başkasındansa onun eliyle evlenmem daha iyi; çünkü beni pek usulünce evlendirecek gibi değil; usulünce evlenmemiş olmak da sonradan karımı bırakmam için iyi bir bahane olur.
+JAK: Benimle gelin, size akıl vereyim.
+TOUCHSTONE: Gel, tatlı Audrey; ya evleneceğiz ya da günah içinde yaşayacağız. Hoşça kalın, sevgili Oliver Efendi; yok, öyle değil: Ah tatlı Oliver, ah yiğit Oliver, bırakma beni ardında. Yok, şöyle: Uza git, defol git, seninle düğüne gelmem ben. (Jak, Touchstone ve Audrey çıkar.)
+SÖR OLİVER MARTEXT: Hiç önemi yok; bu kaçık serserilerin hiçbiri alay ederek beni mesleğimden edemez. (Çıkar.)
+
+4. Sahne: Gelmeyen Orlando
+(Orman.)
+(Rosalind ile Celia girer.)
+ROSALİND: Benimle hiç konuşma; ağlayacağım.
+CELİA: Ağla, lütfen; ama gözyaşlarının bir erkeğe yakışmadığını düşünecek kadar da aklını başına topla.
+ROSALİND: Ama ağlamak için sebebim yok mu?
+CELİA: İnsanın isteyebileceği kadar iyi bir sebebin var; o yüzden ağla.
+ROSALİND: Saçı bile ikiyüzlülük renginde.
+CELİA: Yahuda'nınkinden biraz daha kahverengi. Hem öpücükleri de Yahuda'nın öz çocukları.
+ROSALİND: Yok, vallahi saçı güzel renkte.
+CELİA: Harika bir renk; kestane rengi her zaman biricik renk olmuştur.
+ROSALİND: Öpüşü de kutsanmış ekmeğe dokunmak kadar kutsallıkla dolu.
+CELİA: Diana'nın eskittiği bir çift dudağı satın almış; kış tarikatından bir rahibe bile daha dindarca öpmez. İffetin buzu var o dudaklarda.
+ROSALİND: Ama bu sabah geleceğine neden yemin etti de gelmiyor?
+CELİA: Yok, kesinlikle onda doğruluk diye bir şey yok.
+ROSALİND: Öyle mi düşünüyorsun?
+CELİA: Evet. Yankesici ya da at hırsızı olduğunu sanmıyorum; ama aşktaki sadakatine gelince, onu kapaklı bir kadeh ya da kurt yemiş bir ceviz kadar içi boş buluyorum.
+ROSALİND: Aşkta sadık değil mi?
+CELİA: Âşıkken sadıktır; ama bence âşık değil.
+ROSALİND: Âşık olduğuna açık açık yemin ettiğini duydun.
+CELİA: "Âşıktı" demek "âşık" demek değildir. Üstelik bir âşığın yemini, bir meyhane çırağının sözünden sağlam değildir; ikisi de yanlış hesapları onaylar. Burada ormanda, baban Dük'ün hizmetinde.
+ROSALİND: Dün Dük'e rastladım, uzun uzun konuştuk. Hangi soydan geldiğimi sordu; ondan aşağı kalmaz bir soydan dedim; o da güldü, gitmeme izin verdi. Ama Orlando gibi bir adam varken babalardan ne diye söz ediyoruz?
+CELİA: Ah, ne yiğit adam! Yiğit şiirler yazar, yiğit sözler söyler, yiğit yeminler eder ve onları yiğitçe bozar; hem de sevgilisinin yüreğine çapraz, yamuk vurarak. Atını yalnızca bir yandan mahmuzlayıp mızrağını soylu bir kaz gibi kıran acemi bir mızrak dövüşçüsü gibi. Ama gençliğin bindiği, budalalığın sürdüğü her şey yiğittir. Kim geliyor?
+(Korin girer.)
+KORİN: Hanımım, efendim, aşktan yakınan o çobanı sık sık sordunuz; benim yanımda çimenlerde oturduğunu gördüğünüz, sevdiği o kibirli, küçümseyici çoban kızı öven çobanı.
+CELİA: Evet, ne olmuş ona?
+KORİN: Gerçek aşkın solgun beti ile küçümsemenin, kibirli horgörünün kızıl ateşi arasında gerçekten oynanan bir gösteri görmek isterseniz, biraz ileri gidelim, ben size yol göstereyim; seyretmeye niyetiniz varsa.
+ROSALİND: Ah, gelin, gidelim. Âşıkları seyretmek, âşıkların azığıdır. Götür bizi bu manzaraya, sonra diyeceksin ki bu oyunda ben de hevesli bir oyuncu oldum. (Çıkarlar.)
+
+5. Sahne: Febe'nin ilk bakışta aşkı
+(Ormanın başka bir yeri.)
+(Silvius ile Febe girer.)
+SİLVİUS: Tatlı Febe, beni küçümsemeyin; yapmayın, Febe. Beni sevmediğinizi söyleyin, ama acı bir dille söylemeyin. Ölümü görmeye alışmış, yüreği taşlaşmış sıradan cellat bile, baltasını boyun eğmiş başa indirmeden önce af diler. Kanlı damlalarla yaşayıp ölen o adamdan daha mı katı olacaksınız?
+(Arkada Rosalind, Celia ve Korin girer.)
+FEBE: Senin cellâdın olmak istemem. Senden kaçıyorum, çünkü sana zarar vermek istemiyorum. Bana gözümde cinayet olduğunu söylüyorsun. Ne hoş, ne de akla yakın! Dünyanın en narin, en yumuşak şeyi olan, zerrelere bile korkak kapılarını kapatan gözlere zorba, kasap, katil denmesi! Bak, şimdi sana bütün yüreğimle kaşlarımı çatıyorum; gözlerim yaralayabiliyorsa, şimdi seni öldürsünler. Şimdi bayılır gibi yap; hadi, düş yere. Yapamıyorsan, ah, ayıp, ayıp, gözlerim katil diye yalan söyleme! Göster bakalım gözümün sende açtığı yarayı. Kendini bir iğneyle çiziversen bir iz kalır; bir saz sapına dayanıversen avucun bir süre o izi, o çukuru taşır. Ama sana fırlattığım gözlerim seni incitmiyor; eminim ki gözlerde zarar verecek bir güç yok.
+SİLVİUS: Ah, sevgili Febe, eğer bir gün, o gün yakın olsun, taze bir yanakta sevdanın gücüyle karşılaşırsanız, işte o zaman aşkın keskin oklarının açtığı görünmez yaraları anlarsınız.
+FEBE: Ama o zamana dek bana yaklaşma. O zaman gelince de alaylarınla beni üz, bana acıma; nasıl ki o zamana dek ben de sana acımayacağım.
+ROSALİND: Peki neden, rica ederim? Anneniz kim ki, bu zavallının tepesinde bir anda hem hakaret ediyor hem böbürleniyorsunuz? Güzelliğiniz yok diye – ki vallahi sizde, mum yakmadan karanlıkta yatağa girmeye yetecek kadarından fazlasını görmüyorum – kibirli ve acımasız mı olmanız gerek? E, ne demek bu? Bana neden bakıyorsunuz? Sizde doğanın pazara çıkardığı sıradan maldan fazlasını görmüyorum. Aman Tanrım, galiba benim gözlerimi de tuzağa düşürmeye niyetli! Yok, vallahi, kibirli hanım, hiç umutlanmayın: ne o mürekkep kaşlarınız, ne kara ipek saçlarınız, ne boncuk gözleriniz, ne kaymak yanağınız, gönlümü size taptıracak kadar evcilleştiremez. Sen, budala çoban, ne diye peşinden gidiyorsun, rüzgâr ve yağmur üfleyen sisli lodos gibi? Sen bir erkek olarak, onun bir kadın olarak olduğundan bin kat daha yakışıklısın. Dünyayı çirkin çocuklarla dolduran senin gibi budalalardır. Onu pohpohlayan aynası değil, sensin; kendini senin gözünde, yüz hatlarının gösterebileceğinden daha güzel görüyor. Ama hanım, haddinizi bilin: dizüstü çökün de oruç tutarak iyi bir adamın sevgisi için göğe şükredin. Çünkü kulağınıza dostça söyleyeyim: satabilirken satın; her pazarın malı değilsiniz. Adamdan af dileyin, onu sevin, teklifini kabul edin. Çirkinin alaycısı, çirkinin en çirkinidir. Al onu öyleyse, çoban. Hoşça kalın.
+FEBE: Tatlı delikanlı, rica ederim, bir yıl boyunca azarlayın beni; bu adamın kur yapmasındansa sizin azarlamanızı dinlemeyi yeğlerim.
+ROSALİND: Bu adam sizin çirkinliğinize âşık olmuş, bu kız da benim öfkeme âşık olacak. Öyleyse, o sana ne kadar asık suratla karşılık verirse, ben de onu o kadar acı sözlerle terbiye ederim. Bana neden öyle bakıyorsunuz?
+FEBE: Size hiçbir kötü niyetim olmadığından.
+ROSALİND: Rica ederim, bana âşık olmayın; çünkü ben şarap başında edilen yeminlerden daha yalancıyım. Üstelik sizden hoşlanmıyorum. Evimi öğrenmek isterseniz, hemen şuradaki zeytinlikte. Gidiyor muyuz, kardeşim? Çoban, sıkıştır onu. Gel, kardeşim. Çoban kız, ona daha iyi bakın, kibirlenmeyin; bütün dünya görebilse de kimsenin gözü onunki kadar yanılmış olamaz. Haydi, sürümüze. (Rosalind, Celia ve Korin çıkar.)
+FEBE: Ölü Çoban, şimdi anlıyorum sözünün gücünü: "İlk görüşte sevmeyen, kim sevmiş ki?"
+SİLVİUS: Tatlı Febe...
+FEBE: Ha, ne diyorsun, Silvius?
+SİLVİUS: Tatlı Febe, acıyın bana.
+FEBE: E, senin için üzülüyorum, iyi kalpli Silvius.
+SİLVİUS: Keder neredeyse, ferahlık da orada olmalı. Aşk acıma üzülüyorsanız, bana aşkınızı verin; hem sizin üzüntünüz hem benim acım yok olur.
+FEBE: Sevgim senin işte; insan komşusunu sever, değil mi?
+SİLVİUS: Ben sizi istiyorum.
+FEBE: Ama bu açgözlülük olur. Silvius, bir zaman senden nefret ederdim; şimdi de seni sevdiğimden değil; ama aşktan bu kadar güzel konuşabildiğine göre, eskiden bana sıkıntı veren arkadaşlığına katlanacağım, hatta seni işe de koşacağım. Ama işe koşulmanın sevincinden başka bir karşılık bekleme.
+SİLVİUS: Aşkım öyle kutsal, öyle kusursuz, ben de öyle lütuftan yoksulum ki, asıl hasadı kaldıran adamın ardından kırık başakları toplamayı çok bereketli bir ürün sayarım. Arada bir, yolunuzdan düşen bir gülümseme bırakın, ben onunla yaşarım.
+FEBE: Az önce benimle konuşan delikanlıyı tanıyor musun?
+SİLVİUS: Pek iyi değil, ama sık sık karşılaştım. Bir zamanlar o yaşlı köylünün sahip olduğu kulübeyi ve arazisini satın aldı.
+FEBE: Onu sorduğuma bakıp sevdiğimi sanma. Huysuz bir oğlan o kadar; ama güzel konuşuyor. Ama sözler bana ne? Yine de söyleyen, dinleyenlerin hoşuna gidiyorsa, sözler iyi iş görür. Güzel bir delikanlı; çok güzel değil. Ama kibirli olduğu kesin, yine de kibri ona yakışıyor. Yakışıklı bir adam olacak. En güzel yanı teni; dili ne kadar çabuk incittiyse, gözü ondan da çabuk iyileştirdi. Pek uzun değil; ama yaşına göre uzun. Bacağı şöyle böyle; ama yine de iyi. Dudağında güzel bir kırmızılık vardı, yanağına karışandan biraz daha olgun, daha canlı bir kırmızı; tam düz kırmızı ile karışık Şam gülü pembesi arasındaki fark. Kimi kadınlar, Silvius, onu benim gibi parça parça inceleselerdi, ona âşık olmanın eşiğine gelirlerdi. Ama bana gelince, onu ne seviyorum ne nefret ediyorum; yine de onu sevmektense nefret etmek için daha çok sebebim var. Çünkü beni azarlamak ona mı kalmış? Gözlerimin kara, saçlarımın kara olduğunu söyledi; şimdi hatırladım da, benimle alay etti. Neden karşılık vermedim, şaşıyorum. Ama fark etmez; susmak vazgeçmek demek değildir. Ona çok iğneleyici bir mektup yazacağım, sen de götüreceksin. Götürür müsün, Silvius?
+SİLVİUS: Febe, bütün yüreğimle.
+FEBE: Hemen yazacağım; konusu kafamda da yüreğimde de hazır. Ona karşı acı olacağım, kısa ve keskin. Benimle gel, Silvius. (Çıkarlar.)
+
+4. Perde
+
+1. Sahne: Ormanda evlilik oyunu
+(Orman.)
+(Rosalind, Celia ve Jak girer.)
+JAK: Lütfen, güzel delikanlı, sizi daha yakından tanıyayım.
+ROSALİND: Melankolik biri olduğunuzu söylüyorlar.
+JAK: Öyleyim; melankoliyi gülmekten daha çok severim.
+ROSALİND: İkisinin de aşırısına kaçanlar iğrenç insanlardır; her sıradan eleştiriye karşı kendilerini sarhoşlardan bile beter ele verirler.
+JAK: Ama hüzünlü olup hiçbir şey söylememek iyidir.
+ROSALİND: Öyleyse direk olmak da iyidir.
+JAK: Bende ne bilginin melankolisi var, ki o kıskançlıktır; ne müzisyeninki, ki o hayalperestliktir; ne saraylınınki, ki o kibirdir; ne askerinki, ki o hırstır; ne avukatınki, ki o kurnazlıktır; ne hanımefendininki, ki o nazlılıktır; ne de âşığınki, ki bunların hepsidir. Benimki bana özgü bir melankoli: birçok otun karışımından yapılmış, birçok şeyden süzülmüş; aslında gezilerimde gördüğüm türlü şeyleri düşünmekten doğmuş; bunları sık sık evirip çevirmem de beni pek tuhaf bir hüzne gömüyor.
+ROSALİND: Bir gezgin! Vallahi, hüzünlenmekte çok haklısınız: korkarım başkalarının topraklarını görmek için kendi topraklarınızı sattınız; çok şey görüp hiçbir şeye sahip olmamak da gözleri zengin, elleri yoksul olmaktır.
+JAK: Evet, tecrübe kazandım.
+ROSALİND: Tecrübeniz de sizi hüzünlendiriyor. Beni hüzünlendiren bir tecrübedense beni neşelendiren bir soytarım olsun daha iyi; hem de bunun için ta gezilere çıkmak!
+(Orlando girer.)
+ORLANDO: İyi günler, mutluluklar sana, sevgili Rosalind!
+JAK: Yok, şiir diliyle konuşacaksanız Allah'a ısmarladık. (Çıkar.)
+ROSALİND: Hoşça kalın, Mösyö Gezgin: yabancı ağzıyla peltek peltek konuşmayı, tuhaf kılıklar giymeyi, kendi memleketinizin bütün nimetlerini küçümsemeyi, doğduğunuz yerden soğumayı, sizi bu suratla yarattı diye Tanrı'ya neredeyse sitem etmeyi ihmal etmeyin; yoksa bir gondolda yüzdüğünüze pek inanmam. Ee, ne oldu, Orlando! Bunca zamandır neredeydiniz? Siz mi âşıksınız! Bana bir daha böyle bir oyun oynarsanız, karşıma hiç çıkmayın.
+ORLANDO: Güzel Rosalind'im, sözümden yalnızca bir saat geç geldim.
+ROSALİND: Aşkta bir saatlik sözü bozmak ha! Bir dakikayı bin parçaya bölüp aşk işlerinde o bininci parçanın bir parçasını bile bozan için, Küpid omzuna dokunmuş denebilir; ama yemin ederim, kalbi sapasağlamdır.
+ORLANDO: Bağışla beni, sevgili Rosalind.
+ROSALİND: Yok, bu kadar ağırdan alacaksanız bir daha gözüme görünmeyin: bana bir salyangozun kur yapmasını yeğlerim.
+ORLANDO: Salyangozun mu?
+ROSALİND: Evet, salyangozun; çünkü yavaş gelse de evini sırtında taşır; bence bir kadına sizin bağlayacağınız maldan daha iyi bir mal. Üstelik kaderini de yanında getirir.
+ORLANDO: O da ne?
+ROSALİND: Boynuz tabii; sizin gibilerin karılarına borçlu kaldığı şey. Ama o, kaderini baştan kuşanıp gelir, karısına laf gelmesini de önler.
+ORLANDO: Namus boynuz yapmaz; benim Rosalind'im de namusludur.
+ROSALİND: Ben de sizin Rosalind'inizim.
+CELİA: Sana öyle demek hoşuna gidiyor; ama onun senden daha güzel yüzlü bir Rosalind'i var.
+ROSALİND: Hadi, kur yapın bana, kur yapın; şimdi bayram havasındayım, evet demem de pekâlâ mümkün. Ben sizin gerçek mi gerçek Rosalind'iniz olsaydım, şimdi bana ne derdiniz?
+ORLANDO: Konuşmadan önce öperdim.
+ROSALİND: Yok, önce konuşsanız daha iyi olur; söyleyecek söz bulamayıp tıkandığınızda da öpmeye fırsat bulursunuz. Pek iyi hatipler bile sözü kaybedince tükürüverir; söyleyecek sözü tükenen âşıklar içinse, Tanrı korusun, en temiz çıkış yolu öpmektir.
+ORLANDO: Ya öpücük reddedilirse?
+ROSALİND: O zaman sizi yalvarmak zorunda bırakır, yeni konu da işte orada başlar.
+ORLANDO: Sevdiği kadının karşısında kim söyleyecek söz bulamayıp açıkta kalır ki?
+ROSALİND: Siz kalırdınız, sevgiliniz ben olsaydım; yoksa namusumu aklımdan daha gevşek sayardım.
+ORLANDO: Ne yani, isteğim mi açıkta kalırdı?
+ROSALİND: Üstünüz başınız açıkta kalmazdı, ama isteğiniz açıkta kalırdı. Ben sizin Rosalind'iniz değil miyim?
+ORLANDO: Öyle olduğunu söylemek biraz hoşuma gidiyor, çünkü hep ondan söz etmek isterim.
+ROSALİND: Peki, onun adına söylüyorum: sizi istemiyorum.
+ORLANDO: O zaman ben de kendi adıma ölürüm.
+ROSALİND: Yok, vallahi, vekâleten ölün. Zavallı dünya altı bin yaşına gelmek üzere, bunca zamanda tek bir erkek bizzat ölmedi, videlicit, aşk yüzünden. Troilus'un beynini bir Yunan topuzu dağıttı; yine de ondan önce ölmek için elinden geleni yaptı, üstelik aşkın örnek kahramanlarından biridir. Leandros'a gelince, Hero rahibe olsa bile daha nice güzel yıllar yaşardı, sıcak bir yaz ortası gecesi olmasaydı; çünkü, iyi delikanlı, Hellespont'ta yıkanmaya çıkmış, kramp girince boğulmuş; o çağın akılsız ölüm müfettişleri de ölüm sebebine “Sestoslu Hero” yazdı. Ama bunların hepsi yalan: erkekler zaman zaman ölmüş, onları kurtlar yemiştir, ama aşktan değil.
+ORLANDO: Gerçek Rosalind'imin böyle düşünmesini istemem; çünkü yemin ederim, onun bir kaş çatması beni öldürebilir.
+ROSALİND: Şu elim üstüne yemin ederim, bir sineği bile öldürmez. Ama hadi, şimdi daha istekli bir Rosalind'iniz olayım; benden ne isterseniz isteyin, vereceğim.
+ORLANDO: Öyleyse sev beni, Rosalind.
+ROSALİND: Severim, vallahi, cumaları da, cumartesileri de, her gün.
+ORLANDO: Beni kocalığa alır mısın?
+ROSALİND: Evet, sizin gibi yirmisini de.
+ORLANDO: Ne diyorsun?
+ROSALİND: İyi biri değil misiniz?
+ORLANDO: Umarım öyleyimdir.
+ROSALİND: Öyleyse, iyi şeyin fazlası zarar mı? Gel, kardeşim, sen papaz ol da bizi evlendir. Elinizi verin, Orlando. Ne dersin, kardeşim?
+ORLANDO: Lütfen evlendirin bizi.
+CELİA: Sözleri söyleyemem ki.
+ROSALİND: Şöyle başlamalısın: “Siz, Orlando…”
+CELİA: Peki, peki. Siz, Orlando, bu Rosalind'i karınız olarak almayı kabul ediyor musunuz?
+ORLANDO: Ediyorum.
+ROSALİND: İyi ama ne zaman?
+ORLANDO: Şimdi tabii; o bizi ne kadar çabuk evlendirebilirse.
+ROSALİND: O zaman şöyle demelisiniz: “Seni, Rosalind, karım olarak alıyorum.”
+ORLANDO: Seni, Rosalind, karım olarak alıyorum.
+ROSALİND: Size hangi yetkiyle diye sorabilirdim; ama ben de sizi, Orlando, kocam olarak alıyorum. İşte papazın sözünü beklemeyen bir kız; elbette kadının düşüncesi de eyleminden önce koşar.
+ORLANDO: Bütün düşünceler öyledir; kanatlıdırlar.
+ROSALİND: Şimdi söyleyin bakalım, ona sahip olduktan sonra onu ne kadar elinizde tutardınız?
+ORLANDO: Sonsuza dek ve bir gün daha.
+ROSALİND: “Bir gün” deyin, “sonsuza dek”i atın. Yok, yok, Orlando; erkekler kur yaparken nisan, evlenince aralıktır; kızlar kızken mayıstır, ama karı olunca gökyüzü değişir. Sizi, dişisinin başında bekleyen bir Berberi güvercininden daha çok kıskanacağım; yağmur öncesi bir papağandan daha gürültücü, bir şebekten daha yenilik meraklısı, isteklerimde bir maymundan daha havai olacağım; çeşmedeki Diana gibi boş yere ağlayacağım, hem de siz neşelenmeye hazırken; sırtlan gibi güleceğim, hem de siz uyumaya meylederken.
+ORLANDO: Ama benim Rosalind'im de böyle yapar mı?
+ROSALİND: Canım üstüne yemin ederim, o da benim yaptığımı yapar.
+ORLANDO: Ah, ama o akıllıdır.
+ROSALİND: Yoksa bunu yapacak aklı olmazdı: ne kadar akıllı, o kadar dik başlı. Kadının aklına kapıları kapatın, pencereden çıkar; pencereyi kapatın, anahtar deliğinden çıkar; onu da tıkayın, dumanla birlikte bacadan uçar.
+ORLANDO: Böyle akıllı bir karısı olan erkek, “Akıl, nereye böyle?” diyebilir.
+ROSALİND: Yok, o lafı, karınızın aklını komşunuzun yatağına giderken yakalayana dek saklayın.
+ORLANDO: Peki akıl bunu hangi akılla mazur gösterir?
+ROSALİND: Vallahi, sizi orada aramaya geldiğini söyler. Onu hiçbir zaman cevapsız yakalayamazsınız, dilsiz yakalamadıkça. Ah, kusurunu kocasının suçuymuş gibi göstermeyi beceremeyen kadın, çocuğunu hiç kendisi emzirmesin, yoksa onu budala diye büyütür!
+ORLANDO: Şu iki saatliğine senden ayrılacağım, Rosalind.
+ROSALİND: Eyvah, sevgilim, iki saat sizsiz yapamam.
+ORLANDO: Yemekte Dük'ün yanında olmam gerek: saat ikide yine yanındayım.
+ROSALİND: Evet, gidin, gidin; ne çıkacağınızı biliyordum: dostlarım da söylemişti, ben de öyle düşünmüştüm; o yaltakçı diliniz beni kandırdı. Terk edilen bir kişi daha, ne olacak; gel öyleyse, ölüm! Saatiniz ikide mi?
+ORLANDO: Evet, tatlı Rosalind.
+ROSALİND: Namusum üstüne, ciddi ciddi, Tanrı şahidim olsun, tehlikesiz bütün tatlı yeminler üstüne, sözünüzden zerre kadar şaşarsanız ya da saatinizden bir dakika geç kalırsanız, sizi vefasızların koca sürüsünden seçilebilecek en acınası söz bozan, en boş âşık, Rosalind dediğiniz kadına en layık olmayan adam sayarım: o yüzden kınamamdan sakının, sözünüzü tutun.
+ORLANDO: Gerçekten benim Rosalind'im olsan nasıl tutarsam, öyle kutsal bir bağlılıkla tutacağım; hoşça kal.
+ROSALİND: Peki, Zaman bütün böyle suçluları sorgulayan yaşlı yargıçtır; bırakalım Zaman sınasın. Hoşça kalın. (Orlando çıkar.)
+CELİA: Aşk gevezeliğinde cinsimize düpedüz hakaret ettin: ceketinle pantolonunu başından çekip çıkarmalı, kuşun kendi yuvasına ne ettiğini dünyaya göstermeliyiz.
+ROSALİND: Ah kuzen, kuzen, kuzen, benim güzel küçük kuzenim, ne kadar derin âşık olduğumu bir bilsen! Ama iskandil edilemez: sevgimin dibi bilinmez, tıpkı Portekiz Körfezi gibi.
+CELİA: Dipsiz demeli asıl; ne kadar sevgi döksen o kadar akıp gidiyor.
+ROSALİND: Yok, Venüs'ün düşünceden peydahlanmış, hevesle rahme düşmüş, delilikten doğmuş o kötü piçi, kendi gözleri kör olduğu için herkesin gözünü aldatan o kör haylaz oğlan, ne kadar derin âşık olduğuma o karar versin. Sana bir şey söyleyeyim, Aliena: Orlando'yu gözden kaybetmeye dayanamıyorum. Gidip bir gölgelik bulayım, o gelene dek iç çekeyim.
+CELİA: Ben de uyuyacağım. (Çıkarlar.)
+
+2. Sahne: Geyiği vuranın şarkısı
+(Orman.)
+(Jak, lortlar ve ormancılar girer.)
+JAK: Geyiği vuran hangisi?
+BİR LORT: Bendim, efendim.
+JAK: Onu Dük'e Romalı bir fatih gibi sunalım; zafer çelengi niyetine geyiğin boynuzlarını başına takmak da iyi olur. Bu iş için bir şarkın yok mu, ormancı?
+ORMANCI: Var, efendim.
+JAK: Söyle öyleyse; akortlu olup olmaması önemli değil, yeter ki bol gürültü çıksın.
+(Şarkı.)
+ORMANCI: Geyiği vurana ne verilir? Postu giyilir, boynuzu takılır. Şarkıyla götürün onu evine. (Ötekiler nakaratı söyler.) Boynuz takmaktan utanma sakın; Sen doğmadan önce armaydı o: Babanın babası taktı onu, Baban da taşıdı onu: Boynuz, boynuz, o gürbüz boynuz, Gülüp geçilecek bir şey değildir hiç. (Çıkarlar.)
+
+3. Sahne: Kanlı mendil
+(Orman.)
+(Rosalind ile Celia girer.)
+ROSALİND: Ne dersin şimdi? Saat ikiyi geçmedi mi? Orlando da ortada yok!
+CELİA: Bana kalırsa, saf aşktan ve karmakarışık kafasından, okunu yayını alıp uyumaya gitmiştir. Bak, kim geliyor.
+(Silvius girer.)
+SİLVİUS: Size geldim, güzel delikanlı; nazik Febe'm bunu size vermemi istedi. İçinde ne yazdığını bilmiyorum; ama yazarken takındığı çatık kaşlardan, eşek arısı gibi hırçın tavrından tahminimce öfkeli bir şey yazıyor. Bağışlayın beni: ben yalnızca suçsuz bir haberciyim.
+ROSALİND: Bu mektup karşısında Sabrın kendisi bile irkilir, kabadayılığa kalkar; buna katlanan her şeye katlanır. Güzel olmadığımı, görgüsüz olduğumu söylüyor; kibirli diyor bana, erkekler anka kuşu kadar nadir olsa bile beni sevemeyeceğini söylüyor. Hay Allah! Onun aşkı benim kovaladığım av değil ki. Bana neden böyle yazıyor? Bak çoban, bak, bu mektubu sen uydurmuşsun.
+SİLVİUS: Hayır, yemin ederim, içinde ne olduğunu bilmiyorum: Febe yazdı onu.
+ROSALİND: Hadi, hadi, sen budalanın birisin, aşkın en uç noktasına savrulmuşsun. Elini gördüm: deri gibi bir el, kumtaşı renginde bir el; eski eldivenlerini giymiş sandım, meğer elleriymiş. Ev işi yapan bir kadının eli; ama önemi yok: diyorum ki bu mektubu o uydurmadı; bu bir erkeğin uydurması, bir erkeğin el yazısı.
+SİLVİUS: Eminim, onun yazısı.
+ROSALİND: Bu, hoyrat ve zalim bir üslup, meydan okuyanlara yakışır bir üslup; bak, Türk'ün Hristiyan'a meydan okuduğu gibi bana meydan okuyor. Kadının yumuşak aklından böyle dev kabalığında bir buluş, görünüşü kara, etkisi daha da kara böyle sözler damlamaz. Mektubu dinlemek ister misin?
+SİLVİUS: Lütfen, çünkü henüz hiç duymadım; ama Febe'nin zalimliğini fazlasıyla duydum.
+ROSALİND: Bana Febelik ediyor: dinle bak, zalim nasıl yazıyor. (Okur.) “Tanrı mısın, çoban kılığına girmiş, bir kızın kalbini yakıp kül etmiş?” Bir kadın böyle sövüp sayabilir mi?
+SİLVİUS: Buna sövmek mi diyorsunuz?
+ROSALİND: (Okur.) “Tanrılığını bırakıp bir yana, savaş mı açtın bir kadın kalbine?” Hiç böyle sövgü duydunuz mu? “Erkek gözü bana kur yaparken, bana hiçbir zarar veremezdi ki.” Yani ben hayvanmışım. “Parlak gözlerin küçümseyerek bile benimkilerde böyle bir aşk uyandırırsa, eyvah, ya şefkatle baksalar, bende ne tuhaf etkiler yaparlardı! Sen beni azarlarken sevdim; ya yalvarsan, kim bilir neler olurdu! Bu aşkı sana getiren, bendeki bu aşktan habersiz: fikrini mühürleyip onunla gönder; gençliğin, yaradılışın kabul eder mi benim sadık teklifimi, beni ve elimdeki her şeyi; yoksa onunla reddet aşkımı, ben de ölmenin yolunu öğreneyim.”
+SİLVİUS: Buna azar mı diyorsunuz?
+CELİA: Vah zavallı çoban!
+ROSALİND: Ona acıyor musun? Hayır, acınmayı hak etmiyor. Böyle bir kadını sever misin? Ne, seni çalgı yapıp üstünde yanlış nağmeler çalsın! Katlanılır şey değil! Neyse, git ona, çünkü görüyorum aşk seni evcil bir yılana çevirmiş; ve ona şunu söyle: beni seviyorsa, ona seni sevmesini emrediyorum; sevmezse, sen onun için yalvarmadıkça onu asla almam. Gerçek bir âşıksan, hadi git, tek söz etme; çünkü başkaları da geliyor. (Silvius çıkar.)
+(Oliver girer.)
+OLİVER: Günaydın, güzeller. Lütfen, biliyorsanız söyleyin: bu ormanın kıyısında, çevresi zeytin ağaçlarıyla çevrili bir ağıl nerede?
+CELİA: Buranın batısında, hemen aşağıdaki çukurda; çağıldayan derenin kıyısındaki söğüt sırasını sağınızda bırakarak giderseniz oraya varırsınız. Ama bu saatte ev kendi kendini bekliyor; içeride kimse yok.
+OLİVER: Göz dilden yararlanabiliyorsa, tariften sizi tanımam gerekir; şöyle giysiler, şu yaşlar: “Oğlan güzel, kadın yüzlü, olgun bir abla gibi davranıyor; kadın kısa boylu, kardeşinden daha esmer.” Sorduğum evin sahibi siz değil misiniz?
+CELİA: Sorulunca “evet” demek övünmek sayılmaz.
+OLİVER: Orlando ikinize de selam ediyor; Rosalind'im dediği o delikanlıya da bu kanlı mendili yolluyor. O siz misiniz?
+ROSALİND: Benim. Bundan ne anlamalıyız?
+OLİVER: Biraz da benim utancımı; benden kim olduğumu, bu mendilin nasıl, neden ve nerede kana bulandığını öğrenmek isterseniz.
+CELİA: Lütfen anlatın.
+OLİVER: Genç Orlando sizden son ayrıldığında, bir saat içinde döneceğine söz vermişti. Ormanın içinde yürürken, tatlı ve acı hayallerin lokmasını çiğnerken, bakın başına ne geldi! Gözünü bir yana çevirdi, bakın karşısına ne çıktı: dalları yaşlılıktan yosun tutmuş, yüce tepesi kuru yıllardan kelleşmiş bir meşenin altında, saçı sakalı birbirine karışmış, perişan, paçavralar içinde bir adam sırtüstü uyuyordu. Boynuna yeşil, yaldızlı bir yılan dolanmıştı; tehditkâr çevik başıyla adamın açık ağzına yaklaşıyordu; ama birden Orlando'yu görünce çözülüp kıvrım kıvrım süzülerek bir çalılığa kaçtı. O çalılığın gölgesinde de memeleri kupkuru çekilmiş bir dişi aslan, başı yerde, kedi gibi pusuya yatmış, uyuyan adamın kımıldamasını bekliyordu; çünkü ölü gibi görünen hiçbir şeyi avlamamak o hayvanın krallara yakışan huyudur. Bunu görünce Orlando adama yaklaştı ve onun kendi kardeşi, ağabeyi olduğunu gördü.
+CELİA: Ah, o kardeşinden söz ettiğini duymuştum; insanlar arasında yaşamış en vicdansız adam diye anlatırdı onu.
+OLİVER: Öyle anlatmakta haklıydı da; çünkü iyi bilirim, vicdansızın biriydi.
+ROSALİND: Ama Orlando'ya dönelim: onu orada, sütü çekilmiş aç dişi aslana yem diye bıraktı mı?
+OLİVER: İki kez sırtını döndü, niyeti de buydu; ama her zaman intikamdan soylu olan iyilik ve haklı sebebinden güçlü olan kan bağı, onu dişi aslanla dövüşmeye zorladı; aslan da çabucak önünde yere serildi. Bu boğuşmanın gürültüsüyle ben de sefil uykumdan uyandım.
+CELİA: Onun ağabeyi siz misiniz?
+ROSALİND: Kurtardığı siz miydiniz?
+CELİA: Onu öldürmek için o kadar tuzak kuran siz miydiniz?
+OLİVER: Bendim; ama şimdiki ben değil. Eskiden ne olduğumu size anlatmaktan utanmıyorum, çünkü şimdiki hâlimle, değişimimin tadı öyle tatlı ki.
+ROSALİND: Ya kanlı mendil?
+OLİVER: Birazdan. İkimiz baştan sona birbirimize anlattıklarımızı gözyaşlarıyla tatlı tatlı yıkadıktan sonra, o ıssız yere nasıl geldiğimi anlattıktan sonra… Kısacası, beni iyi kalpli Dük'e götürdü; Dük bana yeni giysiler verdi, beni ağırladı, kardeşimin sevgisine emanet etti. Kardeşim beni hemen mağarasına götürdü, orada soyundu; işte kolunda, dişi aslanın bir parça et kopardığı yer o zamandan beri kanıyordu. Derken bayıldı, bayılırken de “Rosalind” diye haykırdı. Kısacası, onu ayılttım, yarasını sardım; az sonra gücü yerine gelince, ben bir yabancı olduğum hâlde beni buraya yolladı: bu hikâyeyi anlatayım da sözünü tutmayışını bağışlayasınız diye, bir de kanına bulanmış bu mendili, şakayla Rosalind dediği çoban delikanlıya vereyim diye. (Rosalind bayılır.)
+CELİA: Ne oldu, Ganimed! Tatlı Ganimed!
+OLİVER: Kan görünce çoğu kişi bayılır.
+CELİA: Bunda başka bir şey var. Kuzen Ganimed!
+OLİVER: Bakın, kendine geliyor.
+ROSALİND: Keşke evde olsaydım.
+CELİA: Seni oraya götürürüz. Lütfen, koluna girer misiniz?
+OLİVER: Kendinize gelin, delikanlı: siz erkek misiniz! Sizde erkek yüreği yok.
+ROSALİND: Doğru, yok; itiraf ediyorum. Ah, bayım, insan bunun ne güzel bir numara olduğunu düşünür! Lütfen, kardeşinize ne güzel numara yaptığımı anlatın. Hey-ho!
+OLİVER: Bu numara değildi: yüzünüzün rengi, bunun gerçek bir sarsıntı olduğuna fazlasıyla tanıklık ediyor.
+ROSALİND: Numaraydı, emin olun.
+OLİVER: Pekâlâ, öyleyse yüreğinizi toplayın da erkek numarası yapın.
+ROSALİND: Yapıyorum zaten; ama doğrusu, aslında kadın olmam gerekirdi.
+CELİA: Hadi, gittikçe sararıyorsun: lütfen, eve doğru yürü. Efendim, siz de bizimle gelin.
+OLİVER: Gelirim, çünkü kardeşimin sözünü tutmayışını nasıl bağışladığınızın cevabını götürmem gerek, Rosalind.
+ROSALİND: Bir şey uydururum; ama lütfen, numaramı ona övün. Gidelim mi? (Çıkarlar.)
+
+5. Perde
+
+1. Sahne: Touchstone rakibini korkutuyor
+(Orman.)
+(Touchstone ile Audrey girer.)
+TOUCHSTONE: Bir vakit buluruz, Audrey; sabır, tatlı Audrey.
+AUDREY: Vallahi papaz gayet iyiydi, o yaşlı beyefendi ne derse desin.
+TOUCHSTONE: Berbat bir Sör Oliver o, Audrey; adı gibi kitabı bozan, rezil bir Martext. Ama Audrey, burada, ormanda, senin üstünde hak iddia eden bir delikanlı var.
+AUDREY: Evet, kim olduğunu biliyorum; dünyada benim üstümde hiçbir hakkı yok. İşte dediğiniz adam geliyor.
+TOUCHSTONE: Bir hödük görmek benim için can gıdasıdır. Vallahi biz aklı keskin olanların hesabı çok: alay etmeden duramayız, kendimizi tutamayız.
+(William girer.)
+WİLLİAM: İyi akşamlar, Audrey.
+AUDREY: Allah iyi akşamlar versin, William.
+WİLLİAM: Size de iyi akşamlar, efendim.
+TOUCHSTONE: İyi akşamlar, kibar dostum. Şapkanı giy, şapkanı giy; yok, rica ederim, başını açık tutma. Kaç yaşındasın, dostum?
+WİLLİAM: Yirmi beş, efendim.
+TOUCHSTONE: Olgun bir yaş. Adın William mı?
+WİLLİAM: William, efendim.
+TOUCHSTONE: Güzel bir ad. Burada, ormanda mı doğdun?
+WİLLİAM: Evet, efendim, Allah'a şükür.
+TOUCHSTONE: "Allah'a şükür"; iyi bir cevap. Zengin misin?
+WİLLİAM: Vallahi, efendim, şöyle böyle.
+TOUCHSTONE: "Şöyle böyle" iyi, çok iyi, pek mükemmel iyi; ama yine de değil, yalnızca şöyle böyle. Akıllı mısın?
+WİLLİAM: Evet, efendim, epey aklım vardır.
+TOUCHSTONE: Aferin, iyi söyledin. Şimdi bir söz geldi aklıma: "Aptal kendini akıllı sanır, akıllı ise aptal olduğunu bilir." Putperest filozof, canı üzüm çekince, üzümü ağzına atarken dudaklarını açarmış; bununla demek istermiş ki üzüm yenmek, dudak da açılmak için yaratılmıştır. Bu kızı seviyorsun, değil mi?
+WİLLİAM: Seviyorum, efendim.
+TOUCHSTONE: Ver elini. Okumuş musun?
+WİLLİAM: Hayır, efendim.
+TOUCHSTONE: O hâlde benden şunu öğren: sahip olmak, sahip olmaktır. Çünkü bir söz sanatıdır ki, içki bir kupadan bir bardağa dökülünce birini doldurdukça ötekini boşaltır. Bütün yazarlarınız da ipse'nin "o" demek olduğunda birleşir. Şimdi, sen ipse değilsin, çünkü o benim.
+WİLLİAM: Hangi o, efendim?
+TOUCHSTONE: Bu kadınla evlenecek olan o, efendim. Bu yüzden, ey hödük, terk et, ki avam dilinde bırak demektir, muhabbetini, ki kaba dilde arkadaşlık demektir, bu dişinin, ki halk ağzında kadın demektir. Hepsi bir arada: bu dişinin muhabbetini terk et, yoksa, hödük, helak olursun; ya da daha iyi anlayasın diye: ölürsün; yani, seni öldürürüm, ortadan kaldırırım, hayatını ölüme, hürriyetini esarete tercüme ederim. Seninle zehirle, ya da falakayla, ya da kılıçla hesaplaşırım; sana karşı hizip kurarım; seni entrikayla ezer geçerim; seni yüz elli türlü öldürürüm. O yüzden titre ve defol.
+AUDREY: Hadi git, iyi William.
+WİLLİAM: Allah sizi şen tutsun, efendim. (Çıkar.)
+(Korin girer.)
+KORİN: Efendimizle hanımımız sizi arıyor; haydi, gelin, gelin!
+TOUCHSTONE: Koş, Audrey! Koş, Audrey! Geliyorum, geliyorum. (Çıkarlar.)
+
+2. Sahne: Ganimed'in büyü vaadi
+(Orman.)
+(Orlando ile Oliver girer.)
+ORLANDO: Mümkün mü bu? Bu kadar az bir tanışıklıkla ondan hoşlanman mı? Onu görür görmez sevmen mi? Sevince kur yapman, kur yapınca da onun evet demesi mi? Ve ona kavuşmakta kararlı mısın?
+OLİVER: İşin baş döndüren aceleliğini de, onun yoksulluğunu da, kısa tanışıklığımızı da, benim ani kur yapmamı da, onun ani rızasını da sorgulama; ama benimle birlikte de ki: Aliena'yı seviyorum; onunla birlikte de ki: o da beni seviyor; ikimizle birlikte razı ol ki birbirimize kavuşalım. Senin de iyiliğine olacak; çünkü babamın evini ve ihtiyar Sör Rowland'ın bütün gelirini senin üstüne yapacağım, ben de burada bir çoban olarak yaşayıp öleceğim.
+ORLANDO: Rızam var. Düğününüz yarın olsun: Dük'ü ve onun bütün mutlu maiyetini oraya davet edeceğim. Sen git, Aliena'yı hazırla; çünkü bak, işte Rosalind'im geliyor.
+(Rosalind girer.)
+ROSALİND: Allah sizi korusun, kardeşim.
+OLİVER: Sizi de, güzel kız kardeşim. (Çıkar.)
+ROSALİND: Ah, sevgili Orlando'm, kalbinizi bir askıda taşıdığınızı görmek beni ne kadar üzüyor!
+ORLANDO: O benim kolum.
+ROSALİND: Ben de kalbinizi bir aslanın pençeleri yaraladı sanmıştım.
+ORLANDO: Yaralı, yaralı ama bir hanımın gözleriyle.
+ROSALİND: Ağabeyiniz anlattı mı size, mendilinizi bana gösterdiğinde nasıl bayılır gibi yaptığımı?
+ORLANDO: Evet, bundan da büyük harikalar anlattı.
+ROSALİND: Ah, ne demek istediğinizi biliyorum. Yok, doğru bu: hiçbir şey bu kadar ani olmamıştır, iki koçun tos vuruşmasıyla Sezar'ın o palavracı "Geldim, gördüm, yendim" böbürlenmesi dışında. Çünkü ağabeyinizle kız kardeşim karşılaşır karşılaşmaz baktılar, bakar bakmaz sevdiler, sever sevmez iç çektiler, iç çeker çekmez birbirlerine sebebini sordular, sebebini öğrenir öğrenmez çaresini aradılar; ve bu basamaklarla evliliğe bir merdiven kurdular. Şimdi bir an dayanamadan o merdiveni tırmanacaklar; yoksa evlenmeden önce dayanamayacaklar. Aşkın tam kudurmuş hâlindeler, birbirlerine kavuşacaklar; sopayla bile ayıramazsınız onları.
+ORLANDO: Yarın evlenecekler, ben de Dük'ü düğüne çağıracağım. Ama ah, mutluluğa başkasının gözlerinden bakmak ne acı şeymiş! Yarın ağabeyimi dilediğine kavuştu diye ne kadar mutlu sanırsam, kalbimin ağırlığı da o kadar doruğa çıkacak.
+ROSALİND: E peki, yarın sizin için Rosalind'in yerini tutamaz mıyım?
+ORLANDO: Artık hayalle yaşayamam.
+ROSALİND: O hâlde sizi boş laflarla daha fazla yormayacağım. Şunu benden öğrenin, çünkü şimdi ciddi konuşuyorum: sizin anlayışlı, değerli bir beyefendi olduğunuzu biliyorum. Bunu, bildiğimi söylüyorum diye bilgim hakkında iyi düşünesiniz diye söylemiyorum; sizden, beni yüceltmek için değil, kendinize iyilik etmeniz için bana biraz inanmanızı sağlayacak kadarından fazla bir saygı da beklemiyorum. Öyleyse, isterseniz, inanın ki tuhaf işler yapabilirim. Üç yaşımdan beri bir büyücüyle görüşürüm; sanatında pek derindir ama yine de lanetli değildir. Rosalind'i, tavırlarınızın haykırdığı kadar yürekten seviyorsanız, ağabeyiniz Aliena ile evlendiğinde siz de onunla evleneceksiniz. Talihin onu ne darboğazlara sürüklediğini biliyorum; ve size de uygunsuz görünmezse, yarın onu kanlı canlı, kendisi olarak, hiçbir tehlike olmadan gözlerinizin önüne getirmek benim için imkânsız değil.
+ORLANDO: Ciddi mi söylüyorsun?
+ROSALİND: Canım üstüne ciddiyim; büyücü olduğumu söylesem de canımı pek severim. O yüzden en güzel giysilerinizi giyin, dostlarınızı çağırın; çünkü yarın evlenmek isterseniz evleneceksiniz, hem de isterseniz Rosalind'le.
+(Silvius ile Febe girer.)
+ROSALİND: Bakın, işte benim bir âşığım ile onun bir âşığı geliyor.
+FEBE: Delikanlı, size yazdığım mektubu göstermekle bana çok kabalık ettiniz.
+ROSALİND: Ettiysem de umurumda değil: bütün çabam size kinci ve kaba görünmek. Bakın, ardınızdan sadık bir çoban geliyor; ona bakın, onu sevin; o size tapıyor.
+FEBE: İyi çoban, anlat şu delikanlıya sevmek nedir.
+SİLVİUS: Baştan aşağı iç çekişten, gözyaşından ibaret olmaktır; ben de Febe için öyleyim.
+FEBE: Ben de Ganimed için.
+ORLANDO: Ben de Rosalind için.
+ROSALİND: Ben de hiçbir kadın için.
+SİLVİUS: Baştan aşağı sadakatten, hizmetten ibaret olmaktır; ben de Febe için öyleyim.
+FEBE: Ben de Ganimed için.
+ORLANDO: Ben de Rosalind için.
+ROSALİND: Ben de hiçbir kadın için.
+SİLVİUS: Baştan aşağı hayalden ibaret olmaktır; baştan aşağı tutku, baştan aşağı dilek; hep tapınma, görev ve hürmet; hep alçakgönüllülük, hep sabır ve sabırsızlık; hep saflık, hep sınanma, hep hürmet; ben de Febe için öyleyim.
+FEBE: Ben de Ganimed için öyleyim.
+ORLANDO: Ben de Rosalind için öyleyim.
+ROSALİND: Ben de hiçbir kadın için öyleyim.
+FEBE: Madem öyle, sizi sevdim diye neden beni suçluyorsunuz?
+SİLVİUS: Madem öyle, sizi sevdim diye neden beni suçluyorsunuz?
+ORLANDO: Madem öyle, sizi sevdim diye neden beni suçluyorsunuz?
+ROSALİND: Kime söylüyorsunuz bu "Sizi sevdim diye neden beni suçluyorsunuz?" sözünü?
+ORLANDO: Burada olmayana, beni duymayana.
+ROSALİND: Rica ederim, yeter artık; aya karşı uluyan İrlanda kurtlarına benziyorsunuz. (Silvius'a) Elimden gelirse sana yardım edeceğim. (Febe'ye) Elimden gelse sizi severdim. Yarın hepiniz bir arada benimle buluşun. (Febe'ye) Bir gün bir kadınla evlenirsem sizinle evleneceğim; ben de yarın evleneceğim. (Orlando'ya) Bir erkeği hiç memnun ettiysem sizi de memnun edeceğim; siz de yarın evleneceksiniz. (Silvius'a) Seni hoşnut eden şey sana yetiyorsa seni hoşnut edeceğim; sen de yarın evleneceksin. (Orlando'ya) Rosalind'i sevdiğiniz için gelin; (Silvius'a) Febe'yi sevdiğin için gel; ben de hiçbir kadını sevmediğim için geleceğim. Öyleyse hoşça kalın; emirlerimi verdim.
+SİLVİUS: Sağ olursam gelmemezlik etmem.
+FEBE: Ben de.
+ORLANDO: Ben de. (Çıkarlar.)
+
+3. Sahne: Pajların şarkısı
+(Orman.)
+(Touchstone ile Audrey girer.)
+TOUCHSTONE: Yarın mutlu gün, Audrey; yarın evleniyoruz.
+AUDREY: Bütün kalbimle istiyorum; umarım kadın olmayı istemek namussuz bir istek değildir. İşte sürgündeki Dük'ün iki pajı geliyor.
+(İki paj girer.)
+BİRİNCİ PAJ: Ne iyi rastladık, namuslu beyefendi.
+TOUCHSTONE: Vallahi ne iyi rastladık. Gelin, oturun, oturun, haydi bir şarkı.
+İKİNCİ PAJ: Emrinizdeyiz: siz ortaya oturun.
+BİRİNCİ PAJ: Hemen dalalım mı şarkıya, öhö öhö etmeden, tükürmeden, sesimiz kısık demeden? Kötü sesin önsözü hep bunlardır zaten.
+İKİNCİ PAJ: Doğru, doğru; hem ikimiz de aynı ezgide, tek ata binmiş iki gezgin çalgıcı gibi.
+(Şarkı.)
+İKİNCİ PAJ: Bir âşıkla sevgilisiydi, Hey de hoy de hey nonino, Yeşil ekin tarlasından geçen, İlkbaharda, yüzük takma zamanında, Kuşlar ötünce, hey dinge dinge ding: Tatlı âşıklar sever baharı. Çavdar tarlalarının arasında, Hey de hoy de hey nonino, Uzanırdı bu güzel köylüler, İlkbaharda, yüzük takma zamanında, Kuşlar ötünce, hey dinge dinge ding: Tatlı âşıklar sever baharı. O saat başladılar bu türküye, Hey de hoy de hey nonino, Hayat dediğin bir çiçekmiş meğer, İlkbaharda, yüzük takma zamanında, Kuşlar ötünce, hey dinge dinge ding: Tatlı âşıklar sever baharı. Onun için şu anı yakala, Hey de hoy de hey nonino, Çünkü aşkın tacıdır gençlik çağı, İlkbaharda, yüzük takma zamanında, Kuşlar ötünce, hey dinge dinge ding: Tatlı âşıklar sever baharı.
+TOUCHSTONE: Doğrusu, genç beyler, türkünün sözünde pek bir cevher olmasa da ezgisi bir hayli ahenksizdi.
+BİRİNCİ PAJ: Yanılıyorsunuz, efendim: tempoyu tuttuk, zamanı hiç kaybetmedik.
+TOUCHSTONE: Kaybettiniz vallahi; böyle saçma bir şarkıya kulak vermek bana göre düpedüz zaman kaybı. Allah'a ısmarladık; Allah seslerinizi düzeltsin! Gel, Audrey. (Çıkarlar.)
+
+4. Sahne: Dört düğün
+(Orman.)
+(Eski Dük, Amiens, Jak, Orlando, Oliver ve Celia girer.)
+ESKİ DÜK: İnanıyor musun, Orlando, o oğlanın söz verdiği her şeyi yapabileceğine?
+ORLANDO: Bazen inanıyorum, bazen inanmıyorum; umudundan korkan, korkusunu bilen kimseler gibi.
+(Rosalind, Silvius ve Febe girer.)
+ROSALİND: Anlaşmamızı bir kez daha hatırlatırken biraz daha sabır. Rosalind'inizi getirirsem onu buradaki Orlando'ya vereceğinizi söylüyorsunuz, öyle mi?
+ESKİ DÜK: Veririm, yanında verecek krallıklarım olsa bile.
+ROSALİND: Siz de onu getirdiğimde alacağınızı söylüyorsunuz, öyle mi?
+ORLANDO: Alırım, bütün krallıkların kralı olsam bile.
+ROSALİND: Siz de ben istersem benimle evleneceğinizi söylüyorsunuz?
+FEBE: Evlenirim, bir saat sonra ölecek olsam bile.
+ROSALİND: Ama benimle evlenmeyi reddederseniz, kendinizi bu pek sadık çobana vereceksiniz, değil mi?
+FEBE: Pazarlık böyle.
+ROSALİND: Sen de, Febe isterse onu alacağını söylüyorsun?
+SİLVİUS: Onu almak ile ölmek bir ve aynı şey olsa bile.
+ROSALİND: Bütün bu işi yoluna koyacağıma söz verdim. Siz sözünüzü tutun, ey Dük, kızınızı vereceksiniz; siz de sözünüzü tutun, Orlando, onun kızını alacaksınız. Siz sözünüzü tutun, Febe, benimle evleneceksiniz, ya da beni reddederseniz bu çobanla evleneceksiniz. Sen de sözünü tut, Silvius, beni reddederse onunla evleneceksin. Şimdi buradan gidiyorum, bütün bu şüpheleri yoluna koymak için. (Rosalind ile Celia çıkar.)
+ESKİ DÜK: Bu çoban oğlanda kızımın yüzünden canlı izler görür gibiyim.
+ORLANDO: Lordum, onu ilk gördüğümde kızınızın kardeşi gibi geldi bana. Ama iyi lordum, bu oğlan ormanda doğmuş; amcası ona birçok tehlikeli ilmin ilk bilgilerini öğretmiş. Anlattığına göre amcası, bu ormanın kuytusunda gizlenen büyük bir büyücüymüş.
+(Touchstone ile Audrey girer.)
+JAK: Herhalde yine bir tufan yaklaşıyor, bu çiftler de Nuh'un gemisine geliyor. İşte bütün dillerde soytarı denen pek tuhaf bir çift hayvan geliyor.
+TOUCHSTONE: Hepinize selam ve saygılar!
+JAK: Lordum, ona hoş geldin deyin: ormanda sık sık rastladığım alacalı kafalı beyefendi budur. Bir zamanlar saraylıymış, yemin ediyor.
+TOUCHSTONE: Bundan şüphe eden varsa, beni sınayıp temize çıkarsın. Saray dansı ettim; bir hanıma yaltaklandım; dostuma kurnazlık ettim, düşmanıma yağ çektim; üç terziyi batırdım; dört kavgam oldu, birinde az kalsın dövüşüyorduk.
+JAK: Peki o kavga nasıl tatlıya bağlandı?
+TOUCHSTONE: Vallahi buluştuk ve kavganın yedinci sebebe dayandığını gördük.
+JAK: Nasıl yedinci sebep? Lordum, beğenin şu adamı.
+ESKİ DÜK: Pek beğendim onu.
+TOUCHSTONE: Allah sizi ödüllendirsin, efendim; ben de sizi beğenmek isterim. Buraya, öteki köylü çiftleşenlerin arasına sokuluyorum, efendim; evlilik bağlarken yemin etmeye, kan kaynayınca yemini bozmaya. Zavallı bir bakire, efendim, çirkin bir şey, efendim, ama benim; zavallı bir hevesim işte, efendim, kimsenin almayacağını almak. Zengin namus, efendim, cimri gibi yoksul bir evde oturur; tıpkı incinin pis bir istiridyede durması gibi.
+ESKİ DÜK: Vallahi pek çabuk ve özlü konuşuyor.
+TOUCHSTONE: Soytarının oku tez atılır derler ya, efendim; böyle tatlı dertler işte.
+JAK: Ama şu yedinci sebep: kavganın yedinci sebebe dayandığını nasıl anladınız?
+TOUCHSTONE: Yedi derece öteden gelen bir yalana dayanıyordu. Biraz yakışık alır gibi dur, Audrey. Şöyle ki, efendim: bir saraylının sakalının kesimini beğenmedim. Bana haber yolladı: sakalının iyi kesilmediğini söylüyorsam, kendisi iyi kesildiği kanısındaymış. Buna Nazik Karşılık denir. Ona yine "iyi kesilmemiş" diye haber yolladıysam, bana onu kendi keyfi için kestiğini haber yollardı. Buna Ölçülü İğneleme denir. Yine "iyi kesilmemiş" dediysem, zevkimi küçümserdi. Buna Kaba Cevap denir. Yine "iyi kesilmemiş" dediysem, doğruyu söylemediğimi söylerdi. Buna Yiğitçe Azar denir. Yine "iyi kesilmemiş" dediysem, yalan söylediğimi söylerdi. Buna Kavgacı Ters Çıkış denir. Ve böylece Dolaylı Yalan'a ve Dolaysız Yalan'a varılır.
+JAK: Peki onun sakalının iyi kesilmediğini kaç kez söylediniz?
+TOUCHSTONE: Dolaylı Yalan'dan öteye gitmeye cesaret edemedim, o da bana Dolaysız Yalan'ı söylemeye cesaret edemedi; böylece kılıçlarımızın boyunu ölçtük ve ayrıldık.
+JAK: Şimdi yalanın derecelerini sırasıyla sayabilir misiniz?
+TOUCHSTONE: Ah, efendim, biz kitabına göre, basılı kurallarla kavga ederiz; tıpkı görgü kuralları için kitaplarınız olduğu gibi. Size dereceleri sayayım. Birincisi, Nazik Karşılık; ikincisi, Ölçülü İğneleme; üçüncüsü, Kaba Cevap; dördüncüsü, Yiğitçe Azar; beşincisi, Kavgacı Ters Çıkış; altıncısı, Dolaylı Yalan; yedincisi, Dolaysız Yalan. Dolaysız Yalan dışında hepsinden kaçınabilirsiniz; ondan da bir "Eğer"le kaçınabilirsiniz. Yedi yargıcın yatıştıramadığı bir kavga bilirim; ama taraflar kendi aralarında buluşunca biri bir "Eğer" akıl etti, şöyle: "Eğer siz öyle dediyseniz, ben de öyle dedim"; ve el sıkışıp kardeşlik andı içtiler. Tek barıştırıcı "Eğer"dir; "Eğer"de büyük erdem vardır.
+JAK: Ender bulunur bir adam değil mi, lordum? Her işte usta, ama yine de soytarı.
+ESKİ DÜK: Soytarılığını, avcının ardına saklandığı at gibi kullanıyor; onun örtüsü altından zekâsının okunu atıyor.
+(Himenaios, Rosalind ve Celia girer.)
+(Hafif bir müzik.)
+HİMENAİOS: Yeryüzündeki şeyler düzene girip barışınca göklerde de sevinç olur. İyi Dük, kızınızı kabul edin: Himenaios onu göklerden getirdi, evet, buraya getirdi, ki elini, onun kalbini göğsünde taşıyan adamın eliyle birleştiresiniz.
+ROSALİND: (Eski Dük'e) Kendimi size veriyorum, çünkü sizinim. (Orlando'ya) Kendimi size veriyorum, çünkü sizinim.
+ESKİ DÜK: Gözler doğru görüyorsa, sen benim kızımsın.
+ORLANDO: Gözler doğru görüyorsa, siz benim Rosalind'imsiniz.
+FEBE: Gördüğüm yüz, gördüğüm boy doğruysa, elveda öyleyse, aşkım!
+ROSALİND: Babam olmasın, siz o değilseniz; kocam olmasın, siz o değilseniz; hiçbir kadınla evlenmem, siz o değilseniz.
+HİMENAİOS: Susun, hey! Karışıklığa izin vermem: bu pek tuhaf olayları sonuca bağlayacak olan benim. İşte sekiz kişi, gerçek doğruyu söylüyorsa, Himenaios'un bağıyla birleşmek için el ele tutuşmalı. Sizi ve sizi hiçbir engel ayıramaz; siz ve siz kalp kalbe birsiniz; siz onun aşkına razı olmalısınız, yoksa bir kadını efendi edinirsiniz; siz ve siz, kış ile kötü hava gibi birbirinize bağlısınız. Biz bir evlilik ilahisi söylerken siz de merakınızı sorularla doyurun; ki akıl şaşkınlığı azaltsın: nasıl böyle buluştuk, bu işler nasıl böyle bitti.
+(Şarkı.)
+HİMENAİOS: Evlilik, ulu Juno'nun tacıdır: Ey sofranın ve yatağın kutsal bağı! Her kenti dolduran Himenaios'tur; Öyleyse yüce evliliğe şeref olsun: Şeref, yüce şeref ve şan Her kentin tanrısı Himenaios'a!
+ESKİ DÜK: Ah, sevgili yeğenim, bana hoş geldin! Kızımdan hiç aşağı kalmaz, hoş geldin.
+FEBE: Sözümden dönmeyeceğim, artık sen benimsin; sadakatin gönlümü sana bağlıyor.
+(Jak de Boys girer.)
+JAK DE BOYS: Bir iki söz için beni dinlemenizi rica ederim. Ben ihtiyar Sör Rowland'ın ikinci oğluyum, bu güzel topluluğa haber getiriyorum. Dük Frederick, her gün değerli insanların bu ormana sığındığını duyunca büyük bir ordu topladı; ordu, kardeşini burada yakalayıp kılıçtan geçirmek amacıyla, kendi komutasında yola çıktı. Bu yabani ormanın eteklerine kadar geldi; orada yaşlı bir din adamına rastladı ve onunla biraz konuştuktan sonra hem girişiminden hem de dünyadan el çekti. Tacını sürgündeki kardeşine bıraktı, onunla sürgüne gidenlerin bütün topraklarını da geri verdi. Bunun doğru olduğuna canımı ortaya koyarım.
+ESKİ DÜK: Hoş geldin, delikanlı; kardeşlerinin düğününe güzel bir armağan getirdin: birine el konulan topraklarını, ötekine koca bir ülkeyi, güçlü bir dükalığı. Önce, bu ormanda, burada iyi başlanmış, iyi tohumu atılmış işleri tamamlayalım; sonra bu mutlu topluluktan, bizimle zorlu günlere ve gecelere katlanmış herkes, geri dönen talihimizin nimetlerini kendi mevkisine göre paylaşacak. Şimdilik bu yeni kucağımıza düşen rütbeyi unutalım da köylü şenliğimize düşelim. Çalın, müzik! Ve siz, bütün gelinler ve damatlar, sevinçten taşan ölçüyle dansın ölçüsüne uyun.
+JAK: Efendim, izninizle. Doğru duyduysam, Dük dinî bir hayata girmiş, debdebeli sarayı da bir kenara atmış, öyle mi?
+JAK DE BOYS: Öyle.
+JAK: Ben de onun yanına gidiyorum: böyle tövbekârlardan duyulacak, öğrenilecek çok şey var. (Eski Dük'e) Sizi eski şerefinize bırakıyorum; sabrınız ve erdeminiz bunu hak ediyor. (Orlando'ya) Sizi, sadakatinizin hak ettiği bir aşka. (Oliver'a) Sizi, toprağınıza, aşkınıza ve güçlü akrabalarınıza. (Silvius'a) Sizi, uzun ve hak edilmiş bir yatağa. (Touchstone'a) Sizi de çekişmeye; çünkü aşk yolculuğunuzun erzakı yalnızca iki aylık. Haydi, keyfinize bakın; ben dans adımlarından başka şeylerin adamıyım.
+ESKİ DÜK: Durun, Jak, durun.
+JAK: Ben eğlence seyretmeye kalmam; ne isteyeceğinizi, bıraktığınız mağarada bekleyip öğrenirim. (Çıkar.)
+ESKİ DÜK: Devam edin, devam: bu törenleri başlatalım; umarız gerçek bir sevinçle de kapatalım. (Dans edilir.)

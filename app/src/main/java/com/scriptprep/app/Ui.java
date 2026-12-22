@@ -15,8 +15,6 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
-import java.util.Locale;
-
 /** Design tokens and small view factories shared by every screen. */
 final class Ui {
     static final int BACKGROUND = 0xFF111015;
@@ -27,7 +25,7 @@ final class Ui {
     static final int OUTLINE_SOFT = 0xFF292631;
     static final int TEXT = 0xFFF5F2F8;
     static final int TEXT_SECONDARY = 0xFFB4ADBF;
-    static final int TEXT_TERTIARY = 0xFF827B8D;
+    static final int TEXT_TERTIARY = 0xFF9C95A8;
     static final int ACCENT = 0xFFF4A98A;
     static final int ON_ACCENT = 0xFF2B1610;
     static final int ACCENT_CONTAINER = 0xFF3B2924;
@@ -38,27 +36,39 @@ final class Ui {
     static final int TEAL_CONTAINER = 0xFF1C312D;
     static final int DANGER = 0xFFFF8F86;
 
-    static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
-    static final Typeface REGULAR = Typeface.create("sans-serif", Typeface.NORMAL);
+    static final int VIOLET_TEXT = 0xFFD3CAE6;
+    static final int ON_VIOLET = 0xFF1D1730;
+    /** The rehearsal's own dark background. */
+    static final int STAGE = 0xFF17141F;
+
+    // Hanken Grotesk for the app's words, Literata for the texts people learn. Read from the
+    // assets once, by the first Ui; the system's fonts stand in should that fail.
+    static Typeface REGULAR = Typeface.create("sans-serif", Typeface.NORMAL);
+    static Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
+    static Typeface BOLD = Typeface.create("sans-serif", Typeface.BOLD);
+    static Typeface SERIF = Typeface.SERIF;
+    static Typeface SERIF_MEDIUM = Typeface.SERIF;
+    static Typeface SERIF_ITALIC = Typeface.create(Typeface.SERIF, Typeface.ITALIC);
+    private static boolean fontsLoaded;
 
     enum Type {
-        DISPLAY(32, true, 0f),
-        HEADLINE(26, true, 0f),
-        TITLE(18, true, 0f),
-        SUBTITLE(16, true, 0f),
-        BODY_LARGE(16, false, 0f),
-        BODY(14, false, 0f),
-        LABEL(14, true, 0.01f),
-        CAPTION(12, false, 0.01f),
-        OVERLINE(12, true, 0.12f);
+        DISPLAY(28, 700, -0.01f),
+        HEADLINE(24, 700, -0.01f),
+        TITLE(18, 600, 0f),
+        SUBTITLE(17, 600, 0f),
+        BODY_LARGE(16, 400, 0f),
+        BODY(15, 400, 0f),
+        LABEL(15, 600, 0f),
+        CAPTION(13, 400, 0f),
+        OVERLINE(14, 600, 0f);
 
         final int size;
-        final boolean medium;
+        final int weight;
         final float tracking;
 
-        Type(int size, boolean medium, float tracking) {
+        Type(int size, int weight, float tracking) {
             this.size = size;
-            this.medium = medium;
+            this.weight = weight;
             this.tracking = tracking;
         }
     }
@@ -69,6 +79,31 @@ final class Ui {
 
     Ui(Context context) {
         this.context = context;
+        loadFonts(context);
+    }
+
+    private static void loadFonts(Context context) {
+        if (fontsLoaded) {
+            return;
+        }
+        fontsLoaded = true;
+        try {
+            android.content.res.AssetManager assets = context.getAssets();
+            Typeface regular = Typeface.createFromAsset(assets, "fonts/HankenGrotesk_400Regular.ttf");
+            Typeface medium = Typeface.createFromAsset(assets, "fonts/HankenGrotesk_600SemiBold.ttf");
+            Typeface bold = Typeface.createFromAsset(assets, "fonts/HankenGrotesk_700Bold.ttf");
+            Typeface serif = Typeface.createFromAsset(assets, "fonts/Literata_400Regular.ttf");
+            Typeface serifMedium = Typeface.createFromAsset(assets, "fonts/Literata_500Medium.ttf");
+            Typeface serifItalic = Typeface.createFromAsset(assets, "fonts/Literata_400Regular_Italic.ttf");
+            REGULAR = regular;
+            MEDIUM = medium;
+            BOLD = bold;
+            SERIF = serif;
+            SERIF_MEDIUM = serifMedium;
+            SERIF_ITALIC = serifItalic;
+        } catch (RuntimeException error) {
+            android.util.Log.w("ScriptPrep", "Could not read the fonts", error);
+        }
     }
 
     int dp(float value) {
@@ -82,24 +117,11 @@ final class Ui {
         view.setText(value);
         view.setTextSize(type.size);
         view.setTextColor(color);
-        view.setTypeface(type.medium ? MEDIUM : REGULAR);
+        view.setTypeface(type.weight == 700 ? BOLD : type.weight == 600 ? MEDIUM : REGULAR);
         view.setLetterSpacing(type.tracking);
-        if (type == Type.OVERLINE) {
-            view.setAllCaps(true);
-        }
         if (type == Type.BODY || type == Type.BODY_LARGE) {
             view.setLineSpacing(dp(3), 1f);
         }
-        return view;
-    }
-
-    /**
-     * Capitalises an overline that holds the app's name by English rules: the name is English, and
-     * capitalised in Turkish its i would take a dot (EVERYTHİNG).
-     */
-    static TextView brandOverline(TextView view) {
-        view.setAllCaps(false);
-        view.setText(view.getText().toString().toUpperCase(Locale.ENGLISH));
         return view;
     }
 
@@ -108,7 +130,7 @@ final class Ui {
         view.setText(value);
         view.setTextSize(size);
         view.setTextColor(color);
-        view.setTypeface(Typeface.SERIF);
+        view.setTypeface(SERIF);
         view.setLineSpacing(dp(4), 1f);
         return view;
     }
@@ -143,7 +165,7 @@ final class Ui {
         LinearLayout card = new LinearLayout(context);
         card.setOrientation(LinearLayout.VERTICAL);
         card.setPadding(dp(16), dp(16), dp(16), dp(16));
-        GradientDrawable surface = outlined(color, 20, OUTLINE_SOFT);
+        GradientDrawable surface = shape(color, 24);
         card.setClipToOutline(true);
         if (action == null) {
             card.setBackground(surface);
@@ -209,7 +231,7 @@ final class Ui {
         button.setOrientation(LinearLayout.HORIZONTAL);
         button.setGravity(Gravity.CENTER);
         button.setMinimumHeight(dp(52));
-        button.setPadding(dp(kind == Kind.TEXT ? 12 : 20), dp(12), dp(kind == Kind.TEXT ? 12 : 22), dp(12));
+        button.setPadding(dp(kind == Kind.TEXT ? 12 : 20), dp(10), dp(kind == Kind.TEXT ? 12 : 20), dp(10));
         int content;
         GradientDrawable surface;
         switch (kind) {
@@ -243,7 +265,8 @@ final class Ui {
             button.addView(glyph, params);
         }
         TextView title = text(label, Type.LABEL, content);
-        title.setTextSize(15);
+        title.setTextSize(16);
+        title.setTypeface(kind == Kind.PRIMARY ? BOLD : MEDIUM);
         title.setSingleLine(true);
         title.setEllipsize(TextUtils.TruncateAt.END);
         button.addView(title);
@@ -281,7 +304,122 @@ final class Ui {
         return chip;
     }
 
+    // ---- Choices ----
+
+    interface Pick {
+        void pick(int index);
+    }
+
+    /** A row of choices of which one is on, with an optional small number after each. */
+    LinearLayout segments(String[] labels, int[] counts, int selected, int track, Pick pick) {
+        LinearLayout group = new LinearLayout(context);
+        group.setBackground(shape(track, 26));
+        group.setPadding(dp(4), dp(4), dp(4), dp(4));
+        for (int i = 0; i < labels.length; i++) {
+            int index = i;
+            boolean on = i == selected;
+            TextView option = text(labels[i], Type.LABEL, on ? ON_ACCENT : TEXT_SECONDARY);
+            option.setTextSize(labels.length > 3 ? 14 : 15);
+            if (counts != null) {
+                android.text.SpannableStringBuilder label = new android.text.SpannableStringBuilder(labels[i]);
+                label.append("  ").append(String.valueOf(counts[i]));
+                label.setSpan(new android.text.style.RelativeSizeSpan(0.86f), labels[i].length(), label.length(), 0);
+                option.setText(label);
+            }
+            option.setGravity(Gravity.CENTER);
+            option.setMinHeight(dp(44));
+            option.setMaxLines(2);
+            option.setPadding(dp(4), dp(2), dp(4), dp(2));
+            option.setBackground(on ? shape(ACCENT, 22) : rippleMask(0x22FFFFFF, 22));
+            option.setSelected(on);
+            option.setOnClickListener(view -> {
+                if (!on) {
+                    pick.pick(index);
+                }
+            });
+            group.addView(option, new LinearLayout.LayoutParams(0, -1, 1));
+        }
+        return group;
+    }
+
+    /** A filter that is on or off. */
+    TextView choiceChip(String label, boolean on, View.OnClickListener action) {
+        TextView chip = text(label, Type.LABEL, on ? ON_VIOLET : TEXT);
+        chip.setGravity(Gravity.CENTER);
+        chip.setPadding(dp(14), 0, dp(14), 0);
+        chip.setSingleLine(true);
+        chip.setMinHeight(dp(44));
+        chip.setBackground(ripple(shape(on ? VIOLET : SURFACE_HIGH, 22), 0x22FFFFFF));
+        chip.setSelected(on);
+        chip.setOnClickListener(action);
+        return chip;
+    }
+
+    /** A card to pick one thing with: a name, a detail under or beside it, and a mark when picked. */
+    LinearLayout pickCard(String name, String detail, boolean on, boolean beside, View.OnClickListener action) {
+        LinearLayout card = new LinearLayout(context);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setMinimumHeight(dp(beside ? 60 : 72));
+        card.setPadding(dp(20), dp(10), dp(20), dp(10));
+        GradientDrawable surface = shape(on ? ACCENT_CONTAINER : SURFACE, 22);
+        surface.setStroke(dp(2), on ? ACCENT : 0x00000000);
+        card.setBackground(ripple(surface, 0x22FFFFFF));
+        LinearLayout labels = new LinearLayout(context);
+        labels.setOrientation(LinearLayout.VERTICAL);
+        labels.addView(text(name, Type.TITLE, TEXT));
+        TextView more = text(detail, Type.BODY, on ? ON_ACCENT_CONTAINER : TEXT_SECONDARY);
+        if (!beside) {
+            labels.addView(more);
+        }
+        card.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
+        if (beside) {
+            card.addView(more);
+        } else if (on) {
+            card.addView(icon(R.drawable.ic_check, ACCENT, 24));
+        }
+        card.setSelected(on);
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setContentDescription(name + ", " + detail);
+        card.setOnClickListener(action);
+        return card;
+    }
+
     // ---- Rows ----
+
+    /** A settings-style row with its value at the end, in the accent colour. */
+    LinearLayout valueRow(int drawable, String title, String value, View.OnClickListener action) {
+        if (value.length() > 18) {
+            return listRow(drawable, title, value, action);
+        }
+        LinearLayout end = new LinearLayout(context);
+        end.setGravity(Gravity.CENTER_VERTICAL);
+        TextView current = text(value, Type.LABEL, ON_ACCENT_CONTAINER);
+        current.setMaxLines(2);
+        current.setGravity(Gravity.END);
+        current.setMaxWidth(dp(170));
+        current.setEllipsize(TextUtils.TruncateAt.END);
+        end.addView(current);
+        if (action != null) {
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(dp(22), dp(22));
+            params.leftMargin = dp(8);
+            end.addView(icon(R.drawable.ic_chevron_right, TEXT_TERTIARY, 22), params);
+        }
+        return listRow(drawable, title, null, end, action);
+    }
+
+    /** Rows in one rounded box, with a line between them. */
+    LinearLayout box(java.util.List<? extends View> rows) {
+        LinearLayout box = card(SURFACE, null);
+        box.setPadding(0, 0, 0, 0);
+        for (int i = 0; i < rows.size(); i++) {
+            if (i > 0) {
+                box.addView(divider(0));
+            }
+            box.addView(rows.get(i), matchWidth());
+        }
+        return box;
+    }
 
     /** A settings-style row: icon tile, title and value, trailing chevron when tappable. */
     LinearLayout listRow(int drawable, String title, String value, View.OnClickListener action) {
@@ -294,20 +432,21 @@ final class Ui {
         LinearLayout row = new LinearLayout(context);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setMinimumHeight(dp(64));
-        row.setPadding(dp(16), dp(12), dp(12), dp(12));
+        row.setPadding(dp(18), dp(12), dp(14), dp(12));
         if (action != null) {
             row.setBackground(ripple(null, 0x1FFFFFFF));
             row.setOnClickListener(action);
             row.setClickable(true);
             row.setFocusable(true);
         }
-        FrameLayout tile = iconTile(drawable, ACCENT, SURFACE_HIGHEST, 40);
-        row.addView(tile);
+        if (drawable != 0) {
+            row.addView(icon(drawable, ACCENT, 24));
+        }
 
         LinearLayout labels = new LinearLayout(context);
         labels.setOrientation(LinearLayout.VERTICAL);
         LinearLayout.LayoutParams labelParams = new LinearLayout.LayoutParams(0, -2, 1);
-        labelParams.leftMargin = dp(14);
+        labelParams.leftMargin = dp(drawable == 0 ? 0 : 16);
         labelParams.rightMargin = dp(8);
         labels.addView(text(title, Type.SUBTITLE, TEXT));
         if (value != null && !value.isEmpty()) {
@@ -342,10 +481,10 @@ final class Ui {
         return track;
     }
 
-    /** A small "Premium" badge with a lock, used on features the free plan cannot open. */
+    /** A small "Premium" badge, used on features the free plan cannot open. */
     LinearLayout premiumBadge() {
-        LinearLayout badge = chip(context.getString(R.string.premium_tab), R.drawable.ic_lock,
-            ON_ACCENT_CONTAINER, ACCENT_CONTAINER);
+        LinearLayout badge = new LinearLayout(context);
+        badge.addView(chip(context.getString(R.string.premium_tab), VIOLET, VIOLET_CONTAINER));
         badge.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         return badge;
     }
