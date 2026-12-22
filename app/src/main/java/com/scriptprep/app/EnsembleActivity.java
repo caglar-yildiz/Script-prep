@@ -51,6 +51,8 @@ public final class EnsembleActivity extends Activity {
     static final String RESULT_ROLE = "role";
     /** Result: the user wants to add a new text, which is shared as soon as it is saved. */
     static final String RESULT_ADD_TEXT = "add_text";
+    /** Asks the main screen to open Premium, after a second group was turned down. */
+    static final String RESULT_OPEN_PREMIUM = "open_premium";
     /** Extra: a text just saved in the library, to share right away. */
     static final String EXTRA_SHARE_SCRIPT = "share_script";
     /** Opens straight on one group, as back does from a shared text opened there. */
@@ -636,6 +638,24 @@ public final class EnsembleActivity extends Activity {
         pendingCode = null;
         busy = true;
         render();
+        ensemble.lookUp(code, new Ensemble.Callback<>() {
+            @Override
+            public void done(String productionId) {
+                busy = false;
+                whenGroupAllowed(productionId, () -> joinNow(code));
+            }
+
+            @Override
+            public void failed(Ensemble.Failure failure) {
+                // Joining reports a wrong code or no connection the usual way.
+                joinNow(code);
+            }
+        });
+    }
+
+    private void joinNow(String code) {
+        busy = true;
+        render();
         ensemble.join(code, new Ensemble.Callback<>() {
             @Override
             public void done(String productionId) {
@@ -742,8 +762,69 @@ public final class EnsembleActivity extends Activity {
 
     /** Asks for the group's name, starting from the text's title, then creates the group. */
     private void share(ScriptLibrary.Script script) {
-        String suggested = script.title.isEmpty() ? getString(R.string.imported_title) : script.title;
-        askGroupName(R.string.ensemble_group_name_title, suggested, name -> create(script, name));
+        whenGroupAllowed(null, () -> {
+            String suggested = script.title.isEmpty() ? getString(R.string.imported_title) : script.title;
+            askGroupName(R.string.ensemble_group_name_title, suggested, name -> create(script, name));
+        });
+    }
+
+    /**
+     * Runs next when the user may be in one more group: always with Premium, otherwise only while
+     * they are in none (see {@link GroupLimit}). When their groups cannot be read, for example
+     * offline, it goes ahead; creating or joining fails offline anyway.
+     */
+    private void whenGroupAllowed(String target, Runnable next) {
+        if (Premium.isActive(getSharedPreferences("script_prep", MODE_PRIVATE))) {
+            next.run();
+            return;
+        }
+        busy = true;
+        render();
+        ensemble.list(new Ensemble.Callback<>() {
+            @Override
+            public void done(List<Ensemble.Entry> value) {
+                busy = false;
+                List<String> ids = new ArrayList<>();
+                for (Ensemble.Entry entry : value) {
+                    ids.add(entry.id);
+                }
+                render();
+                if (GroupLimit.mayAdd(false, ids, target)) {
+                    next.run();
+                } else {
+                    showGroupPaywall();
+                }
+            }
+
+            @Override
+            public void failed(Ensemble.Failure failure) {
+                busy = false;
+                render();
+                next.run();
+            }
+        });
+    }
+
+    private void showGroupPaywall() {
+        new AlertDialog.Builder(this)
+            .setTitle(R.string.ensemble_more_groups_title)
+            .setMessage(R.string.ensemble_more_groups_message)
+            .setPositiveButton(R.string.paywall_open, (dialog, which) -> openPremium())
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
+    }
+
+    /** Hands over to the main screen's Premium page. */
+    private void openPremium() {
+        Intent result = new Intent().putExtra(RESULT_OPEN_PREMIUM, true);
+        if (getCallingActivity() == null) {
+            result.setClass(this, MainActivity.class);
+            result.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(result);
+        } else {
+            setResult(RESULT_OK, result);
+        }
+        finish();
     }
 
     private void create(ScriptLibrary.Script script, String title) {

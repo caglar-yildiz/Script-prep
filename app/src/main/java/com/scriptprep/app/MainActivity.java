@@ -370,7 +370,10 @@ public final class MainActivity extends Activity {
 
     /** A shared text the ensemble screen asks to rehearse when it was opened from an invite link. */
     private void openFromIntent(Intent intent) {
-        if (intent != null && intent.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
+        if (intent != null && intent.getBooleanExtra(EnsembleActivity.RESULT_OPEN_PREMIUM, false)) {
+            intent.removeExtra(EnsembleActivity.RESULT_OPEN_PREMIUM);
+            openPremium();
+        } else if (intent != null && intent.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
             intent.removeExtra(EnsembleActivity.RESULT_ADD_TEXT);
             startTextForEnsemble();
         } else if (intent != null && intent.hasExtra(EnsembleActivity.RESULT_SCRIPT_ID)) {
@@ -525,7 +528,9 @@ public final class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == ENSEMBLE) {
-            if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
+            if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(EnsembleActivity.RESULT_OPEN_PREMIUM, false)) {
+                openPremium();
+            } else if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
                 startTextForEnsemble();
             } else if (resultCode == RESULT_OK && data != null) {
                 openEnsembleCopy(data.getStringExtra(EnsembleActivity.RESULT_SCRIPT_ID),
