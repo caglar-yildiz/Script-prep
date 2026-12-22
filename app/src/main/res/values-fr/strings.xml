@@ -448,6 +448,8 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Répétition en troupe</string>
+    <string name="text_team_open_detail">Rôles, membres et enregistrement de tes répliques</string>
+    <string name="text_team_share_detail">Envoie-le à ta troupe ; chacun enregistre son rôle</string>
     <string name="ensemble_home_detail">Partage un texte avec ta troupe et répétez ensemble.</string>
     <string name="ensemble_more_groups_title">Plus d’une troupe</string>
     <string name="ensemble_more_groups_message">Une troupe est gratuite. Répéter dans plusieurs troupes à la fois fait partie de Premium.</string>

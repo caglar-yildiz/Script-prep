@@ -1512,14 +1512,15 @@ public final class MainActivity extends Activity {
         heading.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
         content.addView(heading, ui.spaced(0));
 
-        LinearLayout.LayoutParams first = ui.spaced(20);
+        // Above the texts, so it stays in reach however many texts there are.
+        boolean ensemble = addEnsembleCard(ui.spaced(20));
+        LinearLayout.LayoutParams first = ui.spaced(ensemble ? 14 : 20);
         boolean isFirst = true;
         for (ScriptLibrary.Script entry : scripts) {
             content.addView(scriptCard(entry), isFirst ? first : ui.spaced(10));
             isFirst = false;
         }
 
-        addEnsembleCard();
         // The library is not empty, so the sample scene is only a small link now.
         LinearLayout sample = ui.button(getString(R.string.sample_button), R.drawable.ic_play, Kind.TEXT,
             view -> openSample());
@@ -1689,10 +1690,33 @@ public final class MainActivity extends Activity {
             .putExtra(EnsembleActivity.EXTRA_SHARE_SCRIPT, id), ENSEMBLE);
     }
 
-    /** Entry to ensemble rehearsal, shown when this build carries a Firebase project. */
-    private void addEnsembleCard() {
-        if (!Ensemble.available(this)) {
+    /**
+     * The text's team: for a shared text, its group (roles, members, recording one's lines); for
+     * one's own text with roles, sharing it with a team.
+     */
+    private void teamCard() {
+        if (!Ensemble.available(this) || !category.hasRoles() || scriptId == null) {
             return;
+        }
+        boolean shared = scriptId.startsWith(Ensemble.LOCAL_PREFIX);
+        String id = scriptId;
+        LinearLayout card = ui.card(SURFACE, null);
+        card.setPadding(0, ui.dp(4), 0, ui.dp(4));
+        if (shared) {
+            card.addView(ui.listRow(R.drawable.ic_people, getString(R.string.ensemble_title),
+                getString(R.string.text_team_open_detail),
+                view -> openEnsemble(id.substring(Ensemble.LOCAL_PREFIX.length()))), Ui.matchWidth());
+        } else {
+            card.addView(ui.listRow(R.drawable.ic_people, getString(R.string.ensemble_share),
+                getString(R.string.text_team_share_detail), view -> shareWithEnsemble(id)), Ui.matchWidth());
+        }
+        content.addView(card, ui.spaced(12));
+    }
+
+    /** Entry to ensemble rehearsal, shown when this build carries a Firebase project. */
+    private boolean addEnsembleCard(LinearLayout.LayoutParams params) {
+        if (!Ensemble.available(this)) {
+            return false;
         }
         LinearLayout card = ui.card(SURFACE, view -> openEnsemble());
         card.setOrientation(LinearLayout.HORIZONTAL);
@@ -1706,7 +1730,8 @@ public final class MainActivity extends Activity {
         labels.addView(detail);
         card.addView(labels, weighted(14, ui));
         card.addView(ui.icon(R.drawable.ic_chevron_right, TEXT_TERTIARY, 22));
-        content.addView(card, ui.spaced(10));
+        content.addView(card, params);
+        return true;
     }
 
     /** Settings: the ensemble identity, Google or email linking and sign-in, name, sign-out and deletion. */
@@ -3178,6 +3203,7 @@ public final class MainActivity extends Activity {
         hero.addView(stats, ui.spaced(18));
         content.addView(hero, ui.spaced(4));
         resumeCard();
+        teamCard();
 
         sectionLabel(R.string.mode_label);
         LinearLayout modes = new LinearLayout(this);
