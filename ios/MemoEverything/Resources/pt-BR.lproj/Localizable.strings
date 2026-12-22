@@ -563,6 +563,9 @@
 "studio_voice_traits_8" = "Rouca";
 "studio_voice_traits_9" = "Clara";
 "studio_waiting" = "Na fila: outra cena está sendo preparada primeiro";
+"team_voices_off" = "Vozes do app";
+"team_voices_on" = "Gravações do elenco";
+"team_voices_title" = "Outros papéis";
 "text_actions" = "Mais opções para %1$@";
 "text_cleared" = "Texto apagado";
 "text_deleted" = "“%1$@” excluído";
