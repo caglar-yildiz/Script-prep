@@ -563,6 +563,9 @@
 "studio_voice_traits_8" = "Rauque";
 "studio_voice_traits_9" = "Claire";
 "studio_waiting" = "En attente : une autre scène est préparée d’abord";
+"team_voices_off" = "Voix de l’app";
+"team_voices_on" = "Enregistrements de la troupe";
+"team_voices_title" = "Autres rôles";
 "text_actions" = "Plus d’options pour %1$@";
 "text_cleared" = "Texte effacé";
 "text_deleted" = "« %1$@ » supprimé";
