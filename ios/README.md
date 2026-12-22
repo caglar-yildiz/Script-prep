@@ -15,6 +15,13 @@ open MemoEverything.xcodeproj
 
 Xcode projesi depoya eklenmez; `project.yml` dosyasından üretilir. İlk açılışta Swift paketleri indirilir (sherpa-onnx, Firebase, Google Sign-In). Gerçek cihazda çalıştırmak için Xcode'da **Signing & Capabilities** altında kendi ekibini seç.
 
+### Ücretsiz (Personal Team) hesapla çalıştırma
+
+Ücretsiz Apple hesabı **Sign in with Apple** yetkisini desteklemez ve `com.memoeverything.app` paket kimliği asıl geliştirici hesabına kayıtlıdır; Xcode bu durumda "Cannot create a iOS App Development provisioning profile" der. İki yol var:
+
+- **Önerilen:** App Store Connect → Users and Access'ten seni asıl ekibe (Developer rolüyle) eklesinler; Xcode'da o ekibi seç. Her şey (Apple ile giriş, ekip provası) mağazadaki gibi çalışır.
+- **Yalnızca deneme için:** Xcode'da **Signing & Capabilities** altında "Sign in with Apple" kutusunu kaldır (×) ve paket kimliğini kendine özel bir değere çevir (örneğin `com.adin.memoeverything`). Xcode projesi ve yetki dosyası depoya girmez; bu değişiklik yalnızca senin makinende kalır, `xcodegen generate` sonrasında yeniden yapılır. Bu derlemede Apple ile giriş çalışmaz; Google ile giriş ve ekip provası için `GoogleService-Info.plist` yine gerekir.
+
 Metin kurallarının testleri (Android'deki JUnit testlerinin aynısı):
 
 ```sh
@@ -24,14 +31,18 @@ swift test
 
 **iOS app** iş akışı (`.github/workflows/ios.yml`) her `ios/` değişikliğinde testleri çalıştırır, uygulamayı simülatör ve iPhone için derler ve imzasız `Memo-Everything-unsigned.ipa` dosyasını yükler.
 
-## Yapı
+## Yapı (MVVM)
+
+Ekranlar SwiftUI view'larıdır; her özelliğin durumu ve davranışı kendi ViewModel'indedir. View'lar yalnızca kök `AppViewModel`'i gözler; alt ViewModel'lerdeki her değişiklik köke iletilir.
 
 | Klasör | İçerik |
 | --- | --- |
-| `MemoCore/` | Platformdan bağımsız kurallar: `ScriptScene` (Android `Scene`), `OcrText`, `TextColumns`, `ScriptFormats`, `LanguageGuess`, `ScriptLibrary`, `VoiceCast`, `EnsembleRules`. |
-| `MemoEverything/App` | `AppModel`: Android `MainActivity` mantığının karşılığı (ekranlar, prova, düzenleme, içe aktarma, eller serbest ilerleme). |
-| `MemoEverything/Services` | Cihaz sesi (AVSpeechSynthesizer), konuşma tanıma (Speech), yapay zekâ sesi (sherpa-onnx), App Store aboneliği (StoreKit 2), PDF/fotoğraf okuma (PDFKit + Vision), ekip provası (Firebase). |
-| `MemoEverything/UI` | SwiftUI ekranları; renkler, ölçüler ve ikonlar Android ile aynı. |
+| `MemoCore/` | Platformdan bağımsız kurallar (Swift paketi, testleri `swift test`): `ScriptScene` (Android `Scene`), `OcrText`, `TextColumns`, `ScriptFormats`, `LanguageGuess`, `ScriptLibrary`, `VoiceCast`, `EnsembleRules`. |
+| `MemoEverything/App` | Giriş noktası `MemoEverythingApp`, UIKit olayları için `AppDelegate` (Firebase, ses oturumu, arka plan indirmesi), çeviriler (`Strings`). |
+| `MemoEverything/Models` | Ekranlar, dialoglar ve ses motoru gibi uygulama tipleri. |
+| `MemoEverything/ViewModels` | `AppViewModel` (ekran geçişleri, dialog ve mesajlar, yaşam döngüsü) ve altındaki özellik ViewModel'leri: `ScriptSession` (açık metin), `HomeViewModel`, `EditorViewModel`, `ImportViewModel`, `LinesViewModel`, `RehearsalViewModel`, `VoiceCastViewModel`, `StudioViewModel`, `SettingsViewModel`, `PremiumViewModel`. Her biri `AppFeature` ile diğerlerine kök üzerinden ulaşır. |
+| `MemoEverything/Controllers` | Sistem ve sunucu işleri: `DeviceVoiceController` (AVSpeechSynthesizer), `HandsFreeController` (Speech), `NeuralVoiceController` (sherpa-onnx), `StudioVoicesController`, `BillingController` (StoreKit 2), `EnsembleController` (Firebase), `FeedbackController`, `ImportBackgroundController`, `Importers` (PDFKit + Vision). |
+| `MemoEverything/Views` | SwiftUI ekranları; renkler, ölçüler ve ikonlar Android ile aynı. |
 | `MemoEverything/Resources` | `scripts/convert_resources.py` ile Android `res/` klasöründen üretilen çeviriler ve vektör ikonlar. |
 
 Android metinleri değişince çevirileri yeniden üret:
