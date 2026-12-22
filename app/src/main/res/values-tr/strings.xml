@@ -727,4 +727,7 @@
     <string name="feedback_no_app">E-posta uygulaması ya da tarayıcı bulunamadı.</string>
     <string name="rate_title">Memo Everything’i değerlendir</string>
     <string name="rate_detail">Google Play’deki yorumun, diğer oyuncuların uygulamayı bulmasına yardım eder</string>
+    <string name="team_voices_title">Karşı replikler</string>
+    <string name="team_voices_on">Ekip kayıtları</string>
+    <string name="team_voices_off">Uygulama sesleri</string>
 </resources>

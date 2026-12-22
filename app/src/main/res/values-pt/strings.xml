@@ -742,4 +742,7 @@
     <string name="feedback_no_app">Nenhum app de e-mail ou navegador encontrado.</string>
     <string name="rate_title">Avaliar o Memo Everything</string>
     <string name="rate_detail">Uma avaliação no Google Play ajuda outros atores a encontrar o app</string>
+    <string name="team_voices_title">Outros papéis</string>
+    <string name="team_voices_on">Gravações do elenco</string>
+    <string name="team_voices_off">Vozes do app</string>
 </resources>

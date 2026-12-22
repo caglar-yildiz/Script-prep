@@ -137,6 +137,8 @@ public final class MainActivity extends Activity {
     private enum Engine { DEVICE, AI, STUDIO }
 
     private static final String NOTIFICATIONS_ASKED = "notifications_asked";
+    /** Per shared text: false when the actor would rather hear the app's voices than the cast. */
+    private static final String TEAM_RECORDINGS_PREFIX = "team_recordings_";
     /** Rehearsals run to the last line since the app last asked for a store review. */
     private static final String REVIEW_COMPLETED_PREFERENCE = "review_completed";
     /** When the app last asked for a store review, or the actor opened the store page to rate. */
@@ -1033,9 +1035,14 @@ public final class MainActivity extends Activity {
         }
     }
 
-    /** The cast member's recording of a line in a shared text, if one is on this device. */
+    /** Whether a shared text plays the cast's recordings; off, the app's voices read every line. */
+    private boolean useTeamRecordings() {
+        return scriptId == null || preferences.getBoolean(TEAM_RECORDINGS_PREFIX + scriptId, true);
+    }
+
+    /** The cast member's recording of a line in a shared text, if one is on this device and in use. */
     private java.io.File castRecording(Scene.Line line) {
-        if (scriptId == null || !scriptId.startsWith(Ensemble.LOCAL_PREFIX)) {
+        if (scriptId == null || !scriptId.startsWith(Ensemble.LOCAL_PREFIX) || !useTeamRecordings()) {
             return null;
         }
         if (castRecordings == null || !scriptId.equals(castRecordingsFor)) {
@@ -3195,6 +3202,15 @@ public final class MainActivity extends Activity {
         }
         rows.add(ui.listRow(R.drawable.ic_next, getString(R.string.speed_title), speedLabel(readingSpeed()),
             view -> showSpeedOptions()));
+        if (category.hasRoles() && scriptId != null && scriptId.startsWith(Ensemble.LOCAL_PREFIX)) {
+            // A shared text: the cast's recordings, or the voices the actor picked in the app.
+            boolean team = useTeamRecordings();
+            rows.add(ui.listRow(R.drawable.ic_people, getString(R.string.team_voices_title),
+                getString(team ? R.string.team_voices_on : R.string.team_voices_off), ui.toggle(team), view -> {
+                    preferences.edit().putBoolean(TEAM_RECORDINGS_PREFIX + scriptId, !team).apply();
+                    render();
+                }));
+        }
         if (mode == Mode.PRACTICE) {
             boolean cue = preferences.getBoolean(TURN_CUE_PREFERENCE, true);
             rows.add(ui.listRow(R.drawable.ic_volume, getString(R.string.turn_cue_title),

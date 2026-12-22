@@ -563,6 +563,9 @@
 "studio_voice_traits_8" = "Rau";
 "studio_voice_traits_9" = "Klar";
 "studio_waiting" = "Wartet: zuerst wird eine andere Szene vorbereitet";
+"team_voices_off" = "Stimmen der App";
+"team_voices_on" = "Aufnahmen des Ensembles";
+"team_voices_title" = "Andere Rollen";
 "text_actions" = "Weitere Optionen für %1$@";
 "text_cleared" = "Text geleert";
 "text_deleted" = "„%1$@“ gelöscht";
