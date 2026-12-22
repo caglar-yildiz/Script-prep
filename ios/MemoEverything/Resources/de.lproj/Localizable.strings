@@ -192,6 +192,8 @@
 "ensemble_link_apple" = "Apple-Account verknüpfen";
 "ensemble_link_detail" = "Öffne deine Gruppen auch auf einem Tablet oder neuen Telefon";
 "ensemble_linked" = "Konto verknüpft. Du kannst dich jetzt auf deinen anderen Geräten genauso anmelden.";
+"ensemble_more_groups_message" = "Ein Ensemble ist kostenlos. In mehreren Ensembles gleichzeitig zu proben gehört zu Premium.";
+"ensemble_more_groups_title" = "Mehr als ein Ensemble";
 "ensemble_my_roles" = "Meine Rollen";
 "ensemble_name_hint" = "z. B. Anna Schmidt";
 "ensemble_name_label" = "Dein Name";

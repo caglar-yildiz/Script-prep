@@ -192,6 +192,8 @@
 "ensemble_link_apple" = "Associer le compte Apple";
 "ensemble_link_detail" = "Ouvre tes groupes aussi sur une tablette ou un nouveau téléphone";
 "ensemble_linked" = "Compte associé. Tu peux maintenant te connecter de la même façon sur tes autres appareils.";
+"ensemble_more_groups_message" = "Une troupe est gratuite. Répéter dans plusieurs troupes à la fois fait partie de Premium.";
+"ensemble_more_groups_title" = "Plus d’une troupe";
 "ensemble_my_roles" = "Mes rôles";
 "ensemble_name_hint" = "ex. : Camille Martin";
 "ensemble_name_label" = "Ton nom";

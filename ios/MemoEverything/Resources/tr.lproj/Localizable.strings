@@ -192,6 +192,8 @@
 "ensemble_link_apple" = "Apple hesabını bağla";
 "ensemble_link_detail" = "Gruplarına tablette ve yeni telefonda da ulaş";
 "ensemble_linked" = "Hesap bağlandı. Artık diğer cihazlarında da aynı şekilde giriş yapabilirsin.";
+"ensemble_more_groups_message" = "Bir ekip ücretsiz. Aynı anda birden fazla ekipte prova etmek Premium’a dahil.";
+"ensemble_more_groups_title" = "Birden fazla ekip";
 "ensemble_my_roles" = "Rollerim";
 "ensemble_name_hint" = "ör. Ayşe Yılmaz";
 "ensemble_name_label" = "Adın";
