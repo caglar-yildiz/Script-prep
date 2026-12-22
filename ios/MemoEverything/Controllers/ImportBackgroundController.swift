@@ -5,8 +5,8 @@ import UIKit
 /// them takes minutes, and iOS suspends an app soon after it leaves the screen. From iOS 26 a
 /// continued-processing task shows the import's progress in the system and lets it run to the end;
 /// before that the app asks for the short extra time iOS gives every app.
-final class ImportBackground {
-    static let shared = ImportBackground()
+final class ImportBackgroundController {
+    static let shared = ImportBackgroundController()
 
     /// Each import's task has an identifier of its own under this prefix; Info.plist permits them.
     private static let prefix = (Bundle.main.bundleIdentifier ?? "com.memoeverything.app") + ".import."
