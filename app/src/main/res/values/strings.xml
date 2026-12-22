@@ -415,6 +415,11 @@
     <string name="overview_title">Scene overview</string>
     <string name="overview_hint">Tap a line to rehearse from there.</string>
     <string name="lines_title">Edit lines</string>
+    <string name="rehearsal_settings_title">Rehearsal settings</string>
+    <string name="edit_section">Edit</string>
+    <string name="edit_lines_detail">Change a line, add or delete one</string>
+    <string name="edit_roles_detail">Rename or merge characters</string>
+    <string name="edit_text_detail">The whole text in one field</string>
     <string name="lines_hint">Tap a line to change it. Use ⋮ to add a line or a note in between, or to delete one.</string>
     <string name="line_edit">Edit line</string>
     <string name="line_add_below">Add a line below</string>

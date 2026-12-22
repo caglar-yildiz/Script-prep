@@ -409,6 +409,11 @@
     <string name="overview_title">Sahne akışı</string>
     <string name="overview_hint">Oradan prova yapmak için bir repliğe dokun.</string>
     <string name="lines_title">Replikleri düzenle</string>
+    <string name="rehearsal_settings_title">Prova ayarları</string>
+    <string name="edit_section">Düzenle</string>
+    <string name="edit_lines_detail">Repliği değiştir, ekle ya da sil</string>
+    <string name="edit_roles_detail">Karakter adını düzelt ya da birleştir</string>
+    <string name="edit_text_detail">Bütün metin tek alanda</string>
     <string name="lines_hint">Değiştirmek için bir repliğe dokun. Araya replik ya da not eklemek veya silmek için ⋮ menüsünü kullan.</string>
     <string name="line_edit">Repliği düzenle</string>
     <string name="line_add_below">Altına replik ekle</string>
