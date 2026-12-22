@@ -5,6 +5,9 @@ import Foundation
 public final class ScriptLibrary {
     private static let scriptsKey = "scripts"
     private let defaults: UserDefaults
+    /// The texts as last read: a whole play is long to decode for every row that asks for it.
+    private var read: (stored: String, scripts: [Script])?
+    private let lock = NSLock()
 
     public init(_ defaults: UserDefaults) {
         self.defaults = defaults
@@ -12,15 +15,29 @@ public final class ScriptLibrary {
 
     public func list() -> [Script] {
         guard let stored = defaults.string(forKey: Self.scriptsKey), let data = stored.data(using: .utf8),
-              let entries = try? JSONSerialization.jsonObject(with: data) as? [Any] else {
+              !stored.isEmpty else {
             return []
         }
-        return entries.compactMap { entry in
+        lock.lock()
+        defer { lock.unlock() }
+        if let read, read.stored == stored {
+            return read.scripts
+        }
+        guard let entries = try? JSONSerialization.jsonObject(with: data) as? [Any] else {
+            return []
+        }
+        let scripts: [Script] = entries.compactMap { entry in
             guard let object = entry as? [String: Any], let id = object["id"] as? String, !id.isEmpty else {
                 return nil
             }
             return Self.script(from: object, id: id)
         }
+        read = (stored, scripts)
+        return scripts
+    }
+
+    public func find(_ id: String?) -> Script? {
+        id.flatMap { wanted in list().first { $0.id == wanted } }
     }
 
     @discardableResult

@@ -1,21 +1,63 @@
 import Combine
 import MemoCore
 
-/// The line by line editor of a role text, and renaming or merging its characters.
+/// Correcting the open text: line by line, its characters, or as plain text; every change can be undone.
 final class LinesViewModel: ObservableObject, AppFeature {
     weak var app: AppViewModel!
 
     /// Where the line editor goes back to.
     var linesReturn: Screen = .setup
 
+    /// The page of the editor that shows the characters instead of the lines.
+    @Published var editingRoles = false
+    /// The text and the role before each change made since the editor opened.
+    @Published var edits: [(text: String, role: String?)] = []
+
     /// Role texts open line by line; speeches and poems keep the plain text editor.
     func editLines() {
+        edits.removeAll()
+        editingRoles = false
         if !session.category.hasRoles {
             editor.editCurrent()
             return
         }
         linesReturn = screen
         show(.lines)
+    }
+
+    /// Lines, characters and plain text: three ways to correct the same text.
+    func openTab(_ index: Int) {
+        if screen == .editor && editor.editorChanged && !editor.keepEditorText() {
+            return
+        }
+        app.hideKeyboard()
+        editingRoles = index == 1
+        if index == 2 {
+            editor.openTextTab(return: linesReturn)
+        } else {
+            show(.lines, remember: false)
+        }
+    }
+
+    func undo() {
+        guard let before = edits.popLast() else {
+            return
+        }
+        if let role = before.role {
+            session.pickRole(role)
+        }
+        session.saveText(before.text)
+    }
+
+    /// Saves changed lines and keeps the text as it was for undo.
+    @discardableResult
+    private func save(_ lines: [ScriptScene.Line]) -> Bool {
+        edits.append((session.script, session.role))
+        if !session.saveLines(lines) {
+            edits.removeLast()
+            return false
+        }
+        return true
     }
 
     /// A new line most likely belongs to whoever answers the line before it.
@@ -57,7 +99,7 @@ final class LinesViewModel: ObservableObject, AppFeature {
         } else {
             all[index] = changed
         }
-        if session.saveLines(all) {
+        if save(all) {
             dialog = nil
             return nil
         }
@@ -71,70 +113,50 @@ final class LinesViewModel: ObservableObject, AppFeature {
             return
         }
         all[index] = ScriptScene.Line(role: line.role, text: line.text, section: line.section, notes: line.notes + [clean])
-        session.saveLines(all)
+        save(all)
     }
 
     func deleteLine(_ index: Int) {
-        let before = session.script
         guard var all = session.fullScene?.lines else {
             return
         }
         all.remove(at: index)
-        if session.saveLines(all) {
-            showSnackbar(L("line_deleted"), action: L("undo")) {
-                _ = self.session.saveText(before)
-            }
+        if save(all) {
+            showSnackbar(L("line_deleted"), action: L("undo")) { self.undo() }
         }
     }
 
     // MARK: - Characters
 
-    /// Renames or merges characters in the saved text; the voice of a renamed character stays.
-    func editSavedRoles() {
+    /// Renames a character of the open text or joins it with another; its voice stays.
+    func renameSavedRole(_ name: String) {
         guard let fullScene = session.fullScene else {
             return
         }
-        showRoles(fullScene) { lines, from, to in
+        dialog = DialogItem(kind: .renameRole(scene: fullScene, from: name) { lines, from, to in
             let session = self.session
-            let cast = self.cast
-            let before = session.script
             let previousRole = session.role
             let merged = session.fullScene?.roles.contains(to) ?? false
-            let voice = cast.currentCast()[from]
+            let voice = self.cast.currentCast()[from]
+            self.edits.append((session.script, previousRole))
             if from == session.role {
                 session.pickRole(to)
             }
             if !session.saveLines(lines) {
+                self.edits.removeLast()
                 session.pickRole(previousRole)
-                return nil
+                return
             }
             if !merged, let voice {
-                var parts = cast.currentCast()
+                var parts = self.cast.currentCast()
                 parts[to] = voice
-                cast.saveCast(parts)
+                self.cast.saveCast(parts)
             }
-            self.showSnackbar(L("role_renamed", from, to), action: L("undo")) {
-                session.pickRole(previousRole)
-                _ = session.saveText(before)
-            }
-            return session.fullScene
-        }
+            self.showSnackbar(L("role_renamed", from, to), action: L("undo")) { self.undo() }
+        })
     }
 
-    /// Lists the characters with their line counts; tapping one renames it or merges it into another.
-    func showRoles(_ parsed: ScriptScene?, _ edit: @escaping RoleEdit) {
-        guard let parsed, !parsed.roles.isEmpty else {
-            notifyKey("invalid_scene")
-            return
-        }
-        dialog = DialogItem(kind: .roles(scene: parsed, edit: edit))
-    }
-
-    func roleCountLabel(_ parsed: ScriptScene, _ name: String) -> String {
-        let count = parsed.lines.filter { $0.role == name }.count
-        return name + " · " + P("line_count", count)
-    }
-
+    /// Returns the problem with the new name, or nil when the character has it now.
     func renameRole(_ parsed: ScriptScene, from: String, typed: String, edit: @escaping RoleEdit) -> String? {
         let clean = JText.collapse(JText.trim(typed))
         if !ScriptScene.isRoleName(clean) {
@@ -146,17 +168,13 @@ final class LinesViewModel: ObservableObject, AppFeature {
         for name in parsed.roles where name != from && name.lowercased(with: locale) == clean.lowercased(with: locale) {
             to = name
         }
+        dialog = nil
         if to == from {
-            then { self.showRoles(parsed, edit) }
             return nil
         }
-        let renamed = parsed.lines.map { line in
+        edit(parsed.lines.map { line in
             line.role == from ? ScriptScene.Line(role: to, text: line.text, section: line.section, notes: line.notes) : line
-        }
-        dialog = nil
-        if let updated = edit(renamed, from, to), updated.roles.count > 1 {
-            then { self.showRoles(updated, edit) }
-        }
+        }, from, to)
         return nil
     }
 }

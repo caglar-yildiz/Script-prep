@@ -22,6 +22,10 @@ final class BillingController: ObservableObject {
         let period: (Int, Character)?
         /// Length of a free trial, or nil when the plan has none.
         let trial: (Int, Character)?
+
+        var id: String {
+            product.id
+        }
     }
 
     @Published private(set) var status: Status = .connecting

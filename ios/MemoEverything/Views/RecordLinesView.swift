@@ -21,6 +21,8 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
     @Published var elapsed: TimeInterval = 0
     @Published var uploading = Set<String>()
     @Published var message: String?
+    /// How loud the microphone hears the take now, for the moving bars.
+    private(set) var level = 0.0
     let takes: [Take]
     let productionId: String
     let title: String
@@ -98,13 +100,18 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
         }
         started = Date()
         elapsed = 0
+        level = 0
         heardSound = false
         state = .recording
-        timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
+        timer = Timer.scheduledTimer(withTimeInterval: 0.08, repeats: true) { [weak self] _ in
             guard let self else {
                 return
             }
-            self.elapsed = Date().timeIntervalSince(self.started)
+            // Only a new second redraws the screen; the bars read the level on their own.
+            let seconds = Date().timeIntervalSince(self.started).rounded(.down)
+            if seconds != self.elapsed {
+                self.elapsed = seconds
+            }
             self.sampleLevel()
         }
     }
@@ -165,6 +172,7 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
             return
         }
         recorder.updateMeters()
+        level = min(1, max(0, Double(recorder.averagePower(forChannel: 0) + 50) / 40))
         // -160 dB is the floor: nothing at all came in.
         if recorder.peakPower(forChannel: 0) > -159 {
             heardSound = true
@@ -228,12 +236,18 @@ struct RecordLinesView: View {
 
     var body: some View {
         ScreenFrame(bar: {
-            TopBar(icon: "ic_back", title: L("record_title"), navigate: {
+            TopBar(icon: "ic_close", title: L("record_title"), navigate: {
                 recorder.stopRecording(keep: false)
                 recorder.stopPlaying()
                 close()
-            })
-        }, content: {
+            }) {
+                if !recorder.takes.isEmpty {
+                    Styled(L("line_progress", recorder.index + 1, recorder.takes.count), .label, Palette.textSecondary)
+                        .padding(.leading, 8)
+                        .padding(.trailing, 12)
+                }
+            }
+        }, middle: true, scrollKey: recorder.index, content: {
             if recorder.takes.isEmpty {
                 Styled(L("record_no_lines"), .bodyLarge, Palette.textSecondary).padding(.top, 16)
             } else {
@@ -268,70 +282,87 @@ struct RecordLinesView: View {
     @ViewBuilder private var takeContent: some View {
         let take = recorder.takes[recorder.index]
         let recorded = recorder.recordedCount
-        Styled(recorder.title, .overline, Palette.accent).padding(.top, 8)
-        Styled(L("record_progress", recorded, recorder.takes.count), .body, Palette.textSecondary).padding(.top, 6)
-        ProgressLine(done: recorded, total: recorder.takes.count, height: 6).padding(.top, 10)
+        ProgressLine(done: recorded, total: recorder.takes.count, height: 6)
+            .accessibilityElement()
+            .accessibilityLabel(L("record_progress", recorded, recorder.takes.count))
         if let cue = take.cue {
-            Card {
-                Styled(L("record_cue", cue.role), .overline, Palette.textTertiary)
-                Serif(cue.text, 17, Palette.textSecondary).padding(.top, 6)
-            }
-            .padding(.top, 20)
+            (Text(RoleNames.proper(cue.role, locale: Strings.locale) + ": ").foregroundColor(Palette.violet)
+                + Text(cue.text).foregroundColor(Palette.textSecondary))
+                .font(.app(16))
+                .lineLimit(4)
+                .truncationMode(.head)
+                .padding(.top, 18)
         }
-        Card(color: Palette.accentContainer) {
-            Styled(L("record_your_line", take.line.role, recorder.index + 1, recorder.takes.count), .overline,
-                   Palette.onAccentContainer)
-            Serif(take.line.text, 22).padding(.top, 8)
-        }
-        .padding(.top, take.cue == nil ? 20 : 10)
+        Spacer(minLength: 20)
+        Styled(L("record_you", RoleNames.proper(take.line.role, locale: Strings.locale)), .subtitle, Palette.accent)
+        Serif(take.line.text, take.line.text.count > 200 ? 24 : 32, Palette.text, .medium, spacing: 3).padding(.top, 10)
+        Spacer(minLength: 20)
+        controls(take).frame(maxWidth: .infinity)
+    }
+
+    private func controls(_ take: LineRecorder.Take) -> some View {
+        let active = recorder.state == .recording
         let has = recorder.mine(take) != nil
-        let status = recorder.state == .recording ? L("record_recording")
-            : recorder.uploading.contains(take.key) ? L("record_uploading") : L(has ? "record_saved" : "record_missing")
-        Chip(label: status, foreground: has || recorder.state == .recording ? Palette.teal : Palette.textSecondary,
-             background: has || recorder.state == .recording ? Palette.tealContainer : Palette.surfaceHighest)
-            .padding(.top, 14)
+        return VStack(spacing: 0) {
+            if active {
+                Styled(L("record_timer", LineRecorder.clock(recorder.elapsed),
+                         LineRecorder.clock(TimeInterval(EnsembleRules.maxMillis) / 1000)), .title, Palette.danger)
+                WaveView(activity: .listening, color: Palette.accent, level: { recorder.level })
+                    .frame(height: 56)
+                    .padding(.top, 8)
+            }
+            Button(action: { active ? recorder.stopRecording(keep: true) : recorder.startRecording() }) {
+                Icon(name: active ? "ic_stop" : "ic_mic", color: Palette.onAccent, size: 44)
+                    .frame(width: 104, height: 104)
+                    .background(Circle().fill(active ? Palette.danger : Palette.accent))
+                    .contentShape(Circle())
+            }
+            .buttonStyle(PressStyle(shape: ErasedShape(Circle()), tint: Color.black.opacity(0.2)))
+            .accessibilityLabel(L(active ? "record_stop" : has ? "record_again" : "record_start"))
+            .padding(.top, 20)
+            Styled(L(active ? "record_tap_stop" : recorder.uploading.contains(take.key) ? "record_uploading"
+                : has ? "record_done_again" : "record_tap"), .bodyLarge, Palette.textSecondary)
+                .multilineTextAlignment(.center)
+                .padding(.top, 12)
+            if has && !active {
+                MemoButton(L("action_delete"), icon: "ic_delete", kind: .text) { confirmDelete = true }.padding(.top, 2)
+            }
+        }
     }
 
     private var footer: some View {
-        let take = recorder.takes[recorder.index]
-        let mine = recorder.mine(take)
+        let mine = recorder.mine(recorder.takes[recorder.index])
+        let active = recorder.state == .recording
+        let playing = recorder.state == .playing
         return FooterBar {
-            if recorder.state == .recording {
-                Text(L("record_timer", LineRecorder.clock(recorder.elapsed),
-                       LineRecorder.clock(TimeInterval(EnsembleRules.maxMillis) / 1000)))
-                    .font(.system(size: 18, weight: .medium))
-                    .foregroundColor(Palette.danger)
-                    .frame(maxWidth: .infinity)
-                MemoButton(L("record_stop"), icon: "ic_stop", kind: .primary, fill: true) {
-                    recorder.stopRecording(keep: true)
-                }
-                .padding(.top, 10)
-            } else {
-                if let mine {
-                    let playing = recorder.state == .playing
-                    HStack(spacing: 8) {
-                        MemoButton(L(playing ? "stop_line" : "record_listen"), icon: playing ? "ic_stop" : "ic_play",
-                                   kind: .tonal, fill: true) { recorder.togglePlay(mine) }
-                        MemoButton(L("record_again"), icon: "ic_mic", kind: .primary, fill: true,
-                                   action: recorder.startRecording)
+            HStack(spacing: 8) {
+                step("record_previous_short", "ic_previous", !active && recorder.index > 0) { recorder.go(recorder.index - 1) }
+                step(playing ? "record_stop" : "record_listen", playing ? "ic_stop" : "ic_play", !active && mine != nil) {
+                    if let mine {
+                        recorder.togglePlay(mine)
                     }
-                    MemoButton(L("action_delete"), icon: "ic_delete", kind: .text) { confirmDelete = true }
-                        .padding(.top, 4)
-                } else {
-                    MemoButton(L("record_start"), icon: "ic_mic", kind: .primary, fill: true, action: recorder.startRecording)
                 }
-                HStack {
-                    MemoButton(L("previous_line"), icon: "ic_previous", kind: .text,
-                               action: recorder.index > 0 ? { recorder.go(recorder.index - 1) } : nil)
-                        .opacity(recorder.index > 0 ? 1 : 0.4)
-                        .frame(maxWidth: .infinity)
-                    MemoButton(L("record_next"), icon: "ic_next", kind: .text,
-                               action: recorder.index < recorder.takes.count - 1 ? { recorder.go(recorder.index + 1) } : nil)
-                        .opacity(recorder.index < recorder.takes.count - 1 ? 1 : 0.4)
-                        .frame(maxWidth: .infinity)
+                step("record_next_short", "ic_next", !active && recorder.index < recorder.takes.count - 1) {
+                    recorder.go(recorder.index + 1)
                 }
-                .padding(.top, 6)
             }
         }
+    }
+
+    private func step(_ label: String, _ icon: String, _ enabled: Bool, action: @escaping () -> Void) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
+        return Button(action: action) {
+            VStack(spacing: 4) {
+                Icon(name: icon, size: 22)
+                Styled(L(label), .label).lineLimit(1).minimumScaleFactor(0.75)
+            }
+            .padding(.horizontal, 6)
+            .frame(maxWidth: .infinity, minHeight: 64)
+            .background(shape.fill(Palette.surfaceHighest))
+            .contentShape(shape)
+        }
+        .buttonStyle(PressStyle(shape: ErasedShape(shape)))
+        .disabled(!enabled)
+        .opacity(enabled ? 1 : 0.4)
     }
 }

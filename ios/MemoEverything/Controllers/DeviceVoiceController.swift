@@ -5,6 +5,8 @@ import MemoCore
 final class DeviceVoiceController: NSObject, AVSpeechSynthesizerDelegate {
     private let synthesizer = AVSpeechSynthesizer()
     private var finished: [ObjectIdentifier: (Bool) -> Void] = [:]
+    private var started: (() -> Void)?
+    private var reached: ((Int) -> Void)?
 
     override init() {
         super.init()
@@ -22,8 +24,9 @@ final class DeviceVoiceController: NSObject, AVSpeechSynthesizerDelegate {
         !voices(language).isEmpty || AVSpeechSynthesisVoice(language: language.tag) != nil
     }
 
-    /// Reads a line; `done` runs on the main thread with false when it was cut short by an error.
+    /// Reads a line; `reached` gets the character each word ends at, and `done` runs on the main thread with false when it was cut short by an error.
     func speak(_ text: String, language: ScriptLanguage, voice: String?, pitch: Float, rate: Float,
+               started: (() -> Void)? = nil, reached: ((Int) -> Void)? = nil,
                done: @escaping (Bool) -> Void) {
         stop()
         AudioSessions.usePlayback()
@@ -37,12 +40,16 @@ final class DeviceVoiceController: NSObject, AVSpeechSynthesizerDelegate {
         utterance.pitchMultiplier = max(0.5, min(2, pitch))
         utterance.rate = Self.rate(rate)
         finished[ObjectIdentifier(utterance)] = done
+        self.started = started
+        self.reached = reached
         synthesizer.speak(utterance)
     }
 
     func stop() {
         let pending = finished
         finished.removeAll()
+        started = nil
+        reached = nil
         if synthesizer.isSpeaking {
             synthesizer.stopSpeaking(at: .immediate)
         }
@@ -53,6 +60,19 @@ final class DeviceVoiceController: NSObject, AVSpeechSynthesizerDelegate {
     static func rate(_ android: Float) -> Float {
         let value = AVSpeechUtteranceDefaultSpeechRate * powf(max(0.1, android), 0.75)
         return max(AVSpeechUtteranceMinimumSpeechRate, min(AVSpeechUtteranceMaximumSpeechRate, value))
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didStart utterance: AVSpeechUtterance) {
+        if finished[ObjectIdentifier(utterance)] != nil {
+            started?()
+        }
+    }
+
+    func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, willSpeakRangeOfSpeechString characterRange: NSRange,
+                           utterance: AVSpeechUtterance) {
+        if finished[ObjectIdentifier(utterance)] != nil {
+            reached?(characterRange.location + characterRange.length)
+        }
     }
 
     func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {

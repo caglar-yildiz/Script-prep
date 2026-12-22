@@ -128,13 +128,6 @@ enum EnsembleAccount {
     }
 }
 
-/// How the ensemble screen was left.
-enum EnsembleOutcome {
-    case closed
-    case addText
-    case rehearse(id: String, role: String?)
-}
-
 /// The ensemble screens: sign-in, the list of groups, choosing a text to share and a group's page.
 final class EnsembleState: ObservableObject {
     enum Page {
@@ -148,32 +141,62 @@ final class EnsembleState: ObservableObject {
     @Published var members: [EnsembleController.Member]?
     @Published var signedIn = EnsembleController.shared.user != nil
     @Published var recordingFor: (EnsembleController.Production, [String])?
+    @Published var sharing: InviteText?
+    /// Someone with one group starts on its page, the first time.
+    var openedOnly = false
     var openId: String?
     var pendingCode: String?
     let recordings = EnsembleRecordings()
 }
 
-struct EnsembleView: View {
+/// What someone's choices about a group do; the panel itself knows nothing about groups.
+struct GroupActions {
+    let title: String
+    let code: String
+    let account: String
+    let owner: Bool
+    let rename: () -> Void
+    let send: () -> Void
+    let openAccount: () -> Void
+    let leave: () -> Void
+}
+
+/// Everything about one group, in plain words.
+struct GroupSheet: View {
+    @EnvironmentObject var model: AppViewModel
+    let group: GroupActions
+
+    var body: some View {
+        SheetPanel(title: L("team_options")) {
+            if group.owner {
+                SheetRow(icon: "ic_edit", title: L("team_rename"), value: group.title, action: group.rename)
+            }
+            SheetRow(icon: "ic_share", title: L("team_send_code"), value: group.code, action: group.send)
+            SheetRow(icon: "ic_person", title: L("ensemble_account"), value: group.account, action: group.openAccount)
+            DangerRow(icon: "ic_delete", title: L(group.owner ? "ensemble_delete" : "ensemble_leave"),
+                      detail: L(group.owner ? "team_delete_detail" : "team_leave_detail")) { model.then(group.leave) }
+                .padding(.top, 12)
+            MemoButton(L("sheet_cancel"), kind: .tonal, fill: true) { model.dialog = nil }.padding(.top, 10)
+        }
+    }
+}
+
+/// An invitation handed to the share sheet.
+struct InviteText: Identifiable {
+    let id = UUID()
+    let text: String
+}
+
+/// The team tab: signing in, the groups, choosing a text to share and a group's page.
+struct TeamScreen: View {
     @EnvironmentObject var model: AppViewModel
     @StateObject private var state = EnsembleState()
     @State private var typedName = ""
     @State private var nameError: String?
-    let shareId: String?
-    let invite: String?
-    let finish: (EnsembleOutcome) -> Void
     private let ensemble = EnsembleController.shared
 
     var body: some View {
-        ZStack {
-            Palette.background.ignoresSafeArea()
-                .sheet(item: $multiRoles) { choice in
-                    MultiChoiceSheet(title: L("ensemble_choose_roles"), options: choice.roles, chosen: choice.chosen) { picked in
-                        multiRoles = nil
-                        if let picked {
-                            saveRoles(picked)
-                        }
-                    }
-                }
+        Group {
             if !state.signedIn {
                 signIn
             } else {
@@ -184,104 +207,75 @@ struct EnsembleView: View {
                 }
             }
         }
-        .overlay(alignment: .bottom) {
-            if let toast = model.toast {
-                Text(toast)
-                    .font(.system(size: 14))
-                    .foregroundColor(Palette.text)
-                    .multilineTextAlignment(.center)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .background(Capsule().fill(Palette.surfaceHighest))
-                    .padding(.bottom, 40)
-                    .allowsHitTesting(false)
-            }
-        }
-        .alert(alertTitle, isPresented: alertShown, presenting: alertButtons) { buttons in
-            ForEach(Array(buttons.enumerated()), id: \.offset) { _, button in
-                Button(button.label, role: button.role == .cancel ? .cancel : button.role == .destructive ? .destructive : nil) {
-                    model.dialog = nil
-                    DispatchQueue.main.async(execute: button.action)
+        .background(Color.clear.sheet(item: $multiRoles) { choice in
+            MultiChoiceSheet(title: L("ensemble_choose_roles"), options: choice.roles, chosen: choice.chosen) { picked in
+                multiRoles = nil
+                if let picked {
+                    saveRoles(picked)
                 }
             }
-        } message: { _ in
-            Text(alertMessage)
-        }
-        .sheet(item: sheetItem) { item in
-            DialogSheet(item: item).environmentObject(model)
-        }
+        })
+        .background(Color.clear.sheet(item: $state.sharing) { invite in
+            ActivityView(items: [invite.text])
+        })
         .fullScreenCover(isPresented: Binding(get: { state.recordingFor != nil }, set: { if !$0 { state.recordingFor = nil } })) {
             if let pair = state.recordingFor {
                 RecordLinesView(production: pair.0, roles: pair.1, name: ensemble.name) {
                     state.recordingFor = nil
                 }
-                .environmentObject(model)
             }
         }
-        .onOpenURL { url in
-            if let code = EnsembleRules.inviteCode(url) {
-                if ensemble.user == nil {
-                    state.pendingCode = code
-                    state.objectWillChange.send()
-                } else {
+        .onAppear(perform: start)
+        .onChange(of: model.ensembleInvite) { code in
+            if code != nil {
+                takeInvite()
+                if let code = state.pendingCode, ensemble.user != nil {
                     join(code)
                 }
             }
         }
-        .onAppear(perform: start)
-        .preferredColorScheme(.dark)
+    }
+
+    private func takeInvite() {
+        if let code = model.ensembleInvite {
+            state.pendingCode = code
+            state.objectWillChange.send()
+            model.ensembleInvite = nil
+        }
     }
 
     private func start() {
-        state.pendingCode = invite
+        takeInvite()
+        let shareId = model.ensembleShare
+        let group = model.ensembleGroup
+        model.ensembleShare = nil
+        model.ensembleGroup = nil
         typedName = ensemble.name
-        if let shareId, let script = model.library.list().first(where: { $0.id == shareId }), ensemble.user != nil {
+        guard ensemble.user != nil else {
+            refreshList()
+            return
+        }
+        if let shareId, let script = model.library.find(shareId) {
+            refreshList(opening: false)
             self.share(script)
-        } else if let code = state.pendingCode, ensemble.user != nil {
+        } else if let code = state.pendingCode {
             join(code)
+        } else if let group {
+            open(group)
         } else {
             refreshList()
         }
     }
 
-    // MARK: Dialog plumbing
-
-    private var alertButtons: [DialogButton]? {
-        if case .message(_, _, let buttons) = model.dialog?.kind {
-            return buttons
-        }
-        return nil
-    }
-
-    private var alertShown: Binding<Bool> {
-        Binding(get: { alertButtons != nil }, set: { if !$0, alertButtons != nil { model.dialog = nil } })
-    }
-
-    private var alertTitle: String {
-        if case .message(let title, _, _) = model.dialog?.kind {
-            return title ?? ""
-        }
-        return ""
-    }
-
-    private var alertMessage: String {
-        if case .message(_, let message, _) = model.dialog?.kind {
-            return message
-        }
-        return ""
-    }
-
-    private var sheetItem: Binding<DialogItem?> {
-        Binding(get: {
-            if case .message = model.dialog?.kind {
-                return nil
+    /// The title of the tab, with the account or the group's options beside it.
+    private func tabTitle(_ label: String = "", action: (() -> Void)? = nil) -> some View {
+        HStack(spacing: 0) {
+            Styled(L("team_title"), .display).frame(maxWidth: .infinity, alignment: .leading)
+            if let action {
+                BarAction(icon: "ic_more", label: label, action: action)
             }
-            return state.recordingFor == nil ? model.dialog : nil
-        }, set: { value in
-            if value == nil, let current = model.dialog {
-                model.dialogDismissed(current)
-            }
-        })
+        }
+        .frame(minHeight: 56)
     }
 
     // MARK: Navigation
@@ -294,7 +288,8 @@ struct EnsembleView: View {
         refreshList()
     }
 
-    private func refreshList() {
+    /// Reads the groups; with `opening`, someone's only group opens at once.
+    private func refreshList(opening: Bool = true) {
         state.signedIn = ensemble.user != nil
         guard state.signedIn else {
             state.entries = nil
@@ -306,6 +301,10 @@ struct EnsembleView: View {
             switch result {
             case .success(let entries):
                 state.entries = entries
+                if opening, entries.count == 1, !state.openedOnly, state.page == .list {
+                    state.openedOnly = true
+                    open(entries[0].id)
+                }
             case .failure(let failure):
                 state.entries = []
                 EnsembleAccount.report(model, failure)
@@ -367,9 +366,9 @@ struct EnsembleView: View {
     // MARK: Sign-in
 
     private var signIn: some View {
-        ScreenFrame(bar: { TopBar(icon: "ic_back", title: nil, navigate: { finish(.closed) }) }) {
-            PageTitle(overline: L("ensemble_title"),
-                      title: L(state.pendingCode == nil ? "ensemble_sign_in_title" : "ensemble_invited_title"),
+        TabScreen(tab: .team, header: { EmptyView() }) {
+            tabTitle()
+            PageTitle(title: L(state.pendingCode == nil ? "ensemble_sign_in_title" : "ensemble_invited_title"),
                       subtitle: L("ensemble_sign_in_body"))
             if state.busy {
                 spinner
@@ -473,40 +472,44 @@ struct EnsembleView: View {
     // MARK: List
 
     private var list: some View {
-        ScreenFrame(bar: {
-            TopBar(icon: "ic_back", title: nil, navigate: { finish(.closed) }) {
-                BarAction(icon: "ic_more", label: "ensemble_account", action: showAccount)
-            }
-        }) {
-            PageTitle(overline: L("app_name"), title: L("ensemble_title"))
-            VStack(spacing: 10) {
-                MemoButton(L("ensemble_share"), icon: "ic_add", kind: .primary, fill: true) { state.page = .pick }
-                MemoButton(L("ensemble_join"), icon: "ic_people", kind: .tonal, fill: true, action: askCode)
-            }
-            .padding(.top, 24)
-            SectionLabel(key: "ensemble_groups")
+        TabScreen(tab: .team, header: { EmptyView() }) {
+            tabTitle("ensemble_account", action: showAccount)
             if state.busy || state.entries == nil {
                 spinner
-            } else if state.entries!.isEmpty {
-                Styled(L("ensemble_empty"), .bodyLarge, Palette.textSecondary).padding(.top, 10)
-            } else {
-                ForEach(Array(state.entries!.enumerated()), id: \.element.id) { index, entry in
-                    Card(action: { open(entry.id) }) {
-                        HStack(spacing: 0) {
-                            IconTile(icon: "ic_people", tint: Palette.accent, background: Palette.accentContainer, size: 44)
-                            Text(entry.title.isEmpty ? L("imported_title") : entry.title)
-                                .font(.system(size: 16, weight: .medium))
-                                .foregroundColor(Palette.text)
+            } else if let entries = state.entries {
+                if entries.isEmpty {
+                    Card(color: Palette.violetContainer, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20)) {
+                        Styled(L("ensemble_sign_in_title"), .title)
+                        Styled(L("ensemble_empty"), .body, Palette.violetText).padding(.top, 4)
+                    }
+                    .padding(.top, 12)
+                }
+                ForEach(entries, id: \.id) { entry in
+                    Card(color: Palette.violetContainer, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 16),
+                         action: { open(entry.id) }) {
+                        HStack(spacing: 8) {
+                            Serif(entry.title.isEmpty ? L("imported_title") : entry.title, 22, Palette.text, .medium, spacing: 0)
                                 .lineLimit(2)
+                                .multilineTextAlignment(.leading)
                                 .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.leading, 14)
-                            Icon(name: "ic_chevron_right", color: Palette.textTertiary, size: 22)
+                            Icon(name: "ic_chevron_right", color: Palette.violet, size: 22)
                         }
                     }
-                    .padding(.top, index == 0 ? 10 : 8)
+                    .padding(.top, 10)
                 }
+                joinRows
             }
         }
+    }
+
+    /// Joining with a code and starting a group, under the groups there are.
+    private var joinRows: some View {
+        RowGroup {
+            ListRow(icon: "ic_people", title: L("ensemble_join"), value: L("team_join_detail"), action: askCode)
+            RowDivider()
+            ListRow(icon: "ic_add", title: L("team_new"), value: L("team_new_detail"), action: { state.page = .pick })
+        }
+        .padding(.top, 20)
     }
 
     private func askCode() {
@@ -557,7 +560,7 @@ struct EnsembleView: View {
                         }
                         .padding(.top, index == 0 ? 24 : 8)
                     }
-                    MemoButton(L("ensemble_add_text"), icon: "ic_add", kind: .tonal, fill: true) { finish(.addText) }
+                    MemoButton(L("ensemble_add_text"), icon: "ic_add", kind: .tonal, fill: true) { model.home.startTextForEnsemble() }
                         .padding(.top, 16)
                 }
             }
@@ -570,7 +573,7 @@ struct EnsembleView: View {
                 IconTile(icon: "ic_texts", tint: Palette.accent, background: Palette.accentContainer, size: 48)
                 Styled(L("ensemble_no_texts_title"), .title).padding(.top, 16)
                 Styled(L("ensemble_no_texts"), .body, Palette.textSecondary).padding(.top, 6)
-                MemoButton(L("ensemble_add_text"), icon: "ic_add", kind: .primary, fill: true) { finish(.addText) }
+                MemoButton(L("ensemble_add_text"), icon: "ic_add", kind: .primary, fill: true) { model.home.startTextForEnsemble() }
                     .padding(.top, 20)
                 MemoButton(L("ensemble_share_sample"), icon: "ic_play", kind: .tonal, fill: true, action: shareSample)
                     .padding(.top, 10)
@@ -640,15 +643,24 @@ struct EnsembleView: View {
         return me?.uid == member.uid ? L("ensemble_you", name) : name
     }
 
+    private var onlyGroup: Bool {
+        state.entries?.count == 1
+    }
+
     private var detail: some View {
-        ScreenFrame(bar: {
-            TopBar(icon: "ic_back", title: nil, navigate: showList) {
-                if state.production != nil && state.members != nil && !state.busy {
-                    BarAction(icon: "ic_more", label: "ensemble_group_actions", action: showGroupActions)
+        TabScreen(tab: .team, header: {
+            if !onlyGroup || state.production == nil || state.members == nil || state.busy {
+                TopBar(icon: "ic_back", title: nil, navigate: showList) {
+                    if state.production != nil && state.members != nil && !state.busy {
+                        BarAction(icon: "ic_more", label: "team_options", action: showGroupActions)
+                    }
                 }
             }
         }) {
             if let production = state.production, let members = state.members, !state.busy {
+                if onlyGroup {
+                    tabTitle("team_options", action: showGroupActions)
+                }
                 groupContent(production, members)
             } else {
                 spinner
@@ -657,87 +669,116 @@ struct EnsembleView: View {
     }
 
     @ViewBuilder private func groupContent(_ production: EnsembleController.Production, _ members: [EnsembleController.Member]) -> some View {
-        PageTitle(overline: L("ensemble_title"), title: production.title)
-        Card(color: Palette.accentContainer) {
-            Styled(L("ensemble_invite_code"), .overline, Palette.onAccentContainer)
-            Text(production.inviteCode)
-                .font(.system(size: 32, weight: .medium))
-                .tracking(8)
-                .foregroundColor(Palette.onAccentContainer)
-                .textSelection(.enabled)
-                .padding(.top, 6)
-            Styled(L("ensemble_invite_detail"), .body, Palette.onAccentContainer).opacity(0.8).padding(.top, 4)
-            HStack(spacing: 8) {
-                ShareLink(item: L("ensemble_share_message", production.title, production.inviteCode) + "\n"
-                          + EnsembleRules.invitePage + production.inviteCode) {
-                    Text(L("ensemble_send_code"))
-                        .font(.system(size: 15, weight: .medium))
-                        .foregroundColor(Palette.onAccent)
-                        .padding(.horizontal, 20)
-                        .frame(minHeight: 52)
-                        .background(Capsule().fill(Palette.accent))
-                }
-                MemoButton(L("ensemble_copy_code"), kind: .text) {
-                    UIPasteboard.general.string = production.inviteCode
-                    model.notifyKey("ensemble_code_copied")
-                }
-            }
-            .padding(.top, 14)
-        }
-        .padding(.top, 20)
-
         let parsed = production.category.parse(production.text, narrator: L("solo_role"))
         let mine = me?.roles ?? []
-        SectionLabel(key: "ensemble_my_roles")
+        Card(color: Palette.violetContainer, padding: EdgeInsets(top: 20, leading: 20, bottom: 20, trailing: 20)) {
+            Serif(production.title, 28, Palette.text, .medium, spacing: 1)
+            Styled(P("team_members", members.count)
+                + (mine.isEmpty ? "" : " · " + L("team_your_roles", properNames(mine, production))), .body, Palette.violetText)
+                .padding(.top, 3)
+            invitePill(production).padding(.top, 18)
+            MemoButton(L("team_rehearse"), icon: "ic_play", kind: .primary, fill: true, height: 56) { rehearse(mine.first) }
+                .padding(.top, 14)
+        }
+        .padding(.top, 8)
+
         RowGroup {
-            ListRow(icon: "ic_person", title: L("ensemble_choose_roles"),
-                    value: mine.isEmpty ? L("ensemble_no_roles") : mine.joined(separator: ", "),
-                    action: { chooseRoles(parsed.roles, mine) })
             if !mine.isEmpty {
                 let own = EnsembleRules.ownLines(parsed, roles: mine)
                 let done = own.filter {
                     state.recordings.mine(production.id, EnsembleRules.lineKey(role: $0.line.role, text: $0.line.text)) != nil
                 }.count
-                RowDivider()
                 ListRow(icon: "ic_mic", title: L("record_title"), value: L("record_progress", done, own.count),
                         action: { state.recordingFor = (production, mine) })
+                RowDivider()
             }
+            ListRow(icon: "ic_person", title: L("ensemble_my_roles"),
+                    value: mine.isEmpty ? L("ensemble_choose_roles") : properNames(mine, production),
+                    action: { chooseRoles(parsed.roles, mine) })
         }
-        .padding(.top, 10)
-        MemoButton(L("ensemble_rehearse"), icon: "ic_play", kind: .primary, fill: true) {
-            rehearse(mine.first)
-        }
-        .padding(.top, 14)
+        .padding(.top, 16)
         Styled(L("ensemble_recordings_hint"), .caption, Palette.textTertiary).padding(.top, 10)
 
-        SectionLabel(key: "ensemble_roles")
-        Card(padding: EdgeInsets(top: 6, leading: 16, bottom: 6, trailing: 16)) {
+        SectionLabel(key: "team_who")
+        RowGroup {
             ForEach(Array(parsed.roles.enumerated()), id: \.offset) { index, role in
                 let actors = members.filter { $0.roles.contains(role) }.map(memberName)
                 if index > 0 {
-                    RowDivider(inset: 0)
+                    RowDivider()
                 }
-                HStack(alignment: .top) {
-                    Styled(role, .subtitle).frame(maxWidth: .infinity, alignment: .leading)
-                    Styled(actors.isEmpty ? L("ensemble_role_open") : actors.joined(separator: ", "), .body,
-                           actors.isEmpty ? Palette.textTertiary : Palette.textSecondary)
-                        .multilineTextAlignment(.trailing)
-                        .frame(maxWidth: .infinity, alignment: .trailing)
-                }
-                .padding(.vertical, 12)
+                castRow(properNames([role], production),
+                        actors.isEmpty ? L("ensemble_role_open") : actors.joined(separator: ", "), open: actors.isEmpty)
+            }
+            ForEach(members.filter { $0.roles.isEmpty }, id: \.uid) { member in
+                RowDivider()
+                castRow(memberName(member), L("ensemble_no_roles"), open: false)
             }
         }
-        .padding(.top, 10)
+        .padding(.top, 12)
+        if onlyGroup {
+            joinRows
+        }
+    }
 
-        Styled(P("ensemble_member_count", members.count), .overline, Palette.textTertiary).padding(.top, 28)
-        RowGroup {
-            ForEach(members, id: \.uid) { member in
-                let roles = member.roles.isEmpty ? L("ensemble_no_roles") : member.roles.joined(separator: ", ")
-                ListRow(icon: "ic_person", title: memberName(member),
-                        value: member.owner ? L("ensemble_owner") + " · " + roles : roles, action: nil)
+    /// The group's code: a tap copies it, the button sends it.
+    private func invitePill(_ production: EnsembleController.Production) -> some View {
+        HStack(spacing: 8) {
+            Button(action: {
+                UIPasteboard.general.string = production.inviteCode
+                model.notifyKey("ensemble_code_copied")
+            }) {
+                VStack(alignment: .leading, spacing: 0) {
+                    Styled(L("ensemble_invite_code"), .caption, Palette.textSecondary)
+                    Text(production.inviteCode)
+                        .font(.app(22, .bold))
+                        .tracking(2.6)
+                        .foregroundColor(Palette.text)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
             }
+            .buttonStyle(.plain)
+            .accessibilityLabel(L("ensemble_invite_code") + ": " + production.inviteCode + ". " + L("ensemble_copy_code"))
+            Button(action: { sendCode(production) }) {
+                HStack(spacing: 8) {
+                    Icon(name: "ic_share", color: Palette.onViolet, size: 20)
+                    Styled(L("team_send"), .subtitle, Palette.onViolet)
+                }
+                .fixedSize()
+                .padding(.horizontal, 18)
+                .frame(minHeight: 48)
+                .background(Capsule().fill(Palette.violet))
+                .contentShape(Capsule())
+            }
+            .buttonStyle(PressStyle(shape: ErasedShape(Capsule()), tint: Color.black.opacity(0.2)))
+            .accessibilityLabel(L("ensemble_send_code"))
         }
-        .padding(.top, 10)
+        .padding(EdgeInsets(top: 9, leading: 18, bottom: 9, trailing: 9))
+        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.background))
+    }
+
+    private func sendCode(_ production: EnsembleController.Production) {
+        state.sharing = InviteText(text: L("ensemble_share_message", production.title, production.inviteCode) + "\n"
+            + EnsembleRules.invitePage + production.inviteCode)
+    }
+
+    private func castRow(_ name: String, _ value: String, open: Bool) -> some View {
+        HStack(spacing: 12) {
+            Styled(name, .subtitle).frame(maxWidth: .infinity, alignment: .leading)
+            Styled(value, open ? .subtitle : .bodyLarge, open ? Palette.accent : Palette.textSecondary)
+                .multilineTextAlignment(.trailing)
+                .frame(maxWidth: 180, alignment: .trailing)
+        }
+        .padding(.horizontal, 18)
+        .padding(.vertical, 12)
+        .frame(minHeight: 56)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func properNames(_ roles: [String], _ production: EnsembleController.Production) -> String {
+        roles.map { RoleNames.proper($0, locale: production.language.locale) }.joined(separator: ", ")
     }
 
     private func chooseRoles(_ roles: [String], _ mine: [String]) {
@@ -766,17 +807,12 @@ struct EnsembleView: View {
             return
         }
         let owner = isOwner
-        var buttons: [DialogButton] = []
-        if owner {
-            buttons.append(DialogButton(label: L("ensemble_rename_group")) {
-                askGroupName(L("ensemble_rename_group"), production.title) { renameGroup($0) }
-            })
-            buttons.append(DialogButton(label: L("ensemble_delete"), role: .destructive) { confirmLeaveOrDelete(owner) })
-        } else {
-            buttons.append(DialogButton(label: L("ensemble_leave"), role: .destructive) { confirmLeaveOrDelete(owner) })
-        }
-        buttons.append(DialogButton(label: L("cancel"), role: .cancel))
-        model.alert(production.title, "", buttons)
+        model.dialog = DialogItem(kind: .group(GroupActions(
+            title: production.title, code: production.inviteCode, account: ensemble.name, owner: owner,
+            rename: { askGroupName(L("ensemble_rename_group"), production.title) { renameGroup($0) } },
+            send: { sendCode(production) },
+            openAccount: showAccount,
+            leave: { confirmLeaveOrDelete(owner) })))
     }
 
     private func confirmLeaveOrDelete(_ owner: Bool) {
@@ -853,7 +889,7 @@ struct EnsembleView: View {
         syncRecordings {
             state.busy = false
             saveLocalCopy(production)
-            finish(.rehearse(id: EnsembleRules.localPrefix + production.id, role: role))
+            model.home.openEnsembleCopy(EnsembleRules.localPrefix + production.id, role: role)
         }
     }
 }
@@ -888,12 +924,11 @@ struct MultiChoiceSheet: View {
                                 : Palette.textSecondary, lineWidth: 2)
                             if chosen.contains(option) {
                                 RoundedRectangle(cornerRadius: 4).fill(Palette.accent)
-                                Image(systemName: "checkmark").font(.system(size: 12, weight: .bold))
-                                    .foregroundColor(Palette.onAccent)
+                                Icon(name: "ic_check", color: Palette.onAccent, size: 16)
                             }
                         }
                         .frame(width: 20, height: 20)
-                        Text(option).font(.system(size: 16)).foregroundColor(Palette.text)
+                        Text(option).font(.app(16)).foregroundColor(Palette.text)
                         Spacer()
                     }
                     .padding(.vertical, 12)

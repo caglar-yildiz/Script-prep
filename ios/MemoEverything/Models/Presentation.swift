@@ -3,7 +3,29 @@ import MemoCore
 
 /// The screens of the app; `AppViewModel.screen` says which one is shown.
 enum Screen: String {
-    case home, categories, source, editor, sections, setup, reader, rehearsal, voices, settings, premium, lines, notes
+    case home, source, newText, editor, sections, setup, reader, rehearsal, voices, premium, lines, notes
+    case team
+    case settings, voiceSettings, account
+    case ready, readyPlay, readyRole, readyMonologue, memorize
+
+    /// The tab a main screen belongs to; nil for the screens that are opened from one.
+    var tab: MainTab? {
+        switch self {
+        case .home: return .practise
+        case .ready: return .ready
+        case .team: return .team
+        case .settings: return .profile
+        default: return nil
+        }
+    }
+
+    /// Whether the screen shows the open text, so it is empty without one.
+    var needsText: Bool {
+        switch self {
+        case .sections, .setup, .reader, .rehearsal, .voices, .lines, .notes, .newText: return true
+        default: return false
+        }
+    }
 }
 
 /// A button of an alert dialog.
@@ -25,10 +47,18 @@ struct DialogItem: Identifiable {
         case pages(source: PdfSource, category: TextCategory, narrator: String)
         case lineEdit(index: Int, near: ScriptScene.Line?, insert: Bool)
         case note(index: Int, line: ScriptScene.Line)
-        case roles(scene: ScriptScene, edit: RoleEdit)
         case renameRole(scene: ScriptScene, from: String, edit: RoleEdit)
         case review(index: Int)
         case overview
+        /// The rehearsal's tools: how much shows, the speed and everything else that can change on the way.
+        case tools
+        /// How much of the actor's lines shows, each choice with one of their lines.
+        case visibility
+        /// Whether a new text is a scene, a speech or a poem.
+        case kind
+        case backup
+        case about
+        case group(GroupActions)
         case photoMore
         /// A one-field form: `submit` returns the problem to show, or nil when it is done.
         case textInput(title: String, message: String?, value: String, hint: String, limit: Int,
@@ -39,8 +69,8 @@ struct DialogItem: Identifiable {
     let kind: Kind
 }
 
-/// Applies renamed lines and returns the text as parsed again, or nil when it was not saved.
-typealias RoleEdit = (_ lines: [ScriptScene.Line], _ from: String, _ to: String) -> ScriptScene?
+/// Saves the text with one character renamed or joined with another.
+typealias RoleEdit = (_ lines: [ScriptScene.Line], _ from: String, _ to: String) -> Void
 
 /// The pages of an imported PDF that did not fit, to import next as a separate text.
 struct RemainingPages {

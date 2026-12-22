@@ -482,6 +482,9 @@ final class NeuralVoiceController: NSObject, ObservableObject, URLSessionDownloa
         }
     }
 
+    /// Gets a line's sound as it starts to play.
+    var onPlay: ((_ samples: [Float], _ rate: Int) -> Void)?
+
     private func isCurrent(_ token: Int) -> Bool {
         lock.lock()
         defer { lock.unlock() }
@@ -518,6 +521,7 @@ final class NeuralVoiceController: NSObject, ObservableObject, URLSessionDownloa
                 }
             }
         }
+        onPlay?(samples, rate)
         player.play()
     }
 

@@ -11,6 +11,7 @@ import UIKit
 ///     AppViewModel
 ///     ├── session       the open text: category, language, scene, section and role
 ///     ├── home          the library, opening and deleting texts
+///     ├── ready         the ready plays, scenes and monologues
 ///     ├── editor        the text editor and the check of unsure scanned lines
 ///     ├── importer      PDF, file and photo import
 ///     ├── lines         the line by line editor and the characters
@@ -30,6 +31,7 @@ final class AppViewModel: ObservableObject {
 
     let session = ScriptSession()
     let home = HomeViewModel()
+    let ready = ReadyViewModel()
     let editor = EditorViewModel()
     let importer = ImportViewModel()
     let lines = LinesViewModel()
@@ -44,6 +46,10 @@ final class AppViewModel: ObservableObject {
     // MARK: Navigation
 
     @Published var screen: Screen = .home
+    /// The screens on the way back from this one, the last one first to go to.
+    private var history: [Screen] = []
+    /// The group a shared text was opened from; back from its first screen returns there.
+    private var ensembleReturn: String?
     /// Where the Premium screen goes back to: Settings, or the screen that asked for Premium.
     var premiumReturn: Screen = .settings
     /// The app is in the foreground.
@@ -60,9 +66,10 @@ final class AppViewModel: ObservableObject {
 
     // MARK: Sheets and pickers
 
-    @Published var ensembleOpen = false
+    /// What the team's screen does as it opens: share a text, join with a code or open a group.
     @Published var ensembleShare: String?
     @Published var ensembleInvite: String?
+    @Published var ensembleGroup: String?
     @Published var videoOpen = false
     @Published var exportingBackup = false
     @Published var importingBackup = false
@@ -75,6 +82,7 @@ final class AppViewModel: ObservableObject {
         library = ScriptLibrary(defaults)
         session.app = self
         home.app = self
+        ready.app = self
         editor.app = self
         importer.app = self
         lines.app = self
@@ -85,6 +93,7 @@ final class AppViewModel: ObservableObject {
         subscription.app = self
         forwardChanges(session.objectWillChange)
         forwardChanges(home.objectWillChange)
+        forwardChanges(ready.objectWillChange)
         forwardChanges(editor.objectWillChange)
         forwardChanges(importer.objectWillChange)
         forwardChanges(lines.objectWillChange)
@@ -219,11 +228,23 @@ final class AppViewModel: ObservableObject {
 
     // MARK: - Navigation
 
-    func show(_ target: Screen) {
+    /// Goes to a screen. With `remember`, the current screen is kept for back, unless the target is
+    /// already on the way back, which makes this a step back to it.
+    func show(_ target: Screen, remember: Bool = true) {
+        if target.tab != nil {
+            history.removeAll()
+            ensembleReturn = nil
+        } else if let earlier = history.firstIndex(of: target) {
+            history.removeSubrange(earlier...)
+        } else if remember && target != screen && screen != .home && screen != .rehearsal && screen != .premium {
+            // Back never goes into a rehearsal, which would start reading lines again, and leaves
+            // Premium the way it came.
+            history.append(screen)
+        }
         if target != .voices {
             cast.castCheck = false
         }
-        if target == .home || target == .categories {
+        if target == .home {
             // Leaving the text creation screens: a text made later is not for the cast.
             session.shareAfterSave = false
         }
@@ -236,30 +257,56 @@ final class AppViewModel: ObservableObject {
         updateIdleTimer()
     }
 
+    /// Opens a text fresh: back from its first screen leaves it, not the page it was made on.
+    func openFresh(_ target: Screen) {
+        history.removeAll()
+        show(target, remember: false)
+    }
+
+    /// The rehearsal starts from a text's page; what led there is forgotten when `fresh`.
+    func startOver() {
+        history.removeAll()
+    }
+
+    func open(_ tab: MainTab) {
+        hideKeyboard()
+        switch tab {
+        case .practise: show(.home)
+        case .ready: show(.ready)
+        case .team: home.openEnsemble()
+        case .profile: show(.settings)
+        }
+    }
+
     func returnToLibrary() {
         show(.home)
     }
 
-    /// Android's back button, used by the top bar's back arrow where it goes "back".
+    /// Back: the screen this one was opened from. From a shared text's first screen it goes back to
+    /// its group when it was opened there, otherwise to the library.
     func back() {
-        switch screen {
-        case .rehearsal, .reader, .voices, .notes:
-            show(.setup)
-        case .source:
-            show(.categories)
-        case .editor:
-            editor.leaveEditor()
-        case .setup where session.hasNamedSections:
-            show(.sections)
-        case .lines:
-            show(lines.linesReturn)
-        case .premium:
-            show(premiumReturn)
-        case .home:
-            break
-        default:
-            returnToLibrary()
+        var previous = history.popLast() ?? .home
+        if previous.needsText && session.fullScene == nil {
+            previous = .home
         }
+        if previous != .home {
+            show(previous, remember: false)
+            return
+        }
+        let group = ensembleReturn
+        returnToLibrary()
+        if let group, EnsembleController.available {
+            home.openEnsemble(group: group)
+        }
+    }
+
+    /// A shared text was opened from its group.
+    func cameFromGroup(_ id: String) {
+        ensembleReturn = id
+    }
+
+    func hideKeyboard() {
+        UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
 
     /// Opens the Premium screen; back returns to the screen it was opened from.
@@ -284,8 +331,8 @@ final class AppViewModel: ObservableObject {
         guard let code = EnsembleRules.inviteCode(url), EnsembleController.available else {
             return
         }
+        show(.team)
         ensembleInvite = code
-        ensembleOpen = true
     }
 }
 
@@ -307,6 +354,7 @@ extension AppFeature {
 
     var session: ScriptSession { app.session }
     var home: HomeViewModel { app.home }
+    var ready: ReadyViewModel { app.ready }
     var editor: EditorViewModel { app.editor }
     var importer: ImportViewModel { app.importer }
     var lines: LinesViewModel { app.lines }
@@ -321,7 +369,7 @@ extension AppFeature {
     var billing: BillingController { app.billing }
     var premium: Bool { app.subscription.premium }
 
-    func show(_ target: Screen) { app.show(target) }
+    func show(_ target: Screen, remember: Bool = true) { app.show(target, remember: remember) }
     func returnToLibrary() { app.returnToLibrary() }
     func notify(_ message: String) { app.notify(message) }
     func notifyKey(_ key: String) { app.notifyKey(key) }
