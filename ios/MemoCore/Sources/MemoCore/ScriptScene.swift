@@ -84,6 +84,16 @@ public struct ScriptScene: Equatable, Sendable {
     private static let stage = titledHeading(
         "SAHNE|SCENE|TABLO|ESCENA|CUADRO|SZENE|AUFTRITT|BILD|TABLEAU|CENA|QUADRO|SCENA")
     private static let traditional = JRegex("^(?:MUKADDIME|MUHAVERE|FASIL|BITIS)[.:]?$")
+    /// "FİNAL BÖLÜMÜ", "2. Bölüm", "Birinci Kısım".
+    private static let part = JRegex("^(?:(?:" + number + "|FINAL|SON|ILK)\\.?\\s+)?"
+        + "(?:BOLUM|BOLUMU|KISIM|KISMI)(?:\\s+" + number + ")?(?:\\s*[:.‒–—−-]\\s*.*|\\s*\\(.*\\))?$")
+    /// Section words that head a part on their own, in capitals: "PROLOG", "FİNAL".
+    private static let partWord = JRegex("^(?:PROLOG|PROLOGUE|EPILOG|EPILOGUE|FINAL)[.:]?$")
+    /// Words that name a part of the text, never a character: "SAHNE", "PERDE", "BÖLÜM".
+    private static let sectionWord = JRegex("^(?:PERDE|SAHNE|TABLO|BOLUM|BOLUMU|KISIM|KISMI|"
+        + "FINAL|PROLOG|PROLOGUE|EPILOG|EPILOGUE|ACT|SCENE|ACTO|ESCENA|AKT|SZENE|ACTE|SCENA|ATO|CENA|ATTO)$")
+    /// A name with a Turkish case ending after an apostrophe, "Richmond'ı", "Ali'nin": a sentence, not a cue.
+    private static let caseEnding = JRegex("['’ʼ]\\p{Ll}{1,4}$")
     private static let screen = JRegex(
         "^(?:\\d+[A-Z]?\\s+)?(?:INT\\.?/EXT|I/E|IC\\s*/\\s*DIS|INT|EXT|EST|IC|DIS)[.\\s]+.+$")
     private static let end = JRegex(
@@ -118,7 +128,7 @@ public struct ScriptScene: Equatable, Sendable {
 
     private static func titledHeading(_ label: String) -> JRegex {
         JRegex("^(?:(?:" + label + ")(?:\\s+" + number + ")?|"
-            + number + "\\.?\\s+(?:" + label + "))(?:\\s*[:.‒–—−-]\\s*.*)?$")
+            + number + "\\.?\\s+(?:" + label + "))(?:\\s*[:.‒–—−-]\\s*.*|\\s*\\(.*\\))?$")
     }
 
     // MARK: - Solo texts
@@ -261,7 +271,8 @@ public struct ScriptScene: Equatable, Sendable {
             plain = JText.trim(JText.sub(plain, 2, JText.length(plain) - 2))
         }
         let folded = JText.fold(plain)
-        if act.isMatch(folded) || stage.isMatch(folded) || traditional.isMatch(folded) {
+        if act.isMatch(folded) || stage.isMatch(folded) || traditional.isMatch(folded) || part.isMatch(folded)
+            || (partWord.isMatch(folded) && isCapitals(plain)) {
             return plain
         }
         // "İç çeker." and "Dış kapı açılır." are directions; a screenplay heading is in capitals
@@ -314,9 +325,9 @@ public struct ScriptScene: Equatable, Sendable {
                 name = JText.trim(note.string(1))
                 remaining = note.string(2) + " " + remaining
             }
-            if isRoleName(name) {
+            if isRoleName(name) && !notACharacter(name) {
                 return Cue(name: name, text: separatorStart.replaceFirst(remaining, ""), style: Cue.strong,
-                           label: labels.contains(JText.fold(name)))
+                           label: labels.contains(JText.fold(name)) || isJointCue(name))
             }
         }
 
@@ -340,14 +351,16 @@ public struct ScriptScene: Equatable, Sendable {
                     name = bare
                 }
             }
-            if isRoleName(name) {
+            if isRoleName(name) && !notACharacter(name) {
                 // A dash after an ordinary word is as likely a sentence as a cue: "Evet - dedi Ali".
-                if style == Cue.strong && !colon && !isCapitals(name) {
+                // So is a colon after a word that starts in lower case: a wrapped line, "husus var: …".
+                if style == Cue.strong && (!colon && !isCapitals(name) || !startsUpper(name)) {
                     style = Cue.dash
                 }
                 let aside = separated.group(2)
+                // "BLORE ve VERA aynı anda: …" is a direction about two characters, kept as a note.
                 return Cue(name: name, text: (aside.map { $0 + " " } ?? "") + separated.string(3), style: style,
-                           label: colon && labels.contains(JText.fold(name)))
+                           label: colon && (labels.contains(JText.fold(name)) || isJointCue(name)))
             }
         }
         return nil
@@ -383,10 +396,36 @@ public struct ScriptScene: Equatable, Sendable {
             name = JText.trim(note.string(1))
             aside = note.string(2)
         }
-        if !isRoleName(name) || name != JText.upperTurkish(name) || name == JText.lowerTurkish(name) {
+        if !isRoleName(name) || name != JText.upperTurkish(name) || name == JText.lowerTurkish(name)
+            || notACharacter(name) {
             return nil
         }
         return Cue(name: name, text: aside, style: Cue.strong, label: false)
+    }
+
+    /// Words that look like a cue but cannot be a character: a part of the text ("SAHNE", "FİNAL
+    /// BÖLÜMÜ") or a name with a case ending ("Arthur Richmond'ı: …" is a sentence).
+    static func notACharacter(_ name: String) -> Bool {
+        sectionWord.isMatch(JText.fold(name)) || part.isMatch(JText.fold(name)) || caseEnding.contains(name)
+    }
+
+    /// "BLORE ve VERA aynı anda": names in capitals joined by ordinary words, a direction about
+    /// several characters rather than one character's name.
+    static func isJointCue(_ name: String) -> Bool {
+        var capitals = false
+        var lower = false
+        for word in whitespace.split(name) {
+            if JText.length(word) > 1 && isCapitals(word) {
+                capitals = true
+            } else if !word.isEmpty && word == JText.lowerTurkish(word) && word != JText.upperTurkish(word) {
+                lower = true
+            }
+        }
+        return capitals && lower
+    }
+
+    private static func startsUpper(_ name: String) -> Bool {
+        name.first?.isUppercase ?? false
     }
 
     private static func nextIsDialogue(_ rows: [String], _ index: Int) -> Bool {

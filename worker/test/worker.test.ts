@@ -7,7 +7,9 @@ import { castPrompt, directorPrompt, normalizeCast, normalizeDirections, parseDi
 import { audioAnswer, generate, UpstreamError } from "../src/gemini";
 import { parseReviseRequest, revisedDirection, revisePrompt } from "../src/revise";
 import { legacyPrompt, parseSpeakRequest, voiceInput } from "../src/speak";
-import { normalizeTidy, parseTidyRequest, tidyDocument } from "../src/tidy";
+import { castCheckDocument, normalizeCastCheck, normalizeTidy, parseCastCheckRequest, parseTidyRequest, TIDY_PROMPT,
+  tidyDocument } from "../src/tidy";
+import { claudeJson, ClaudeError, isClaudeModel, tidyModelFor } from "../src/claude";
 import { accessToken, forgetToken, parseServiceAccount, signedAssertion } from "../src/vertex";
 
 const PROJECT = "memo-70a45";
@@ -427,6 +429,111 @@ describe("tidying scanned text", () => {
       { page: 3, kind: "play", rows: request.pages[2].rows },
     ] });
     expect(added[1].kept).toBe(true);
+  });
+});
+
+describe("checking the cast of a tidied play", () => {
+  const request = parseCastCheckRequest({
+    names: [
+      { name: "WARREN", count: 40, examples: ["Bunu kim yazdı?"] },
+      { name: "WARR3N", count: 2, examples: ["Evet."] },
+      { name: "SAHNE", count: 1, examples: ["Karanlık bir salon."] },
+      { name: "husus var", count: 1, examples: ["kimse bilmiyor."] },
+      { name: "BLORE ve VERA aynı anda", count: 1, examples: ["Hayır!"] },
+      { name: "SES", count: 3, examples: ["Hanımlar, beyler, sessizlik!"] },
+      { name: "SES", count: 1, examples: [] },
+    ],
+    cast: ["WARREN, eski bir yargıç", "VERA", "BLORE"],
+  });
+
+  it("takes each name once, with its speeches and the list of characters", () => {
+    expect(request.names.map((n) => n.name)).toEqual(["WARREN", "WARR3N", "SAHNE", "husus var",
+      "BLORE ve VERA aynı anda", "SES"]);
+    const document = castCheckDocument(request);
+    expect(document).toContain("- WARREN (40 speeches)\n    \"Bunu kim yazdı?\"");
+    expect(document).toContain("List of characters:\nWARREN, eski bir yargıç");
+    expect(() => parseCastCheckRequest({ names: [] })).toThrow(RequestError);
+    expect(() => parseCastCheckRequest({ names: [{ name: "x".repeat(41) }] })).toThrow(RequestError);
+  });
+
+  it("keeps characters, merges misread names and drops what is no speaker", () => {
+    const decisions = normalizeCastCheck(request, { names: [
+      { name: "WARREN", kind: "character", as: "WARREN" },
+      { name: "WARR3N", kind: "same", as: "WARREN" },
+      { name: "SAHNE", kind: "heading", as: "SAHNE" },
+      { name: "husus var", kind: "sentence", as: "husus var" },
+      { name: "BLORE ve VERA aynı anda", kind: "direction", as: "" },
+    ] });
+    expect(decisions).toEqual([
+      { name: "WARREN", kind: "character", as: "WARREN" },
+      { name: "WARR3N", kind: "same", as: "WARREN" },
+      { name: "SAHNE", kind: "heading", as: "SAHNE" },
+      { name: "husus var", kind: "sentence", as: "husus var" },
+      { name: "BLORE ve VERA aynı anda", kind: "direction", as: "BLORE ve VERA aynı anda" },
+      // Left out of the answer: kept as it was.
+      { name: "SES", kind: "character", as: "SES" },
+    ]);
+    expect(() => normalizeCastCheck(request, {})).toThrow();
+  });
+
+  it("keeps a name whose merge points nowhere or round in a circle", () => {
+    const decisions = normalizeCastCheck(request, { names: [
+      { name: "WARREN", kind: "same", as: "WARR3N" },
+      { name: "WARR3N", kind: "same", as: "WARREN" },
+      { name: "SES", kind: "same", as: "SPIKER" },
+      { name: "SAHNE", kind: "same", as: "SES" },
+    ] });
+    expect(decisions.find((d) => d.name === "WARREN")).toEqual({ name: "WARREN", kind: "character", as: "WARREN" });
+    expect(decisions.find((d) => d.name === "WARR3N")).toEqual({ name: "WARR3N", kind: "character", as: "WARR3N" });
+    expect(decisions.find((d) => d.name === "SES")).toEqual({ name: "SES", kind: "character", as: "SES" });
+    expect(decisions.find((d) => d.name === "SAHNE")).toEqual({ name: "SAHNE", kind: "same", as: "SES" });
+  });
+
+  it("tells the tidying who is a speaker", () => {
+    expect(TIDY_PROMPT).toContain("Never an act, scene or part heading");
+    expect(TIDY_PROMPT).toContain("(BLORE ve VERA, aynı anda)");
+  });
+});
+
+describe("choosing who tidies", () => {
+  it("uses TIDY_MODEL, and the asked model only for testers", () => {
+    expect(tidyModelFor({}, "u1", {})).toBe("gemini");
+    expect(tidyModelFor({ TIDY_MODEL: "claude-haiku-5-5" }, "u1", {})).toBe("claude-haiku-5-5");
+    expect(tidyModelFor({ TIDY_TESTERS: "u2" }, "u1", { model: "claude-sonnet-5-6" })).toBe("gemini");
+    expect(tidyModelFor({ TIDY_TESTERS: " u1 ,u2" }, "u1", { model: "claude-sonnet-5-6" })).toBe("claude-sonnet-5-6");
+    expect(tidyModelFor({ TIDY_TESTERS: "u1" }, "u1", { model: "gpt" })).toBe("gemini");
+    expect(isClaudeModel("claude-haiku-5-5")).toBe(true);
+    expect(isClaudeModel("gemini")).toBe(false);
+  });
+});
+
+describe("asking Claude", () => {
+  function fakeClient(message: Record<string, unknown>, seen: unknown[] = []) {
+    return { messages: { stream: (params: unknown) => {
+      seen.push(params);
+      return { finalMessage: async () => message };
+    } } } as never;
+  }
+
+  it("sends the instructions as the system prompt with a closed schema and low effort", async () => {
+    const seen: Record<string, any>[] = [];
+    const answer = await claudeJson("key", "claude-haiku-5-5", "Tidy.", "=== PAGE 1 ===", { type: "object" },
+      fakeClient({ stop_reason: "end_turn", content: [{ type: "text", text: '{"pages":[]}' }],
+        usage: { input_tokens: 12, output_tokens: 3 } }, seen));
+    expect(answer).toEqual({ value: { pages: [] }, model: "claude-haiku-5-5", usage: { input: 12, output: 3 } });
+    expect(seen[0].system).toBe("Tidy.");
+    expect(seen[0].model).toBe("claude-haiku-5-5");
+    expect(seen[0].output_config.effort).toBe("low");
+    expect(seen[0].output_config.format.type).toBe("json_schema");
+  });
+
+  it("refuses an answer that stopped early or is not JSON", async () => {
+    await expect(claudeJson("key", "claude-haiku-5-5", "Tidy.", "x", { type: "object" },
+      fakeClient({ stop_reason: "max_tokens", content: [], usage: { input_tokens: 1, output_tokens: 1 } })))
+      .rejects.toThrow(ClaudeError);
+    await expect(claudeJson("key", "claude-haiku-5-5", "Tidy.", "x", { type: "object" },
+      fakeClient({ stop_reason: "end_turn", content: [{ type: "text", text: "pages" }], usage: { input_tokens: 1, output_tokens: 1 } })))
+      .rejects.toThrow(ClaudeError);
   });
 });
 
