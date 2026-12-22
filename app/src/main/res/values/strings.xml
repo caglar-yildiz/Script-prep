@@ -442,6 +442,8 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensemble rehearsal</string>
+    <string name="text_team_open_detail">Roles, members and recording your lines</string>
+    <string name="text_team_share_detail">Send it to your cast; everyone records their own role</string>
     <string name="ensemble_home_detail">Share a text with your cast and rehearse together.</string>
     <string name="ensemble_sign_in_title">Rehearse with your cast</string>
     <string name="ensemble_sign_in_body">Type your name so your cast knows who you are. No account needed.</string>

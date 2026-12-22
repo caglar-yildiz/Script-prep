@@ -448,6 +448,8 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Prova di gruppo</string>
+    <string name="text_team_open_detail">Ruoli, membri e registrazione delle tue battute</string>
+    <string name="text_team_share_detail">Invialo alla compagnia; ognuno registra il suo ruolo</string>
     <string name="ensemble_home_detail">Condividi un testo con la tua compagnia e provate insieme.</string>
     <string name="ensemble_sign_in_title">Prova con la tua compagnia</string>
     <string name="ensemble_sign_in_body">Scrivi il tuo nome così la compagnia sa chi sei. Non serve un account.</string>

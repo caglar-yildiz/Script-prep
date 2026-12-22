@@ -435,6 +435,8 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensembleprobe</string>
+    <string name="text_team_open_detail">Rollen, Mitglieder und deine Texte aufnehmen</string>
+    <string name="text_team_share_detail">An dein Ensemble senden; alle nehmen ihre Rolle auf</string>
     <string name="ensemble_home_detail">Teile einen Text mit deinem Ensemble und probt gemeinsam.</string>
     <string name="ensemble_sign_in_title">Mit deinem Ensemble proben</string>
     <string name="ensemble_sign_in_body">Gib deinen Namen ein, damit dein Ensemble weiß, wer du bist. Kein Konto nötig.</string>
