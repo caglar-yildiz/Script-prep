@@ -1027,11 +1027,29 @@ public final class MainActivity extends Activity {
             return null;
         }
         if (castRecordings == null || !scriptId.equals(castRecordingsFor)) {
-            castRecordings = EnsembleRecordings.Voices.load(this,
-                scriptId.substring(Ensemble.LOCAL_PREFIX.length()), fullScene);
+            String productionId = scriptId.substring(Ensemble.LOCAL_PREFIX.length());
+            if (!scriptId.equals(castRecordingsFor)) {
+                syncCastRecordings(scriptId, productionId);
+            }
+            castRecordings = EnsembleRecordings.Voices.load(this, productionId, fullScene);
             castRecordingsFor = scriptId;
         }
         return castRecordings.find(line);
+    }
+
+    /**
+     * Fetches the cast's newer takes of a shared text opened from the library rather than from the
+     * ensemble screen; the next line then plays them. Offline it fails quietly.
+     */
+    private void syncCastRecordings(String id, String productionId) {
+        if (!Ensemble.available(this)) {
+            return;
+        }
+        new EnsembleRecordings(this).sync(productionId, ok -> {
+            if (ok && id.equals(castRecordingsFor)) {
+                castRecordings = null;
+            }
+        });
     }
 
     /**
