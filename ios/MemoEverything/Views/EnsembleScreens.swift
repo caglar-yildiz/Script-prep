@@ -8,7 +8,7 @@ import UIKit
 /// with Google, changing the name and signing out.
 enum EnsembleAccount {
     /// One line saying whether the identity lives on this device only or in a Google account.
-    static func status(_ ensemble: Ensemble) -> String {
+    static func status(_ ensemble: EnsembleController) -> String {
         guard ensemble.user != nil else {
             return L("ensemble_account_none")
         }
@@ -25,10 +25,10 @@ enum EnsembleAccount {
 
     /// Signs in with Apple or Google, or links that account to this device's identity. When the
     /// account already has its own identity, asks before switching to it.
-    static func connect(_ provider: Provider, _ model: AppModel, busy: (() -> Void)? = nil,
-                        changed: @escaping (Ensemble.Connection?) -> Void) {
+    static func connect(_ provider: Provider, _ model: AppViewModel, busy: (() -> Void)? = nil,
+                        changed: @escaping (EnsembleController.Connection?) -> Void) {
         busy?()
-        let answer: Ensemble.Callback<Ensemble.Connection> = { result in
+        let answer: EnsembleController.Callback<EnsembleController.Connection> = { result in
             switch result {
             case .success(let connection):
                 if connection == .linked {
@@ -45,21 +45,21 @@ enum EnsembleAccount {
             }
         }
         switch provider {
-        case .apple: Ensemble.shared.connectApple(answer)
-        case .google: Ensemble.shared.connectGoogle(answer)
+        case .apple: EnsembleController.shared.connectApple(answer)
+        case .google: EnsembleController.shared.connectGoogle(answer)
         }
     }
 
-    static func connect(_ provider: Provider, _ model: AppModel, done: @escaping () -> Void) {
+    static func connect(_ provider: Provider, _ model: AppViewModel, done: @escaping () -> Void) {
         connect(provider, model, busy: nil) { _ in done() }
     }
 
     /// Asks before deleting the identity with the groups it created and its recordings.
-    static func confirmDelete(_ model: AppModel, done: @escaping () -> Void) {
+    static func confirmDelete(_ model: AppViewModel, done: @escaping () -> Void) {
         model.alert(L("account_delete_title"), L("account_delete_body"), [
             DialogButton(label: L("account_delete"), role: .destructive) {
                 model.notifyKey("account_deleting")
-                Ensemble.shared.deleteAccount { result in
+                EnsembleController.shared.deleteAccount { result in
                     switch result {
                     case .success:
                         model.notifyKey("account_deleted")
@@ -73,12 +73,12 @@ enum EnsembleAccount {
         ])
     }
 
-    private static func confirmSwitch(_ model: AppModel, busy: (() -> Void)?,
-                                      changed: @escaping (Ensemble.Connection?) -> Void) {
+    private static func confirmSwitch(_ model: AppViewModel, busy: (() -> Void)?,
+                                      changed: @escaping (EnsembleController.Connection?) -> Void) {
         model.alert(L("ensemble_switch_title"), L("ensemble_switch_body"), [
             DialogButton(label: L("ensemble_switch_action")) {
                 busy?()
-                Ensemble.shared.switchToPending { result in
+                EnsembleController.shared.switchToPending { result in
                     switch result {
                     case .success(let connection):
                         changed(connection)
@@ -92,15 +92,15 @@ enum EnsembleAccount {
         ])
     }
 
-    static func askName(_ model: AppModel, done: @escaping () -> Void) {
+    static func askName(_ model: AppViewModel, done: @escaping () -> Void) {
         model.dialog = DialogItem(kind: .textInput(
-            title: L("ensemble_rename"), message: nil, value: Ensemble.shared.name, hint: L("ensemble_name_hint"),
+            title: L("ensemble_rename"), message: nil, value: EnsembleController.shared.name, hint: L("ensemble_name_hint"),
             limit: EnsembleRules.maxNameLength, words: true, confirm: L("ok")) { typed in
                 let name = EnsembleRules.cleanName(typed)
                 if name.isEmpty {
                     return L("ensemble_name_needed")
                 }
-                Ensemble.shared.rename(name) { result in
+                EnsembleController.shared.rename(name) { result in
                     if case .failure(let failure) = result {
                         report(model, failure)
                     }
@@ -111,17 +111,17 @@ enum EnsembleAccount {
     }
 
     /// Only a Google-linked identity can sign out: a device-only one could not come back.
-    static func confirmSignOut(_ model: AppModel, done: @escaping () -> Void) {
+    static func confirmSignOut(_ model: AppViewModel, done: @escaping () -> Void) {
         model.alert(L("ensemble_sign_out"), L("ensemble_sign_out_body"), [
             DialogButton(label: L("ensemble_sign_out"), role: .destructive) {
-                Ensemble.shared.signOut()
+                EnsembleController.shared.signOut()
                 done()
             },
             DialogButton(label: L("cancel"), role: .cancel),
         ])
     }
 
-    static func report(_ model: AppModel, _ failure: Ensemble.Failure) {
+    static func report(_ model: AppViewModel, _ failure: EnsembleController.Failure) {
         if let key = failure.messageKey {
             model.notifyKey(key)
         }
@@ -143,25 +143,25 @@ final class EnsembleState: ObservableObject {
 
     @Published var page: Page = .list
     @Published var busy = false
-    @Published var entries: [Ensemble.Entry]?
-    @Published var production: Ensemble.Production?
-    @Published var members: [Ensemble.Member]?
-    @Published var signedIn = Ensemble.shared.user != nil
-    @Published var recordingFor: (Ensemble.Production, [String])?
+    @Published var entries: [EnsembleController.Entry]?
+    @Published var production: EnsembleController.Production?
+    @Published var members: [EnsembleController.Member]?
+    @Published var signedIn = EnsembleController.shared.user != nil
+    @Published var recordingFor: (EnsembleController.Production, [String])?
     var openId: String?
     var pendingCode: String?
     let recordings = EnsembleRecordings()
 }
 
 struct EnsembleView: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     @StateObject private var state = EnsembleState()
     @State private var typedName = ""
     @State private var nameError: String?
     let shareId: String?
     let invite: String?
     let finish: (EnsembleOutcome) -> Void
-    private let ensemble = Ensemble.shared
+    private let ensemble = EnsembleController.shared
 
     var body: some View {
         ZStack {
@@ -628,14 +628,14 @@ struct EnsembleView: View {
         return uid == production.ownerUid
     }
 
-    private var me: Ensemble.Member? {
+    private var me: EnsembleController.Member? {
         guard let uid = ensemble.uid else {
             return nil
         }
         return state.members?.first { $0.uid == uid }
     }
 
-    private func memberName(_ member: Ensemble.Member) -> String {
+    private func memberName(_ member: EnsembleController.Member) -> String {
         let name = member.name.isEmpty ? L("ensemble_unnamed") : member.name
         return me?.uid == member.uid ? L("ensemble_you", name) : name
     }
@@ -656,7 +656,7 @@ struct EnsembleView: View {
         }
     }
 
-    @ViewBuilder private func groupContent(_ production: Ensemble.Production, _ members: [Ensemble.Member]) -> some View {
+    @ViewBuilder private func groupContent(_ production: EnsembleController.Production, _ members: [EnsembleController.Member]) -> some View {
         PageTitle(overline: L("ensemble_title"), title: production.title)
         Card(color: Palette.accentContainer) {
             Styled(L("ensemble_invite_code"), .overline, Palette.onAccentContainer)
@@ -811,7 +811,7 @@ struct EnsembleView: View {
             return
         }
         state.busy = true
-        let callback: Ensemble.Callback<Void> = { result in
+        let callback: EnsembleController.Callback<Void> = { result in
             state.busy = false
             switch result {
             case .success:
@@ -831,7 +831,7 @@ struct EnsembleView: View {
     }
 
     /// Keeps the shared text in the library, so rehearsals work offline.
-    private func saveLocalCopy(_ value: Ensemble.Production) {
+    private func saveLocalCopy(_ value: EnsembleController.Production) {
         if let uid = ensemble.uid, uid == value.ownerUid {
             for script in model.library.list() where !script.id.hasPrefix(EnsembleRules.localPrefix) && script.text == value.text {
                 if model.library.list().contains(where: { $0.id == EnsembleRules.localPrefix + value.id }) {
@@ -919,7 +919,7 @@ struct AppleSignInButton: View {
             SignInWithAppleButton(.signIn, onRequest: { _ in }, onCompletion: { _ in })
                 .signInWithAppleButtonStyle(.white)
                 .allowsHitTesting(false)
-            // The sign-in itself runs through Ensemble.connectApple, which also links accounts.
+            // The sign-in itself runs through EnsembleController.connectApple, which also links accounts.
             Color.clear.contentShape(Rectangle()).onTapGesture(perform: action)
         }
         .frame(height: 50)

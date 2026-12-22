@@ -1,10 +1,12 @@
 import SwiftUI
 import UIKit
 
+/// The app's entry point. UIKit's launch events go to `AppDelegate`; the screens are SwiftUI views
+/// that observe `AppViewModel`.
 @main
 struct MemoEverythingApp: App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
-    @StateObject private var model = AppModelHolder.shared
+    @StateObject private var model = AppViewModel.shared
 
     var body: some Scene {
         WindowGroup {
@@ -23,21 +25,21 @@ private func openDemoScreen() {
     guard let index = arguments.firstIndex(of: "-demo"), index + 1 < arguments.count else {
         return
     }
-    let model = AppModelHolder.shared
+    let model = AppViewModel.shared
     switch arguments[index + 1] {
     case "setup":
-        model.openSample()
+        model.home.openSample()
     case "rehearsal":
-        model.openSample()
-        model.startRehearsal()
+        model.home.openSample()
+        model.rehearsal.startRehearsal()
     case "settings":
         model.show(.settings)
     case "premium":
         model.show(.settings)
         model.openPremium()
     case "editor":
-        model.category = .roleRehearsal
-        model.openEditor(id: nil, title: L("sample_title"), text: L("sample_script"))
+        model.session.category = .roleRehearsal
+        model.editor.openEditor(id: nil, title: L("sample_title"), text: L("sample_script"))
     case "categories":
         model.show(.categories)
     default:
@@ -47,23 +49,3 @@ private func openDemoScreen() {
 #else
 private func openDemoScreen() {}
 #endif
-
-final class AppDelegate: NSObject, UIApplicationDelegate {
-    func application(_ application: UIApplication,
-                     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
-        // Ensemble rehearsal needs the Firebase project file; without it the feature stays hidden.
-        Ensemble.configure()
-        AudioSessions.usePlayback()
-        return true
-    }
-
-    /// The AI voice download finished while the app was closed.
-    func application(_ application: UIApplication, handleEventsForBackgroundURLSession identifier: String,
-                     completionHandler: @escaping () -> Void) {
-        if identifier == NeuralVoice.sessionIdentifier {
-            NeuralVoice.shared.backgroundCompletion = completionHandler
-        } else {
-            completionHandler()
-        }
-    }
-}
