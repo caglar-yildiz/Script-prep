@@ -339,6 +339,7 @@ struct TeamScreen: View {
             switch result {
             case .success(let members):
                 state.members = members
+                state.recordings.rememberCast(production.id, members)
                 syncRecordings(nil)
             case .failure(let failure):
                 state.members = []

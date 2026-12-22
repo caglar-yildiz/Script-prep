@@ -707,6 +707,8 @@ final class EnsembleController {
 /// copied to the app's files, so rehearsals play them offline.
 final class EnsembleRecordings {
     private static let syncPrefix = "ensemble_sync_"
+    /// Who plays which character in a production, as last seen on the ensemble screen.
+    private static let castPrefix = "ensemble_cast_"
     private let disk = DispatchQueue(label: "ensemble.disk")
 
     static func directory(_ productionId: String) -> URL {
@@ -734,6 +736,40 @@ final class EnsembleRecordings {
     func forget(_ productionId: String) {
         try? FileManager.default.removeItem(at: Self.directory(productionId))
         UserDefaults.standard.removeObject(forKey: Self.syncPrefix + productionId)
+        UserDefaults.standard.removeObject(forKey: Self.castPrefix + productionId)
+    }
+
+    /// Keeps who plays which character, so a rehearsal plays the current actor's takes, and drops
+    /// the local copies of members who left: Firestore deletes their recordings, but a deleted
+    /// document never shows up in `sync`.
+    func rememberCast(_ productionId: String, _ members: [EnsembleController.Member]) {
+        guard !members.isEmpty else {
+            return
+        }
+        var cast: [String: [String]] = [:]
+        for member in members {
+            for role in member.roles {
+                cast[role, default: []].append(member.uid)
+            }
+        }
+        UserDefaults.standard.set(cast, forKey: Self.castPrefix + productionId)
+        let uids = Set(members.map(\.uid))
+        guard let me = EnsembleController.shared.uid, uids.contains(me) else {
+            // Not a member list this device can trust yet.
+            return
+        }
+        let files = (try? FileManager.default.contentsOfDirectory(at: Self.directory(productionId),
+                                                                  includingPropertiesForKeys: nil)) ?? []
+        for file in files {
+            if let uid = EnsembleRules.uidOf(file.lastPathComponent), !uids.contains(uid) {
+                try? FileManager.default.removeItem(at: file)
+            }
+        }
+    }
+
+    /// character → uids of the members who play it now; empty when not known.
+    static func cast(_ productionId: String) -> [String: [String]] {
+        UserDefaults.standard.dictionary(forKey: castPrefix + productionId) as? [String: [String]] ?? [:]
     }
 
     private func recordings(_ productionId: String) -> CollectionReference {
@@ -777,6 +813,9 @@ final class EnsembleRecordings {
                                 ok = false
                                 break
                             }
+                            // The file's time is the take's time, so playback can tell the newest take.
+                            try? FileManager.default.setAttributes([.modificationDate: updated.dateValue()],
+                                                                   ofItemAtPath: target.path)
                         }
                         latest = max(latest, updated.dateValue().timeIntervalSince1970 * 1000)
                     }
