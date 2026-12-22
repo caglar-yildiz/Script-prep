@@ -229,7 +229,6 @@ final class ReadyViewModel: ObservableObject, AppFeature {
             .map { ($0.name, $0.lines) }
     }
 
-
     func start(_ action: Action, role: String?) {
         guard let texts, let title = play?.title ?? scene?.title,
               let textId = play?.slug ?? scene.map({ "scene-" + $0.id }) else {

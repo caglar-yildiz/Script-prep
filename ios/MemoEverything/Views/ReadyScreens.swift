@@ -412,6 +412,9 @@ struct MemorizeScreen: View {
 
     private func bar(_ title: String, _ part: Int, _ total: Int) -> some View {
         TopBar(icon: "ic_close", title: title, navigate: model.back) {
+            if part > 0 {
+                BarAction(icon: "ic_previous", label: "record_previous_short") { model.ready.move(to: part - 1) }
+            }
             Styled(L("line_progress", min(part + 1, total), total), .label, Palette.textSecondary)
                 .padding(.leading, 8)
                 .padding(.trailing, 12)
