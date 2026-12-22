@@ -435,6 +435,8 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ekip provası</string>
+    <string name="text_team_open_detail">Roller, üyeler ve repliklerini kaydetme</string>
+    <string name="text_team_share_detail">Ekibine gönder, herkes kendi rolünü kaydetsin</string>
     <string name="ensemble_home_detail">Metni ekibinle paylaş, birlikte prova edin.</string>
     <string name="ensemble_more_groups_title">Birden fazla ekip</string>
     <string name="ensemble_more_groups_message">Bir ekip ücretsiz. Aynı anda birden fazla ekipte prova etmek Premium’a dahil.</string>

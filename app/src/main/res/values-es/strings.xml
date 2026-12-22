@@ -448,6 +448,8 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensayo en grupo</string>
+    <string name="text_team_open_detail">Papeles, miembros y grabar tus frases</string>
+    <string name="text_team_share_detail">Envíalo a tu elenco; cada uno graba su papel</string>
     <string name="ensemble_home_detail">Comparte un texto con tu elenco y ensayad juntos.</string>
     <string name="ensemble_more_groups_title">Más de un grupo</string>
     <string name="ensemble_more_groups_message">Un grupo de ensayo es gratis. Ensayar en varios grupos a la vez forma parte de Premium.</string>

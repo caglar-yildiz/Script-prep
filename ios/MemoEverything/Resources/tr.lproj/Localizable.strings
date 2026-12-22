@@ -574,6 +574,8 @@
 "text_cleared" = "Metin temizlendi";
 "text_deleted" = "“%1$@” silindi";
 "text_language" = "Metin dili";
+"text_team_open_detail" = "Roller, üyeler ve repliklerini kaydetme";
+"text_team_share_detail" = "Ekibine gönder, herkes kendi rolünü kaydetsin";
 "tidy_partial" = "Yapay zekâ %2$d sayfanın yalnızca %1$d tanesini düzenleyebildi: kalanlara ulaşamadığı için onlar telefonun okuduğu gibi, kapak ve önsöz dahil geldi. Hepsini düzenletmek için daha sonra yeniden içe aktar.";
 "tip_flow_body" = "Sahnedeki bütün replikleri seninkiler vurgulu olarak gör, istediğine atla.";
 "tip_flow_title" = "Sahne akışı";

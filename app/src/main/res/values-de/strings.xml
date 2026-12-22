@@ -435,6 +435,8 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensembleprobe</string>
+    <string name="text_team_open_detail">Rollen, Mitglieder und deine Texte aufnehmen</string>
+    <string name="text_team_share_detail">An dein Ensemble senden; alle nehmen ihre Rolle auf</string>
     <string name="ensemble_home_detail">Teile einen Text mit deinem Ensemble und probt gemeinsam.</string>
     <string name="ensemble_more_groups_title">Mehr als ein Ensemble</string>
     <string name="ensemble_more_groups_message">Ein Ensemble ist kostenlos. In mehreren Ensembles gleichzeitig zu proben gehört zu Premium.</string>

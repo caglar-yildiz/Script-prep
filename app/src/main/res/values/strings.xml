@@ -442,6 +442,8 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensemble rehearsal</string>
+    <string name="text_team_open_detail">Roles, members and recording your lines</string>
+    <string name="text_team_share_detail">Send it to your cast; everyone records their own role</string>
     <string name="ensemble_home_detail">Share a text with your cast and rehearse together.</string>
     <string name="ensemble_more_groups_title">More than one group</string>
     <string name="ensemble_more_groups_message">One ensemble group is free. Rehearsing in more groups at the same time is part of Premium.</string>
