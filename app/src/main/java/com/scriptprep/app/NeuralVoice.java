@@ -54,6 +54,9 @@ final class NeuralVoice {
     interface Playback {
         void onDone();
 
+        /** The line starts to sound; called on the playing thread with all of its sound. */
+        default void onStart(float[] samples, int rate) {}
+
         void onError();
     }
 
@@ -758,6 +761,7 @@ final class NeuralVoice {
                 }
             }
             output.play();
+            callback.onStart(samples, rate);
             int offset = 0;
             while (offset < samples.length && token == playToken.get()) {
                 int count = Math.min(4096, samples.length - offset);

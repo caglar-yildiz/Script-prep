@@ -23,6 +23,9 @@ final class HandsFree {
 
         void onPartial(String text);
 
+        /** How loud the voice is, in decibels as the recogniser gives them (about -2 to 10). */
+        default void onLoudness(float decibels) {}
+
         void onHeard(String text);
 
         /** Nothing recognisable was said before the recogniser gave up. */
@@ -143,7 +146,11 @@ final class HandsFree {
         public void onBeginningOfSpeech() {}
 
         @Override
-        public void onRmsChanged(float rmsdB) {}
+        public void onRmsChanged(float rmsdB) {
+            if (current()) {
+                target.onLoudness(rmsdB);
+            }
+        }
 
         @Override
         public void onBufferReceived(byte[] buffer) {}

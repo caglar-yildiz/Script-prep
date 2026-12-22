@@ -30,6 +30,15 @@
         <item name="android:textColorSecondary">#B4ADBF</item>
     </style>
 
+    <!-- A panel from the bottom of the screen (Sheet). -->
+    <style name="Theme.ScriptPrep.Sheet" parent="@android:style/Theme.Material.Dialog.NoActionBar">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.InputMethod</item>
+        <item name="android:colorAccent">@color/memo_accent</item>
+        <item name="android:colorControlActivated">@color/memo_accent</item>
+    </style>
+
     <style name="Widget.ScriptPrep.PopupMenu" parent="@android:style/Widget.Material.PopupMenu">
         <item name="android:popupBackground">@drawable/popup_background</item>
     </style>
