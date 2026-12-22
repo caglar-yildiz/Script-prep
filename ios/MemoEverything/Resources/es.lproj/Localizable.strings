@@ -455,6 +455,7 @@
 "record_progress" = "%1$d de %2$d réplicas grabadas";
 "record_recording" = "Grabando…";
 "record_saved" = "Grabada";
+"record_silent" = "No llegó ningún sonido al micrófono, así que esta toma no se guardó. Comprueba que el acceso al micrófono esté activado y que ninguna otra app lo esté usando, y vuelve a intentarlo.";
 "record_start" = "Grabar";
 "record_stop" = "Detener";
 "record_timer" = "%1$@ / %2$@";

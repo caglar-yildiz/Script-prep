@@ -515,6 +515,7 @@
     <string name="record_start">Record</string>
     <string name="record_next">Next line</string>
     <string name="record_failed">Couldn’t record. Check that no other app is using the microphone.</string>
+    <string name="record_silent">No sound reached the microphone, so this take wasn’t saved. Check that microphone access is on and no other app is using it, then try again.</string>
     <string name="record_too_short">Too short. Hold on a little longer.</string>
     <string name="record_too_long">This take is too long. Keep a line under ten minutes.</string>
     <string name="record_upload_failed">Couldn’t upload. It’s saved on this phone and will be sent when you’re back online.</string>

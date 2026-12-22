@@ -96,14 +96,25 @@ public final class RecordLinesActivity extends Activity {
     private MediaRecorder recorder;
     private File recordingFile;
     private long recordingStarted;
+    /** The loudest input of the take so far; 0 means the microphone gave nothing but silence. */
+    private int peakLevel;
+    /** The microphone was just allowed: start the take once the screen is back in front. */
+    private boolean startWhenResumed;
+    private boolean resumed;
     private MediaPlayer player;
     private TextView timer;
+    private View level;
     private final Runnable tick = new Runnable() {
         @Override
         public void run() {
             if (state == State.RECORDING && timer != null) {
                 long elapsed = SystemClock.elapsedRealtime() - recordingStarted;
                 timer.setText(getString(R.string.record_timer, clock(elapsed), clock(EnsembleRecordings.MAX_MILLIS)));
+                int now = sampleLevel();
+                if (level != null) {
+                    // A square root makes quiet speech visible too.
+                    level.setScaleX((float) Math.sqrt(Math.min(1.0, now / 32767.0)));
+                }
                 main.postDelayed(this, 250);
             }
         }
@@ -178,6 +189,22 @@ public final class RecordLinesActivity extends Activity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        resumed = true;
+        if (startWhenResumed) {
+            startWhenResumed = false;
+            main.post(this::startRecording);
+        }
+    }
+
+    @Override
+    protected void onPause() {
+        resumed = false;
+        super.onPause();
+    }
+
+    @Override
     protected void onStop() {
         // Leaving the screen ends a take without saving it.
         if (state == State.RECORDING) {
@@ -240,6 +267,7 @@ public final class RecordLinesActivity extends Activity {
 
     private void render() {
         timer = null;
+        level = null;
         LinearLayout column = new LinearLayout(this);
         column.setOrientation(LinearLayout.VERTICAL);
         column.setBackgroundColor(BACKGROUND);
@@ -335,6 +363,14 @@ public final class RecordLinesActivity extends Activity {
             timer = ui.text(getString(R.string.record_timer, clock(0), clock(EnsembleRecordings.MAX_MILLIS)), Type.TITLE, DANGER);
             timer.setGravity(Gravity.CENTER);
             footer.addView(timer, Ui.matchWidth());
+            // Shows the voice coming in, so a take that hears nothing is noticed while recording.
+            level = new View(this);
+            level.setBackgroundColor(TEAL);
+            level.setPivotX(0);
+            level.setScaleX(0);
+            LinearLayout.LayoutParams levelParams = new LinearLayout.LayoutParams(-1, ui.dp(4));
+            levelParams.topMargin = ui.dp(8);
+            footer.addView(level, levelParams);
             footer.addView(ui.button(getString(R.string.record_stop), R.drawable.ic_stop, Kind.PRIMARY,
                 view -> stopRecording(true)), ui.spaced(10));
             main.post(tick);
@@ -415,6 +451,7 @@ public final class RecordLinesActivity extends Activity {
             return;
         }
         recordingStarted = SystemClock.elapsedRealtime();
+        peakLevel = 0;
         state = State.RECORDING;
         render();
     }
@@ -429,6 +466,7 @@ public final class RecordLinesActivity extends Activity {
             return;
         }
         long millis = SystemClock.elapsedRealtime() - recordingStarted;
+        sampleLevel();
         boolean finished;
         try {
             recorder.stop();
@@ -445,6 +483,18 @@ public final class RecordLinesActivity extends Activity {
                 Toast.makeText(this, R.string.record_too_short, Toast.LENGTH_SHORT).show();
             }
             render();
+            return;
+        }
+        if (peakLevel == 0) {
+            // Android hands a muted microphone over as silence rather than as an error, for
+            // example while the microphone is switched off in the quick settings or another app
+            // holds it. Uploading that take would play silence in everyone's rehearsal.
+            Analytics.log(this, "record_silent");
+            render();
+            new AlertDialog.Builder(this)
+                .setMessage(R.string.record_silent)
+                .setPositiveButton(android.R.string.ok, null)
+                .show();
             return;
         }
         Take take = takes.get(index);
@@ -473,6 +523,21 @@ public final class RecordLinesActivity extends Activity {
                 }
             });
         render();
+    }
+
+    /** Reads the loudest input since the last reading and keeps the take's peak. */
+    private int sampleLevel() {
+        if (recorder == null) {
+            return 0;
+        }
+        int now;
+        try {
+            now = recorder.getMaxAmplitude();
+        } catch (RuntimeException error) {
+            return 0;
+        }
+        peakLevel = Math.max(peakLevel, now);
+        return now;
     }
 
     private static byte[] readAll(File file) throws IOException {
@@ -507,7 +572,13 @@ public final class RecordLinesActivity extends Activity {
         super.onRequestPermissionsResult(requestCode, permissions, results);
         if (requestCode == REQUEST_MICROPHONE) {
             if (results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED) {
-                startRecording();
+                // The permission dialog is still in front here; a take started now can hear only
+                // silence, so it starts once this screen is back.
+                if (resumed) {
+                    startRecording();
+                } else {
+                    startWhenResumed = true;
+                }
             } else {
                 Toast.makeText(this, R.string.record_permission, Toast.LENGTH_LONG).show();
             }

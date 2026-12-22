@@ -520,6 +520,7 @@
     <string name="record_start">Enregistrer</string>
     <string name="record_next">Réplique suivante</string>
     <string name="record_failed">Impossible d’enregistrer. Vérifie qu’aucune autre app n’utilise le micro.</string>
+    <string name="record_silent">Aucun son n’est arrivé au micro, donc cette prise n’a pas été enregistrée. Vérifie que l’accès au micro est activé et qu’aucune autre app ne l’utilise, puis réessaie.</string>
     <string name="record_too_short">Trop court. Enregistre un peu plus longtemps.</string>
     <string name="record_too_long">Cette prise est trop longue. Garde chaque réplique sous dix minutes.</string>
     <string name="record_upload_failed">Envoi impossible. La prise est gardée sur ce téléphone et sera envoyée quand tu seras de nouveau en ligne.</string>

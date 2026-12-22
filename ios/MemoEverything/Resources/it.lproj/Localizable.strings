@@ -455,6 +455,7 @@
 "record_progress" = "%1$d battute registrate su %2$d";
 "record_recording" = "Registrazione…";
 "record_saved" = "Registrata";
+"record_silent" = "Al microfono non è arrivato alcun suono, quindi questa registrazione non è stata salvata. Controlla che l’accesso al microfono sia attivo e che nessun’altra app lo stia usando, poi riprova.";
 "record_start" = "Registra";
 "record_stop" = "Ferma";
 "record_timer" = "%1$@ / %2$@";
