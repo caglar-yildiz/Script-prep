@@ -142,6 +142,8 @@ final class EnsembleState: ObservableObject {
     @Published var signedIn = EnsembleController.shared.user != nil
     @Published var recordingFor: (EnsembleController.Production, [String])?
     @Published var sharing: InviteText?
+    /// The scene picked in the open group for recording and rehearsing; -1 for the whole text.
+    @Published var sceneChoice = -1
     /// Someone with one group starts on its page, the first time.
     var openedOnly = false
     var openId: String?
@@ -220,7 +222,7 @@ struct TeamScreen: View {
         })
         .fullScreenCover(isPresented: Binding(get: { state.recordingFor != nil }, set: { if !$0 { state.recordingFor = nil } })) {
             if let pair = state.recordingFor {
-                RecordLinesView(production: pair.0, roles: pair.1, name: ensemble.name) {
+                RecordLinesView(production: pair.0, roles: pair.1, name: ensemble.name, section: state.sceneChoice) {
                     state.recordingFor = nil
                 }
             }
@@ -313,6 +315,9 @@ struct TeamScreen: View {
     }
 
     private func open(_ productionId: String) {
+        if productionId != state.openId {
+            state.sceneChoice = -1
+        }
         state.page = .detail
         state.openId = productionId
         state.busy = true
@@ -525,6 +530,48 @@ struct TeamScreen: View {
     private func join(_ code: String) {
         state.pendingCode = nil
         state.busy = true
+        ensemble.lookUp(code) { result in
+            switch result {
+            case .success(let productionId):
+                state.busy = false
+                whenGroupAllowed(productionId) { joinNow(code) }
+            case .failure:
+                // Joining reports a wrong code or no connection the usual way.
+                joinNow(code)
+            }
+        }
+    }
+
+    /// Runs next when the user may be in one more group: always with Premium, otherwise only
+    /// while they are in none. When their groups cannot be read it goes ahead; creating or
+    /// joining fails offline anyway.
+    private func whenGroupAllowed(_ target: String?, _ next: @escaping () -> Void) {
+        if model.subscription.premium {
+            next()
+            return
+        }
+        state.busy = true
+        ensemble.list { result in
+            state.busy = false
+            switch result {
+            case .success(let entries):
+                state.entries = entries
+                if EnsembleRules.mayAddGroup(premium: false, current: entries.map(\.id), target: target) {
+                    next()
+                } else {
+                    model.alert(L("ensemble_more_groups_title"), L("ensemble_more_groups_message"), [
+                        DialogButton(label: L("paywall_open")) { model.openPremium() },
+                        DialogButton(label: L("cancel"), role: .cancel),
+                    ])
+                }
+            case .failure:
+                next()
+            }
+        }
+    }
+
+    private func joinNow(_ code: String) {
+        state.busy = true
         ensemble.join(code) { result in
             state.busy = false
             switch result {
@@ -591,9 +638,11 @@ struct TeamScreen: View {
     }
 
     private func share(_ script: Script) {
-        let suggested = script.title.isEmpty ? L("imported_title") : script.title
-        askGroupName(L("ensemble_group_name_title"), suggested) { name in
-            create(script, name)
+        whenGroupAllowed(nil) {
+            let suggested = script.title.isEmpty ? L("imported_title") : script.title
+            askGroupName(L("ensemble_group_name_title"), suggested) { name in
+                create(script, name)
+            }
         }
     }
 
@@ -696,6 +745,11 @@ struct TeamScreen: View {
             ListRow(icon: "ic_person", title: L("ensemble_my_roles"),
                     value: mine.isEmpty ? L("ensemble_choose_roles") : properNames(mine, production),
                     action: { chooseRoles(parsed.roles, mine) })
+            if parsed.sections.contains(where: { !$0.title.isEmpty }) {
+                RowDivider()
+                ValueRow(icon: "ic_list", title: L("scene_title"), value: sceneLabel(parsed, state.sceneChoice),
+                         action: { chooseScene(parsed) })
+            }
         }
         .padding(.top, 16)
         Styled(L("ensemble_recordings_hint"), .caption, Palette.textTertiary).padding(.top, 10)
@@ -780,6 +834,22 @@ struct TeamScreen: View {
 
     private func properNames(_ roles: [String], _ production: EnsembleController.Production) -> String {
         roles.map { RoleNames.proper($0, locale: production.language.locale) }.joined(separator: ", ")
+    }
+
+    private func sceneLabel(_ parsed: ScriptScene, _ index: Int) -> String {
+        guard parsed.sections.indices.contains(index) else {
+            return L("record_whole_text")
+        }
+        let title = parsed.sections[index].title
+        return title.isEmpty ? L("scene_title") + " \(index + 1)" : title
+    }
+
+    /// Picks the scene that recording and Rehearse start in.
+    private func chooseScene(_ parsed: ScriptScene) {
+        let options = (-1..<parsed.sections.count).map { sceneLabel(parsed, $0) }
+        model.choose(L("scene_title"), options, selected: state.sceneChoice + 1) { picked in
+            state.sceneChoice = picked - 1
+        }
     }
 
     private func chooseRoles(_ roles: [String], _ mine: [String]) {
@@ -890,7 +960,7 @@ struct TeamScreen: View {
         syncRecordings {
             state.busy = false
             saveLocalCopy(production)
-            model.home.openEnsembleCopy(EnsembleRules.localPrefix + production.id, role: role)
+            model.home.openEnsembleCopy(EnsembleRules.localPrefix + production.id, role: role, section: state.sceneChoice)
         }
     }
 }

@@ -12,6 +12,8 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
         let line: ScriptScene.Line
         let cue: ScriptScene.Line?
         let key: String
+        /// Where the line first comes in the text.
+        let position: Int
     }
 
     private static let minimumSeconds = 0.4
@@ -23,7 +25,13 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
     @Published var message: String?
     /// How loud the microphone hears the take now, for the moving bars.
     private(set) var level = 0.0
-    let takes: [Take]
+    /// The actor's lines in the scene being recorded: all of them, or one section's.
+    @Published private(set) var takes: [Take] = []
+    /// The section being recorded, or -1 for the whole text.
+    @Published private(set) var section = -1
+    let allTakes: [Take]
+    let scene: ScriptScene
+    let roles: [String]
     let productionId: String
     let title: String
     let name: String
@@ -37,16 +45,77 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
     private var heardSound = false
     private let file = FileManager.default.temporaryDirectory.appendingPathComponent("take.m4a")
 
-    init(production: EnsembleController.Production, roles: [String], name: String) {
+    init(production: EnsembleController.Production, roles: [String], name: String, section: Int = -1) {
         productionId = production.id
         title = production.title
         self.name = name
+        self.roles = roles
         let scene = production.category.parse(production.text, narrator: L("solo_role"))
-        takes = EnsembleRules.ownLines(scene, roles: roles).map {
-            Take(line: $0.line, cue: $0.cue, key: EnsembleRules.lineKey(role: $0.line.role, text: $0.line.text))
+        self.scene = scene
+        var firstPosition: [String: Int] = [:]
+        for (i, line) in scene.lines.enumerated() {
+            let key = EnsembleRules.lineKey(role: line.role, text: line.text)
+            if firstPosition[key] == nil {
+                firstPosition[key] = i
+            }
+        }
+        allTakes = EnsembleRules.ownLines(scene, roles: roles).map {
+            let key = EnsembleRules.lineKey(role: $0.line.role, text: $0.line.text)
+            return Take(line: $0.line, cue: $0.cue, key: key, position: firstPosition[key] ?? 0)
         }
         super.init()
+        selectSection(hasNamedSections ? section : -1)
+    }
+
+    var hasNamedSections: Bool {
+        scene.sections.contains { !$0.title.isEmpty }
+    }
+
+    /// Records one section's lines, or all of them with -1, starting at the first one not recorded.
+    func selectSection(_ target: Int) {
+        stopPlaying()
+        section = target >= 0 && target < scene.sections.count ? target : -1
+        takes = allTakes.filter { inSection($0.position) }
         index = takes.firstIndex { recordings.mine(productionId, $0.key) == nil } ?? 0
+    }
+
+    func inSection(_ position: Int) -> Bool {
+        guard section >= 0 else {
+            return true
+        }
+        let part = scene.sections[section]
+        return position >= part.start && position < part.end
+    }
+
+    func sectionLabel(_ target: Int) -> String {
+        guard target >= 0 else {
+            return L("record_whole_text")
+        }
+        let name = scene.sections[target].title
+        return name.isEmpty ? L("scene_title") + " \(target + 1)" : name
+    }
+
+    /// The recorded share of a section's lines, as "3/5" for the scene list.
+    func sectionProgress(_ target: Int) -> String {
+        let part = scene.sections[target]
+        let own = allTakes.filter { $0.position >= part.start && $0.position < part.end }
+        let done = own.filter { recordings.mine(productionId, $0.key) != nil }.count
+        return L("record_progress", done, own.count)
+    }
+
+    /// The lines the scene view shows: the section's, or the whole text's.
+    var sceneRange: Range<Int> {
+        guard section >= 0 else {
+            return 0..<scene.lines.count
+        }
+        return scene.sections[section].start..<scene.sections[section].end
+    }
+
+    /// The index in the recorded list of the take at a text position, or nil.
+    func takeAt(_ position: Int) -> Int? {
+        let line = scene.lines[position]
+        let key = EnsembleRules.lineKey(role: line.role, text: line.text)
+        return takes.firstIndex { $0.key == key }
     }
 
     func mine(_ take: Take) -> URL? {
@@ -227,10 +296,14 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
 struct RecordLinesView: View {
     @StateObject private var recorder: LineRecorder
     @State private var confirmDelete = false
+    @State private var choosingScene = false
+    @State private var showingScene = false
     let close: () -> Void
 
-    init(production: EnsembleController.Production, roles: [String], name: String, close: @escaping () -> Void) {
-        _recorder = StateObject(wrappedValue: LineRecorder(production: production, roles: roles, name: name))
+    init(production: EnsembleController.Production, roles: [String], name: String, section: Int = -1,
+         close: @escaping () -> Void) {
+        _recorder = StateObject(wrappedValue: LineRecorder(production: production, roles: roles, name: name,
+                                                           section: section))
         self.close = close
     }
 
@@ -244,10 +317,29 @@ struct RecordLinesView: View {
                 if !recorder.takes.isEmpty {
                     Styled(L("line_progress", recorder.index + 1, recorder.takes.count), .label, Palette.textSecondary)
                         .padding(.leading, 8)
-                        .padding(.trailing, 12)
                 }
+                BarAction(icon: "ic_list", label: "record_show_scene") { showingScene = true }
+                    .disabled(recorder.state == .recording)
+                    .opacity(recorder.state == .recording ? 0.4 : 1)
             }
         }, middle: true, scrollKey: recorder.index, content: {
+            if recorder.hasNamedSections {
+                // The scene being recorded; tap to record another one or the whole text.
+                Button(action: { choosingScene = true }) {
+                    HStack(spacing: 8) {
+                        Icon(name: "ic_list", color: Palette.accent, size: 18)
+                        Styled(L("scene_title") + ": " + recorder.sectionLabel(recorder.section), .label, Palette.accent)
+                            .lineLimit(1)
+                    }
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 44)
+                    .background(Capsule().fill(Palette.accentContainer))
+                    .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .disabled(recorder.state == .recording)
+                .padding(.bottom, 14)
+            }
             if recorder.takes.isEmpty {
                 Styled(L("record_no_lines"), .bodyLarge, Palette.textSecondary).padding(.top, 16)
             } else {
@@ -275,6 +367,16 @@ struct RecordLinesView: View {
         .alert(recorder.message ?? "", isPresented: Binding(get: { recorder.message != nil },
                                                              set: { if !$0 { recorder.message = nil } })) {
             Button(L("ok"), role: .cancel) {}
+        }
+        .confirmationDialog(L("scene_title"), isPresented: $choosingScene, titleVisibility: .visible) {
+            Button(recorder.sectionLabel(-1)) { recorder.selectSection(-1) }
+            ForEach(Array(recorder.scene.sections.indices), id: \.self) { i in
+                Button(recorder.sectionLabel(i) + " · " + recorder.sectionProgress(i)) { recorder.selectSection(i) }
+            }
+            Button(L("cancel"), role: .cancel) {}
+        }
+        .sheet(isPresented: $showingScene) {
+            SceneLinesSheet(recorder: recorder) { showingScene = false }
         }
         .preferredColorScheme(.dark)
     }
@@ -364,5 +466,52 @@ struct RecordLinesView: View {
         .buttonStyle(PressStyle(shape: ErasedShape(shape)))
         .disabled(!enabled)
         .opacity(enabled ? 1 : 0.4)
+    }
+}
+
+/// The scene around the line being recorded: every line, the actor's own marked, the current one
+/// highlighted. Tapping one of the actor's lines goes to it.
+private struct SceneLinesSheet: View {
+    @ObservedObject var recorder: LineRecorder
+    let close: () -> Void
+
+    var body: some View {
+        let current = recorder.takes.indices.contains(recorder.index) ? recorder.takes[recorder.index].position : -1
+        ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 6) {
+                    Styled(recorder.section >= 0 ? recorder.sectionLabel(recorder.section) : recorder.title, .title)
+                        .padding(.vertical, 16)
+                    ForEach(Array(recorder.sceneRange), id: \.self) { i in
+                        let line = recorder.scene.lines[i]
+                        let own = recorder.roles.contains(line.role)
+                        Card(color: i == current ? Palette.accentContainer : (own ? Palette.surfaceHighest : Palette.surface)) {
+                            Text(RoleNames.proper(line.role, locale: Strings.locale))
+                                .font(.app(13, .bold))
+                                .foregroundColor(own ? Palette.accent : Palette.textTertiary)
+                            Serif(line.text, 16, own ? Palette.text : Palette.textSecondary).padding(.top, 4)
+                        }
+                        .id(i)
+                        .onTapGesture {
+                            if own, let target = recorder.takeAt(i) {
+                                recorder.go(target)
+                                close()
+                            }
+                        }
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
+            }
+            .onAppear {
+                if current >= 0 {
+                    proxy.scrollTo(current, anchor: .center)
+                }
+            }
+        }
+        .background(Palette.background.ignoresSafeArea())
+        .presentationDetents([.large])
+        .roundPanel()
+        .preferredColorScheme(.dark)
     }
 }

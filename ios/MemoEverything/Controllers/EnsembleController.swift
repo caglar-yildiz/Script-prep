@@ -464,6 +464,26 @@ final class EnsembleController {
         }
     }
 
+    /// The group an invite code opens, without joining it.
+    func lookUp(_ rawCode: String, _ callback: @escaping Callback<String>) {
+        let code = EnsembleRules.normalizeCode(rawCode)
+        guard user != nil, code.count == EnsembleRules.codeLength else {
+            callback(.failure(.notFound))
+            return
+        }
+        store.collection("invites").document(code).getDocument { invite, error in
+            guard let invite else {
+                callback(.failure(Self.failure(error)))
+                return
+            }
+            guard invite.exists, let productionId = invite.get("productionId") as? String else {
+                callback(.failure(.notFound))
+                return
+            }
+            callback(.success(productionId))
+        }
+    }
+
     /// Joins the production an invite code points to and returns its id.
     func join(_ rawCode: String, _ callback: @escaping Callback<String>) {
         let code = EnsembleRules.normalizeCode(rawCode)
