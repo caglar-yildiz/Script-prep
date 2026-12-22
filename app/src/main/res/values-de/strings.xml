@@ -727,4 +727,7 @@
     <string name="feedback_no_app">Keine E-Mail-App und kein Browser gefunden.</string>
     <string name="rate_title">Memo Everything bewerten</string>
     <string name="rate_detail">Eine Bewertung bei Google Play hilft anderen Schauspielern, die App zu finden</string>
+    <string name="team_voices_title">Andere Rollen</string>
+    <string name="team_voices_on">Aufnahmen des Ensembles</string>
+    <string name="team_voices_off">Stimmen der App</string>
 </resources>

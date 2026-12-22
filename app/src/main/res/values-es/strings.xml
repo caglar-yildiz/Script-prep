@@ -742,4 +742,7 @@
     <string name="feedback_no_app">No se encontró ninguna app de correo ni navegador.</string>
     <string name="rate_title">Valora Memo Everything</string>
     <string name="rate_detail">Una reseña en Google Play ayuda a otros actores a encontrar la app</string>
+    <string name="team_voices_title">Otros papeles</string>
+    <string name="team_voices_on">Grabaciones del elenco</string>
+    <string name="team_voices_off">Voces de la app</string>
 </resources>
