@@ -160,4 +160,25 @@ final class SceneTests: XCTestCase {
         XCTAssertEqual("M· d·, n·?", LineVisibility.initials.visibleText("Merhaba dünya, nasılsın?"))
         XCTAssertEqual("", LineVisibility.hidden.visibleText("Merhaba"))
     }
+
+    func testLeavesHeadingsSentencesAndJointDirectionsOutOfTheRoles() {
+        let scene = ScriptScene.parse("FİNAL BÖLÜMÜ\n\nSAHNE (Karanlık bir salon.)\n\n"
+            + "WARREN: Kim var orada?\n"
+            + "EMMA: Bilmiyorum. Ama önemli bir\n"
+            + "husus var: kapı kilitli.\n"
+            + "WARREN: Arthur Richmond'ı hatırlıyor musun?\n"
+            + "Arthur Richmond'ı: hepimiz tanırdık.\n"
+            + "BLORE ve VERA aynı anda: Hayır!\n"
+            + "EMMA: Sus.\n\n"
+            + "SES\nHepiniz suçlusunuz.")
+
+        XCTAssertEqual(scene.roles, ["WARREN", "EMMA", "SES"])
+        XCTAssertEqual(scene.sections.first?.title, "SAHNE (Karanlık bir salon.)")
+    }
+
+    func testKeepsNamesWithApostrophesAndCapitalCuesAfterTheChange() {
+        let scene = ScriptScene.parse("D'ARTAGNAN: Bir.\nO'Neil: İki.\nAli Rıza: Üç.\nD'ARTAGNAN: Dört.")
+
+        XCTAssertEqual(scene.roles, ["D'ARTAGNAN", "O'Neil", "Ali Rıza"])
+    }
 }
