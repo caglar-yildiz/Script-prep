@@ -150,6 +150,11 @@ def convert_icons():
             fill = path.get(ANDROID_NS + "fillColor")
             rule = "evenodd" if path.get(ANDROID_NS + "fillType") == "evenOdd" else "nonzero"
             paint = "#000000" if template else color(fill or "#000000")
+            if path.get(ANDROID_NS + "strokeColor") and not path.get(ANDROID_NS + "fillColor"):
+                # A drawn line, like the ring of the magnifying glass.
+                paths.append('<path fill="none" stroke="#000000" stroke-width="%s" stroke-linecap="%s" d="%s"/>'
+                             % (path.get(ANDROID_NS + "strokeWidth", "1"), path.get(ANDROID_NS + "strokeLineCap", "butt"), data))
+                continue
             paths.append('<path fill="%s" fill-rule="%s" d="%s"/>' % (paint, rule, data))
         svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s" viewBox="0 0 %s %s">%s</svg>\n'
                % (width, height, width, height, "".join(paths)))

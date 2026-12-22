@@ -352,12 +352,12 @@ struct PremiumScreen: View {
             }
             .padding(.top, 20)
         }
-        Styled(L("billing_terms"), .caption, Palette.textTertiary).padding(.top, 16)
         HStack(spacing: 4) {
             MemoButton(L("legal_privacy"), kind: .text) { Legal.open(Legal.privacy) }
             MemoButton(L("legal_terms"), kind: .text) { Legal.open(Legal.terms) }
         }
         .padding(.leading, -12)
+        .padding(.top, 8)
     }
 
     private func planCard(_ plan: BillingController.Plan, _ name: String, best: Bool, on: Bool,

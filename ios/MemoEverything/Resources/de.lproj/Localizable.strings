@@ -432,7 +432,7 @@
 "practice_start" = "Probe starten";
 "premium_active_description" = "Alle Premium-Funktionen sind auf diesem Gerät freigeschaltet.";
 "premium_active_title" = "Premium ist aktiv";
-"premium_cancel_any" = "Verlängert sich automatisch, bis du kündigst. Jederzeit in Google Play kündbar.";
+"premium_cancel_any" = "Verlängert sich automatisch, bis du kündigst. Jederzeit in den Einstellungen deiner Apple-ID kündbar.";
 "premium_go" = "Premium holen";
 "premium_headline" = "Probe, als hättest du das ganze Ensemble";
 "premium_now_off" = "Wieder im kostenlosen Tarif";

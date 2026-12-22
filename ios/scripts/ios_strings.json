@@ -205,5 +205,14 @@
     "fr": "Un avis sur l’App Store aide d’autres comédiens à trouver l’app",
     "pt": "Uma avaliação na App Store ajuda outros atores a encontrar o app",
     "it": "Una recensione sull’App Store aiuta altri attori a trovare l’app"
+  },
+  "premium_cancel_any": {
+    "en": "Renews automatically until you cancel. Cancel any time in your Apple ID settings.",
+    "tr": "İptal edene kadar otomatik yenilenir. İstediğin zaman Apple Kimliği ayarlarından iptal edebilirsin.",
+    "es": "Se renueva sola hasta que canceles. Cancela cuando quieras en los ajustes de tu ID de Apple.",
+    "de": "Verlängert sich automatisch, bis du kündigst. Jederzeit in den Einstellungen deiner Apple-ID kündbar.",
+    "fr": "Renouvellement automatique jusqu’à résiliation. Résilie quand tu veux dans les réglages de ton identifiant Apple.",
+    "pt": "Renova sozinha até você cancelar. Cancele quando quiser nos ajustes do seu ID Apple.",
+    "it": "Si rinnova da solo finché non annulli. Annulla quando vuoi nelle impostazioni del tuo ID Apple."
   }
 }
