@@ -17,11 +17,12 @@ struct HomeScreen: View {
                         Styled(L("scripts_tab"), .display).padding(.top, 6)
                         Styled(P("library_count", scripts.count), .body, Palette.textSecondary).padding(.top, 4)
                     }
-                    ForEach(Array(scripts.enumerated()), id: \.element.id) { index, entry in
-                        ScriptCard(entry: entry).padding(.top, index == 0 ? 20 : 10)
-                    }
+                    // Above the texts, so it stays in reach however many texts there are.
                     if EnsembleController.available {
-                        EnsembleCard().padding(.top, 10)
+                        EnsembleCard().padding(.top, 20)
+                    }
+                    ForEach(Array(scripts.enumerated()), id: \.element.id) { index, entry in
+                        ScriptCard(entry: entry).padding(.top, index == 0 ? (EnsembleController.available ? 14 : 20) : 10)
                     }
                     // The library is not empty, so the sample scene is only a small link now.
                     MemoButton(L("sample_button"), icon: "ic_play", kind: .text) { model.home.openSample() }

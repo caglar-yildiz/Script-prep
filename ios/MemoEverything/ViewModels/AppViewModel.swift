@@ -63,6 +63,8 @@ final class AppViewModel: ObservableObject {
     @Published var ensembleOpen = false
     @Published var ensembleShare: String?
     @Published var ensembleInvite: String?
+    /// The group the ensemble screen opens on, from a shared text's team row.
+    @Published var ensembleOpenId: String?
     @Published var videoOpen = false
     @Published var exportingBackup = false
     @Published var importingBackup = false

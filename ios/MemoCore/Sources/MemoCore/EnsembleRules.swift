@@ -35,6 +35,19 @@ public enum EnsembleRules {
         return JText.length(clean) > maxNameLength ? JText.trim(JText.sub(clean, 0, maxNameLength)) : clean
     }
 
+    /// Ensemble rehearsal is free in one group; being in more groups at once is part of Premium.
+    /// A group has no member limit. Same rule as Android's `GroupLimit`.
+    public static let freeGroups = 1
+
+    /// Whether the user may create or join one more group; `target` is the group being joined,
+    /// or nil for a new one. Opening a group the user is already in is always allowed.
+    public static func mayAddGroup(premium: Bool, current: [String], target: String?) -> Bool {
+        if premium || (target.map { current.contains($0) } ?? false) {
+            return true
+        }
+        return current.count < freeGroups
+    }
+
     /// The invite code in a link: memoeverything://join/CODE or the web page's ?c=CODE.
     public static func inviteCode(_ url: URL?) -> String? {
         guard let url else {

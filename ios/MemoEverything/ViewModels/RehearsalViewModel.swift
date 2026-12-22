@@ -337,10 +337,30 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
 
     // MARK: - Recordings
 
-    /// The cast member's recording of a line in a shared text, if one is on this device.
+    private static let teamRecordingsPrefix = "team_recordings_"
+
+    /// Whether a shared text plays the cast's recordings; off, the app's voices read every line.
+    var useTeamRecordings: Bool {
+        guard let scriptId = session.scriptId else {
+            return true
+        }
+        let key = Self.teamRecordingsPrefix + scriptId
+        return UserDefaults.standard.object(forKey: key) == nil ? true : UserDefaults.standard.bool(forKey: key)
+    }
+
+    func toggleTeamRecordings() {
+        guard let scriptId = session.scriptId else {
+            return
+        }
+        UserDefaults.standard.set(!useTeamRecordings, forKey: Self.teamRecordingsPrefix + scriptId)
+        objectWillChange.send()
+        app.objectWillChange.send()
+    }
+
+    /// The cast member's recording of a line in a shared text, if one is on this device and in use.
     func castRecording(_ line: ScriptScene.Line) -> URL? {
         guard let scriptId = session.scriptId, scriptId.hasPrefix(EnsembleRules.localPrefix),
-              let fullScene = session.fullScene else {
+              useTeamRecordings, let fullScene = session.fullScene else {
             return nil
         }
         if castRecordings == nil || castRecordingsFor != scriptId {

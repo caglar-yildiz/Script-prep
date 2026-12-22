@@ -133,6 +133,8 @@ enum EnsembleOutcome {
     case closed
     case addText
     case rehearse(id: String, role: String?)
+    /// A second group was turned down; the app opens Premium.
+    case premium
 }
 
 /// The ensemble screens: sign-in, the list of groups, choosing a text to share and a group's page.
@@ -160,6 +162,8 @@ struct EnsembleView: View {
     @State private var nameError: String?
     let shareId: String?
     let invite: String?
+    /// A group to open straight away, as the team row on a shared text's page asks.
+    var openId: String?
     let finish: (EnsembleOutcome) -> Void
     private let ensemble = EnsembleController.shared
 
@@ -239,6 +243,8 @@ struct EnsembleView: View {
             self.share(script)
         } else if let code = state.pendingCode, ensemble.user != nil {
             join(code)
+        } else if let openId, ensemble.user != nil {
+            open(openId)
         } else {
             refreshList()
         }
@@ -521,6 +527,47 @@ struct EnsembleView: View {
     private func join(_ code: String) {
         state.pendingCode = nil
         state.busy = true
+        ensemble.lookUp(code) { result in
+            switch result {
+            case .success(let productionId):
+                state.busy = false
+                whenGroupAllowed(productionId) { joinNow(code) }
+            case .failure:
+                // Joining reports a wrong code or no connection the usual way.
+                joinNow(code)
+            }
+        }
+    }
+
+    /// Runs next when the user may be in one more group: always with Premium, otherwise only
+    /// while they are in none. When their groups cannot be read it goes ahead; creating or
+    /// joining fails offline anyway.
+    private func whenGroupAllowed(_ target: String?, _ next: @escaping () -> Void) {
+        if model.subscription.premium {
+            next()
+            return
+        }
+        state.busy = true
+        ensemble.list { result in
+            state.busy = false
+            switch result {
+            case .success(let entries):
+                if EnsembleRules.mayAddGroup(premium: false, current: entries.map(\.id), target: target) {
+                    next()
+                } else {
+                    model.alert(L("ensemble_more_groups_title"), L("ensemble_more_groups_message"), [
+                        DialogButton(label: L("paywall_open")) { finish(.premium) },
+                        DialogButton(label: L("cancel"), role: .cancel),
+                    ])
+                }
+            case .failure:
+                next()
+            }
+        }
+    }
+
+    private func joinNow(_ code: String) {
+        state.busy = true
         ensemble.join(code) { result in
             state.busy = false
             switch result {
@@ -587,9 +634,11 @@ struct EnsembleView: View {
     }
 
     private func share(_ script: Script) {
-        let suggested = script.title.isEmpty ? L("imported_title") : script.title
-        askGroupName(L("ensemble_group_name_title"), suggested) { name in
-            create(script, name)
+        whenGroupAllowed(nil) {
+            let suggested = script.title.isEmpty ? L("imported_title") : script.title
+            askGroupName(L("ensemble_group_name_title"), suggested) { name in
+                create(script, name)
+            }
         }
     }
 

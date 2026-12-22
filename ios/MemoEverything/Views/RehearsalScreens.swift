@@ -138,6 +138,7 @@ struct SetupScreen: View {
             .padding(.top, 4)
 
             ResumeCard()
+            TeamRow(hasRoles: hasRoles)
 
             SectionLabel(key: "mode_label")
             HStack(spacing: 0) {
@@ -166,6 +167,14 @@ struct SetupScreen: View {
                 }
                 ListRow(icon: "ic_next", title: L("speed_title"), value: model.settings.speedLabel(model.settings.readingSpeed),
                         action: model.settings.showSpeedOptions)
+                if hasRoles, model.session.scriptId?.hasPrefix(EnsembleRules.localPrefix) == true {
+                    // A shared text: the cast's recordings, or the voices the actor picked in the app.
+                    let team = model.rehearsal.useTeamRecordings
+                    RowDivider()
+                    ListRow(icon: "ic_people", title: L("team_voices_title"),
+                            value: L(team ? "team_voices_on" : "team_voices_off"),
+                            action: model.rehearsal.toggleTeamRecordings) { ToggleKnob(on: team) }
+                }
                 if model.rehearsal.mode == .practice {
                     RowDivider()
                     ListRow(icon: "ic_volume", title: L("turn_cue_title"),
@@ -934,6 +943,30 @@ struct FixSheet: View {
                 }
                 .padding(20)
             }
+        }
+    }
+}
+
+/// The text's team: for a shared text, its group (roles, members, recording one's lines); for one's
+/// own text with roles, sharing it with a team.
+struct TeamRow: View {
+    @EnvironmentObject var model: AppViewModel
+    let hasRoles: Bool
+
+    var body: some View {
+        if EnsembleController.available, hasRoles, let scriptId = model.session.scriptId {
+            RowGroup {
+                if scriptId.hasPrefix(EnsembleRules.localPrefix) {
+                    ListRow(icon: "ic_people", title: L("ensemble_title"), value: L("text_team_open_detail"),
+                            action: {
+                                model.home.openEnsemble(group: String(scriptId.dropFirst(EnsembleRules.localPrefix.count)))
+                            })
+                } else {
+                    ListRow(icon: "ic_people", title: L("ensemble_share"), value: L("text_team_share_detail"),
+                            action: { model.home.openEnsemble(share: scriptId) })
+                }
+            }
+            .padding(.top, 12)
         }
     }
 }

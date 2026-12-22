@@ -135,8 +135,9 @@ final class HomeViewModel: ObservableObject, AppFeature {
         show(.source)
     }
 
-    func openEnsemble(share: String? = nil) {
+    func openEnsemble(share: String? = nil, group: String? = nil) {
         app.ensembleShare = share
+        app.ensembleOpenId = group
         app.ensembleOpen = true
     }
 

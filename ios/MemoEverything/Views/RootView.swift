@@ -97,16 +97,19 @@ struct RootView: View {
             .ignoresSafeArea()
         }
         .fullScreenCover(isPresented: $model.ensembleOpen) {
-            EnsembleView(shareId: model.ensembleShare, invite: model.ensembleInvite) { outcome in
+            EnsembleView(shareId: model.ensembleShare, invite: model.ensembleInvite, openId: model.ensembleOpenId) { outcome in
                 model.ensembleOpen = false
                 model.ensembleShare = nil
                 model.ensembleInvite = nil
+                model.ensembleOpenId = nil
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                     switch outcome {
                     case .addText:
                         model.home.startTextForEnsemble()
                     case .rehearse(let id, let role):
                         model.home.openEnsembleCopy(id, role: role)
+                    case .premium:
+                        model.openPremium()
                     case .closed:
                         model.objectWillChange.send()
                     }
