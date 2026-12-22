@@ -506,6 +506,8 @@
     <string name="record_again">Neu aufnehmen</string>
     <string name="record_start">Aufnehmen</string>
     <string name="record_next">Nächste Replik</string>
+    <string name="record_whole_text">Ganzer Text</string>
+    <string name="record_show_scene">Szene anzeigen</string>
     <string name="record_failed">Aufnahme nicht möglich. Prüfe, ob eine andere App das Mikrofon nutzt.</string>
     <string name="record_silent">Am Mikrofon kam kein Ton an, deshalb wurde diese Aufnahme nicht gespeichert. Prüfe, ob der Mikrofonzugriff an ist und keine andere App das Mikrofon nutzt, und versuch es noch einmal.</string>
     <string name="record_too_short">Zu kurz. Nimm etwas länger auf.</string>
@@ -727,6 +729,4 @@
     <string name="feedback_no_app">Keine E-Mail-App und kein Browser gefunden.</string>
     <string name="rate_title">Memo Everything bewerten</string>
     <string name="rate_detail">Eine Bewertung bei Google Play hilft anderen Schauspielern, die App zu finden</string>
-    <string name="record_whole_text">Ganzer Text</string>
-    <string name="record_show_scene">Szene anzeigen</string>
 </resources>

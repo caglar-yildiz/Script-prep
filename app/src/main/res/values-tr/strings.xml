@@ -506,6 +506,8 @@
     <string name="record_again">Yeniden çek</string>
     <string name="record_start">Kaydet</string>
     <string name="record_next">Sonraki replik</string>
+    <string name="record_whole_text">Tüm metin</string>
+    <string name="record_show_scene">Sahneyi göster</string>
     <string name="record_failed">Kayıt yapılamadı. Mikrofonu başka bir uygulamanın kullanmadığından emin ol.</string>
     <string name="record_silent">Bu çekimde mikrofondan hiç ses gelmedi, o yüzden kaydedilmedi. Mikrofon erişiminin açık olduğundan ve başka bir uygulamanın mikrofonu kullanmadığından emin olup yeniden dene.</string>
     <string name="record_too_short">Çok kısa. Biraz daha uzun bas.</string>
@@ -727,6 +729,4 @@
     <string name="feedback_no_app">E-posta uygulaması ya da tarayıcı bulunamadı.</string>
     <string name="rate_title">Memo Everything’i değerlendir</string>
     <string name="rate_detail">Google Play’deki yorumun, diğer oyuncuların uygulamayı bulmasına yardım eder</string>
-    <string name="record_whole_text">Tüm metin</string>
-    <string name="record_show_scene">Sahneyi göster</string>
 </resources>

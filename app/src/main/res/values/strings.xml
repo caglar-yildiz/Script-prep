@@ -514,6 +514,8 @@
     <string name="record_again">Record again</string>
     <string name="record_start">Record</string>
     <string name="record_next">Next line</string>
+    <string name="record_whole_text">Whole text</string>
+    <string name="record_show_scene">Show the scene</string>
     <string name="record_failed">Couldn’t record. Check that no other app is using the microphone.</string>
     <string name="record_silent">No sound reached the microphone, so this take wasn’t saved. Check that microphone access is on and no other app is using it, then try again.</string>
     <string name="record_too_short">Too short. Hold on a little longer.</string>
@@ -735,6 +737,4 @@
     <string name="feedback_no_app">No email app or browser found.</string>
     <string name="rate_title">Rate Memo Everything</string>
     <string name="rate_detail">A review on Google Play helps other actors find the app</string>
-    <string name="record_whole_text">Whole text</string>
-    <string name="record_show_scene">Show the scene</string>
 </resources>

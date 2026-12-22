@@ -519,6 +519,8 @@
     <string name="record_again">Registra di nuovo</string>
     <string name="record_start">Registra</string>
     <string name="record_next">Battuta successiva</string>
+    <string name="record_whole_text">Tutto il testo</string>
+    <string name="record_show_scene">Mostra la scena</string>
     <string name="record_failed">Impossibile registrare. Controlla che nessun’altra app stia usando il microfono.</string>
     <string name="record_silent">Al microfono non è arrivato alcun suono, quindi questa registrazione non è stata salvata. Controlla che l’accesso al microfono sia attivo e che nessun’altra app lo stia usando, poi riprova.</string>
     <string name="record_too_short">Troppo breve. Registra un po’ più a lungo.</string>
@@ -742,6 +744,4 @@
     <string name="feedback_no_app">Nessuna app email o browser trovato.</string>
     <string name="rate_title">Valuta Memo Everything</string>
     <string name="rate_detail">Una recensione su Google Play aiuta altri attori a trovare l’app</string>
-    <string name="record_whole_text">Tutto il testo</string>
-    <string name="record_show_scene">Mostra la scena</string>
 </resources>
