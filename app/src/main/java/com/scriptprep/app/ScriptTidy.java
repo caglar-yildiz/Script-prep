@@ -34,9 +34,12 @@ import java.util.function.BooleanSupplier;
  */
 final class ScriptTidy {
     private static final String TAG = "ScriptPrep";
-    /** The Worker takes up to 12 pages; fewer keep each answer within a minute or so. */
-    static final int PAGES_PER_REQUEST = 4;
-    private static final int CHARS_PER_REQUEST = 12_000;
+    /**
+     * The Worker takes up to 12 pages; 6 give the tidying enough of the play to keep names straight
+     * and still answer within a minute or so.
+     */
+    static final int PAGES_PER_REQUEST = 6;
+    private static final int CHARS_PER_REQUEST = 18_000;
     /** Requests on the way at once. */
     private static final int IN_FLIGHT = 3;
     /** Rows of the page before a request sent along, as read on the phone. */
@@ -125,7 +128,9 @@ final class ScriptTidy {
                 if (progress != null) {
                     progress.pages(batches.get(b)[0], pages.size());
                 }
-                for (int next = sent.size(); available && next < batches.size() && next < b + IN_FLIGHT; next++) {
+                // The first pages go alone, so the others start knowing the characters' names.
+                int ahead = b == 0 ? 1 : IN_FLIGHT;
+                for (int next = sent.size(); available && next < batches.size() && next < b + ahead; next++) {
                     JSONObject body;
                     try {
                         body = request(pages, batches.get(next)[0], batches.get(next)[1], roles);
@@ -172,6 +177,10 @@ final class ScriptTidy {
                     Log.w(TAG, "Unexpected tidied pages", error);
                     failure[0] = "JSON " + error.getMessage();
                 }
+            }
+            if (available) {
+                ScriptImport.check(cancelled);
+                result = checkCast(studio, result);
             }
             if (progress != null) {
                 progress.pages(pages.size(), pages.size());
@@ -241,11 +250,50 @@ final class ScriptTidy {
         }
     }
 
+    /**
+     * Has the Worker check the names that start speeches (see {@link TidyCast}) and applies the
+     * answer. When the check cannot be made the pages stay as tidied.
+     */
+    private static List<Page> checkCast(StudioVoices studio, List<Page> pages) {
+        List<TidyCast.Name> names = TidyCast.names(pages);
+        if (names.isEmpty()) {
+            return pages;
+        }
+        try {
+            JSONArray list = new JSONArray();
+            for (TidyCast.Name name : names) {
+                list.put(new JSONObject().put("name", name.name).put("count", name.count)
+                    .put("examples", new JSONArray(name.examples)));
+            }
+            JSONObject body = new JSONObject().put("names", list)
+                .put("cast", new JSONArray(TidyCast.castList(pages)));
+            JSONArray answer = post(studio, body, "/v1/tidy/cast").getJSONArray("names");
+            java.util.Map<String, TidyCast.Decision> decisions = new java.util.HashMap<>();
+            for (int i = 0; i < answer.length(); i++) {
+                JSONObject entry = answer.getJSONObject(i);
+                String name = entry.optString("name", "");
+                if (!name.isEmpty()) {
+                    decisions.put(name, new TidyCast.Decision(TidyCast.kind(entry.optString("kind")),
+                        entry.optString("as", name).isEmpty() ? name : entry.optString("as", name)));
+                }
+            }
+            return TidyCast.apply(pages, decisions);
+        } catch (IOException | JSONException | RuntimeException error) {
+            Log.w(TAG, "Could not check the cast", error);
+            return pages;
+        }
+    }
+
     private static JSONObject post(StudioVoices studio, JSONObject body) throws IOException, JSONException {
+        return post(studio, body, "/v1/tidy");
+    }
+
+    private static JSONObject post(StudioVoices studio, JSONObject body, String path)
+        throws IOException, JSONException {
         byte[] bytes = body.toString().getBytes(StandardCharsets.UTF_8);
         IOException last = null;
         for (int attempt = 0; attempt < 2; attempt++) {
-            HttpURLConnection connection = (HttpURLConnection) new URL(StudioVoices.WORKER + "/v1/tidy")
+            HttpURLConnection connection = (HttpURLConnection) new URL(StudioVoices.WORKER + path)
                 .openConnection();
             connection.setConnectTimeout(15_000);
             // The Worker may try several models in turn before it answers; leaving earlier would only
@@ -318,7 +366,10 @@ final class ScriptTidy {
             int colon = row.indexOf(": ");
             if (colon > 1 && colon <= 40 && !row.startsWith("*") && !row.startsWith("(")) {
                 String name = row.substring(0, colon).trim();
-                if (Scene.isRoleName(name) && !roles.contains(name)) {
+                // A heading or a direction about several characters taken for a name must not be
+                // sent on as a known character: the next pages would repeat it.
+                if (Scene.isRoleName(name) && !Scene.notACharacter(name) && !Scene.isJointCue(name)
+                    && !roles.contains(name)) {
                     roles.add(name);
                 }
             }

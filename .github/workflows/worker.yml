@@ -5,6 +5,8 @@ name: Studio voice worker
 #   CLOUDFLARE_API_TOKEN   token with the "Edit Cloudflare Workers" template
 #   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account
 #   GEMINI_API_KEY         stored in the Worker as a secret, never in the apps
+#   ANTHROPIC_API_KEY      optional; lets TIDY_MODEL (wrangler.toml) name a Claude model for tidying
+#                          scanned pages
 #   GCP_SERVICE_ACCOUNT_JSON  JSON key of a Google Cloud service account with the Vertex AI User
 #                          role; the Worker voices lines through Google Cloud with it. Invited in the
 #                          Play Console (Users and permissions) with "View financial data" and
@@ -53,6 +55,7 @@ jobs:
         id: secrets
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
           APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
           APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID || secrets.ASC_ISSUER_ID }}
@@ -60,7 +63,7 @@ jobs:
         run: |
           {
             echo "names<<EOF"
-            for name in GEMINI_API_KEY GCP_SERVICE_ACCOUNT_JSON APPSTORE_KEY_ID APPSTORE_ISSUER_ID APPSTORE_PRIVATE_KEY; do
+            for name in GEMINI_API_KEY ANTHROPIC_API_KEY GCP_SERVICE_ACCOUNT_JSON APPSTORE_KEY_ID APPSTORE_ISSUER_ID APPSTORE_PRIVATE_KEY; do
               if [ -n "${!name}" ]; then echo "$name"; else echo "::warning::$name is not set; the Worker keeps its earlier value, if any" >&2; fi
             done
             echo "EOF"
@@ -69,6 +72,7 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
           APPSTORE_KEY_ID: ${{ secrets.APPSTORE_KEY_ID }}
           APPSTORE_ISSUER_ID: ${{ secrets.APPSTORE_ISSUER_ID || secrets.ASC_ISSUER_ID }}

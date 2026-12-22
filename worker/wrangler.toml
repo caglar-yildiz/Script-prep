@@ -28,6 +28,12 @@ MONTHLY_SPOKEN_LINES = "2000"
 # Scanned pages whose text Gemini tidies when a scanned PDF or photos are imported, for anyone
 # signed in; past this the apps keep their own reading. A long play is 60-150 pages.
 MONTHLY_SCANNED_PAGES = "600"
+# Who tidies scanned pages: "gemini", or a Claude model ("claude-haiku-5-5", "claude-sonnet-5-6",
+# "claude-opus-5-6") once the ANTHROPIC_API_KEY secret is set; Gemini takes over when Claude fails.
+TIDY_MODEL = "gemini"
+# Comma-separated Firebase user ids that may name the model per request, to compare models on the
+# same pages (worker/scripts/compare-tidy.mjs). Empty: nobody.
+TIDY_TESTERS = ""
 
 # One small SQLite-backed Durable Object per user keeps the monthly counts (free plan).
 [[durable_objects.bindings]]
