@@ -752,17 +752,14 @@ final class OcrReview {
 /// speeches cut by line and page breaks. Only text leaves the phone, a few pages at a time with the
 /// end of the page before them. When Gemini cannot be reached the phone's own reading is kept.
 enum ScriptTidy {
-    struct Page {
-        /// False for a page that is not part of the play.
-        let play: Bool
-        let rows: [String]
-        /// Gemini tidied this page; false when the phone's own reading was kept.
-        let tidied: Bool
-    }
+    /// A page after tidying (MemoCore's `TidiedPage`): whether it is part of the play, its rows, and
+    /// whether the tidying answered for it.
+    typealias Page = TidiedPage
 
-    /// The Worker takes up to 12 pages; fewer keep each answer within a minute or so.
-    private static let pagesPerRequest = 4
-    private static let charsPerRequest = 12_000
+    /// The Worker takes up to 12 pages; 6 give the tidying enough of the play to keep names
+    /// straight and still answer within a minute or so.
+    private static let pagesPerRequest = 6
+    private static let charsPerRequest = 18_000
     /// Requests on the way at once.
     private static let inFlight = 3
     /// Rows of the page before a request sent along, as read on the phone.
@@ -799,13 +796,16 @@ enum ScriptTidy {
         var available = true
         var failure: String?
         var done = 0
+        /// Names written on the pages tidied so far, so later pages write them the same way.
+        var roles: [String] = []
         let slots = DispatchSemaphore(value: inFlight)
         let group = DispatchGroup()
         progress(0, pages.count)
-        for batch in batches {
+        for (order, batch) in batches.enumerated() {
             slots.wait()
             lock.lock()
             let goOn = available && !cancel.isCancelled
+            let known = roles
             lock.unlock()
             if !goOn {
                 slots.signal()
@@ -818,7 +818,7 @@ enum ScriptTidy {
                 index -= 1
             }
             let body: [String: Any] = [
-                "roles": [String](),
+                "roles": known,
                 "context": Array(before.suffix(contextRows)),
                 "pages": batch.map { ["page": $0 + 1, "rows": read[$0]] as [String: Any] },
             ]
@@ -859,28 +859,73 @@ enum ScriptTidy {
                           let rows = page["rows"] as? [String] else {
                         continue
                     }
-                    result[number - 1] = Page(play: play, rows: rows.map(JText.trim).filter { !$0.isEmpty }, tidied: true)
+                    let kept = rows.map(JText.trim).filter { !$0.isEmpty }
+                    result[number - 1] = Page(play: play, rows: kept, tidied: true)
+                    if play {
+                        for role in TidyCast.rolesOf(kept) where !roles.contains(role) {
+                            roles.append(role)
+                        }
+                    }
                 }
                 done += batch.count
                 let finished = done
                 lock.unlock()
                 progress(finished, pages.count)
             }
+            if order == 0 {
+                // The first pages go alone, so the others start knowing the characters' names.
+                group.wait()
+            }
         }
         group.wait()
         try cancel.check()
         lock.lock()
         defer { lock.unlock() }
+        if available {
+            result = checkCast(result)
+        }
         let untidied = result.contains { !$0.tidied }
         return (result, untidied ? (failure ?? (available ? "Not sent" : "Not sent: stopped after a refusal")) : nil)
     }
 
+    /// Has the Worker check the names that start speeches (see `TidyCast`) and applies the answer.
+    /// When the check cannot be made the pages stay as tidied.
+    private static func checkCast(_ pages: [Page]) -> [Page] {
+        let names = TidyCast.names(pages)
+        if names.isEmpty {
+            return pages
+        }
+        let body: [String: Any] = [
+            "names": names.map { ["name": $0.name, "count": $0.count, "examples": $0.examples] as [String: Any] },
+            "cast": TidyCast.castList(pages),
+        ]
+        guard let answer = try? postJSON("v1/tidy/cast", body), let list = answer["names"] as? [[String: Any]] else {
+            return pages
+        }
+        var decisions: [String: TidyCast.Decision] = [:]
+        for entry in list {
+            guard let name = entry["name"] as? String, !name.isEmpty else {
+                continue
+            }
+            let use = (entry["as"] as? String).flatMap { $0.isEmpty ? nil : $0 } ?? name
+            decisions[name] = TidyCast.Decision(kind: TidyCast.Kind(answer: entry["kind"] as? String), use: use)
+        }
+        return TidyCast.apply(pages, decisions)
+    }
+
     private static func post(_ body: [String: Any]) throws -> [[String: Any]] {
+        guard let pages = try postJSON("v1/tidy", body)["pages"] as? [[String: Any]] else {
+            throw Failure.failed("No pages in the answer")
+        }
+        return pages
+    }
+
+    private static func postJSON(_ path: String, _ body: [String: Any]) throws -> [String: Any] {
         let data = try JSONSerialization.data(withJSONObject: body)
         var last = "No answer"
         for attempt in 0..<2 {
             // The Worker may try several models in turn before it answers.
-            var request = URLRequest(url: StudioVoicesController.worker.appendingPathComponent("v1/tidy"), timeoutInterval: 300)
+            var request = URLRequest(url: StudioVoicesController.worker.appendingPathComponent(path), timeoutInterval: 300)
             request.httpMethod = "POST"
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             guard let token = try? StudioVoicesController.shared.workerToken(fresh: attempt > 0) else {
@@ -892,9 +937,8 @@ enum ScriptTidy {
             if offline {
                 throw Failure.unavailable("Offline")
             }
-            if status == 200, let json = try? JSONSerialization.jsonObject(with: answer) as? [String: Any],
-               let pages = json["pages"] as? [[String: Any]] {
-                return pages
+            if status == 200, let json = try? JSONSerialization.jsonObject(with: answer) as? [String: Any] {
+                return json
             }
             last = String(("HTTP \(status) " + String(decoding: answer, as: UTF8.self)).prefix(200))
             if [400, 402, 404, 429].contains(status) {
