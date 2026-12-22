@@ -192,6 +192,8 @@
 "ensemble_link_apple" = "Collega account Apple";
 "ensemble_link_detail" = "Apri i tuoi gruppi anche su un tablet o un nuovo telefono";
 "ensemble_linked" = "Account collegato. Ora puoi accedere allo stesso modo sugli altri dispositivi.";
+"ensemble_more_groups_message" = "Una compagnia è gratuita. Provare in più compagnie contemporaneamente fa parte di Premium.";
+"ensemble_more_groups_title" = "Più di una compagnia";
 "ensemble_my_roles" = "I miei ruoli";
 "ensemble_name_hint" = "es. Giulia Rossi";
 "ensemble_name_label" = "Il tuo nome";
