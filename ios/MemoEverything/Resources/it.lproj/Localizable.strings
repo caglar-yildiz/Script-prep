@@ -117,7 +117,11 @@
 "discard_message" = "Le modifiche non salvate a questo testo andranno perse.";
 "discard_title" = "Annullare le modifiche?";
 "edit_as_text" = "Modifica come testo";
+"edit_lines_detail" = "Cambia, aggiungi o elimina una battuta";
+"edit_roles_detail" = "Rinomina o unisci i personaggi";
 "edit_scene" = "Modifica testo";
+"edit_section" = "Modifica";
+"edit_text_detail" = "Tutto il testo in un campo";
 "editor_description" = "Modifica qui il tuo copione. Esempio: PERSONAGGIO: Battuta oppure PERSONAGGIO — Battuta.";
 "editor_new_title" = "Nuovo testo";
 "editor_title" = "Modifica testo";
@@ -472,6 +476,7 @@
 "rehearsal_notification_channel" = "Prova";
 "rehearsal_notification_stop" = "Ferma";
 "rehearsal_notification_title" = "Prova in corso";
+"rehearsal_settings_title" = "Impostazioni della prova";
 "restart" = "Ricomincia";
 "results_clean" = "Nessun inciampo questa volta. Bravo!";
 "results_practice" = "Ripassa queste battute (%1$d)";

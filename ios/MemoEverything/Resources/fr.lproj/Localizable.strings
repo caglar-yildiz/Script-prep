@@ -117,7 +117,11 @@
 "discard_message" = "Les modifications non enregistrées de ce texte seront perdues.";
 "discard_title" = "Abandonner les modifications ?";
 "edit_as_text" = "Modifier en texte brut";
+"edit_lines_detail" = "Modifier, ajouter ou supprimer une réplique";
+"edit_roles_detail" = "Renommer ou fusionner des personnages";
 "edit_scene" = "Modifier le texte";
+"edit_section" = "Modifier";
+"edit_text_detail" = "Tout le texte dans un champ";
 "editor_description" = "Modifie ton texte ici. Exemple : PERSONNAGE : Réplique ou PERSONNAGE — Réplique.";
 "editor_new_title" = "Nouveau texte";
 "editor_title" = "Modifier le texte";
@@ -472,6 +476,7 @@
 "rehearsal_notification_channel" = "Répétition";
 "rehearsal_notification_stop" = "Arrêter";
 "rehearsal_notification_title" = "Répétition en cours";
+"rehearsal_settings_title" = "Réglages de la répétition";
 "restart" = "Recommencer";
 "results_clean" = "Aucun accroc cette fois. Bravo !";
 "results_practice" = "Travailler ces répliques (%1$d)";

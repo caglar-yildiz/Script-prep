@@ -117,7 +117,11 @@
 "discard_message" = "Bu metinde kaydedilmemiş düzenlemelerin kaybolacak.";
 "discard_title" = "Değişiklikler silinsin mi?";
 "edit_as_text" = "Düz metin olarak düzenle";
+"edit_lines_detail" = "Repliği değiştir, ekle ya da sil";
+"edit_roles_detail" = "Karakter adını düzelt ya da birleştir";
 "edit_scene" = "Metni düzenle";
+"edit_section" = "Düzenle";
+"edit_text_detail" = "Bütün metin tek alanda";
 "editor_description" = "Metni burada düzeltebilirsin. Örnek: KARAKTER: Replik veya KARAKTER — Replik.";
 "editor_new_title" = "Yeni metin";
 "editor_title" = "Metni düzenle";
@@ -472,6 +476,7 @@
 "rehearsal_notification_channel" = "Prova";
 "rehearsal_notification_stop" = "Durdur";
 "rehearsal_notification_title" = "Prova sürüyor";
+"rehearsal_settings_title" = "Prova ayarları";
 "restart" = "Baştan prova yap";
 "results_clean" = "Bu sefer hiç takılmadın. Tebrikler!";
 "results_practice" = "Bu replikleri çalış (%1$d)";

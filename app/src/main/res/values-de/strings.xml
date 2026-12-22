@@ -409,6 +409,11 @@
     <string name="overview_title">Szenenübersicht</string>
     <string name="overview_hint">Tippe auf eine Replik, um ab dort zu proben.</string>
     <string name="lines_title">Repliken bearbeiten</string>
+    <string name="rehearsal_settings_title">Probeneinstellungen</string>
+    <string name="edit_section">Bearbeiten</string>
+    <string name="edit_lines_detail">Repliken ändern, hinzufügen oder löschen</string>
+    <string name="edit_roles_detail">Figuren umbenennen oder zusammenführen</string>
+    <string name="edit_text_detail">Der ganze Text in einem Feld</string>
     <string name="lines_hint">Tippe auf eine Replik, um sie zu ändern. Über ⋮ fügst du dazwischen eine Replik oder Notiz ein oder löschst sie.</string>
     <string name="line_edit">Replik bearbeiten</string>
     <string name="line_add_below">Replik darunter einfügen</string>

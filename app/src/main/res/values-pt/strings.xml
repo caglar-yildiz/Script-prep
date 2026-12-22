@@ -421,6 +421,11 @@
     <string name="overview_title">Visão da cena</string>
     <string name="overview_hint">Toque numa fala para ensaiar a partir dela.</string>
     <string name="lines_title">Editar falas</string>
+    <string name="rehearsal_settings_title">Ajustes do ensaio</string>
+    <string name="edit_section">Editar</string>
+    <string name="edit_lines_detail">Mude, adicione ou apague uma fala</string>
+    <string name="edit_roles_detail">Renomeie ou junte personagens</string>
+    <string name="edit_text_detail">O texto inteiro em um campo</string>
     <string name="lines_hint">Toque numa fala para mudá-la. Use ⋮ para inserir uma fala ou nota no meio, ou para excluí-la.</string>
     <string name="line_edit">Editar fala</string>
     <string name="line_add_below">Adicionar fala abaixo</string>
