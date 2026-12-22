@@ -742,4 +742,6 @@
     <string name="feedback_no_app">Nenhum app de e-mail ou navegador encontrado.</string>
     <string name="rate_title">Avaliar o Memo Everything</string>
     <string name="rate_detail">Uma avaliação no Google Play ajuda outros atores a encontrar o app</string>
+    <string name="ensemble_more_groups_title">Mais de um grupo</string>
+    <string name="ensemble_more_groups_message">Um grupo de ensaio é grátis. Ensaiar em vários grupos ao mesmo tempo faz parte do Premium.</string>
 </resources>

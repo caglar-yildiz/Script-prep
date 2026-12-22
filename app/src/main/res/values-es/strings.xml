@@ -742,4 +742,6 @@
     <string name="feedback_no_app">No se encontró ninguna app de correo ni navegador.</string>
     <string name="rate_title">Valora Memo Everything</string>
     <string name="rate_detail">Una reseña en Google Play ayuda a otros actores a encontrar la app</string>
+    <string name="ensemble_more_groups_title">Más de un grupo</string>
+    <string name="ensemble_more_groups_message">Un grupo de ensayo es gratis. Ensayar en varios grupos a la vez forma parte de Premium.</string>
 </resources>

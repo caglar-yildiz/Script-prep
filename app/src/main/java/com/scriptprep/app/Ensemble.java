@@ -773,6 +773,25 @@ final class Ensemble {
             .addOnFailureListener(mainExecutor, error -> callback.failed(failure(error)));
     }
 
+    /** The group an invite code opens, without joining it. */
+    void lookUp(String rawCode, Callback<String> callback) {
+        String code = normalizeCode(rawCode);
+        if (user() == null || code.length() != CODE_LENGTH) {
+            callback.failed(Failure.NOT_FOUND);
+            return;
+        }
+        store().collection("invites").document(code).get()
+            .addOnSuccessListener(mainExecutor, invite -> {
+                String productionId = invite.getString("productionId");
+                if (!invite.exists() || productionId == null) {
+                    callback.failed(Failure.NOT_FOUND);
+                } else {
+                    callback.done(productionId);
+                }
+            })
+            .addOnFailureListener(mainExecutor, error -> callback.failed(failure(error)));
+    }
+
     void load(String productionId, Callback<Production> callback) {
         store().collection("productions").document(productionId).get()
             .addOnSuccessListener(mainExecutor, document -> {
