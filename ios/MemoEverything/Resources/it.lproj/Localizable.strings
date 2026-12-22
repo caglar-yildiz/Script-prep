@@ -447,7 +447,6 @@
 "record_cue" = "Attacco · %1$@";
 "record_delete_confirm" = "Eliminare questa registrazione per tutta la compagnia?";
 "record_failed" = "Impossibile registrare. Controlla che nessun’altra app stia usando il microfono.";
-"record_silent" = "Al microfono non è arrivato alcun suono, quindi questa registrazione non è stata salvata. Controlla che l’accesso al microfono sia attivo e che nessun’altra app lo stia usando, poi riprova.";
 "record_listen" = "Ascolta";
 "record_missing" = "Non ancora registrata";
 "record_next" = "Battuta successiva";
@@ -456,6 +455,7 @@
 "record_progress" = "%1$d battute registrate su %2$d";
 "record_recording" = "Registrazione…";
 "record_saved" = "Registrata";
+"record_silent" = "Al microfono non è arrivato alcun suono, quindi questa registrazione non è stata salvata. Controlla che l’accesso al microfono sia attivo e che nessun’altra app lo stia usando, poi riprova.";
 "record_start" = "Registra";
 "record_stop" = "Ferma";
 "record_timer" = "%1$@ / %2$@";
