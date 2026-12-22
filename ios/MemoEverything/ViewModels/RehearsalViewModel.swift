@@ -345,7 +345,8 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
         }
         if castRecordings == nil || castRecordingsFor != scriptId {
             let production = String(scriptId.dropFirst(EnsembleRules.localPrefix.count))
-            castRecordings = EnsembleRules.Voices.load(directory: EnsembleRecordings.directory(production), scene: fullScene)
+            castRecordings = EnsembleRules.Voices.load(directory: EnsembleRecordings.directory(production), scene: fullScene,
+                                                       cast: EnsembleRecordings.cast(production))
             castRecordingsFor = scriptId
         }
         return castRecordings?.find(line)
