@@ -18,4 +18,14 @@ public class ScriptTidyTest {
             "ORGON: Buyurun.",
             "efendiyle görüşmek istiyorum, lûtfen: haber verirmisiniz?")));
     }
+
+    @Test
+    public void sendsNoHeadingOrJointDirectionOnAsAKnownRole() {
+        assertEquals(Arrays.asList("WARREN"), ScriptTidy.rolesOf(Arrays.asList(
+            "SAHNE: Karanlık bir salon.",
+            "FİNAL BÖLÜMÜ: Adada son gün",
+            "BLORE ve VERA aynı anda: Hayır!",
+            "Arthur Richmond'ı: hatırlıyor musunuz?",
+            "WARREN: Bunu kim yazdı?")));
+    }
 }
