@@ -455,6 +455,7 @@
 "record_progress" = "%1$d de %2$d falas gravadas";
 "record_recording" = "Gravando…";
 "record_saved" = "Gravada";
+"record_silent" = "Nenhum som chegou ao microfone, então esta gravação não foi salva. Verifique se o acesso ao microfone está ativado e se nenhum outro app está usando, depois tente de novo.";
 "record_start" = "Gravar";
 "record_stop" = "Parar";
 "record_timer" = "%1$@ / %2$@";

@@ -455,6 +455,7 @@
 "record_progress" = "%1$d of %2$d lines recorded";
 "record_recording" = "Recording…";
 "record_saved" = "Recorded";
+"record_silent" = "No sound reached the microphone, so this take wasn’t saved. Check that microphone access is on and no other app is using it, then try again.";
 "record_start" = "Record";
 "record_stop" = "Stop";
 "record_timer" = "%1$@ / %2$@";

@@ -455,6 +455,7 @@
 "record_progress" = "%1$d répliques enregistrées sur %2$d";
 "record_recording" = "Enregistrement…";
 "record_saved" = "Enregistrée";
+"record_silent" = "Aucun son n’est arrivé au micro, donc cette prise n’a pas été enregistrée. Vérifie que l’accès au micro est activé et qu’aucune autre app ne l’utilise, puis réessaie.";
 "record_start" = "Enregistrer";
 "record_stop" = "Arrêter";
 "record_timer" = "%1$@ / %2$@";

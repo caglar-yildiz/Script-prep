@@ -520,6 +520,7 @@
     <string name="record_start">Gravar</string>
     <string name="record_next">Próxima fala</string>
     <string name="record_failed">Não foi possível gravar. Verifique se nenhum outro app está usando o microfone.</string>
+    <string name="record_silent">Nenhum som chegou ao microfone, então esta gravação não foi salva. Verifique se o acesso ao microfone está ativado e se nenhum outro app está usando, depois tente de novo.</string>
     <string name="record_too_short">Muito curta. Grave um pouco mais.</string>
     <string name="record_too_long">Esta gravação está longa demais. Mantenha cada fala abaixo de dez minutos.</string>
     <string name="record_upload_failed">Não foi possível enviar. A gravação está salva neste celular e será enviada quando você voltar a ficar online.</string>

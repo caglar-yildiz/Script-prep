@@ -31,6 +31,8 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
     private var playerDone: PlayerDone?
     private var timer: Timer?
     private var started = Date()
+    /// Whether any sound reached the microphone during the take; a muted microphone gives only silence.
+    private var heardSound = false
     private let file = FileManager.default.temporaryDirectory.appendingPathComponent("take.m4a")
 
     init(production: EnsembleController.Production, roles: [String], name: String) {
@@ -85,6 +87,7 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
             ]
             let recorder = try AVAudioRecorder(url: file, settings: settings)
             recorder.delegate = self
+            recorder.isMeteringEnabled = true
             guard recorder.record(forDuration: TimeInterval(EnsembleRules.maxMillis) / 1000) else {
                 throw NSError(domain: "LineRecorder", code: 1)
             }
@@ -95,12 +98,14 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
         }
         started = Date()
         elapsed = 0
+        heardSound = false
         state = .recording
         timer = Timer.scheduledTimer(withTimeInterval: 0.25, repeats: true) { [weak self] _ in
             guard let self else {
                 return
             }
             self.elapsed = Date().timeIntervalSince(self.started)
+            self.sampleLevel()
         }
     }
 
@@ -118,6 +123,7 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
             return
         }
         let seconds = Date().timeIntervalSince(started)
+        sampleLevel()
         recorder?.stop()
         recorder = nil
         timer?.invalidate()
@@ -127,6 +133,11 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
             if keep {
                 message = L("record_too_short")
             }
+            return
+        }
+        guard heardSound else {
+            // Uploading a silent take would play silence in everyone's rehearsal.
+            message = L("record_silent")
             return
         }
         let take = takes[index]
@@ -146,6 +157,17 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
                 self.message = L("record_upload_failed")
             }
             self.objectWillChange.send()
+        }
+    }
+
+    private func sampleLevel() {
+        guard let recorder else {
+            return
+        }
+        recorder.updateMeters()
+        // -160 dB is the floor: nothing at all came in.
+        if recorder.peakPower(forChannel: 0) > -159 {
+            heardSound = true
         }
     }
 

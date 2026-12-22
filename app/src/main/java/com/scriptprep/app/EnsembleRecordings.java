@@ -39,6 +39,10 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
+
 /**
  * Recorded lines of an ensemble production.
  *
@@ -62,6 +66,8 @@ final class EnsembleRecordings {
     static final int MAX_BYTES = 6 * PART_BYTES;
     static final int BIT_RATE = 32_000;
     private static final String SYNC_PREFIX = "ensemble_sync_";
+    /** Who plays which character in a production, as last seen on the ensemble screen. */
+    private static final String CAST_PREFIX = "ensemble_cast_";
     private static final ExecutorService DISK = Executors.newSingleThreadExecutor();
 
     interface Done {
@@ -122,7 +128,77 @@ final class EnsembleRecordings {
             }
         }
         directory.delete();
-        preferences().edit().remove(SYNC_PREFIX + productionId).apply();
+        preferences().edit().remove(SYNC_PREFIX + productionId).remove(CAST_PREFIX + productionId).apply();
+    }
+
+    /**
+     * Keeps who plays which character, so a rehearsal plays the current actor's takes, and drops
+     * the local copies of members who left: Firestore deletes their recordings, but a deleted
+     * document never shows up in {@link #sync}.
+     */
+    void rememberCast(String productionId, List<Ensemble.Member> members) {
+        if (members == null || members.isEmpty()) {
+            return;
+        }
+        JSONObject cast = new JSONObject();
+        java.util.Set<String> uids = new java.util.HashSet<>();
+        try {
+            for (Ensemble.Member member : members) {
+                uids.add(member.uid);
+                for (String role : member.roles) {
+                    JSONArray holders = cast.optJSONArray(role);
+                    if (holders == null) {
+                        holders = new JSONArray();
+                        cast.put(role, holders);
+                    }
+                    holders.put(member.uid);
+                }
+            }
+        } catch (JSONException error) {
+            return;
+        }
+        preferences().edit().putString(CAST_PREFIX + productionId, cast.toString()).apply();
+        FirebaseUser user = FirebaseAuth.getInstance().getCurrentUser();
+        if (user == null || !uids.contains(user.getUid())) {
+            // Not a member list this device can trust yet.
+            return;
+        }
+        File[] files = directory(context, productionId).listFiles();
+        if (files == null) {
+            return;
+        }
+        for (File file : files) {
+            String uid = RecordingChoice.uidOf(file.getName());
+            if (uid != null && !uids.contains(uid)) {
+                file.delete();
+            }
+        }
+    }
+
+    /** character → uids of the members who play it now; empty when not known. */
+    static Map<String, List<String>> cast(Context context, String productionId) {
+        Map<String, List<String>> result = new HashMap<>();
+        String saved = context.getSharedPreferences("script_prep", Context.MODE_PRIVATE)
+            .getString(CAST_PREFIX + productionId, null);
+        if (saved == null) {
+            return result;
+        }
+        try {
+            JSONObject cast = new JSONObject(saved);
+            java.util.Iterator<String> roles = cast.keys();
+            while (roles.hasNext()) {
+                String role = roles.next();
+                JSONArray holders = cast.getJSONArray(role);
+                List<String> uids = new ArrayList<>();
+                for (int i = 0; i < holders.length(); i++) {
+                    uids.add(holders.getString(i));
+                }
+                result.put(role, uids);
+            }
+        } catch (JSONException error) {
+            Log.w(TAG, "Could not read the saved cast", error);
+        }
+        return result;
     }
 
     private SharedPreferences preferences() {
@@ -170,6 +246,8 @@ final class EnsembleRecordings {
                                 ok = false;
                                 break;
                             }
+                            // The file's time is the take's time, so playback can tell the newest take.
+                            target.setLastModified(updated.toDate().getTime());
                         }
                         latest = Math.max(latest, updated.toDate().getTime());
                     }
@@ -337,8 +415,9 @@ final class EnsembleRecordings {
     // ------------------------------------------------------------ Playback
 
     /**
-     * The recordings a rehearsal plays. Each character keeps one voice: the member who recorded
-     * most of that character's lines, falling back to anyone who recorded a line they did not.
+     * The recordings a rehearsal plays. A newer take replaces an older one: each character keeps
+     * one voice, the member who plays it now if they recorded it, otherwise whoever recorded it
+     * last. A line that voice has not recorded falls back to its newest take by anyone.
      */
     static final class Voices {
         /** line key → uid → file */
@@ -353,36 +432,28 @@ final class EnsembleRecordings {
                 return voices;
             }
             for (File file : files) {
-                String name = file.getName();
-                int split = name.indexOf('_');
-                if (!name.endsWith(".m4a") || split <= 0) {
+                String uid = RecordingChoice.uidOf(file.getName());
+                if (uid == null) {
                     continue;
                 }
-                String key = name.substring(0, split);
-                String uid = name.substring(split + 1, name.length() - 4);
+                String key = file.getName().substring(0, file.getName().indexOf('_'));
                 voices.recordings.computeIfAbsent(key, ignored -> new HashMap<>()).put(uid, file);
             }
-            Map<String, Map<String, Integer>> counts = new HashMap<>();
+            // character → uid → time of that member's newest take of the character
+            Map<String, Map<String, Long>> newest = new HashMap<>();
             for (Scene.Line line : scene.lines) {
                 Map<String, File> takes = voices.recordings.get(lineKey(line.role, line.text));
                 if (takes != null) {
-                    Map<String, Integer> byUid = counts.computeIfAbsent(line.role, ignored -> new HashMap<>());
-                    for (String uid : takes.keySet()) {
-                        byUid.merge(uid, 1, Integer::sum);
+                    Map<String, Long> byUid = newest.computeIfAbsent(line.role, ignored -> new HashMap<>());
+                    for (Map.Entry<String, File> take : takes.entrySet()) {
+                        byUid.merge(take.getKey(), take.getValue().lastModified(), Math::max);
                     }
                 }
             }
-            for (Map.Entry<String, Map<String, Integer>> entry : counts.entrySet()) {
-                String best = null;
-                int most = 0;
-                for (Map.Entry<String, Integer> count : entry.getValue().entrySet()) {
-                    if (count.getValue() > most || (count.getValue() == most && best != null
-                        && count.getKey().compareTo(best) < 0)) {
-                        best = count.getKey();
-                        most = count.getValue();
-                    }
-                }
-                voices.preferred.put(entry.getKey(), best);
+            Map<String, List<String>> cast = cast(context, productionId);
+            for (Map.Entry<String, Map<String, Long>> entry : newest.entrySet()) {
+                voices.preferred.put(entry.getKey(),
+                    RecordingChoice.preferredVoice(entry.getValue(), cast.get(entry.getKey())));
             }
             return voices;
         }
@@ -396,9 +467,16 @@ final class EnsembleRecordings {
             if (takes == null || takes.isEmpty()) {
                 return null;
             }
-            File preferredTake = takes.get(preferred.get(line.role));
-            File take = preferredTake != null ? preferredTake : takes.values().iterator().next();
-            return take.isFile() ? take : null;
+            File take = takes.get(preferred.get(line.role));
+            if (take == null || !take.isFile()) {
+                take = null;
+                for (File other : takes.values()) {
+                    if (other.isFile() && (take == null || other.lastModified() > take.lastModified())) {
+                        take = other;
+                    }
+                }
+            }
+            return take;
         }
     }
 }

@@ -223,6 +223,13 @@ public final class MainActivity extends Activity {
     private Screen editorReturn = Screen.HOME;
     /** Where the line editor goes back to. */
     private Screen linesReturn = Screen.SETUP;
+    /** The screens back goes through, oldest first; the library (HOME) is never in it. */
+    private final ArrayList<Screen> history = new ArrayList<>();
+    /**
+     * The shared text's production when it was opened from the ensemble screen; back from the
+     * text's first screen returns to that group rather than to the library.
+     */
+    private String ensembleReturn;
     private Scene fullScene;
     private Scene scene;
     private int sectionIndex = -1;
@@ -276,6 +283,7 @@ public final class MainActivity extends Activity {
         ui = new Ui(this);
         preferences = getSharedPreferences("script_prep", MODE_PRIVATE);
         library = new ScriptLibrary(preferences);
+        Analytics.setUp(preferences, library);
         neural = NeuralVoice.get(this);
         studio = StudioVoices.get(this);
         neural.setListener(this::onNeuralVoiceChanged);
@@ -303,6 +311,13 @@ public final class MainActivity extends Activity {
             screen = "ROLES".equals(restoredScreen) ? Screen.SETUP : Screen.valueOf(restoredScreen);
             premiumReturn = Screen.valueOf(state.getString("premium_return", Screen.SETTINGS.name()));
             linesReturn = Screen.valueOf(state.getString("lines_return", Screen.SETUP.name()));
+            ArrayList<String> savedHistory = state.getStringArrayList("history");
+            if (savedHistory != null) {
+                for (String name : savedHistory) {
+                    history.add("ROLES".equals(name) ? Screen.SETUP : Screen.valueOf(name));
+                }
+            }
+            ensembleReturn = state.getString("ensemble_return");
             ArrayList<Uri> photos = state.getParcelableArrayList("taken_photos");
             if (photos != null) {
                 takenPhotos.addAll(photos);
@@ -334,7 +349,7 @@ public final class MainActivity extends Activity {
         render();
         // The tour lies under the splash, which fades into it.
         if (Walkthrough.wanted(preferences, state, getIntent())) {
-            showWalkthrough();
+            showWalkthrough("first_launch");
         }
         if (Splash.wanted(state, getIntent())) {
             Splash.show(this, ui);
@@ -409,6 +424,12 @@ public final class MainActivity extends Activity {
         state.putString("screen", screen.name());
         state.putString("premium_return", premiumReturn.name());
         state.putString("lines_return", linesReturn.name());
+        ArrayList<String> savedHistory = new ArrayList<>();
+        for (Screen entry : history) {
+            savedHistory.add(entry.name());
+        }
+        state.putStringArrayList("history", savedHistory);
+        state.putString("ensemble_return", ensembleReturn);
         // The camera app can push this activity out of memory while a page photo is taken.
         state.putParcelableArrayList("taken_photos", takenPhotos);
         state.putParcelable("pending_photo", pendingPhoto);
@@ -485,21 +506,13 @@ public final class MainActivity extends Activity {
             tips.close();
             return;
         }
-        if (screen == Screen.REHEARSAL || screen == Screen.READER || screen == Screen.VOICES
-            || screen == Screen.NOTES) {
-            show(Screen.SETUP);
-        } else if (screen == Screen.SOURCE) {
-            show(Screen.CATEGORIES);
-        } else if (screen == Screen.EDITOR) {
+        if (screen == Screen.EDITOR) {
             leaveEditor();
-        } else if (screen == Screen.SETUP && hasNamedSections()) {
-            show(Screen.SECTIONS);
-        } else if (screen == Screen.LINES) {
-            show(linesReturn);
         } else if (screen == Screen.PREMIUM) {
-            show(premiumReturn);
+            // Premium can be opened over a running rehearsal, which back never steps into otherwise.
+            show(premiumReturn, false);
         } else if (screen != Screen.HOME) {
-            returnToLibrary();
+            goBack();
         } else {
             super.onBackPressed();
         }
@@ -1026,11 +1039,29 @@ public final class MainActivity extends Activity {
             return null;
         }
         if (castRecordings == null || !scriptId.equals(castRecordingsFor)) {
-            castRecordings = EnsembleRecordings.Voices.load(this,
-                scriptId.substring(Ensemble.LOCAL_PREFIX.length()), fullScene);
+            String productionId = scriptId.substring(Ensemble.LOCAL_PREFIX.length());
+            if (!scriptId.equals(castRecordingsFor)) {
+                syncCastRecordings(scriptId, productionId);
+            }
+            castRecordings = EnsembleRecordings.Voices.load(this, productionId, fullScene);
             castRecordingsFor = scriptId;
         }
         return castRecordings.find(line);
+    }
+
+    /**
+     * Fetches the cast's newer takes of a shared text opened from the library rather than from the
+     * ensemble screen; the next line then plays them. Offline it fails quietly.
+     */
+    private void syncCastRecordings(String id, String productionId) {
+        if (!Ensemble.available(this)) {
+            return;
+        }
+        new EnsembleRecordings(this).sync(productionId, ok -> {
+            if (ok && id.equals(castRecordingsFor)) {
+                castRecordings = null;
+            }
+        });
     }
 
     /**
@@ -1110,6 +1141,28 @@ public final class MainActivity extends Activity {
     // ---------------------------------------------------------------- Frame
 
     private void show(Screen target) {
+        show(target, true);
+    }
+
+    /**
+     * Goes to a screen. With remember, the current screen is kept for back, unless the target is
+     * already on the way back, which makes this a step back to it.
+     */
+    private void show(Screen target, boolean remember) {
+        if (target == Screen.HOME) {
+            history.clear();
+            ensembleReturn = null;
+        } else {
+            int earlier = history.indexOf(target);
+            if (earlier >= 0) {
+                history.subList(earlier, history.size()).clear();
+            } else if (remember && target != screen && screen != Screen.HOME
+                // Back never goes into a rehearsal, which would start reading lines again, and
+                // leaves Premium the way it came (see onBackPressed).
+                && screen != Screen.REHEARSAL && screen != Screen.PREMIUM) {
+                history.add(screen);
+            }
+        }
         if (target == Screen.HOME || target == Screen.CATEGORIES) {
             // Leaving the text creation screens: a text made later is not for the cast.
             shareAfterSave = false;
@@ -1138,6 +1191,8 @@ public final class MainActivity extends Activity {
      * switches to another app or turns the screen off.
      */
     private void beginRehearsal(int line) {
+        Analytics.rehearsalStarted(this, preferences, mode.name().toLowerCase(Locale.ROOT),
+            category.name());
         screen = Screen.REHEARSAL;
         RehearsalService.start(this, scriptTitle);
         moveTo(line, true);
@@ -1160,6 +1215,32 @@ public final class MainActivity extends Activity {
 
     private void returnToLibrary() {
         show(Screen.HOME);
+    }
+
+    /**
+     * Back: the screen this one was opened from. From a shared text's first screen it goes back to
+     * its ensemble group when it was opened there, otherwise to the library.
+     */
+    private void goBack() {
+        Screen previous = history.isEmpty() ? Screen.HOME : history.remove(history.size() - 1);
+        if (previous != Screen.HOME && needsText(previous) && fullScene == null) {
+            previous = Screen.HOME;
+        }
+        if (previous != Screen.HOME) {
+            show(previous, false);
+            return;
+        }
+        String production = ensembleReturn;
+        returnToLibrary();
+        if (production != null && Ensemble.available(this)) {
+            openEnsemble(production);
+        }
+    }
+
+    private static boolean needsText(Screen target) {
+        return target == Screen.SECTIONS || target == Screen.SETUP || target == Screen.READER
+            || target == Screen.REHEARSAL || target == Screen.VOICES || target == Screen.LINES
+            || target == Screen.NOTES;
     }
 
     /** Opens the Premium screen; back returns to the screen it was opened from. */
@@ -1279,11 +1360,11 @@ public final class MainActivity extends Activity {
     }
 
     /** Shows the tour; it ends on the sample scene or on adding a first text, as the user picks. */
-    private void showWalkthrough() {
+    private void showWalkthrough(String source) {
         if (tips != null) {
             tips.close();
         }
-        walkthrough = Walkthrough.show(this, ui, preferences, ending -> {
+        walkthrough = Walkthrough.show(this, ui, preferences, source, ending -> {
             walkthrough = null;
             switch (ending) {
                 case START -> show(Screen.CATEGORIES);
@@ -1684,6 +1765,13 @@ public final class MainActivity extends Activity {
         startActivityForResult(new Intent(this, EnsembleActivity.class), ENSEMBLE);
     }
 
+    /** Opens the ensemble screen on one group, as back does from a text opened there. */
+    @SuppressWarnings("deprecation")
+    private void openEnsemble(String productionId) {
+        startActivityForResult(new Intent(this, EnsembleActivity.class)
+            .putExtra(EnsembleActivity.EXTRA_OPEN, productionId), ENSEMBLE);
+    }
+
     /** Opens the local copy of a shared text, starting with the actor's first role. */
     private void openEnsembleCopy(String id, String ensembleRole) {
         if (id == null) {
@@ -1698,6 +1786,7 @@ public final class MainActivity extends Activity {
                     preferences.edit().putString(ROLE_PREFIX + id, ensembleRole).apply();
                 }
                 openSavedScript(entry);
+                ensembleReturn = id.substring(Ensemble.LOCAL_PREFIX.length());
                 return;
             }
         }
@@ -1876,7 +1965,7 @@ public final class MainActivity extends Activity {
             getString(R.string.walkthrough_settings_detail), view -> {
                 // The tour turns the tips of each screen back on, too.
                 Tips.setAllOff(preferences, false);
-                showWalkthrough();
+                showWalkthrough("settings");
             }), Ui.matchWidth());
         about.addView(ui.divider(70));
         about.addView(ui.listRow(R.drawable.ic_feedback, getString(R.string.feedback_title),
@@ -2494,11 +2583,7 @@ public final class MainActivity extends Activity {
         remainingPages = null;
         reviewItems = Collections.emptyList();
         hideKeyboard();
-        if (editorReturn != Screen.HOME && fullScene != null) {
-            show(editorReturn);
-        } else {
-            returnToLibrary();
-        }
+        goBack();
     }
 
     private void hideKeyboard() {
@@ -2591,6 +2676,7 @@ public final class MainActivity extends Activity {
             }
         }
         library.save(scriptId, title, candidate, category, language);
+        Analytics.textSaved(this, preferences, "pdf_part", category.name());
         notifyUser(R.string.saved);
         hideKeyboard();
         remainingPages = null;
@@ -2628,6 +2714,7 @@ public final class MainActivity extends Activity {
             }
         }
         scriptId = library.save(scriptId, title, candidate, category, language);
+        Analytics.textSaved(this, preferences, "editor", category.name());
         scriptTitle = title;
         script = candidate;
         savedTitle = title;
@@ -2879,7 +2966,9 @@ public final class MainActivity extends Activity {
             role = savedRole;
         }
         ensureRole();
-        show(hasNamedSections() ? Screen.SECTIONS : Screen.SETUP);
+        // A text opens fresh: back from its first screen leaves it, not the editor it was saved in.
+        history.clear();
+        show(hasNamedSections() ? Screen.SECTIONS : Screen.SETUP, false);
     }
 
     private boolean hasNamedSections() {
@@ -2894,7 +2983,7 @@ public final class MainActivity extends Activity {
     }
 
     private void renderSections() {
-        LinearLayout bar = topBar(R.drawable.ic_back, null, this::returnToLibrary);
+        LinearLayout bar = topBar(R.drawable.ic_back, null, this::goBack);
         barAction(bar, R.drawable.ic_edit, R.string.edit_scene, view -> editLines());
         pageTitle(scriptTitle, getString(R.string.choose_scene), null);
 
@@ -3613,6 +3702,7 @@ public final class MainActivity extends Activity {
         }
         String title = scriptTitle.trim().isEmpty() ? getString(R.string.sample_title) : scriptTitle;
         scriptId = library.save(scriptId, title, text, category, language);
+        Analytics.textSaved(this, preferences, "line_edit", category.name());
         scriptTitle = title;
         script = text;
         savedTitle = title;
@@ -4234,7 +4324,7 @@ public final class MainActivity extends Activity {
     private void renderPremium() {
         boolean active = premium();
         boolean purchased = Premium.isPurchased(preferences);
-        topBar(R.drawable.ic_back, getString(R.string.premium_tab), () -> show(premiumReturn));
+        topBar(R.drawable.ic_back, getString(R.string.premium_tab), () -> show(premiumReturn, false));
 
         LinearLayout hero = new LinearLayout(this);
         hero.setOrientation(LinearLayout.VERTICAL);
@@ -5870,6 +5960,8 @@ public final class MainActivity extends Activity {
      * app is in the background is counted, but the request waits for one the actor sees.
      */
     private void rehearsalCompleted() {
+        Analytics.log(this, Analytics.REHEARSAL_COMPLETE, Analytics.params(Analytics.PARAM_MODE,
+            mode.name().toLowerCase(Locale.ROOT), Analytics.PARAM_CATEGORY, category.name()));
         int completed = preferences.getInt(REVIEW_COMPLETED_PREFERENCE, 0) + 1;
         preferences.edit().putInt(REVIEW_COMPLETED_PREFERENCE, completed).apply();
         if (!visible || !ReviewPrompt.shouldAsk(completed, firstUse(), preferences.getLong(REVIEW_ASKED_PREFERENCE, 0),

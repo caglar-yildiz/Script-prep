@@ -455,6 +455,7 @@
 "record_progress" = "%1$d von %2$d Repliken aufgenommen";
 "record_recording" = "Aufnahme läuft…";
 "record_saved" = "Aufgenommen";
+"record_silent" = "Am Mikrofon kam kein Ton an, deshalb wurde diese Aufnahme nicht gespeichert. Prüfe, ob der Mikrofonzugriff an ist und keine andere App das Mikrofon nutzt, und versuch es noch einmal.";
 "record_start" = "Aufnehmen";
 "record_stop" = "Stopp";
 "record_timer" = "%1$@ / %2$@";

@@ -4,12 +4,15 @@ import java.security.MessageDigest
 plugins {
     id("com.android.application") version "8.13.2"
     id("com.google.gms.google-services") version "4.4.4" apply false
+    id("com.google.firebase.crashlytics") version "3.0.8" apply false
 }
 
-// Ensemble rehearsal talks to Firebase. The project config comes from the Firebase console
-// (see docs/ensemble-setup.md); without it the app builds and runs with the feature hidden.
+// Ensemble rehearsal, usage events and crash reports talk to Firebase. The project config comes
+// from the Firebase console (see docs/ensemble-setup.md); without it the app builds and runs with
+// ensemble rehearsal hidden and nothing measured.
 if (file("google-services.json").exists()) {
     apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
 }
 
 // On-device neural text-to-speech (https://github.com/k2-fsa/sherpa-onnx, Apache-2.0).
@@ -127,6 +130,11 @@ dependencies {
     implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-auth")
     implementation("com.google.firebase:firebase-firestore")
+    // Usage events (Analytics) and crash reports (Crashlytics); see Analytics.java and
+    // docs/analytics.md. The advertising ID is switched off in the manifest.
+    implementation("com.google.firebase:firebase-analytics")
+    // The NDK variant also catches crashes inside native code (the on-device voice, ONNX Runtime).
+    implementation("com.google.firebase:firebase-crashlytics-ndk")
     implementation("androidx.credentials:credentials:1.6.0")
     implementation("androidx.credentials:credentials-play-services-auth:1.6.0")
     implementation("com.google.android.libraries.identity.googleid:googleid:1.2.1")

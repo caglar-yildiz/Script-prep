@@ -53,6 +53,8 @@ public final class EnsembleActivity extends Activity {
     static final String RESULT_ADD_TEXT = "add_text";
     /** Extra: a text just saved in the library, to share right away. */
     static final String EXTRA_SHARE_SCRIPT = "share_script";
+    /** Opens straight on one group, as back does from a shared text opened there. */
+    static final String EXTRA_OPEN = "open_production";
     private static final int MAX_GROUP_NAME = 80;
     /** Invite links: https://…/join/?c=CODE opens memoeverything://join/CODE. */
     static final String INVITE_PAGE = "https://caglar-yildiz.github.io/Script-prep/join/?c=";
@@ -98,10 +100,13 @@ public final class EnsembleActivity extends Activity {
         }
         String toShare = state == null ? getIntent().getStringExtra(EXTRA_SHARE_SCRIPT) : null;
         ScriptLibrary.Script shareNow = toShare == null ? null : findScript(toShare);
+        String openNow = state == null ? getIntent().getStringExtra(EXTRA_OPEN) : null;
         if (shareNow != null && ensemble.user() != null) {
             share(shareNow);
         } else if (pendingCode != null && ensemble.user() != null) {
             join(pendingCode);
+        } else if (openNow != null && ensemble.user() != null) {
+            open(openNow);
         } else if (screen == Screen.DETAIL && openId != null) {
             open(openId);
         } else {
@@ -221,6 +226,7 @@ public final class EnsembleActivity extends Activity {
             public void done(List<Ensemble.Member> value) {
                 busy = false;
                 members = value;
+                recordings.rememberCast(production.id, value);
                 render();
                 syncRecordings(null);
             }
