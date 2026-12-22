@@ -447,6 +447,7 @@
 "record_cue" = "Réplique d’appel · %1$@";
 "record_delete_confirm" = "Supprimer cet enregistrement pour toute la troupe ?";
 "record_failed" = "Impossible d’enregistrer. Vérifie qu’aucune autre app n’utilise le micro.";
+"record_silent" = "Aucun son n’est arrivé au micro, donc cette prise n’a pas été enregistrée. Vérifie que l’accès au micro est activé et qu’aucune autre app ne l’utilise, puis réessaie.";
 "record_listen" = "Écouter";
 "record_missing" = "Pas encore enregistrée";
 "record_next" = "Réplique suivante";

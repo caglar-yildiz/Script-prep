@@ -520,6 +520,7 @@
     <string name="record_start">Grabar</string>
     <string name="record_next">Siguiente réplica</string>
     <string name="record_failed">No se pudo grabar. Comprueba que ninguna otra app esté usando el micrófono.</string>
+    <string name="record_silent">No llegó ningún sonido al micrófono, así que esta toma no se guardó. Comprueba que el acceso al micrófono esté activado y que ninguna otra app lo esté usando, y vuelve a intentarlo.</string>
     <string name="record_too_short">Demasiado corta. Graba un poco más.</string>
     <string name="record_too_long">Esta toma es demasiado larga. Mantén cada réplica por debajo de diez minutos.</string>
     <string name="record_upload_failed">No se pudo subir. Está guardada en este teléfono y se enviará cuando vuelvas a tener conexión.</string>

@@ -447,6 +447,7 @@
 "record_cue" = "İpucu · %1$@";
 "record_delete_confirm" = "Bu kayıt bütün ekip için silinsin mi?";
 "record_failed" = "Kayıt yapılamadı. Mikrofonu başka bir uygulamanın kullanmadığından emin ol.";
+"record_silent" = "Bu çekimde mikrofondan hiç ses gelmedi, o yüzden kaydedilmedi. Mikrofon erişiminin açık olduğundan ve başka bir uygulamanın mikrofonu kullanmadığından emin olup yeniden dene.";
 "record_listen" = "Dinle";
 "record_missing" = "Henüz kaydedilmedi";
 "record_next" = "Sonraki replik";

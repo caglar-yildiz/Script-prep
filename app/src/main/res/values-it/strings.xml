@@ -520,6 +520,7 @@
     <string name="record_start">Registra</string>
     <string name="record_next">Battuta successiva</string>
     <string name="record_failed">Impossibile registrare. Controlla che nessun’altra app stia usando il microfono.</string>
+    <string name="record_silent">Al microfono non è arrivato alcun suono, quindi questa registrazione non è stata salvata. Controlla che l’accesso al microfono sia attivo e che nessun’altra app lo stia usando, poi riprova.</string>
     <string name="record_too_short">Troppo breve. Registra un po’ più a lungo.</string>
     <string name="record_too_long">Questa ripresa è troppo lunga. Tieni ogni battuta sotto i dieci minuti.</string>
     <string name="record_upload_failed">Caricamento non riuscito. La registrazione è salvata su questo telefono e verrà inviata quando sarai di nuovo online.</string>

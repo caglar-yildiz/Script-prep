@@ -447,6 +447,7 @@
 "record_cue" = "Cue · %1$@";
 "record_delete_confirm" = "Delete this recording for the whole cast?";
 "record_failed" = "Couldn’t record. Check that no other app is using the microphone.";
+"record_silent" = "No sound reached the microphone, so this take wasn’t saved. Check that microphone access is on and no other app is using it, then try again.";
 "record_listen" = "Listen";
 "record_missing" = "Not recorded yet";
 "record_next" = "Next line";

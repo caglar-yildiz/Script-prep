@@ -447,6 +447,7 @@
 "record_cue" = "Pie · %1$@";
 "record_delete_confirm" = "¿Borrar esta grabación para todo el elenco?";
 "record_failed" = "No se pudo grabar. Comprueba que ninguna otra app esté usando el micrófono.";
+"record_silent" = "No llegó ningún sonido al micrófono, así que esta toma no se guardó. Comprueba que el acceso al micrófono esté activado y que ninguna otra app lo esté usando, y vuelve a intentarlo.";
 "record_listen" = "Escuchar";
 "record_missing" = "Aún sin grabar";
 "record_next" = "Siguiente réplica";

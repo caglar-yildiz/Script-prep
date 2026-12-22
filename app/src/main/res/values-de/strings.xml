@@ -507,6 +507,7 @@
     <string name="record_start">Aufnehmen</string>
     <string name="record_next">Nächste Replik</string>
     <string name="record_failed">Aufnahme nicht möglich. Prüfe, ob eine andere App das Mikrofon nutzt.</string>
+    <string name="record_silent">Am Mikrofon kam kein Ton an, deshalb wurde diese Aufnahme nicht gespeichert. Prüfe, ob der Mikrofonzugriff an ist und keine andere App das Mikrofon nutzt, und versuch es noch einmal.</string>
     <string name="record_too_short">Zu kurz. Nimm etwas länger auf.</string>
     <string name="record_too_long">Diese Aufnahme ist zu lang. Halte eine Replik unter zehn Minuten.</string>
     <string name="record_upload_failed">Hochladen fehlgeschlagen. Die Aufnahme ist auf diesem Telefon gespeichert und wird gesendet, sobald du wieder online bist.</string>

@@ -447,6 +447,7 @@
 "record_cue" = "Stichwort · %1$@";
 "record_delete_confirm" = "Diese Aufnahme für das ganze Ensemble löschen?";
 "record_failed" = "Aufnahme nicht möglich. Prüfe, ob eine andere App das Mikrofon nutzt.";
+"record_silent" = "Am Mikrofon kam kein Ton an, deshalb wurde diese Aufnahme nicht gespeichert. Prüfe, ob der Mikrofonzugriff an ist und keine andere App das Mikrofon nutzt, und versuch es noch einmal.";
 "record_listen" = "Anhören";
 "record_missing" = "Noch nicht aufgenommen";
 "record_next" = "Nächste Replik";
