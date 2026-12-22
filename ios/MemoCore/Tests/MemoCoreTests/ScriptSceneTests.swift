@@ -181,4 +181,13 @@ final class SceneTests: XCTestCase {
 
         XCTAssertEqual(scene.roles, ["D'ARTAGNAN", "O'Neil", "Ali Rıza"])
     }
+
+    func testWritesANameOneWayAndSkipsCreditLines() {
+        let scene = ScriptScene.parse("ON KİŞİYDİLER\nDüzenleyen: Ceyhun Bora\nBİRİNCİ PERDE\n"
+            + "EMILY: Bayan Owen nerede?\nVERA: Gelmedi.\nEMILY: İnanamıyorum.\n"
+            + "SAHNE DÜZENİ: Her şeyin sona erdiği salon.\nEMİLY: Ben Tanrıyı dinledim!")
+
+        XCTAssertEqual(["EMILY", "VERA"], scene.roles)
+        XCTAssertEqual("EMILY", scene.lines.last?.role)
+    }
 }
