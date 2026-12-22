@@ -35,7 +35,7 @@ final class LineRecorder: NSObject, ObservableObject, AVAudioRecorderDelegate {
     private var heardSound = false
     private let file = FileManager.default.temporaryDirectory.appendingPathComponent("take.m4a")
 
-    init(production: Ensemble.Production, roles: [String], name: String) {
+    init(production: EnsembleController.Production, roles: [String], name: String) {
         productionId = production.id
         title = production.title
         self.name = name
@@ -221,7 +221,7 @@ struct RecordLinesView: View {
     @State private var confirmDelete = false
     let close: () -> Void
 
-    init(production: Ensemble.Production, roles: [String], name: String, close: @escaping () -> Void) {
+    init(production: EnsembleController.Production, roles: [String], name: String, close: @escaping () -> Void) {
         _recorder = StateObject(wrappedValue: LineRecorder(production: production, roles: roles, name: name))
         self.close = close
     }

@@ -880,10 +880,10 @@ enum ScriptTidy {
         var last = "No answer"
         for attempt in 0..<2 {
             // The Worker may try several models in turn before it answers.
-            var request = URLRequest(url: StudioVoices.worker.appendingPathComponent("v1/tidy"), timeoutInterval: 300)
+            var request = URLRequest(url: StudioVoicesController.worker.appendingPathComponent("v1/tidy"), timeoutInterval: 300)
             request.httpMethod = "POST"
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
-            guard let token = try? StudioVoices.shared.workerToken(fresh: attempt > 0) else {
+            guard let token = try? StudioVoicesController.shared.workerToken(fresh: attempt > 0) else {
                 throw Failure.unavailable("Not signed in")
             }
             request.setValue("Bearer " + token, forHTTPHeaderField: "Authorization")

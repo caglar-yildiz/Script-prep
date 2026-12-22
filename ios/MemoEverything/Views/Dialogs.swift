@@ -3,7 +3,7 @@ import SwiftUI
 
 /// Every dialog that needs more than an alert: choices, forms and lists, as a sheet.
 struct DialogSheet: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let item: DialogItem
 
     var body: some View {
@@ -76,7 +76,7 @@ struct DialogFrame<Content: View, Buttons: View>: View {
 }
 
 struct ChoiceDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let title: String
     let options: [String]
     let details: [String]?
@@ -128,7 +128,7 @@ struct ChoiceDialog: View {
 
 /// A long PDF often holds more than the play: which pages to import.
 struct PagesDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let source: PdfSource
     let category: TextCategory
     let narrator: String
@@ -152,7 +152,7 @@ struct PagesDialog: View {
             }
             .padding(.top, 4)
         } buttons: {
-            MemoButton(L("cancel"), kind: .text) { model.pagesCancelled(source) }
+            MemoButton(L("cancel"), kind: .text) { model.importer.pagesCancelled(source) }
             MemoButton(L("pdf_pages_import"), kind: .text) {
                 let start = Int(JText.trim(first)) ?? -1
                 let end = Int(JText.trim(last)) ?? -1
@@ -165,7 +165,7 @@ struct PagesDialog: View {
                 } else if end - start + 1 > PdfSource.maxRange {
                     lastError = L("pdf_pages_too_many", PdfSource.maxRange)
                 } else {
-                    model.pagesChosen(source, first: start, last: end, category: category, narrator: narrator)
+                    model.importer.pagesChosen(source, first: start, last: end, category: category, narrator: narrator)
                 }
             }
         }
@@ -179,7 +179,7 @@ struct PagesDialog: View {
 
 /// Changes a line, or adds one in at a place.
 struct LineDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let index: Int
     let near: ScriptScene.Line?
     let insert: Bool
@@ -196,7 +196,7 @@ struct LineDialog: View {
                 .padding(.top, 6)
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 6) {
-                    ForEach(model.fullScene?.roles ?? [], id: \.self) { name in
+                    ForEach(model.session.fullScene?.roles ?? [], id: \.self) { name in
                         Button(action: { role = name }) {
                             Chip(label: name, foreground: Palette.text, background: Palette.surfaceHighest)
                         }
@@ -217,7 +217,7 @@ struct LineDialog: View {
             MemoButton(L("script_save"), kind: .text) {
                 roleError = nil
                 textError = nil
-                if let problem = model.saveLine(index: index, near: near, insert: insert, role: role, text: text,
+                if let problem = model.lines.saveLine(index: index, near: near, insert: insert, role: role, text: text,
                                                 notes: notes) {
                     if problem.field == 0 {
                         roleError = problem.message
@@ -228,7 +228,7 @@ struct LineDialog: View {
             }
         }
         .onAppear {
-            role = insert ? model.suggestedRole(index) : near?.role ?? ""
+            role = insert ? model.lines.suggestedRole(index) : near?.role ?? ""
             text = insert ? "" : near?.text ?? ""
             notes = insert ? "" : near?.notes.joined(separator: "\n") ?? ""
         }
@@ -237,7 +237,7 @@ struct LineDialog: View {
 }
 
 struct NoteDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let index: Int
     let line: ScriptScene.Line
     @State private var note = ""
@@ -247,7 +247,7 @@ struct NoteDialog: View {
             MemoField(hint: L("line_note"), text: $note, multiline: true, minLines: 2, limit: 2000)
         } buttons: {
             MemoButton(L("cancel"), kind: .text) { model.dialog = nil }
-            MemoButton(L("script_save"), kind: .text) { model.addNote(index: index, line: line, note: note) }
+            MemoButton(L("script_save"), kind: .text) { model.lines.addNote(index: index, line: line, note: note) }
         }
         .presentationDetents([.medium])
     }
@@ -255,7 +255,7 @@ struct NoteDialog: View {
 
 /// Lists the characters with their line counts.
 struct RolesDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let scene: ScriptScene
     let edit: RoleEdit
 
@@ -266,7 +266,7 @@ struct RolesDialog: View {
                     model.dialog = DialogItem(kind: .renameRole(scene: scene, from: name, edit: edit))
                 } label: {
                     HStack {
-                        Text(model.roleCountLabel(scene, name)).font(.system(size: 16)).foregroundColor(Palette.text)
+                        Text(model.lines.roleCountLabel(scene, name)).font(.system(size: 16)).foregroundColor(Palette.text)
                         Spacer()
                         Icon(name: "ic_chevron_right", color: Palette.textTertiary, size: 20)
                     }
@@ -284,7 +284,7 @@ struct RolesDialog: View {
 
 /// Fixes a character's name, or merges it into another character.
 struct RenameRoleDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let scene: ScriptScene
     let from: String
     let edit: RoleEdit
@@ -314,7 +314,7 @@ struct RenameRoleDialog: View {
                 model.dialog = DialogItem(kind: .roles(scene: scene, edit: edit))
             }
             MemoButton(L("script_save"), kind: .text) {
-                error = model.renameRole(scene, from: from, typed: name, edit: edit)
+                error = model.lines.renameRole(scene, from: from, typed: name, edit: edit)
             }
         }
         .onAppear { name = from }
@@ -324,7 +324,7 @@ struct RenameRoleDialog: View {
 
 /// An unsure line next to its picture from the page.
 struct ReviewDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let index: Int
     @State private var text = ""
     @State private var found: (Int, Int)?
@@ -332,8 +332,8 @@ struct ReviewDialog: View {
     @State private var ready = false
 
     var body: some View {
-        let item = model.reviewItems[index]
-        DialogFrame(title: L("ocr_review_title", index + 1, model.reviewItems.count)) {
+        let item = model.editor.reviewItems[index]
+        DialogFrame(title: L("ocr_review_title", index + 1, model.editor.reviewItems.count)) {
             Styled(L("ocr_review_page", item.page), .label, Palette.textSecondary)
             if let image = UIImage(contentsOfFile: item.image.path) {
                 Image(uiImage: image)
@@ -351,14 +351,14 @@ struct ReviewDialog: View {
             }
         } buttons: {
             MemoButton(L("action_close"), kind: .text) { model.dialog = nil }
-            MemoButton(L("ocr_review_skip"), kind: .text) { model.reviewSkip(index, found: found) }
+            MemoButton(L("ocr_review_skip"), kind: .text) { model.editor.reviewSkip(index, found: found) }
             MemoButton(L(found == nil ? "ocr_review_next" : "ocr_review_save"), kind: .text) {
-                model.reviewSave(index, found: found, original: original, fixed: text)
+                model.editor.reviewSave(index, found: found, original: original, fixed: text)
             }
         }
         .onAppear {
-            original = model.editorText
-            found = model.locateReview(item)
+            original = model.editor.editorText
+            found = model.editor.locateReview(item)
             if let found {
                 text = JText.sub(original, found.0, found.1)
             } else {
@@ -372,10 +372,10 @@ struct ReviewDialog: View {
 
 /// Every line of the scene; tapping one rehearses from there.
 struct OverviewDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
 
     var body: some View {
-        let lines = model.scene.lines
+        let lines = model.session.scene.lines
         VStack(alignment: .leading, spacing: 0) {
             Text(L("overview_title"))
                 .font(.system(size: 20, weight: .medium))
@@ -393,7 +393,7 @@ struct OverviewDialog: View {
                     .padding(.vertical, 8)
                 }
                 .onAppear {
-                    proxy.scrollTo(max(0, model.position - 2), anchor: .top)
+                    proxy.scrollTo(max(0, model.rehearsal.position - 2), anchor: .top)
                 }
             }
             HStack {
@@ -407,12 +407,12 @@ struct OverviewDialog: View {
     }
 
     private func row(_ index: Int, _ line: ScriptScene.Line) -> some View {
-        let mine = model.mode == .practice && line.role == model.role
-        let current = index == model.position
+        let mine = model.rehearsal.mode == .practice && line.role == model.session.role
+        let current = index == model.rehearsal.position
         return Button {
             model.dialog = nil
             DispatchQueue.main.async {
-                model.moveTo(index, autoPlay: true)
+                model.rehearsal.moveTo(index, autoPlay: true)
             }
         } label: {
             VStack(alignment: .leading, spacing: 2) {
@@ -441,27 +441,27 @@ struct OverviewDialog: View {
 
 /// After a page photo: take the next page, or read the text from the photos so far.
 struct PhotoMoreDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
 
     var body: some View {
-        let count = model.takenPhotos.count
+        let count = model.importer.takenPhotos.count
         DialogFrame(title: P("photo_taken", count), message: L("photo_more_message")) {
             EmptyView()
         } buttons: {
             MemoButton(L("cancel"), kind: .text) {
-                model.takenPhotos.removeAll()
+                model.importer.takenPhotos.removeAll()
                 model.dialog = nil
             }
             if count < PhotoOcr.maxPhotos {
                 MemoButton(L("photo_more"), kind: .text) {
                     model.dialog = nil
-                    model.takePhoto()
+                    model.importer.takePhoto()
                 }
             }
             MemoButton(L("photo_read"), kind: .text) {
-                let photos = model.takenPhotos
+                let photos = model.importer.takenPhotos
                 model.dialog = nil
-                model.startPhotoImport(photos)
+                model.importer.startPhotoImport(photos)
             }
         }
         .interactiveDismissDisabled()
@@ -471,7 +471,7 @@ struct PhotoMoreDialog: View {
 
 /// A one-field form, such as a name or an invite code.
 struct TextInputDialog: View {
-    @EnvironmentObject var model: AppModel
+    @EnvironmentObject var model: AppViewModel
     let title: String
     let message: String?
     let value: String
