@@ -117,7 +117,11 @@
 "discard_message" = "Se perderán los cambios sin guardar de este texto.";
 "discard_title" = "¿Descartar cambios?";
 "edit_as_text" = "Editar como texto";
+"edit_lines_detail" = "Cambia, añade o borra una frase";
+"edit_roles_detail" = "Renombra o une personajes";
 "edit_scene" = "Editar texto";
+"edit_section" = "Editar";
+"edit_text_detail" = "Todo el texto en un campo";
 "editor_description" = "Edita tu guion aquí. Ejemplo: PERSONAJE: Réplica o PERSONAJE — Réplica.";
 "editor_new_title" = "Nuevo texto";
 "editor_title" = "Editar texto";
@@ -472,6 +476,7 @@
 "rehearsal_notification_channel" = "Ensayo";
 "rehearsal_notification_stop" = "Detener";
 "rehearsal_notification_title" = "Ensayo en curso";
+"rehearsal_settings_title" = "Ajustes del ensayo";
 "restart" = "Empezar de nuevo";
 "results_clean" = "Esta vez no te has trabado. ¡Bien hecho!";
 "results_practice" = "Ensayar estas réplicas (%1$d)";

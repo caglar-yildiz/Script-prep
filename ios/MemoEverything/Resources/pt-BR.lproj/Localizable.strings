@@ -117,7 +117,11 @@
 "discard_message" = "As alterações não salvas deste texto serão perdidas.";
 "discard_title" = "Descartar alterações?";
 "edit_as_text" = "Editar como texto";
+"edit_lines_detail" = "Mude, adicione ou apague uma fala";
+"edit_roles_detail" = "Renomeie ou junte personagens";
 "edit_scene" = "Editar texto";
+"edit_section" = "Editar";
+"edit_text_detail" = "O texto inteiro em um campo";
 "editor_description" = "Edite seu roteiro aqui. Exemplo: PERSONAGEM: Fala ou PERSONAGEM — Fala.";
 "editor_new_title" = "Novo texto";
 "editor_title" = "Editar texto";
@@ -472,6 +476,7 @@
 "rehearsal_notification_channel" = "Ensaio";
 "rehearsal_notification_stop" = "Parar";
 "rehearsal_notification_title" = "Ensaio em andamento";
+"rehearsal_settings_title" = "Ajustes do ensaio";
 "restart" = "Recomeçar";
 "results_clean" = "Nenhum tropeço desta vez. Muito bem!";
 "results_practice" = "Praticar estas falas (%1$d)";
