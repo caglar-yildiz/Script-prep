@@ -115,7 +115,8 @@ public final class MainActivity extends Activity {
     private static final double LINE_SAID = 0.6;
     private static final double LINE_CLEAN = 0.8;
     private static final int LISTEN_RETRIES = 6;
-    private enum Screen { HOME, CATEGORIES, SOURCE, EDITOR, SECTIONS, SETUP, READER, REHEARSAL, VOICES, SETTINGS, PREMIUM, LINES, NOTES }
+    private enum Screen { HOME, CATEGORIES, SOURCE, EDITOR, SECTIONS, SETUP, READER, REHEARSAL, VOICES, SETTINGS, PREMIUM, LINES, NOTES,
+        READY, READY_PLAY, READY_ROLE, READY_MONOLOGUE, MEMORIZE }
     private enum SpeechState { LOADING, READY, UNAVAILABLE }
 
     private final Handler main = new Handler(Looper.getMainLooper());
@@ -156,6 +157,7 @@ public final class MainActivity extends Activity {
     private SharedPreferences preferences;
     private ScriptLibrary library;
     private Ui ui;
+    private ReadyScreens ready;
 
     private LinearLayout header;
     private LinearLayout content;
@@ -285,6 +287,7 @@ public final class MainActivity extends Activity {
         ui = new Ui(this);
         preferences = getSharedPreferences("script_prep", MODE_PRIVATE);
         library = new ScriptLibrary(preferences);
+        ready = new ReadyScreens(this, ui, preferences, readyHost());
         Analytics.setUp(preferences, library);
         neural = NeuralVoice.get(this);
         studio = StudioVoices.get(this);
@@ -303,11 +306,15 @@ public final class MainActivity extends Activity {
         billing.setExtraListener(this::onExtraPaid);
         drawBehindSystemBars();
         if (state != null) {
-            script = state.getString("script", "");
             scriptTitle = state.getString("title", "");
-            savedScript = state.getString("saved_script", script);
             savedTitle = state.getString("saved_title", scriptTitle);
             scriptId = state.getString("script_id");
+            // A text of the library is read from there again: a whole play twice in the saved state
+            // is more than Android lets an app keep.
+            ScriptLibrary.Script stored = scriptId == null ? null : library.find(scriptId);
+            script = state.getString("script", stored == null ? "" : stored.text);
+            savedScript = state.getString("saved_script", stored == null ? script : stored.text);
+            ready.restore(state);
             editorReturn = Screen.valueOf(state.getString("editor_return", Screen.HOME.name()));
             String restoredScreen = state.getString("screen", Screen.HOME.name());
             screen = "ROLES".equals(restoredScreen) ? Screen.SETUP : Screen.valueOf(restoredScreen);
@@ -419,9 +426,16 @@ public final class MainActivity extends Activity {
     protected void onSaveInstanceState(Bundle state) {
         super.onSaveInstanceState(state);
         boolean editing = screen == Screen.EDITOR && editor != null;
-        state.putString("script", editing ? editor.getText().toString() : script);
+        String open = editing ? editor.getText().toString() : script;
+        ScriptLibrary.Script stored = scriptId == null ? null : library.find(scriptId);
+        if (stored == null || !stored.text.equals(open)) {
+            state.putString("script", open);
+        }
+        if (stored == null ? !savedScript.equals(open) : !stored.text.equals(savedScript)) {
+            state.putString("saved_script", savedScript);
+        }
+        ready.save(state);
         state.putString("title", editing ? titleField.getText().toString() : scriptTitle);
-        state.putString("saved_script", savedScript);
         state.putString("saved_title", savedTitle);
         state.putString("script_id", scriptId);
         state.putString("editor_return", editorReturn.name());
@@ -517,6 +531,10 @@ public final class MainActivity extends Activity {
         } else if (screen == Screen.PREMIUM) {
             // Premium can be opened over a running rehearsal, which back never steps into otherwise.
             show(premiumReturn, false);
+        } else if (screen == Screen.REHEARSAL) {
+            show(Screen.SETUP, false);
+        } else if (screen == Screen.MEMORIZE && ready.stepBack()) {
+            return;
         } else if (screen != Screen.HOME) {
             goBack();
         } else {
@@ -1163,7 +1181,7 @@ public final class MainActivity extends Activity {
      * already on the way back, which makes this a step back to it.
      */
     private void show(Screen target, boolean remember) {
-        if (target == Screen.HOME) {
+        if (tabOf(target) != null) {
             history.clear();
             ensembleReturn = null;
         } else {
@@ -1237,7 +1255,7 @@ public final class MainActivity extends Activity {
      */
     private void goBack() {
         Screen previous = history.isEmpty() ? Screen.HOME : history.remove(history.size() - 1);
-        if (previous != Screen.HOME && needsText(previous) && fullScene == null) {
+        if (needsText(previous) && fullScene == null) {
             previous = Screen.HOME;
         }
         if (previous != Screen.HOME) {
@@ -1263,12 +1281,153 @@ public final class MainActivity extends Activity {
         show(Screen.PREMIUM);
     }
 
+    // ---------------------------------------------------------------- Main screens
+
+    /** The tab a main screen belongs to; null for the screens that are opened from one. */
+    private static Tabs.Tab tabOf(Screen target) {
+        return switch (target) {
+            case HOME -> Tabs.Tab.PRACTISE;
+            case READY -> Tabs.Tab.READY;
+            case SETTINGS -> Tabs.Tab.PROFILE;
+            default -> null;
+        };
+    }
+
+    private void openTab(Tabs.Tab tab) {
+        hideKeyboard();
+        switch (tab) {
+            case PRACTISE -> show(Screen.HOME);
+            case READY -> show(Screen.READY);
+            case TEAM -> openEnsemble();
+            case PROFILE -> show(Screen.SETTINGS);
+        }
+    }
+
+    private static Screen screenOf(ReadyScreens.Page page) {
+        return switch (page) {
+            case LIST -> Screen.READY;
+            case PLAY -> Screen.READY_PLAY;
+            case ROLE -> Screen.READY_ROLE;
+            case MONOLOGUE -> Screen.READY_MONOLOGUE;
+            case MEMORIZE -> Screen.MEMORIZE;
+        };
+    }
+
+    private ReadyScreens.Host readyHost() {
+        return new ReadyScreens.Host() {
+            @Override
+            public LinearLayout content() {
+                return content;
+            }
+
+            @Override
+            public LinearLayout header() {
+                return header;
+            }
+
+            @Override
+            public LinearLayout topBar(int icon, String title, Runnable navigate) {
+                return MainActivity.this.topBar(icon, title, navigate);
+            }
+
+            @Override
+            public LinearLayout footerBar() {
+                return MainActivity.this.footerBar();
+            }
+
+            @Override
+            public void render() {
+                MainActivity.this.render();
+            }
+
+            @Override
+            public void open(ReadyScreens.Page page) {
+                show(screenOf(page));
+            }
+
+            @Override
+            public void back() {
+                goBack();
+            }
+
+            @Override
+            public void choose(ReadyScreens.Choice choice) {
+                openReadyText(choice);
+            }
+        };
+    }
+
+    /**
+     * Puts a ready text in the library and starts with it. A copy that is already there is kept as it
+     * is, with the user's own edits; when its scenes changed, they pick the scene themselves.
+     */
+    private void openReadyText(ReadyScreens.Choice choice) {
+        ScriptLibrary.Script entry = library.find(choice.id);
+        if (entry == null) {
+            library.put(choice.id, choice.title, choice.text, choice.category, choice.language);
+            Analytics.textSaved(this, preferences, "ready_text", choice.category.name());
+            entry = library.find(choice.id);
+        }
+        if (choice.action == ReadyScreens.Action.ADD) {
+            // The memorising screen adds its text quietly on the way.
+            if (screen != Screen.READY_MONOLOGUE) {
+                notifyUser(R.string.ready_added);
+            }
+            return;
+        }
+        category = entry.category;
+        language = entry.language;
+        Scene parsed = parseScript(entry.text);
+        if (parsed.roles.isEmpty()) {
+            openEditor(entry.id, entry.title, entry.text);
+            return;
+        }
+        scriptId = entry.id;
+        scriptTitle = entry.title;
+        script = entry.text;
+        fullScene = parsed;
+        reviewBase = null;
+        boolean sameScenes = choice.section < 0 || parsed.sections.size() == choice.sections;
+        sectionIndex = sameScenes && choice.section < parsed.sections.size() ? choice.section : -1;
+        scene = parsed.forSection(sectionIndex);
+        rememberSection();
+        if (choice.role != null && scene.roles.contains(choice.role)) {
+            pickRole(choice.role);
+        }
+        ensureRole();
+        if (choice.action == ReadyScreens.Action.FILM) {
+            if (premium()) {
+                openVideo();
+            } else {
+                showPaywall(R.string.selftape_title);
+            }
+            return;
+        }
+        history.clear();
+        if (!sameScenes) {
+            show(Screen.SECTIONS, false);
+            return;
+        }
+        mode = choice.action == ReadyScreens.Action.LISTEN ? Mode.LISTEN : Mode.PRACTICE;
+        resetReport();
+        beginRehearsal(0);
+    }
+
+    private static final String SECTION_PREFIX = "section_";
+
+    /** Remembers the scene someone works on, so the text opens there the next time. */
+    private void rememberSection() {
+        if (scriptId != null) {
+            preferences.edit().putInt(SECTION_PREFIX + scriptId, sectionIndex).apply();
+        }
+    }
+
     /**
      * Identifies what the screen shows. Redrawing the same view keeps the scroll position;
      * moving to another screen, text or rehearsal line starts at the top.
      */
     private String scrollKey() {
-        return screen + "|" + scriptId + "|" + sectionIndex
+        return screen + "|" + scriptId + "|" + sectionIndex + "|" + ready.scrollKey()
             + (screen == Screen.REHEARSAL ? "|" + position : "");
     }
 
@@ -1331,6 +1490,14 @@ public final class MainActivity extends Activity {
             case VOICES -> renderVoices();
             case LINES -> renderLines();
             case NOTES -> renderNotes();
+            case READY -> ready.render(ReadyScreens.Page.LIST);
+            case READY_PLAY -> ready.render(ReadyScreens.Page.PLAY);
+            case READY_ROLE -> ready.render(ReadyScreens.Page.ROLE);
+            case READY_MONOLOGUE -> ready.render(ReadyScreens.Page.MONOLOGUE);
+            case MEMORIZE -> ready.render(ReadyScreens.Page.MEMORIZE);
+        }
+        if (tabOf(screen) != null) {
+            Tabs.fill(footer, this, ui, tabOf(screen), this::openTab);
         }
         if (snackbarMessage != null) {
             addSnackbar();
@@ -1381,7 +1548,7 @@ public final class MainActivity extends Activity {
         walkthrough = Walkthrough.show(this, ui, preferences, source, ending -> {
             walkthrough = null;
             switch (ending) {
-                case START -> show(Screen.CATEGORIES);
+                case START -> show(Screen.READY);
                 case SAMPLE -> openSample();
                 case SKIPPED -> {
                     if (screen == Screen.SETUP || screen == Screen.REHEARSAL) {
@@ -1457,7 +1624,7 @@ public final class MainActivity extends Activity {
     }
 
     private void sectionLabel(int label) {
-        content.addView(ui.text(getString(label), Type.OVERLINE, TEXT_TERTIARY), ui.spaced(28));
+        content.addView(ui.text(getString(label), Type.SUBTITLE, TEXT), ui.spaced(28));
     }
 
     private LinearLayout footerBar() {
@@ -1489,91 +1656,164 @@ public final class MainActivity extends Activity {
     // ---------------------------------------------------------------- Home tabs
 
     private void renderLibrary() {
-        LinearLayout bar = topBar(0, null, null);
-        barAction(bar, R.drawable.ic_settings, R.string.settings_tab, view -> show(Screen.SETTINGS));
+        LinearLayout brand = horizontal();
+        brand.setPadding(ui.dp(14), ui.dp(10), ui.dp(20), ui.dp(6));
+        brand.addView(ui.icon(R.drawable.memo_mark, ACCENT, 38));
+        TextView name = ui.text(getString(R.string.app_name), Type.SUBTITLE, TEXT);
+        name.setTextSize(16);
+        name.setTypeface(Ui.BOLD);
+        brand.addView(name, weighted(4, ui));
+        header.addView(brand, Ui.matchWidth());
+
         List<ScriptLibrary.Script> scripts = library.list();
-        if (scripts.isEmpty()) {
+        boolean resume = addResumeCard(scripts);
+        if (scripts.isEmpty() && !resume) {
             renderEmptyLibrary();
             return;
         }
 
-        LinearLayout heading = horizontal();
-        heading.setGravity(Gravity.BOTTOM);
-        LinearLayout titles = new LinearLayout(this);
-        titles.setOrientation(LinearLayout.VERTICAL);
-        titles.addView(Ui.brandOverline(ui.text(getString(R.string.app_name), Type.OVERLINE, ACCENT)));
-        TextView title = ui.text(getString(R.string.scripts_tab), Type.DISPLAY, TEXT);
-        title.setPadding(0, ui.dp(6), 0, 0);
-        titles.addView(title);
-        TextView count = ui.text(getResources().getQuantityString(R.plurals.library_count,
-            scripts.size(), scripts.size()), Type.BODY, TEXT_SECONDARY);
-        count.setPadding(0, ui.dp(4), 0, 0);
-        titles.addView(count);
-        heading.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
-        content.addView(heading, ui.spaced(0));
+        LinearLayout ways = horizontal();
+        ways.setGravity(Gravity.TOP);
+        ways.addView(homeTile(R.drawable.ic_book, R.string.tab_ready, R.string.home_ready_short, true,
+            view -> show(Screen.READY)), new LinearLayout.LayoutParams(0, -1, 1));
+        LinearLayout.LayoutParams second = new LinearLayout.LayoutParams(0, -1, 1);
+        second.leftMargin = ui.dp(12);
+        ways.addView(homeTile(R.drawable.ic_add, R.string.home_add_short_title, R.string.home_add_short, false,
+            view -> startNewText()), second);
+        content.addView(ways, ui.spaced(resume ? 20 : 8));
 
-        // Above the texts, so it stays in reach however many texts there are.
-        boolean ensemble = addEnsembleCard(ui.spaced(20));
-        LinearLayout.LayoutParams first = ui.spaced(ensemble ? 14 : 20);
-        boolean isFirst = true;
-        for (ScriptLibrary.Script entry : scripts) {
-            content.addView(scriptCard(entry), isFirst ? first : ui.spaced(10));
-            isFirst = false;
+        if (!scripts.isEmpty()) {
+            content.addView(ui.text(getString(R.string.home_texts), Type.SUBTITLE, TEXT), ui.spaced(28));
+            List<View> rows = new ArrayList<>();
+            for (ScriptLibrary.Script entry : scripts) {
+                rows.add(scriptRow(entry));
+            }
+            content.addView(ui.box(rows), ui.spaced(12));
         }
-
-        // The library is not empty, so the sample scene is only a small link now.
-        LinearLayout sample = ui.button(getString(R.string.sample_button), R.drawable.ic_play, Kind.TEXT,
-            view -> openSample());
-        content.addView(sample, ui.wrapSpaced(6));
-
-        // Leave room for the floating create button.
-        content.addView(new View(this), new LinearLayout.LayoutParams(-1, ui.dp(72)));
-
-        LinearLayout fab = ui.button(getString(R.string.create_script), R.drawable.ic_add, Kind.PRIMARY,
-            view -> show(Screen.CATEGORIES));
-        fab.setMinimumHeight(ui.dp(56));
-        fab.setElevation(ui.dp(6));
-        FrameLayout.LayoutParams fabParams = new FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM | Gravity.END);
-        fabParams.setMargins(0, 0, ui.dp(20), ui.dp(16));
-        overlay.addView(fab, fabParams);
+        if (preferences.getString(RESUME_PREFIX + "sample", null) == null) {
+            content.addView(centered(ui.button(getString(R.string.sample_button), 0, Kind.TEXT,
+                view -> openSample())), ui.spaced(8));
+        }
     }
 
-    private LinearLayout scriptCard(ScriptLibrary.Script entry) {
-        LinearLayout card = ui.card(SURFACE, view -> openSavedScript(entry));
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(ui.dp(16), ui.dp(14), ui.dp(4), ui.dp(14));
+    private static LinearLayout centered(LinearLayout view) {
+        view.setGravity(Gravity.CENTER);
+        return view;
+    }
 
-        boolean shared = entry.id.startsWith(Ensemble.LOCAL_PREFIX);
-        int[] colors = shared ? new int[] {VIOLET, VIOLET_CONTAINER} : categoryColors(entry.category);
-        card.addView(ui.iconTile(shared ? R.drawable.ic_people : categoryIcon(entry.category),
-            colors[0], colors[1], 48));
+    private LinearLayout homeTile(int drawable, int title, int detail, boolean violet, View.OnClickListener action) {
+        LinearLayout tile = ui.card(violet ? VIOLET_CONTAINER : SURFACE_HIGH, action);
+        tile.setPadding(ui.dp(16), ui.dp(18), ui.dp(12), ui.dp(16));
+        tile.setMinimumHeight(ui.dp(120));
+        tile.addView(ui.icon(drawable, violet ? VIOLET : ACCENT, 28));
+        tile.addView(ui.text(getString(title), Type.SUBTITLE, TEXT), ui.spaced(12));
+        TextView more = ui.text(getString(detail), Type.BODY, violet ? Ui.VIOLET_TEXT : TEXT_SECONDARY);
+        more.setTextSize(14);
+        tile.addView(more, ui.spaced(1));
+        return tile;
+    }
 
+    private static final String LAST_REHEARSED = "last_rehearsed";
+
+    /** The text someone stopped in the middle of, to go on with one tap; false when there is none. */
+    private boolean addResumeCard(List<ScriptLibrary.Script> scripts) {
+        String id = preferences.getString(LAST_REHEARSED, null);
+        String value = id == null ? null : preferences.getString(RESUME_PREFIX + id, null);
+        if (value == null) {
+            return false;
+        }
+        ScriptLibrary.Script entry = null;
+        for (ScriptLibrary.Script script : scripts) {
+            if (script.id.equals(id)) {
+                entry = script;
+            }
+        }
+        boolean sample = "sample".equals(id);
+        if (entry == null && !sample) {
+            return false;
+        }
+        org.json.JSONObject saved;
+        try {
+            saved = new org.json.JSONObject(value);
+        } catch (org.json.JSONException error) {
+            return false;
+        }
+        int line = saved.optInt("position") + 1;
+        int total = Math.max(1, saved.optInt("total"));
+        LinearLayout card = ui.card(ACCENT_CONTAINER, null);
+        card.setPadding(ui.dp(20), ui.dp(20), ui.dp(20), ui.dp(20));
+        card.addView(ui.text(getString(R.string.home_resume), Type.OVERLINE, ON_ACCENT_CONTAINER));
+        TextView title = ui.serif(sample ? getString(R.string.sample_title) : entry.title, 28, TEXT);
+        title.setTypeface(Ui.SERIF_MEDIUM);
+        title.setLineSpacing(0, 1.05f);
+        title.setMaxLines(2);
+        title.setEllipsize(TextUtils.TruncateAt.END);
+        card.addView(title, ui.spaced(2));
+        List<String> where = new ArrayList<>();
+        if (!saved.optString("title").isEmpty()) {
+            where.add(saved.optString("title"));
+        }
+        boolean roles = sample || entry.category.hasRoles();
+        if (roles && !saved.optString("role").isEmpty() && !"LISTEN".equals(saved.optString("mode"))) {
+            where.add(getString(R.string.home_resume_role, properName(saved.optString("role"))));
+        }
+        where.add(getString(roles ? R.string.home_resume_lines : R.string.line_progress, line, total));
+        card.addView(ui.text(TextUtils.join(" · ", where), Type.BODY, ON_ACCENT_CONTAINER), ui.spaced(4));
+        LinearLayout progress = ui.progress(line, total);
+        LinearLayout.LayoutParams bar = new LinearLayout.LayoutParams(-1, ui.dp(6));
+        bar.topMargin = ui.dp(14);
+        card.addView(progress, bar);
+        ScriptLibrary.Script target = entry;
+        LinearLayout go = ui.button(getString(R.string.next_line), R.drawable.ic_play, Kind.PRIMARY, view -> {
+            if (target == null) {
+                openSample();
+            } else {
+                openSavedScript(target);
+            }
+            continueSaved();
+        });
+        go.setMinimumHeight(ui.dp(56));
+        card.addView(go, ui.spaced(16));
+        content.addView(card, ui.spaced(4));
+        return true;
+    }
+
+    /** ECE → Ece, by the rules of the open text's language. */
+    private String properName(String name) {
+        return RoleNames.proper(name, language.locale);
+    }
+
+    private LinearLayout scriptRow(ScriptLibrary.Script entry) {
+        LinearLayout row = horizontal();
+        row.setMinimumHeight(ui.dp(66));
+        row.setPadding(ui.dp(18), ui.dp(11), ui.dp(4), ui.dp(11));
+        row.setBackground(ui.ripple(null, 0x1FFFFFFF));
         LinearLayout labels = new LinearLayout(this);
         labels.setOrientation(LinearLayout.VERTICAL);
-        TextView name = ui.text(entry.title.isEmpty() ? getString(R.string.imported_title) : entry.title,
-            Type.SUBTITLE, TEXT);
-        name.setTextSize(17);
+        TextView name = ui.serif(entry.title.isEmpty() ? getString(R.string.imported_title) : entry.title, 19, TEXT);
+        name.setTypeface(Ui.SERIF_MEDIUM);
+        name.setLineSpacing(0, 1.05f);
         name.setMaxLines(2);
         name.setEllipsize(TextUtils.TruncateAt.END);
         labels.addView(name);
         TextView meta = ui.text(scriptSummary(entry), Type.BODY, TEXT_SECONDARY);
-        meta.setSingleLine(true);
+        meta.setTextSize(14);
+        meta.setMaxLines(2);
         meta.setEllipsize(TextUtils.TruncateAt.END);
-        meta.setPadding(0, ui.dp(3), 0, 0);
-        labels.addView(meta);
-        LinearLayout.LayoutParams labelParams = weighted(14, ui);
-        card.addView(labels, labelParams);
-
+        labels.addView(meta, ui.spaced(2));
+        row.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
         FrameLayout more = ui.iconButton(R.drawable.ic_more,
             getString(R.string.text_actions, entry.title), TEXT_SECONDARY, 0, 44, null);
         more.setOnClickListener(view -> showScriptMenu(view, entry));
-        card.addView(more);
-        card.setOnLongClickListener(view -> {
+        row.addView(more);
+        row.setClickable(true);
+        row.setFocusable(true);
+        row.setOnClickListener(view -> openSavedScript(entry));
+        row.setOnLongClickListener(view -> {
             showScriptMenu(more, entry);
             return true;
         });
-        return card;
+        return row;
     }
 
     private void showScriptMenu(View anchor, ScriptLibrary.Script entry) {
@@ -1600,6 +1840,32 @@ public final class MainActivity extends Activity {
     }
 
     private String scriptSummary(ScriptLibrary.Script entry) {
+        List<String> parts = new ArrayList<>();
+        if (entry.id.startsWith(Ensemble.LOCAL_PREFIX)) {
+            parts.add(getString(R.string.ensemble_title));
+        } else if (!entry.category.hasRoles()) {
+            parts.add(getString(categoryTitle(entry.category)));
+        }
+        if (entry.language != interfaceLanguage()) {
+            parts.add(getString(entry.language.label));
+        }
+        ReadyTexts.Play play = ReadyTexts.playOf(this, entry.id);
+        if (play != null) {
+            // A whole play is long to read through just for its counts.
+            parts.add(ReadyScreens.credit(play.author));
+        } else {
+            Scene parsed = parsedForSummary(entry);
+            parts.add(getResources().getQuantityString(entry.category.hasRoles() ? R.plurals.line_count
+                : R.plurals.part_count, parsed.lines.size(), parsed.lines.size()));
+        }
+        String savedRole = entry.category.hasRoles() ? preferences.getString(ROLE_PREFIX + entry.id, null) : null;
+        if (savedRole != null) {
+            parts.add(getString(R.string.home_resume_role, RoleNames.proper(savedRole, entry.language.locale)));
+        }
+        return TextUtils.join(" · ", parts);
+    }
+
+    private Scene parsedForSummary(ScriptLibrary.Script entry) {
         String key = entry.id + ':' + entry.category.name() + ':' + entry.text.length() + ':' + entry.text.hashCode();
         Scene parsed = parsedCache.get(key);
         if (parsed == null) {
@@ -1609,24 +1875,7 @@ public final class MainActivity extends Activity {
             }
             parsedCache.put(key, parsed);
         }
-        StringBuilder summary = new StringBuilder(getString(entry.id.startsWith(Ensemble.LOCAL_PREFIX)
-            ? R.string.ensemble_title : categoryTitle(entry.category)));
-        if (entry.language != interfaceLanguage()) {
-            summary.append(" · ").append(getString(entry.language.label));
-        }
-        summary.append(" · ");
-        if (entry.category.hasRoles()) {
-            summary.append(getResources().getQuantityString(R.plurals.line_count,
-                parsed.lines.size(), parsed.lines.size()));
-            if (!parsed.roles.isEmpty()) {
-                summary.append(" · ").append(getResources().getQuantityString(R.plurals.role_count,
-                    parsed.roles.size(), parsed.roles.size()));
-            }
-        } else {
-            summary.append(getResources().getQuantityString(R.plurals.part_count,
-                parsed.lines.size(), parsed.lines.size()));
-        }
-        return summary.toString();
+        return parsed;
     }
 
     private void openSample() {
@@ -1640,41 +1889,57 @@ public final class MainActivity extends Activity {
     }
 
     private void renderEmptyLibrary() {
-        content.setGravity(Gravity.CENTER_HORIZONTAL);
-        content.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1));
+        TextView title = ui.text(getString(R.string.home_first_title), Type.DISPLAY, TEXT);
+        title.setTextSize(38);
+        title.setLetterSpacing(-0.02f);
+        title.setLineSpacing(0, 0.98f);
+        content.addView(title, ui.spaced(28));
 
-        ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.memo_badge);
-        logo.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-        content.addView(logo, new LinearLayout.LayoutParams(ui.dp(104), ui.dp(104)));
+        LinearLayout readyCard = ui.card(ACCENT, view -> show(Screen.READY));
+        readyCard.setPadding(ui.dp(16), ui.dp(20), ui.dp(16), ui.dp(16));
+        readyCard.addView(homeHeading(R.drawable.ic_book, R.string.home_ready_title, R.string.home_ready_detail,
+            Ui.ON_ACCENT, Ui.ON_ACCENT, Ui.ON_ACCENT), Ui.matchWidth());
+        readyCard.addView(ready.kindTiles(0xFFFFC6AE, Ui.ON_ACCENT), ui.spaced(16));
+        content.addView(readyCard, ui.spaced(32));
 
-        TextView title = ui.text(getString(R.string.app_name), Type.DISPLAY, TEXT);
-        title.setGravity(Gravity.CENTER);
-        content.addView(title, ui.spaced(24));
-
-        TextView tagline = ui.serif(getString(R.string.memo_tagline), 19, TEXT_SECONDARY);
-        tagline.setTypeface(Typeface.SERIF, Typeface.ITALIC);
-        tagline.setGravity(Gravity.CENTER);
-        content.addView(tagline, ui.spaced(8));
-
-        LinearLayout steps = ui.card(SURFACE, null);
-        steps.setPadding(ui.dp(18), ui.dp(8), ui.dp(18), ui.dp(8));
-        onboardingStep(steps, R.drawable.ic_texts, R.string.onboarding_add);
-        onboardingStep(steps, R.drawable.ic_person, R.string.onboarding_role);
-        onboardingStep(steps, R.drawable.ic_headphones, R.string.onboarding_rehearse);
-        content.addView(steps, ui.spaced(32));
-
-        LinearLayout create = ui.button(getString(R.string.create_first_text), R.drawable.ic_add,
-            Kind.PRIMARY, view -> show(Screen.CATEGORIES));
-        content.addView(create, ui.spaced(28));
-        LinearLayout sample = ui.button(getString(R.string.sample_button), R.drawable.ic_play,
-            Kind.TEXT, view -> openSample());
-        content.addView(sample, ui.spaced(4));
+        LinearLayout own = ui.card(SURFACE_HIGH, view -> startNewText());
+        own.setPadding(ui.dp(16), ui.dp(18), ui.dp(16), ui.dp(18));
+        own.addView(homeHeading(R.drawable.ic_add, R.string.home_add_title, R.string.home_add_detail, ACCENT, TEXT,
+            TEXT_SECONDARY), Ui.matchWidth());
+        content.addView(own, ui.spaced(14));
         if (Ensemble.available(this)) {
-            content.addView(ui.button(getString(R.string.ensemble_title), R.drawable.ic_people,
-                Kind.TEXT, view -> openEnsemble()), ui.spaced(0));
+            LinearLayout join = ui.card(SURFACE_HIGH, view -> openEnsemble());
+            join.setPadding(ui.dp(16), ui.dp(18), ui.dp(16), ui.dp(18));
+            join.addView(homeHeading(R.drawable.ic_people, R.string.home_join_title, R.string.home_join_detail, ACCENT,
+                TEXT, TEXT_SECONDARY), Ui.matchWidth());
+            content.addView(join, ui.spaced(10));
         }
-        content.addView(new View(this), new LinearLayout.LayoutParams(-1, 0, 1));
+        content.addView(centered(ui.button(getString(R.string.home_sample), 0, Kind.TEXT, view -> openSample())),
+            ui.spaced(12));
+    }
+
+    /** An icon, a name with a detail, and an arrow, for the large cards of the first screen. */
+    private LinearLayout homeHeading(int drawable, int title, int detail, int iconColor, int color, int detailColor) {
+        LinearLayout row = horizontal();
+        LinearLayout.LayoutParams glyph = new LinearLayout.LayoutParams(ui.dp(30), ui.dp(30));
+        glyph.leftMargin = ui.dp(4);
+        row.addView(ui.icon(drawable, iconColor, 30), glyph);
+        LinearLayout labels = new LinearLayout(this);
+        labels.setOrientation(LinearLayout.VERTICAL);
+        TextView name = ui.text(getString(title), Type.TITLE, color);
+        name.setTextSize(19);
+        labels.addView(name);
+        labels.addView(ui.text(getString(detail), Type.BODY, detailColor), ui.spaced(1));
+        row.addView(labels, weighted(14, ui));
+        row.addView(ui.icon(R.drawable.ic_chevron_right, color, 24));
+        return row;
+    }
+
+    /** Adds a text: how it comes in is asked first, what kind it is follows from what was read. */
+    private void startNewText() {
+        category = TextCategory.ROLE_REHEARSAL;
+        language = interfaceLanguage();
+        show(Screen.SOURCE);
     }
 
     /** Adds a text with characters to share with the cast: paste, type or import it. */
@@ -1713,27 +1978,6 @@ public final class MainActivity extends Activity {
         content.addView(card, ui.spaced(12));
     }
 
-    /** Entry to ensemble rehearsal, shown when this build carries a Firebase project. */
-    private boolean addEnsembleCard(LinearLayout.LayoutParams params) {
-        if (!Ensemble.available(this)) {
-            return false;
-        }
-        LinearLayout card = ui.card(SURFACE, view -> openEnsemble());
-        card.setOrientation(LinearLayout.HORIZONTAL);
-        card.setGravity(Gravity.CENTER_VERTICAL);
-        card.addView(ui.iconTile(R.drawable.ic_people, VIOLET, VIOLET_CONTAINER, 44));
-        LinearLayout labels = new LinearLayout(this);
-        labels.setOrientation(LinearLayout.VERTICAL);
-        labels.addView(ui.text(getString(R.string.ensemble_title), Type.SUBTITLE, TEXT));
-        TextView detail = ui.text(getString(R.string.ensemble_home_detail), Type.BODY, TEXT_TERTIARY);
-        detail.setPadding(0, ui.dp(2), 0, 0);
-        labels.addView(detail);
-        card.addView(labels, weighted(14, ui));
-        card.addView(ui.icon(R.drawable.ic_chevron_right, TEXT_TERTIARY, 22));
-        content.addView(card, params);
-        return true;
-    }
-
     /** Settings: the ensemble identity, Google or email linking and sign-in, name, sign-out and deletion. */
     private void renderEnsembleAccount() {
         if (!Ensemble.available(this)) {
@@ -1758,11 +2002,11 @@ public final class MainActivity extends Activity {
         if (ensemble.user() == null) {
             account.addView(ui.listRow(R.drawable.ic_people, getString(R.string.ensemble_title),
                 getString(R.string.ensemble_home_detail), view -> openEnsemble()), Ui.matchWidth());
-            account.addView(ui.divider(70));
+            account.addView(ui.divider(0));
             account.addView(ui.listRow(R.drawable.ic_person, getString(R.string.ensemble_sign_in),
                 getString(R.string.ensemble_returning), view -> EnsembleAccount.connectGoogle(this, ensemble, redraw)),
                 Ui.matchWidth());
-            account.addView(ui.divider(70));
+            account.addView(ui.divider(0));
             account.addView(ui.listRow(R.drawable.ic_mail, getString(R.string.email_sign_in_title),
                 getString(R.string.email_sign_in_detail), view -> EnsembleAccount.connectEmail(this, ensemble, redraw)),
                 Ui.matchWidth());
@@ -1771,13 +2015,13 @@ public final class MainActivity extends Activity {
             account.addView(ui.listRow(R.drawable.ic_person, getString(R.string.ensemble_rename),
                 name.isEmpty() ? getString(R.string.ensemble_unnamed) : name,
                 view -> EnsembleAccount.askName(this, ensemble, redraw)), Ui.matchWidth());
-            account.addView(ui.divider(70));
+            account.addView(ui.divider(0));
             if (ensemble.linked()) {
                 if (ensemble.emailUnverified()) {
                     account.addView(ui.listRow(R.drawable.ic_mail, getString(R.string.email_verify),
                         getString(R.string.email_verify_detail, ensemble.user().getEmail()),
                         view -> EnsembleAccount.verifyEmail(this, ensemble, redraw)), Ui.matchWidth());
-                    account.addView(ui.divider(70));
+                    account.addView(ui.divider(0));
                 }
                 account.addView(ui.listRow(R.drawable.ic_close, getString(R.string.ensemble_sign_out),
                     ensemble.user().getEmail(), view -> EnsembleAccount.confirmSignOut(this, ensemble, redraw)),
@@ -1786,12 +2030,12 @@ public final class MainActivity extends Activity {
                 account.addView(ui.listRow(R.drawable.ic_people, getString(R.string.ensemble_link),
                     getString(R.string.ensemble_link_detail), view -> EnsembleAccount.connectGoogle(this, ensemble, redraw)),
                     Ui.matchWidth());
-                account.addView(ui.divider(70));
+                account.addView(ui.divider(0));
                 account.addView(ui.listRow(R.drawable.ic_mail, getString(R.string.email_link),
                     getString(R.string.email_link_detail), view -> EnsembleAccount.connectEmail(this, ensemble, redraw)),
                     Ui.matchWidth());
             }
-            account.addView(ui.divider(70));
+            account.addView(ui.divider(0));
             account.addView(ui.listRow(R.drawable.ic_delete, getString(R.string.account_delete),
                 getString(R.string.account_delete_detail), view -> EnsembleAccount.confirmDelete(this, ensemble, redraw)),
                 Ui.matchWidth());
@@ -1859,7 +2103,7 @@ public final class MainActivity extends Activity {
         row.addView(labels, weighted(14, ui));
         parent.addView(row, Ui.matchWidth());
         if (divider) {
-            parent.addView(ui.divider(70));
+            parent.addView(ui.divider(0));
         }
     }
 
@@ -1933,7 +2177,7 @@ public final class MainActivity extends Activity {
     }
 
     private void renderSettings() {
-        topBar(R.drawable.ic_back, getString(R.string.settings_tab), this::returnToLibrary);
+        content.addView(ui.text(getString(R.string.tab_profile), Type.DISPLAY, TEXT), ui.spaced(8));
 
         sectionLabel(R.string.premium_tab);
         LinearLayout premiumCard = ui.card(premium() ? ACCENT_CONTAINER : SURFACE, null);
@@ -1965,7 +2209,7 @@ public final class MainActivity extends Activity {
                 settingsLanguage = picked;
                 render();
             })), Ui.matchWidth());
-        voice.addView(ui.divider(70));
+        voice.addView(ui.divider(0));
         if (!deviceVoiceAvailable(settingsLanguage)) {
             voice.addView(ui.listRow(R.drawable.ic_volume, getString(R.string.voice_settings),
                 getString(speechState == SpeechState.LOADING ? R.string.speech_loading : R.string.speech_unavailable),
@@ -1981,14 +2225,13 @@ public final class MainActivity extends Activity {
                 voice.addView(ui.listRow(R.drawable.ic_volume, getString(R.string.voice_choose), current,
                     view -> showVoiceOptions()), Ui.matchWidth());
             }
-            voice.addView(ui.divider(70));
+            voice.addView(ui.divider(0));
             voice.addView(ui.listRow(R.drawable.ic_play, getString(R.string.voice_preview),
                 settingsLanguage.sample, view -> previewVoice()), Ui.matchWidth());
         }
         content.addView(voice, ui.spaced(12));
 
         renderAiVoiceSettings();
-
 
         sectionLabel(R.string.backup_title);
         content.addView(ui.text(getString(R.string.backup_description), Type.BODY, TEXT_SECONDARY), ui.spaced(8));
@@ -1998,7 +2241,7 @@ public final class MainActivity extends Activity {
         backup.addView(ui.listRow(R.drawable.ic_file, getString(R.string.backup_export),
             getResources().getQuantityString(R.plurals.library_count, count, count), view -> startBackupExport()),
             Ui.matchWidth());
-        backup.addView(ui.divider(70));
+        backup.addView(ui.divider(0));
         backup.addView(ui.listRow(R.drawable.ic_texts, getString(R.string.backup_import),
             getString(R.string.backup_import_detail), view -> startBackupImport()), Ui.matchWidth());
         content.addView(backup, ui.spaced(12));
@@ -2012,19 +2255,19 @@ public final class MainActivity extends Activity {
                 Tips.setAllOff(preferences, false);
                 showWalkthrough("settings");
             }), Ui.matchWidth());
-        about.addView(ui.divider(70));
+        about.addView(ui.divider(0));
         about.addView(ui.listRow(R.drawable.ic_feedback, getString(R.string.feedback_title),
             getString(R.string.feedback_detail), view -> Feedback.send(this, appVersion())), Ui.matchWidth());
-        about.addView(ui.divider(70));
+        about.addView(ui.divider(0));
         about.addView(ui.listRow(R.drawable.ic_star, getString(R.string.rate_title),
             getString(R.string.rate_detail), view -> {
                 markReviewAsked();
                 Feedback.rate(this);
             }), Ui.matchWidth());
-        about.addView(ui.divider(70));
+        about.addView(ui.divider(0));
         about.addView(ui.listRow(R.drawable.ic_info, getString(R.string.settings_version), appVersion(), null),
             Ui.matchWidth());
-        about.addView(ui.divider(70));
+        about.addView(ui.divider(0));
         about.addView(ui.listRow(R.drawable.ic_book, getString(R.string.licenses_title),
             getString(R.string.licenses_value), view -> showLicenses()), Ui.matchWidth());
         content.addView(about, ui.spaced(10));
@@ -2514,7 +2757,7 @@ public final class MainActivity extends Activity {
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, MAX_SCRIPT_LENGTH);
         editor.setGravity(Gravity.TOP | Gravity.START);
         editor.setMinLines(10);
-        editor.setTypeface(Typeface.SERIF);
+        editor.setTypeface(Ui.SERIF);
         editor.setLineSpacing(ui.dp(4), 1f);
         content.addView(editor, ui.spaced(8));
         updateCounter(counter, editor.length());
@@ -2670,7 +2913,7 @@ public final class MainActivity extends Activity {
         EditText lineField = field(R.string.line_text, found == null ? item.text : text.substring(found[0], found[1]),
             InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES,
             4000);
-        lineField.setTypeface(Typeface.SERIF);
+        lineField.setTypeface(Ui.SERIF);
         lineField.setEnabled(found != null);
         form.addView(lineField, ui.spaced(12));
         if (found == null) {
@@ -2981,10 +3224,6 @@ public final class MainActivity extends Activity {
         }
         FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM);
         params.setMargins(ui.dp(12), 0, ui.dp(12), ui.dp(12));
-        // Sit above the floating create button on the library.
-        if (screen == Screen.HOME && !library.list().isEmpty()) {
-            params.bottomMargin = ui.dp(84);
-        }
         overlay.addView(bar, params);
         snackbarView = bar;
     }
@@ -3003,8 +3242,11 @@ public final class MainActivity extends Activity {
 
     private void beginScript(Scene parsed) {
         fullScene = parsed;
-        sectionIndex = -1;
-        scene = parsed;
+        // The scene worked on the last time; a text with scenes that was never opened asks for one.
+        int savedSection = scriptId == null ? -2 : preferences.getInt(SECTION_PREFIX + scriptId, -2);
+        boolean knownSection = savedSection >= -1 && savedSection < parsed.sections.size();
+        sectionIndex = knownSection ? savedSection : -1;
+        scene = parsed.forSection(sectionIndex);
         // The role picked the last time this text was open, rather than its first role.
         String savedRole = preferences.getString(roleKey(), null);
         if (savedRole != null && parsed.roles.contains(savedRole)) {
@@ -3013,7 +3255,7 @@ public final class MainActivity extends Activity {
         ensureRole();
         // A text opens fresh: back from its first screen leaves it, not the editor it was saved in.
         history.clear();
-        show(hasNamedSections() ? Screen.SECTIONS : Screen.SETUP, false);
+        show(hasNamedSections() && !knownSection ? Screen.SECTIONS : Screen.SETUP, false);
     }
 
     private boolean hasNamedSections() {
@@ -3082,7 +3324,7 @@ public final class MainActivity extends Activity {
             LinearLayout row = sectionRow(i + 1, title, detail, view -> selectSection(index), mine);
             list.addView(row, Ui.matchWidth());
             if (i < fullScene.sections.size() - 1) {
-                list.addView(ui.divider(68));
+                list.addView(ui.divider(0));
             }
         }
         content.addView(list, ui.spaced(10));
@@ -3137,6 +3379,7 @@ public final class MainActivity extends Activity {
     private void selectSection(int index) {
         sectionIndex = index;
         scene = fullScene.forSection(index);
+        rememberSection();
         ensureRole();
         show(Screen.SETUP);
     }
@@ -3245,7 +3488,7 @@ public final class MainActivity extends Activity {
         }
         for (int i = 0; i < rows.size(); i++) {
             if (i > 0) {
-                options.addView(ui.divider(70));
+                options.addView(ui.divider(0));
             }
             options.addView(rows.get(i), Ui.matchWidth());
         }
@@ -3261,7 +3504,7 @@ public final class MainActivity extends Activity {
         if (category.hasRoles()) {
             extras.addView(premiumRow(R.drawable.ic_volume, R.string.cast_title, getString(R.string.cast_value),
                 null, () -> show(Screen.VOICES)), Ui.matchWidth());
-            extras.addView(ui.divider(70));
+            extras.addView(ui.divider(0));
         }
         if (mode == Mode.PRACTICE) {
             boolean on = handsFreeEnabled();
@@ -3270,7 +3513,7 @@ public final class MainActivity extends Activity {
                 unlocked ? ui.toggle(on) : null, this::toggleHandsFree);
             handsFree.setTag(TIP_HANDS_FREE);
             extras.addView(handsFree, Ui.matchWidth());
-            extras.addView(ui.divider(70));
+            extras.addView(ui.divider(0));
         }
         extras.addView(premiumRow(R.drawable.ic_video, R.string.selftape_title, getString(R.string.video_value),
             null, this::openVideo), Ui.matchWidth());
@@ -3398,7 +3641,7 @@ public final class MainActivity extends Activity {
         }
         for (int i = 0; i < rows.size(); i++) {
             if (i > 0) {
-                list.addView(ui.divider(70));
+                list.addView(ui.divider(0));
             }
             list.addView(rows.get(i), Ui.matchWidth());
         }
@@ -3416,10 +3659,10 @@ public final class MainActivity extends Activity {
         if (category.hasRoles()) {
             card.addView(ui.listRow(R.drawable.ic_edit, getString(R.string.lines_title),
                 getString(R.string.edit_lines_detail), view -> editLines()), Ui.matchWidth());
-            card.addView(ui.divider(70));
+            card.addView(ui.divider(0));
             card.addView(ui.listRow(R.drawable.ic_people, getString(R.string.roles_edit),
                 getString(R.string.edit_roles_detail), view -> editSavedRoles()), Ui.matchWidth());
-            card.addView(ui.divider(70));
+            card.addView(ui.divider(0));
         }
         card.addView(ui.listRow(R.drawable.ic_texts, getString(R.string.edit_as_text),
             getString(R.string.edit_text_detail), view -> editCurrent()), Ui.matchWidth());
@@ -3495,7 +3738,7 @@ public final class MainActivity extends Activity {
         card.addView(text, Ui.matchWidth());
         for (String note : line.notes) {
             TextView direction = ui.serif(note, 14, TEXT_TERTIARY);
-            direction.setTypeface(Typeface.SERIF, Typeface.ITALIC);
+            direction.setTypeface(Ui.SERIF_ITALIC);
             direction.setPadding(0, ui.dp(4), ui.dp(12), 0);
             card.addView(direction, Ui.matchWidth());
         }
@@ -3566,7 +3809,7 @@ public final class MainActivity extends Activity {
             4000);
         textField.setMinLines(3);
         textField.setGravity(Gravity.TOP | Gravity.START);
-        textField.setTypeface(Typeface.SERIF);
+        textField.setTypeface(Ui.SERIF);
         form.addView(textField, ui.spaced(6));
 
         form.addView(ui.text(getString(R.string.line_notes), Type.LABEL, TEXT_SECONDARY), ui.spaced(16));
@@ -3972,8 +4215,9 @@ public final class MainActivity extends Activity {
             return;
         }
         try {
-            preferences.edit().putString(resumeKey(), new org.json.JSONObject()
+            preferences.edit().putString(LAST_REHEARSED, castKey()).putString(resumeKey(), new org.json.JSONObject()
                 .put("section", sectionIndex)
+                .put("title", sectionIndex >= 0 ? currentSectionTitle() : "")
                 .put("position", position)
                 .put("total", scene.lines.size())
                 .put("role", role == null ? "" : role)
@@ -4021,18 +4265,7 @@ public final class MainActivity extends Activity {
         if (category.hasRoles() && savedMode == Mode.PRACTICE && target.roles.contains(savedRole)) {
             detail.append(" · ").append(savedRole);
         }
-        LinearLayout card = ui.card(ACCENT_CONTAINER, view -> {
-            sectionIndex = section;
-            scene = target;
-            reviewBase = null;
-            mode = savedMode;
-            if (target.roles.contains(savedRole)) {
-                role = savedRole;
-            }
-            ensureRole();
-            resetReport();
-            beginRehearsal(line);
-        });
+        LinearLayout card = ui.card(ACCENT_CONTAINER, view -> continueSaved());
         card.setBackground(ui.ripple(ui.outlined(ACCENT_CONTAINER, 20, 0x80F4A98A), 0x22FFFFFF));
         card.setOrientation(LinearLayout.HORIZONTAL);
         card.setGravity(Gravity.CENTER_VERTICAL);
@@ -4051,6 +4284,24 @@ public final class MainActivity extends Activity {
         card.addView(labels, weighted(14, ui));
         card.addView(ui.icon(R.drawable.ic_chevron_right, ON_ACCENT_CONTAINER, 22));
         content.addView(card, ui.spaced(12));
+    }
+
+    /** Goes on where the open text was left; stays on its page when that place is gone. */
+    private void continueSaved() {
+        org.json.JSONObject saved = savedPosition();
+        if (saved == null) {
+            return;
+        }
+        sectionIndex = saved.optInt("section", -1);
+        scene = fullScene.forSection(sectionIndex);
+        reviewBase = null;
+        mode = "LISTEN".equals(saved.optString("mode")) ? Mode.LISTEN : Mode.PRACTICE;
+        if (scene.roles.contains(saved.optString("role"))) {
+            role = saved.optString("role");
+        }
+        ensureRole();
+        resetReport();
+        beginRehearsal(saved.optInt("position"));
     }
 
     private void showRoleOptions() {
@@ -4197,7 +4448,7 @@ public final class MainActivity extends Activity {
 
         if (!line.notes.isEmpty()) {
             TextView directions = ui.serif(TextUtils.join("\n", line.notes), 15, TEXT_TERTIARY);
-            directions.setTypeface(Typeface.SERIF, Typeface.ITALIC);
+            directions.setTypeface(Ui.SERIF_ITALIC);
             content.addView(directions, ui.spaced(14));
         }
 
@@ -4210,7 +4461,7 @@ public final class MainActivity extends Activity {
             shown.isEmpty() ? TEXT_TERTIARY : TEXT);
         dialogue.setLineSpacing(ui.dp(6), 1);
         if (shown.isEmpty()) {
-            dialogue.setTypeface(Typeface.SERIF, Typeface.ITALIC);
+            dialogue.setTypeface(Ui.SERIF_ITALIC);
         }
         lineCard.addView(dialogue);
         if (myTurn && !revealLine && lineVisibility != Visibility.FULL) {
@@ -5012,12 +5263,12 @@ public final class MainActivity extends Activity {
             studioEngineLabels.add(rowDetail(engineRow));
         }
         extras.addView(engineRow, Ui.matchWidth());
-        extras.addView(ui.divider(70));
+        extras.addView(ui.divider(0));
         if (engine == Engine.AI && premium() && NeuralVoice.isSupported()
             && neural.state() != NeuralVoice.State.INSTALLED && neural.state() != NeuralVoice.State.LOADING
             && neural.state() != NeuralVoice.State.READY) {
             extras.addView(aiVoiceRow(), Ui.matchWidth());
-            extras.addView(ui.divider(70));
+            extras.addView(ui.divider(0));
         }
         if (engine != Engine.STUDIO || !category.hasRoles()) {
             return;
@@ -5026,7 +5277,7 @@ public final class MainActivity extends Activity {
             if (scriptId != null) {
                 extras.addView(premiumRow(R.drawable.ic_star, R.string.studio_title, getString(R.string.studio_value),
                     null, () -> { }), Ui.matchWidth());
-                extras.addView(ui.divider(70));
+                extras.addView(ui.divider(0));
             }
             return;
         }
@@ -5043,11 +5294,11 @@ public final class MainActivity extends Activity {
                 }), null);
             studioProgressLabels.add(rowDetail(progressRow));
             extras.addView(progressRow, Ui.matchWidth());
-            extras.addView(ui.divider(70));
+            extras.addView(ui.divider(0));
         } else if (waiting) {
             extras.addView(ui.listRow(R.drawable.ic_star, getString(R.string.studio_title),
                 getString(R.string.studio_waiting), null), Ui.matchWidth());
-            extras.addView(ui.divider(70));
+            extras.addView(ui.divider(0));
         }
         boolean idle = !preparing && !waiting;
         // Lines whose answer could not be used twice wait for the actor (Director's notes) instead
@@ -5059,7 +5310,7 @@ public final class MainActivity extends Activity {
                 : getString(R.string.notes_value);
             extras.addView(ui.listRow(R.drawable.ic_list, getString(R.string.notes_title), notesValue,
                 view -> show(Screen.NOTES)), Ui.matchWidth());
-            extras.addView(ui.divider(70));
+            extras.addView(ui.divider(0));
         }
         if (idle && done + blocked < total) {
             String detail = done == 0 ? getString(R.string.studio_none) : getString(R.string.studio_ready, done, total);
@@ -5073,7 +5324,7 @@ public final class MainActivity extends Activity {
             prepare.setMinimumHeight(ui.dp(52));
             box.addView(prepare, ui.spaced(12));
             extras.addView(box, Ui.matchWidth());
-            extras.addView(ui.divider(70));
+            extras.addView(ui.divider(0));
         }
     }
 
@@ -5716,12 +5967,12 @@ public final class MainActivity extends Activity {
                         getString(engine == Engine.DEVICE ? R.string.voice_engine_device
                             : engine == Engine.AI ? R.string.ai_voice_title : R.string.studio_title),
                         view -> chooseVoiceEngine()), Ui.matchWidth());
-                    card.addView(ui.divider(70));
+                    card.addView(ui.divider(0));
                     String status = neural.isReady() ? getString(R.string.ai_voice_preview_detail, aiVoiceName(0))
                         : getString(R.string.ai_voice_loading);
                     card.addView(ui.listRow(R.drawable.ic_play, getString(R.string.voice_preview), status,
                         view -> previewAiVoice(0)), Ui.matchWidth());
-                    card.addView(ui.divider(70));
+                    card.addView(ui.divider(0));
                     card.addView(ui.listRow(R.drawable.ic_delete, getString(R.string.ai_voice_delete), size,
                         view -> confirmAiDelete()), Ui.matchWidth());
                 }

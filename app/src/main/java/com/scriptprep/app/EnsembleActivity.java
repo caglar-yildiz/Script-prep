@@ -354,9 +354,6 @@ public final class EnsembleActivity extends Activity {
     private void pageTitle(String overline, String title, String subtitle) {
         if (overline != null) {
             TextView label = ui.text(overline, Type.OVERLINE, ACCENT);
-            if (overline.equals(getString(R.string.app_name))) {
-                Ui.brandOverline(label);
-            }
             content.addView(label, ui.spaced(12));
         }
         content.addView(ui.text(title, Type.DISPLAY, TEXT), ui.spaced(overline == null ? 16 : 6));
@@ -919,7 +916,7 @@ public final class EnsembleActivity extends Activity {
             if (sceneChoice >= parsed.sections.size()) {
                 sceneChoice = -1;
             }
-            mineCard.addView(ui.divider(70));
+            mineCard.addView(ui.divider(0));
             mineCard.addView(ui.listRow(R.drawable.ic_list, getString(R.string.scene_title),
                 sceneLabel(parsed, sceneChoice), view -> chooseScene(parsed)), Ui.matchWidth());
         }
@@ -933,7 +930,7 @@ public final class EnsembleActivity extends Activity {
                     done++;
                 }
             }
-            mineCard.addView(ui.divider(70));
+            mineCard.addView(ui.divider(0));
             mineCard.addView(ui.listRow(R.drawable.ic_mic, getString(R.string.record_title),
                 getString(R.string.record_progress, done, total), view -> startActivity(
                     RecordLinesActivity.intent(this, production, mine, ensemble.name(), sceneChoice))),

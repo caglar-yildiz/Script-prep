@@ -38,6 +38,16 @@ final class ScriptLibrary {
         return scripts;
     }
 
+    /** The saved text with this id, or null. */
+    Script find(String id) {
+        for (Script script : list()) {
+            if (script.id.equals(id)) {
+                return script;
+            }
+        }
+        return null;
+    }
+
     String save(String id, String title, String text, TextCategory category, ScriptLanguage language) {
         String scriptId = id == null ? UUID.randomUUID().toString() : id;
         List<Script> scripts = list();
