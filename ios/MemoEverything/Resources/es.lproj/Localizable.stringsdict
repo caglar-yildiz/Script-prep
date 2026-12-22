@@ -38,42 +38,6 @@
 			<string>%d textos importados</string>
 		</dict>
 	</dict>
-	<key>ensemble_member_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d miembro</string>
-			<key>many</key>
-			<string>%d miembros</string>
-			<key>other</key>
-			<string>%d miembros</string>
-		</dict>
-	</dict>
-	<key>hint_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d pista</string>
-			<key>many</key>
-			<string>%d pistas</string>
-			<key>other</key>
-			<string>%d pistas</string>
-		</dict>
-	</dict>
 	<key>jump_to_turn</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -126,24 +90,6 @@
 			<string>%d réplicas</string>
 			<key>other</key>
 			<string>%d réplicas</string>
-		</dict>
-	</dict>
-	<key>missed_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d fallada</string>
-			<key>many</key>
-			<string>%d falladas</string>
-			<key>other</key>
-			<string>%d falladas</string>
 		</dict>
 	</dict>
 	<key>ocr_review_message</key>
@@ -264,24 +210,6 @@
 			<string>%1$d escenas</string>
 			<key>other</key>
 			<string>%1$d escenas</string>
-		</dict>
-	</dict>
-	<key>retry_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d repetición</string>
-			<key>many</key>
-			<string>%d repeticiones</string>
-			<key>other</key>
-			<string>%d repeticiones</string>
 		</dict>
 	</dict>
 	<key>role_count</key>

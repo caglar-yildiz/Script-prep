@@ -38,42 +38,6 @@
 			<string>%d testi importati</string>
 		</dict>
 	</dict>
-	<key>ensemble_member_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d membro</string>
-			<key>many</key>
-			<string>%d membri</string>
-			<key>other</key>
-			<string>%d membri</string>
-		</dict>
-	</dict>
-	<key>hint_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d suggerimento</string>
-			<key>many</key>
-			<string>%d suggerimenti</string>
-			<key>other</key>
-			<string>%d suggerimenti</string>
-		</dict>
-	</dict>
 	<key>jump_to_turn</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -126,24 +90,6 @@
 			<string>%d battute</string>
 			<key>other</key>
 			<string>%d battute</string>
-		</dict>
-	</dict>
-	<key>missed_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d sbagliata</string>
-			<key>many</key>
-			<string>%d sbagliate</string>
-			<key>other</key>
-			<string>%d sbagliate</string>
 		</dict>
 	</dict>
 	<key>ocr_review_message</key>
@@ -264,24 +210,6 @@
 			<string>%1$d scene</string>
 			<key>other</key>
 			<string>%1$d scene</string>
-		</dict>
-	</dict>
-	<key>retry_count</key>
-	<dict>
-		<key>NSStringLocalizedFormatKey</key>
-		<string>%#@count@</string>
-		<key>count</key>
-		<dict>
-			<key>NSStringFormatSpecTypeKey</key>
-			<string>NSStringPluralRuleType</string>
-			<key>NSStringFormatValueTypeKey</key>
-			<string>d</string>
-			<key>one</key>
-			<string>%d ripetizione</string>
-			<key>many</key>
-			<string>%d ripetizioni</string>
-			<key>other</key>
-			<string>%d ripetizioni</string>
 		</dict>
 	</dict>
 	<key>role_count</key>

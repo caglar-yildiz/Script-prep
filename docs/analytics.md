@@ -15,7 +15,7 @@ Android uygulaması Firebase projesi `memo-70a45` üzerinden **Google Analytics 
 | `tutorial_begin` | Tanıtım turu açıldı | `source`: `first_launch` ya da `settings` |
 | `tutorial_complete` | Tur son sayfada bir seçimle bitti | `ending`: `sample` (örnek sahne) ya da `first_text` (ilk metni ekle) |
 | `tutorial_skip` | Tur Atla ya da Geri ile kapatıldı | `page`: hangi sayfada (1–5) |
-| `first_text_added` | Bu kurulumun kaydettiği ilk metin (bir kez) | `source`: `editor`, `pdf_part`, `line_edit`; `category` |
+| `first_text_added` | Bu kurulumun kaydettiği ilk metin (bir kez) | `source`: `editor`, `pdf_part`, `line_edit`, `ready_text` (hazır metinden); `category` |
 | `first_rehearsal_start` | Bu kurulumun başlattığı ilk prova (bir kez) | `mode`: `practice` ya da `listen`; `category` |
 | `rehearsal_start` | Her prova başlangıcı | `mode`, `category` |
 | `rehearsal_complete` | Prova son repliğe kadar gitti | `mode`, `category` |
