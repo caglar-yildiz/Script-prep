@@ -574,6 +574,8 @@
 "text_cleared" = "Testo cancellato";
 "text_deleted" = "“%1$@” eliminato";
 "text_language" = "Lingua del testo";
+"text_team_open_detail" = "Ruoli, membri e registrazione delle tue battute";
+"text_team_share_detail" = "Invialo alla compagnia; ognuno registra il suo ruolo";
 "tidy_partial" = "L’IA ha sistemato solo %1$d pagine su %2$d: per le altre non era raggiungibile, quindi restano come le ha lette il telefono, copertina e prefazione comprese. Importa di nuovo più tardi per sistemarle tutte.";
 "tip_flow_body" = "Vedi tutte le battute della scena, con le tue evidenziate, e salta a quella che vuoi.";
 "tip_flow_title" = "Panoramica della scena";
