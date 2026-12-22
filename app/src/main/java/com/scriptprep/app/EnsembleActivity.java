@@ -221,6 +221,7 @@ public final class EnsembleActivity extends Activity {
             public void done(List<Ensemble.Member> value) {
                 busy = false;
                 members = value;
+                recordings.rememberCast(production.id, value);
                 render();
                 syncRecordings(null);
             }
