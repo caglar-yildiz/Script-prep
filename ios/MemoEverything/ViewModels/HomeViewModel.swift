@@ -141,8 +141,9 @@ final class HomeViewModel: ObservableObject, AppFeature {
         app.ensembleOpen = true
     }
 
-    /// Opens the local copy of a shared text, starting with the actor's first role.
-    func openEnsembleCopy(_ id: String, role ensembleRole: String?) {
+    /// Opens the local copy of a shared text, starting with the actor's first role and, when one
+    /// was picked in the group, in that scene.
+    func openEnsembleCopy(_ id: String, role ensembleRole: String?, section: Int = -1) {
         // The ensemble screen has just synced; read the recordings again.
         rehearsal.forgetCastRecordings()
         guard let entry = library.list().first(where: { $0.id == id }) else {
@@ -152,6 +153,9 @@ final class HomeViewModel: ObservableObject, AppFeature {
             session.rememberRole(ensembleRole, for: id)
         }
         openSavedScript(entry)
+        if let fullScene = session.fullScene, section >= 0, section < fullScene.sections.count {
+            session.selectSection(section)
+        }
     }
 
     // MARK: - Delete

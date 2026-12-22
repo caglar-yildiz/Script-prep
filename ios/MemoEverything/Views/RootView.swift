@@ -106,8 +106,8 @@ struct RootView: View {
                     switch outcome {
                     case .addText:
                         model.home.startTextForEnsemble()
-                    case .rehearse(let id, let role):
-                        model.home.openEnsembleCopy(id, role: role)
+                    case .rehearse(let id, let role, let section):
+                        model.home.openEnsembleCopy(id, role: role, section: section)
                     case .premium:
                         model.openPremium()
                     case .closed:

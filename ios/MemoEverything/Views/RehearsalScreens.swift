@@ -104,6 +104,12 @@ struct SectionsScreen: View {
 struct SetupScreen: View {
     @EnvironmentObject var model: AppViewModel
     @ObservedObject var neural = NeuralVoiceController.shared
+    @State private var settingsOpen = false
+
+    private var settingsSummary: String {
+        let speed = model.settings.speedLabel(model.settings.readingSpeed)
+        return model.rehearsal.mode == .practice ? speed + " · " + L(model.rehearsal.lineVisibility.labelKey) : speed
+    }
 
     var body: some View {
         let scene = model.session.scene
@@ -160,27 +166,10 @@ struct SetupScreen: View {
                     ListRow(icon: "ic_person", title: L("your_role"), value: model.session.role, action: model.session.showRoleOptions)
                     RowDivider()
                 }
-                if model.rehearsal.mode == .practice {
-                    ListRow(icon: "ic_eye", title: L("visibility_title"), value: L(model.rehearsal.lineVisibility.labelKey),
-                            action: model.rehearsal.showVisibilityOptions)
-                    RowDivider()
-                }
-                ListRow(icon: "ic_next", title: L("speed_title"), value: model.settings.speedLabel(model.settings.readingSpeed),
-                        action: model.settings.showSpeedOptions)
-                if hasRoles, model.session.scriptId?.hasPrefix(EnsembleRules.localPrefix) == true {
-                    // A shared text: the cast's recordings, or the voices the actor picked in the app.
-                    let team = model.rehearsal.useTeamRecordings
-                    RowDivider()
-                    ListRow(icon: "ic_people", title: L("team_voices_title"),
-                            value: L(team ? "team_voices_on" : "team_voices_off"),
-                            action: model.rehearsal.toggleTeamRecordings) { ToggleKnob(on: team) }
-                }
-                if model.rehearsal.mode == .practice {
-                    RowDivider()
-                    ListRow(icon: "ic_volume", title: L("turn_cue_title"),
-                            value: L(model.settings.turnCueOn ? "turn_cue_on" : "turn_cue_off"),
-                            action: model.settings.toggleTurnCue) { ToggleKnob(on: model.settings.turnCueOn) }
-                }
+                // Speed, what shows of the actor's line, the turn cue and the cast's voices: one panel,
+                // also open during the rehearsal.
+                ListRow(icon: "ic_settings", title: L("rehearsal_settings_title"), value: settingsSummary,
+                        action: { settingsOpen = true })
                 if model.session.hasNamedSections {
                     RowDivider()
                     ListRow(icon: "ic_list", title: L("scene_title"), value: model.session.currentSectionTitle,
@@ -211,12 +200,32 @@ struct SetupScreen: View {
                 premiumRow("ic_video", "selftape_title", L("video_value"), open: model.rehearsal.openVideo)
             }
             .padding(.top, 10)
+
+            // Editing in one place: the lines, the characters, or the plain text.
+            SectionLabel(key: "edit_section")
+            RowGroup {
+                if hasRoles {
+                    ListRow(icon: "ic_edit", title: L("lines_title"), value: L("edit_lines_detail"),
+                            action: model.lines.editLines)
+                    RowDivider()
+                    ListRow(icon: "ic_people", title: L("roles_edit"), value: L("edit_roles_detail"),
+                            action: model.lines.editSavedRoles)
+                    RowDivider()
+                }
+                ListRow(icon: "ic_texts", title: L("edit_as_text"), value: L("edit_text_detail"),
+                        action: model.editor.editCurrent)
+            }
+            .padding(.top, 10)
         }, footer: {
             FooterBar {
                 MemoButton(L(model.rehearsal.mode == .listen ? "listen_start" : "practice_start"), icon: "ic_play",
                            kind: .primary, fill: true, height: 56, action: model.rehearsal.startRehearsal)
             }
         })
+        .sheet(isPresented: $settingsOpen) {
+            RehearsalSettingsSheet { settingsOpen = false }
+                .environmentObject(model)
+        }
     }
 
     private func modeChoice(_ destination: RehearsalMode, _ title: String, _ icon: String) -> some View {
@@ -435,6 +444,7 @@ struct ReaderScreen: View {
 /// The rehearsal: one line at a time, partner lines read aloud.
 struct RehearsalScreen: View {
     @EnvironmentObject var model: AppViewModel
+    @State private var settingsOpen = false
     @ObservedObject var neural = NeuralVoiceController.shared
 
     var body: some View {
@@ -449,6 +459,7 @@ struct RehearsalScreen: View {
                             model.dialog = DialogItem(kind: .overview)
                         }
                     }
+                    BarAction(icon: "ic_settings", label: "rehearsal_settings_title") { settingsOpen = true }
                     if model.rehearsal.mode == .practice && model.rehearsal.position < total {
                         let on = model.rehearsal.handsFreeEnabled
                         BarAction(icon: on ? "ic_mic" : "ic_mic_off", label: on ? "hands_free_disable" : "hands_free_enable",
@@ -487,6 +498,10 @@ struct RehearsalScreen: View {
             }
         })
         .onAppear(perform: model.updateIdleTimer)
+        .sheet(isPresented: $settingsOpen) {
+            RehearsalSettingsSheet { settingsOpen = false }
+                .environmentObject(model)
+        }
     }
 
     @ViewBuilder private var lineContent: some View {
@@ -968,5 +983,71 @@ struct TeamRow: View {
             }
             .padding(.top, 12)
         }
+    }
+}
+
+/// The rehearsal's settings in one panel, from the text page or during the rehearsal: what shows
+/// of the actor's line, speed, the turn cue, the cast's voices and voice advance. A choice closes
+/// the panel and opens its list; a switch flips in place.
+struct RehearsalSettingsSheet: View {
+    @EnvironmentObject var model: AppViewModel
+    let close: () -> Void
+
+    var body: some View {
+        let hasRoles = model.session.category.hasRoles
+        let practice = model.rehearsal.mode == .practice
+        ScrollView {
+            VStack(alignment: .leading, spacing: 0) {
+                Styled(L("rehearsal_settings_title"), .title).padding(.top, 20)
+                RowGroup {
+                    if practice {
+                        ListRow(icon: "ic_eye", title: L("visibility_title"), value: L(model.rehearsal.lineVisibility.labelKey),
+                                action: { then(model.rehearsal.showVisibilityOptions) })
+                        RowDivider()
+                    }
+                    ListRow(icon: "ic_next", title: L("speed_title"), value: model.settings.speedLabel(model.settings.readingSpeed),
+                            action: { then(model.settings.showSpeedOptions) })
+                    if practice {
+                        RowDivider()
+                        ListRow(icon: "ic_volume", title: L("turn_cue_title"),
+                                value: L(model.settings.turnCueOn ? "turn_cue_on" : "turn_cue_off"),
+                                action: model.settings.toggleTurnCue) { ToggleKnob(on: model.settings.turnCueOn) }
+                    }
+                    if hasRoles, model.session.scriptId?.hasPrefix(EnsembleRules.localPrefix) == true {
+                        // A shared text: the cast's recordings, or the voices the actor picked in the app.
+                        let team = model.rehearsal.useTeamRecordings
+                        RowDivider()
+                        ListRow(icon: "ic_people", title: L("team_voices_title"),
+                                value: L(team ? "team_voices_on" : "team_voices_off"),
+                                action: model.rehearsal.toggleTeamRecordings) { ToggleKnob(on: team) }
+                    }
+                    if practice {
+                        let on = model.rehearsal.handsFreeEnabled
+                        RowDivider()
+                        if model.subscription.premium {
+                            ListRow(icon: "ic_mic", title: L("premium_voice_cue"),
+                                    value: L(on ? "hands_free_on" : "hands_free_off"),
+                                    action: model.rehearsal.toggleHandsFree) { ToggleKnob(on: on) }
+                        } else {
+                            ListRow(icon: "ic_mic", title: L("premium_voice_cue"),
+                                    value: L(on ? "hands_free_on" : "hands_free_off"),
+                                    action: { then { model.subscription.showPaywall("premium_voice_cue") } }) { PremiumBadge() }
+                        }
+                    }
+                }
+                .padding(.top, 14)
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 20)
+        }
+        .background(Palette.background.ignoresSafeArea())
+        .presentationDetents([.medium, .large])
+        .preferredColorScheme(.dark)
+    }
+
+    /// Closes the panel, then opens a list or a dialog once the sheet has gone.
+    private func then(_ action: @escaping () -> Void) {
+        close()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4, execute: action)
     }
 }

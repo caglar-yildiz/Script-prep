@@ -132,7 +132,7 @@ enum EnsembleAccount {
 enum EnsembleOutcome {
     case closed
     case addText
-    case rehearse(id: String, role: String?)
+    case rehearse(id: String, role: String?, section: Int)
     /// A second group was turned down; the app opens Premium.
     case premium
 }
@@ -150,6 +150,8 @@ final class EnsembleState: ObservableObject {
     @Published var members: [EnsembleController.Member]?
     @Published var signedIn = EnsembleController.shared.user != nil
     @Published var recordingFor: (EnsembleController.Production, [String])?
+    /// The scene picked in the open group for recording and rehearsing; -1 for the whole text.
+    @Published var sceneChoice = -1
     var openId: String?
     var pendingCode: String?
     let recordings = EnsembleRecordings()
@@ -216,7 +218,7 @@ struct EnsembleView: View {
         }
         .fullScreenCover(isPresented: Binding(get: { state.recordingFor != nil }, set: { if !$0 { state.recordingFor = nil } })) {
             if let pair = state.recordingFor {
-                RecordLinesView(production: pair.0, roles: pair.1, name: ensemble.name) {
+                RecordLinesView(production: pair.0, roles: pair.1, name: ensemble.name, section: state.sceneChoice) {
                     state.recordingFor = nil
                 }
                 .environmentObject(model)
@@ -293,6 +295,7 @@ struct EnsembleView: View {
     // MARK: Navigation
 
     private func showList() {
+        state.sceneChoice = -1
         state.page = .list
         state.production = nil
         state.members = nil
@@ -742,6 +745,11 @@ struct EnsembleView: View {
             ListRow(icon: "ic_person", title: L("ensemble_choose_roles"),
                     value: mine.isEmpty ? L("ensemble_no_roles") : mine.joined(separator: ", "),
                     action: { chooseRoles(parsed.roles, mine) })
+            if parsed.sections.contains(where: { !$0.title.isEmpty }) {
+                RowDivider()
+                ListRow(icon: "ic_list", title: L("scene_title"), value: sceneLabel(parsed, state.sceneChoice),
+                        action: { chooseScene(parsed) })
+            }
             if !mine.isEmpty {
                 let own = EnsembleRules.ownLines(parsed, roles: mine)
                 let done = own.filter {
@@ -902,7 +910,23 @@ struct EnsembleView: View {
         syncRecordings {
             state.busy = false
             saveLocalCopy(production)
-            finish(.rehearse(id: EnsembleRules.localPrefix + production.id, role: role))
+            finish(.rehearse(id: EnsembleRules.localPrefix + production.id, role: role, section: state.sceneChoice))
+        }
+    }
+
+    private func sceneLabel(_ parsed: ScriptScene, _ index: Int) -> String {
+        guard index >= 0, index < parsed.sections.count else {
+            return L("record_whole_text")
+        }
+        let title = parsed.sections[index].title
+        return title.isEmpty ? L("scene_title") + " \(index + 1)" : title
+    }
+
+    /// Picks the scene that recording and Rehearse start in.
+    private func chooseScene(_ parsed: ScriptScene) {
+        let options = [sceneLabel(parsed, -1)] + parsed.sections.indices.map { sceneLabel(parsed, $0) }
+        model.choose(L("scene_title"), options, selected: state.sceneChoice + 1) { picked in
+            state.sceneChoice = picked - 1
         }
     }
 }
