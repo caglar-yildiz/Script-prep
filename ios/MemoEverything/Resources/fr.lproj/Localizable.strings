@@ -567,6 +567,8 @@
 "text_cleared" = "Texte effacé";
 "text_deleted" = "« %1$@ » supprimé";
 "text_language" = "Langue du texte";
+"text_team_open_detail" = "Rôles, membres et enregistrement de tes répliques";
+"text_team_share_detail" = "Envoie-le à ta troupe ; chacun enregistre son rôle";
 "tidy_partial" = "L’IA n’a mis en forme que %1$d pages sur %2$d : elle était injoignable pour les autres, qui restent telles que le téléphone les a lues, couverture et préface comprises. Importe à nouveau plus tard pour toutes les mettre en forme.";
 "tip_flow_body" = "Vois toutes les répliques de la scène, les tiennes en évidence, et va directement à n’importe laquelle.";
 "tip_flow_title" = "Vue de la scène";

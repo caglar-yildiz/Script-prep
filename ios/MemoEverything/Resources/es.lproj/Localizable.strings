@@ -567,6 +567,8 @@
 "text_cleared" = "Texto borrado";
 "text_deleted" = "«%1$@» eliminado";
 "text_language" = "Idioma del texto";
+"text_team_open_detail" = "Papeles, miembros y grabar tus frases";
+"text_team_share_detail" = "Envíalo a tu elenco; cada uno graba su papel";
 "tidy_partial" = "La IA solo ordenó %1$d de %2$d páginas: no pudo alcanzarse para el resto, que quedan como las leyó el teléfono, portada y prólogo incluidos. Vuelve a importar más tarde para ordenarlas todas.";
 "tip_flow_body" = "Ve todas las réplicas de la escena, con las tuyas resaltadas, y salta a cualquiera.";
 "tip_flow_title" = "Vista de la escena";

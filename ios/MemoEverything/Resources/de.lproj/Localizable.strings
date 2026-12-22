@@ -567,6 +567,8 @@
 "text_cleared" = "Text geleert";
 "text_deleted" = "„%1$@“ gelöscht";
 "text_language" = "Textsprache";
+"text_team_open_detail" = "Rollen, Mitglieder und deine Texte aufnehmen";
+"text_team_share_detail" = "An dein Ensemble senden; alle nehmen ihre Rolle auf";
 "tidy_partial" = "Die KI hat nur %1$d von %2$d Seiten überarbeitet: Für die übrigen war sie nicht erreichbar, sie stehen so da, wie das Telefon sie gelesen hat, samt Titelblatt und Vorwort. Importiere später erneut, um alle zu überarbeiten.";
 "tip_flow_body" = "Sieh alle Repliken der Szene, deine hervorgehoben, und spring zu jeder davon.";
 "tip_flow_title" = "Szenenübersicht";

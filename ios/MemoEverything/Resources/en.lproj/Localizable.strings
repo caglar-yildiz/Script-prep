@@ -567,6 +567,8 @@
 "text_cleared" = "Text cleared";
 "text_deleted" = "“%1$@” deleted";
 "text_language" = "Text language";
+"text_team_open_detail" = "Roles, members and recording your lines";
+"text_team_share_detail" = "Send it to your cast; everyone records their own role";
 "tidy_partial" = "Pages tidied by AI: %1$d of %2$d. It could not be reached for the rest, so they are as the phone read them, covers and prefaces included. Import again later to tidy them all.";
 "tip_flow_body" = "See every line of the scene, with yours highlighted, and jump to any of them.";
 "tip_flow_title" = "Scene overview";

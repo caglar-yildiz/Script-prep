@@ -567,6 +567,8 @@
 "text_cleared" = "Texto apagado";
 "text_deleted" = "“%1$@” excluído";
 "text_language" = "Idioma do texto";
+"text_team_open_detail" = "Papéis, membros e gravar suas falas";
+"text_team_share_detail" = "Envie ao elenco; cada um grava o seu papel";
 "tidy_partial" = "A IA organizou só %1$d de %2$d páginas: não foi possível alcançá-la para o resto, que ficou como o telefone leu, capa e prefácio incluídos. Importe de novo mais tarde para organizar todas.";
 "tip_flow_body" = "Veja todas as falas da cena, com as suas destacadas, e pule para qualquer uma.";
 "tip_flow_title" = "Visão da cena";
