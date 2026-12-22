@@ -409,6 +409,11 @@
     <string name="overview_title">Sahne akışı</string>
     <string name="overview_hint">Oradan prova yapmak için bir repliğe dokun.</string>
     <string name="lines_title">Replikleri düzenle</string>
+    <string name="rehearsal_settings_title">Prova ayarları</string>
+    <string name="edit_section">Düzenle</string>
+    <string name="edit_lines_detail">Repliği değiştir, ekle ya da sil</string>
+    <string name="edit_roles_detail">Karakter adını düzelt ya da birleştir</string>
+    <string name="edit_text_detail">Bütün metin tek alanda</string>
     <string name="lines_hint">Değiştirmek için bir repliğe dokun. Araya replik ya da not eklemek veya silmek için ⋮ menüsünü kullan.</string>
     <string name="line_edit">Repliği düzenle</string>
     <string name="line_add_below">Altına replik ekle</string>
@@ -435,7 +440,11 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ekip provası</string>
+    <string name="text_team_open_detail">Roller, üyeler ve repliklerini kaydetme</string>
+    <string name="text_team_share_detail">Ekibine gönder, herkes kendi rolünü kaydetsin</string>
     <string name="ensemble_home_detail">Metni ekibinle paylaş, birlikte prova edin.</string>
+    <string name="ensemble_more_groups_title">Birden fazla ekip</string>
+    <string name="ensemble_more_groups_message">Bir ekip ücretsiz. Aynı anda birden fazla ekipte prova etmek Premium’a dahil.</string>
     <string name="ensemble_sign_in_title">Ekibinle prova et</string>
     <string name="ensemble_sign_in_body">Adını yaz, ekibin seni bu adla görsün. Hesap açman gerekmez.</string>
     <string name="ensemble_sign_in">Google ile giriş yap</string>
@@ -506,6 +515,8 @@
     <string name="record_again">Yeniden çek</string>
     <string name="record_start">Kaydet</string>
     <string name="record_next">Sonraki replik</string>
+    <string name="record_whole_text">Tüm metin</string>
+    <string name="record_show_scene">Sahneyi göster</string>
     <string name="record_failed">Kayıt yapılamadı. Mikrofonu başka bir uygulamanın kullanmadığından emin ol.</string>
     <string name="record_silent">Bu çekimde mikrofondan hiç ses gelmedi, o yüzden kaydedilmedi. Mikrofon erişiminin açık olduğundan ve başka bir uygulamanın mikrofonu kullanmadığından emin olup yeniden dene.</string>
     <string name="record_too_short">Çok kısa. Biraz daha uzun bas.</string>
@@ -727,4 +738,7 @@
     <string name="feedback_no_app">E-posta uygulaması ya da tarayıcı bulunamadı.</string>
     <string name="rate_title">Memo Everything’i değerlendir</string>
     <string name="rate_detail">Google Play’deki yorumun, diğer oyuncuların uygulamayı bulmasına yardım eder</string>
+    <string name="team_voices_title">Karşı replikler</string>
+    <string name="team_voices_on">Ekip kayıtları</string>
+    <string name="team_voices_off">Uygulama sesleri</string>
 </resources>

@@ -421,6 +421,11 @@
     <string name="overview_title">Vue de la scène</string>
     <string name="overview_hint">Touche une réplique pour répéter à partir de là.</string>
     <string name="lines_title">Modifier les répliques</string>
+    <string name="rehearsal_settings_title">Réglages de la répétition</string>
+    <string name="edit_section">Modifier</string>
+    <string name="edit_lines_detail">Modifier, ajouter ou supprimer une réplique</string>
+    <string name="edit_roles_detail">Renommer ou fusionner des personnages</string>
+    <string name="edit_text_detail">Tout le texte dans un champ</string>
     <string name="lines_hint">Touche une réplique pour la modifier. Utilise ⋮ pour insérer une réplique ou une note, ou pour la supprimer.</string>
     <string name="line_edit">Modifier la réplique</string>
     <string name="line_add_below">Ajouter une réplique dessous</string>
@@ -448,7 +453,11 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Répétition en troupe</string>
+    <string name="text_team_open_detail">Rôles, membres et enregistrement de tes répliques</string>
+    <string name="text_team_share_detail">Envoie-le à ta troupe ; chacun enregistre son rôle</string>
     <string name="ensemble_home_detail">Partage un texte avec ta troupe et répétez ensemble.</string>
+    <string name="ensemble_more_groups_title">Plus d’une troupe</string>
+    <string name="ensemble_more_groups_message">Une troupe est gratuite. Répéter dans plusieurs troupes à la fois fait partie de Premium.</string>
     <string name="ensemble_sign_in_title">Répète avec ta troupe</string>
     <string name="ensemble_sign_in_body">Écris ton nom pour que ta troupe sache qui tu es. Aucun compte nécessaire.</string>
     <string name="ensemble_sign_in">Se connecter avec Google</string>
@@ -519,6 +528,8 @@
     <string name="record_again">Recommencer</string>
     <string name="record_start">Enregistrer</string>
     <string name="record_next">Réplique suivante</string>
+    <string name="record_whole_text">Tout le texte</string>
+    <string name="record_show_scene">Voir la scène</string>
     <string name="record_failed">Impossible d’enregistrer. Vérifie qu’aucune autre app n’utilise le micro.</string>
     <string name="record_silent">Aucun son n’est arrivé au micro, donc cette prise n’a pas été enregistrée. Vérifie que l’accès au micro est activé et qu’aucune autre app ne l’utilise, puis réessaie.</string>
     <string name="record_too_short">Trop court. Enregistre un peu plus longtemps.</string>
@@ -742,4 +753,7 @@
     <string name="feedback_no_app">Aucune app de messagerie ni navigateur trouvé.</string>
     <string name="rate_title">Noter Memo Everything</string>
     <string name="rate_detail">Un avis sur Google Play aide d’autres comédiens à trouver l’app</string>
+    <string name="team_voices_title">Autres rôles</string>
+    <string name="team_voices_on">Enregistrements de la troupe</string>
+    <string name="team_voices_off">Voix de l’app</string>
 </resources>

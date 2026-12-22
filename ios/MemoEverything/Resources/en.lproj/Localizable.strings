@@ -117,7 +117,11 @@
 "discard_message" = "Your unsaved edits to this text will be lost.";
 "discard_title" = "Discard changes?";
 "edit_as_text" = "Edit as plain text";
+"edit_lines_detail" = "Change a line, add or delete one";
+"edit_roles_detail" = "Rename or merge characters";
 "edit_scene" = "Edit text";
+"edit_section" = "Edit";
+"edit_text_detail" = "The whole text in one field";
 "editor_description" = "Edit your script here. Example: CHARACTER: Line or CHARACTER — Line.";
 "editor_new_title" = "New text";
 "editor_title" = "Edit text";
@@ -192,6 +196,8 @@
 "ensemble_link_apple" = "Link Apple account";
 "ensemble_link_detail" = "Open your groups on a tablet or a new phone too";
 "ensemble_linked" = "Account linked. You can now sign in the same way on your other devices.";
+"ensemble_more_groups_message" = "One ensemble group is free. Rehearsing in more groups at the same time is part of Premium.";
+"ensemble_more_groups_title" = "More than one group";
 "ensemble_my_roles" = "My roles";
 "ensemble_name_hint" = "e.g. Alex Morgan";
 "ensemble_name_label" = "Your name";
@@ -455,6 +461,7 @@
 "record_progress" = "%1$d of %2$d lines recorded";
 "record_recording" = "Recording…";
 "record_saved" = "Recorded";
+"record_show_scene" = "Show the scene";
 "record_silent" = "No sound reached the microphone, so this take wasn’t saved. Check that microphone access is on and no other app is using it, then try again.";
 "record_start" = "Record";
 "record_stop" = "Stop";
@@ -464,10 +471,12 @@
 "record_too_short" = "Too short. Hold on a little longer.";
 "record_upload_failed" = "Couldn’t upload. It’s saved on this phone and will be sent when you’re back online.";
 "record_uploading" = "Uploading…";
+"record_whole_text" = "Whole text";
 "record_your_line" = "You · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Rehearsal";
 "rehearsal_notification_stop" = "Stop";
 "rehearsal_notification_title" = "Rehearsal in progress";
+"rehearsal_settings_title" = "Rehearsal settings";
 "restart" = "Start over";
 "results_clean" = "No stumbles this time. Well done!";
 "results_practice" = "Practise these lines (%1$d)";
@@ -563,10 +572,15 @@
 "studio_voice_traits_8" = "Gravelly";
 "studio_voice_traits_9" = "Clear";
 "studio_waiting" = "Waiting: another scene is being prepared first";
+"team_voices_off" = "App voices";
+"team_voices_on" = "Team recordings";
+"team_voices_title" = "Other lines";
 "text_actions" = "More options for %1$@";
 "text_cleared" = "Text cleared";
 "text_deleted" = "“%1$@” deleted";
 "text_language" = "Text language";
+"text_team_open_detail" = "Roles, members and recording your lines";
+"text_team_share_detail" = "Send it to your cast; everyone records their own role";
 "tidy_partial" = "Pages tidied by AI: %1$d of %2$d. It could not be reached for the rest, so they are as the phone read them, covers and prefaces included. Import again later to tidy them all.";
 "tip_flow_body" = "See every line of the scene, with yours highlighted, and jump to any of them.";
 "tip_flow_title" = "Scene overview";

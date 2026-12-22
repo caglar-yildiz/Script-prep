@@ -421,6 +421,11 @@
     <string name="overview_title">Vista de la escena</string>
     <string name="overview_hint">Toca una réplica para ensayar desde ahí.</string>
     <string name="lines_title">Editar réplicas</string>
+    <string name="rehearsal_settings_title">Ajustes del ensayo</string>
+    <string name="edit_section">Editar</string>
+    <string name="edit_lines_detail">Cambia, añade o borra una frase</string>
+    <string name="edit_roles_detail">Renombra o une personajes</string>
+    <string name="edit_text_detail">Todo el texto en un campo</string>
     <string name="lines_hint">Toca una réplica para cambiarla. Usa ⋮ para añadir una réplica o una nota en medio, o para borrarla.</string>
     <string name="line_edit">Editar réplica</string>
     <string name="line_add_below">Añadir réplica debajo</string>
@@ -448,7 +453,11 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensayo en grupo</string>
+    <string name="text_team_open_detail">Papeles, miembros y grabar tus frases</string>
+    <string name="text_team_share_detail">Envíalo a tu elenco; cada uno graba su papel</string>
     <string name="ensemble_home_detail">Comparte un texto con tu elenco y ensayad juntos.</string>
+    <string name="ensemble_more_groups_title">Más de un grupo</string>
+    <string name="ensemble_more_groups_message">Un grupo de ensayo es gratis. Ensayar en varios grupos a la vez forma parte de Premium.</string>
     <string name="ensemble_sign_in_title">Ensaya con tu elenco</string>
     <string name="ensemble_sign_in_body">Escribe tu nombre para que tu elenco sepa quién eres. No necesitas cuenta.</string>
     <string name="ensemble_sign_in">Iniciar sesión con Google</string>
@@ -519,6 +528,8 @@
     <string name="record_again">Grabar de nuevo</string>
     <string name="record_start">Grabar</string>
     <string name="record_next">Siguiente réplica</string>
+    <string name="record_whole_text">Todo el texto</string>
+    <string name="record_show_scene">Ver la escena</string>
     <string name="record_failed">No se pudo grabar. Comprueba que ninguna otra app esté usando el micrófono.</string>
     <string name="record_silent">No llegó ningún sonido al micrófono, así que esta toma no se guardó. Comprueba que el acceso al micrófono esté activado y que ninguna otra app lo esté usando, y vuelve a intentarlo.</string>
     <string name="record_too_short">Demasiado corta. Graba un poco más.</string>
@@ -742,4 +753,7 @@
     <string name="feedback_no_app">No se encontró ninguna app de correo ni navegador.</string>
     <string name="rate_title">Valora Memo Everything</string>
     <string name="rate_detail">Una reseña en Google Play ayuda a otros actores a encontrar la app</string>
+    <string name="team_voices_title">Otros papeles</string>
+    <string name="team_voices_on">Grabaciones del elenco</string>
+    <string name="team_voices_off">Voces de la app</string>
 </resources>

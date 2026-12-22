@@ -117,7 +117,11 @@
 "discard_message" = "Deine nicht gespeicherten Änderungen an diesem Text gehen verloren.";
 "discard_title" = "Änderungen verwerfen?";
 "edit_as_text" = "Als Text bearbeiten";
+"edit_lines_detail" = "Repliken ändern, hinzufügen oder löschen";
+"edit_roles_detail" = "Figuren umbenennen oder zusammenführen";
 "edit_scene" = "Text bearbeiten";
+"edit_section" = "Bearbeiten";
+"edit_text_detail" = "Der ganze Text in einem Feld";
 "editor_description" = "Bearbeite hier dein Skript. Beispiel: FIGUR: Text oder FIGUR — Text.";
 "editor_new_title" = "Neuer Text";
 "editor_title" = "Text bearbeiten";
@@ -192,6 +196,8 @@
 "ensemble_link_apple" = "Apple-Account verknüpfen";
 "ensemble_link_detail" = "Öffne deine Gruppen auch auf einem Tablet oder neuen Telefon";
 "ensemble_linked" = "Konto verknüpft. Du kannst dich jetzt auf deinen anderen Geräten genauso anmelden.";
+"ensemble_more_groups_message" = "Ein Ensemble ist kostenlos. In mehreren Ensembles gleichzeitig zu proben gehört zu Premium.";
+"ensemble_more_groups_title" = "Mehr als ein Ensemble";
 "ensemble_my_roles" = "Meine Rollen";
 "ensemble_name_hint" = "z. B. Anna Schmidt";
 "ensemble_name_label" = "Dein Name";
@@ -455,6 +461,7 @@
 "record_progress" = "%1$d von %2$d Repliken aufgenommen";
 "record_recording" = "Aufnahme läuft…";
 "record_saved" = "Aufgenommen";
+"record_show_scene" = "Szene anzeigen";
 "record_silent" = "Am Mikrofon kam kein Ton an, deshalb wurde diese Aufnahme nicht gespeichert. Prüfe, ob der Mikrofonzugriff an ist und keine andere App das Mikrofon nutzt, und versuch es noch einmal.";
 "record_start" = "Aufnehmen";
 "record_stop" = "Stopp";
@@ -464,10 +471,12 @@
 "record_too_short" = "Zu kurz. Nimm etwas länger auf.";
 "record_upload_failed" = "Hochladen fehlgeschlagen. Die Aufnahme ist auf diesem Telefon gespeichert und wird gesendet, sobald du wieder online bist.";
 "record_uploading" = "Wird hochgeladen…";
+"record_whole_text" = "Ganzer Text";
 "record_your_line" = "Du · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Probe";
 "rehearsal_notification_stop" = "Stoppen";
 "rehearsal_notification_title" = "Probe läuft";
+"rehearsal_settings_title" = "Probeneinstellungen";
 "restart" = "Von vorn beginnen";
 "results_clean" = "Diesmal ohne Hänger. Gut gemacht!";
 "results_practice" = "Diese Repliken üben (%1$d)";
@@ -563,10 +572,15 @@
 "studio_voice_traits_8" = "Rau";
 "studio_voice_traits_9" = "Klar";
 "studio_waiting" = "Wartet: zuerst wird eine andere Szene vorbereitet";
+"team_voices_off" = "Stimmen der App";
+"team_voices_on" = "Aufnahmen des Ensembles";
+"team_voices_title" = "Andere Rollen";
 "text_actions" = "Weitere Optionen für %1$@";
 "text_cleared" = "Text geleert";
 "text_deleted" = "„%1$@“ gelöscht";
 "text_language" = "Textsprache";
+"text_team_open_detail" = "Rollen, Mitglieder und deine Texte aufnehmen";
+"text_team_share_detail" = "An dein Ensemble senden; alle nehmen ihre Rolle auf";
 "tidy_partial" = "Die KI hat nur %1$d von %2$d Seiten überarbeitet: Für die übrigen war sie nicht erreichbar, sie stehen so da, wie das Telefon sie gelesen hat, samt Titelblatt und Vorwort. Importiere später erneut, um alle zu überarbeiten.";
 "tip_flow_body" = "Sieh alle Repliken der Szene, deine hervorgehoben, und spring zu jeder davon.";
 "tip_flow_title" = "Szenenübersicht";

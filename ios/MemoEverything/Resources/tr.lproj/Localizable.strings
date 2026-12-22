@@ -117,7 +117,11 @@
 "discard_message" = "Bu metinde kaydedilmemiş düzenlemelerin kaybolacak.";
 "discard_title" = "Değişiklikler silinsin mi?";
 "edit_as_text" = "Düz metin olarak düzenle";
+"edit_lines_detail" = "Repliği değiştir, ekle ya da sil";
+"edit_roles_detail" = "Karakter adını düzelt ya da birleştir";
 "edit_scene" = "Metni düzenle";
+"edit_section" = "Düzenle";
+"edit_text_detail" = "Bütün metin tek alanda";
 "editor_description" = "Metni burada düzeltebilirsin. Örnek: KARAKTER: Replik veya KARAKTER — Replik.";
 "editor_new_title" = "Yeni metin";
 "editor_title" = "Metni düzenle";
@@ -192,6 +196,8 @@
 "ensemble_link_apple" = "Apple hesabını bağla";
 "ensemble_link_detail" = "Gruplarına tablette ve yeni telefonda da ulaş";
 "ensemble_linked" = "Hesap bağlandı. Artık diğer cihazlarında da aynı şekilde giriş yapabilirsin.";
+"ensemble_more_groups_message" = "Bir ekip ücretsiz. Aynı anda birden fazla ekipte prova etmek Premium’a dahil.";
+"ensemble_more_groups_title" = "Birden fazla ekip";
 "ensemble_my_roles" = "Rollerim";
 "ensemble_name_hint" = "ör. Ayşe Yılmaz";
 "ensemble_name_label" = "Adın";
@@ -455,6 +461,7 @@
 "record_progress" = "%2$d replikten %1$d tanesi kaydedildi";
 "record_recording" = "Kaydediliyor…";
 "record_saved" = "Kaydedildi";
+"record_show_scene" = "Sahneyi göster";
 "record_silent" = "Bu çekimde mikrofondan hiç ses gelmedi, o yüzden kaydedilmedi. Mikrofon erişiminin açık olduğundan ve başka bir uygulamanın mikrofonu kullanmadığından emin olup yeniden dene.";
 "record_start" = "Kaydet";
 "record_stop" = "Durdur";
@@ -464,10 +471,12 @@
 "record_too_short" = "Çok kısa. Biraz daha uzun bas.";
 "record_upload_failed" = "Yüklenemedi. Kayıt bu telefonda duruyor; internete bağlanınca gönderilecek.";
 "record_uploading" = "Yükleniyor…";
+"record_whole_text" = "Tüm metin";
 "record_your_line" = "Sen · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Prova";
 "rehearsal_notification_stop" = "Durdur";
 "rehearsal_notification_title" = "Prova sürüyor";
+"rehearsal_settings_title" = "Prova ayarları";
 "restart" = "Baştan prova yap";
 "results_clean" = "Bu sefer hiç takılmadın. Tebrikler!";
 "results_practice" = "Bu replikleri çalış (%1$d)";
@@ -563,10 +572,15 @@
 "studio_voice_traits_8" = "Boğuk";
 "studio_voice_traits_9" = "Net";
 "studio_waiting" = "Sırada: önce başka bir sahne hazırlanıyor";
+"team_voices_off" = "Uygulama sesleri";
+"team_voices_on" = "Ekip kayıtları";
+"team_voices_title" = "Karşı replikler";
 "text_actions" = "%1$@ için diğer seçenekler";
 "text_cleared" = "Metin temizlendi";
 "text_deleted" = "“%1$@” silindi";
 "text_language" = "Metin dili";
+"text_team_open_detail" = "Roller, üyeler ve repliklerini kaydetme";
+"text_team_share_detail" = "Ekibine gönder, herkes kendi rolünü kaydetsin";
 "tidy_partial" = "Yapay zekâ %2$d sayfanın yalnızca %1$d tanesini düzenleyebildi: kalanlara ulaşamadığı için onlar telefonun okuduğu gibi, kapak ve önsöz dahil geldi. Hepsini düzenletmek için daha sonra yeniden içe aktar.";
 "tip_flow_body" = "Sahnedeki bütün replikleri seninkiler vurgulu olarak gör, istediğine atla.";
 "tip_flow_title" = "Sahne akışı";

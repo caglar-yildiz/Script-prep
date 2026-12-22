@@ -137,6 +137,8 @@ public final class MainActivity extends Activity {
     private enum Engine { DEVICE, AI, STUDIO }
 
     private static final String NOTIFICATIONS_ASKED = "notifications_asked";
+    /** Per shared text: false when the actor would rather hear the app's voices than the cast. */
+    private static final String TEAM_RECORDINGS_PREFIX = "team_recordings_";
     /** Rehearsals run to the last line since the app last asked for a store review. */
     private static final String REVIEW_COMPLETED_PREFERENCE = "review_completed";
     /** When the app last asked for a store review, or the actor opened the store page to rate. */
@@ -368,12 +370,16 @@ public final class MainActivity extends Activity {
 
     /** A shared text the ensemble screen asks to rehearse when it was opened from an invite link. */
     private void openFromIntent(Intent intent) {
-        if (intent != null && intent.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
+        if (intent != null && intent.getBooleanExtra(EnsembleActivity.RESULT_OPEN_PREMIUM, false)) {
+            intent.removeExtra(EnsembleActivity.RESULT_OPEN_PREMIUM);
+            openPremium();
+        } else if (intent != null && intent.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
             intent.removeExtra(EnsembleActivity.RESULT_ADD_TEXT);
             startTextForEnsemble();
         } else if (intent != null && intent.hasExtra(EnsembleActivity.RESULT_SCRIPT_ID)) {
             openEnsembleCopy(intent.getStringExtra(EnsembleActivity.RESULT_SCRIPT_ID),
-                intent.getStringExtra(EnsembleActivity.RESULT_ROLE));
+                intent.getStringExtra(EnsembleActivity.RESULT_ROLE),
+                intent.getIntExtra(EnsembleActivity.RESULT_SECTION, -1));
             intent.removeExtra(EnsembleActivity.RESULT_SCRIPT_ID);
         }
     }
@@ -523,11 +529,14 @@ public final class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == ENSEMBLE) {
-            if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
+            if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(EnsembleActivity.RESULT_OPEN_PREMIUM, false)) {
+                openPremium();
+            } else if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
                 startTextForEnsemble();
             } else if (resultCode == RESULT_OK && data != null) {
                 openEnsembleCopy(data.getStringExtra(EnsembleActivity.RESULT_SCRIPT_ID),
-                    data.getStringExtra(EnsembleActivity.RESULT_ROLE));
+                    data.getStringExtra(EnsembleActivity.RESULT_ROLE),
+                    data.getIntExtra(EnsembleActivity.RESULT_SECTION, -1));
             }
             return;
         }
@@ -1033,9 +1042,14 @@ public final class MainActivity extends Activity {
         }
     }
 
-    /** The cast member's recording of a line in a shared text, if one is on this device. */
+    /** Whether a shared text plays the cast's recordings; off, the app's voices read every line. */
+    private boolean useTeamRecordings() {
+        return scriptId == null || preferences.getBoolean(TEAM_RECORDINGS_PREFIX + scriptId, true);
+    }
+
+    /** The cast member's recording of a line in a shared text, if one is on this device and in use. */
     private java.io.File castRecording(Scene.Line line) {
-        if (scriptId == null || !scriptId.startsWith(Ensemble.LOCAL_PREFIX)) {
+        if (scriptId == null || !scriptId.startsWith(Ensemble.LOCAL_PREFIX) || !useTeamRecordings()) {
             return null;
         }
         if (castRecordings == null || !scriptId.equals(castRecordingsFor)) {
@@ -1498,14 +1512,15 @@ public final class MainActivity extends Activity {
         heading.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
         content.addView(heading, ui.spaced(0));
 
-        LinearLayout.LayoutParams first = ui.spaced(20);
+        // Above the texts, so it stays in reach however many texts there are.
+        boolean ensemble = addEnsembleCard(ui.spaced(20));
+        LinearLayout.LayoutParams first = ui.spaced(ensemble ? 14 : 20);
         boolean isFirst = true;
         for (ScriptLibrary.Script entry : scripts) {
             content.addView(scriptCard(entry), isFirst ? first : ui.spaced(10));
             isFirst = false;
         }
 
-        addEnsembleCard();
         // The library is not empty, so the sample scene is only a small link now.
         LinearLayout sample = ui.button(getString(R.string.sample_button), R.drawable.ic_play, Kind.TEXT,
             view -> openSample());
@@ -1675,10 +1690,33 @@ public final class MainActivity extends Activity {
             .putExtra(EnsembleActivity.EXTRA_SHARE_SCRIPT, id), ENSEMBLE);
     }
 
-    /** Entry to ensemble rehearsal, shown when this build carries a Firebase project. */
-    private void addEnsembleCard() {
-        if (!Ensemble.available(this)) {
+    /**
+     * The text's team: for a shared text, its group (roles, members, recording one's lines); for
+     * one's own text with roles, sharing it with a team.
+     */
+    private void teamCard() {
+        if (!Ensemble.available(this) || !category.hasRoles() || scriptId == null) {
             return;
+        }
+        boolean shared = scriptId.startsWith(Ensemble.LOCAL_PREFIX);
+        String id = scriptId;
+        LinearLayout card = ui.card(SURFACE, null);
+        card.setPadding(0, ui.dp(4), 0, ui.dp(4));
+        if (shared) {
+            card.addView(ui.listRow(R.drawable.ic_people, getString(R.string.ensemble_title),
+                getString(R.string.text_team_open_detail),
+                view -> openEnsemble(id.substring(Ensemble.LOCAL_PREFIX.length()))), Ui.matchWidth());
+        } else {
+            card.addView(ui.listRow(R.drawable.ic_people, getString(R.string.ensemble_share),
+                getString(R.string.text_team_share_detail), view -> shareWithEnsemble(id)), Ui.matchWidth());
+        }
+        content.addView(card, ui.spaced(12));
+    }
+
+    /** Entry to ensemble rehearsal, shown when this build carries a Firebase project. */
+    private boolean addEnsembleCard(LinearLayout.LayoutParams params) {
+        if (!Ensemble.available(this)) {
+            return false;
         }
         LinearLayout card = ui.card(SURFACE, view -> openEnsemble());
         card.setOrientation(LinearLayout.HORIZONTAL);
@@ -1692,7 +1730,8 @@ public final class MainActivity extends Activity {
         labels.addView(detail);
         card.addView(labels, weighted(14, ui));
         card.addView(ui.icon(R.drawable.ic_chevron_right, TEXT_TERTIARY, 22));
-        content.addView(card, ui.spaced(10));
+        content.addView(card, params);
+        return true;
     }
 
     /** Settings: the ensemble identity, Google or email linking and sign-in, name, sign-out and deletion. */
@@ -1772,8 +1811,11 @@ public final class MainActivity extends Activity {
             .putExtra(EnsembleActivity.EXTRA_OPEN, productionId), ENSEMBLE);
     }
 
-    /** Opens the local copy of a shared text, starting with the actor's first role. */
-    private void openEnsembleCopy(String id, String ensembleRole) {
+    /**
+     * Opens the local copy of a shared text, starting with the actor's first role and, when one was
+     * picked in the group, in that scene.
+     */
+    private void openEnsembleCopy(String id, String ensembleRole, int section) {
         if (id == null) {
             return;
         }
@@ -1787,6 +1829,9 @@ public final class MainActivity extends Activity {
                 }
                 openSavedScript(entry);
                 ensembleReturn = id.substring(Ensemble.LOCAL_PREFIX.length());
+                if (fullScene != null && section >= 0 && section < fullScene.sections.size()) {
+                    selectSection(section);
+                }
                 return;
             }
         }
@@ -3158,6 +3203,7 @@ public final class MainActivity extends Activity {
         hero.addView(stats, ui.spaced(18));
         content.addView(hero, ui.spaced(4));
         resumeCard();
+        teamCard();
 
         sectionLabel(R.string.mode_label);
         LinearLayout modes = new LinearLayout(this);
@@ -3187,22 +3233,12 @@ public final class MainActivity extends Activity {
             rows.add(ui.listRow(R.drawable.ic_person, getString(R.string.your_role), role,
                 view -> showRoleOptions()));
         }
-        if (mode == Mode.PRACTICE) {
-            LinearLayout visibility = ui.listRow(R.drawable.ic_eye, getString(R.string.visibility_title),
-                getString(visibilityLabel(lineVisibility)), view -> showVisibilityOptions());
-            visibility.setTag(TIP_VISIBILITY);
-            rows.add(visibility);
-        }
-        rows.add(ui.listRow(R.drawable.ic_next, getString(R.string.speed_title), speedLabel(readingSpeed()),
-            view -> showSpeedOptions()));
-        if (mode == Mode.PRACTICE) {
-            boolean cue = preferences.getBoolean(TURN_CUE_PREFERENCE, true);
-            rows.add(ui.listRow(R.drawable.ic_volume, getString(R.string.turn_cue_title),
-                getString(cue ? R.string.turn_cue_on : R.string.turn_cue_off), ui.toggle(cue), view -> {
-                    preferences.edit().putBoolean(TURN_CUE_PREFERENCE, !cue).apply();
-                    render();
-                }));
-        }
+        // Speed, what shows of the actor's line, the turn cue and the cast's voices: one panel,
+        // also open during the rehearsal.
+        LinearLayout settings = ui.listRow(R.drawable.ic_settings, getString(R.string.rehearsal_settings_title),
+            rehearsalSettingsSummary(), view -> showRehearsalSettings());
+        settings.setTag(TIP_VISIBILITY);
+        rows.add(settings);
         if (hasNamedSections()) {
             rows.add(ui.listRow(R.drawable.ic_list, getString(R.string.scene_title),
                 currentSectionTitle(), view -> show(Screen.SECTIONS)));
@@ -3239,6 +3275,7 @@ public final class MainActivity extends Activity {
         extras.addView(premiumRow(R.drawable.ic_video, R.string.selftape_title, getString(R.string.video_value),
             null, this::openVideo), Ui.matchWidth());
         content.addView(extras, ui.spaced(10));
+        editCard();
 
         LinearLayout actions = footerBar();
         int startLabel = mode == Mode.LISTEN ? R.string.listen_start : R.string.practice_start;
@@ -3289,6 +3326,104 @@ public final class MainActivity extends Activity {
         NumberFormat format = NumberFormat.getNumberInstance();
         format.setMaximumFractionDigits(2);
         return getString(name) + " · " + format.format(value) + "×";
+    }
+
+    private String rehearsalSettingsSummary() {
+        String summary = speedLabel(readingSpeed());
+        if (mode == Mode.PRACTICE) {
+            summary += " · " + getString(visibilityLabel(lineVisibility));
+        }
+        return summary;
+    }
+
+    private boolean sharedText() {
+        return category.hasRoles() && scriptId != null && scriptId.startsWith(Ensemble.LOCAL_PREFIX);
+    }
+
+    /**
+     * The rehearsal's settings in one panel at the bottom, from the text page or during the
+     * rehearsal. Each row opens its choice or flips its switch and closes the panel.
+     */
+    private void showRehearsalSettings() {
+        ScrollView scroll = new ScrollView(this);
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        list.setPadding(0, ui.dp(8), 0, ui.dp(8));
+        scroll.addView(list, new FrameLayout.LayoutParams(-1, -2));
+        AlertDialog panel = new AlertDialog.Builder(this)
+            .setTitle(R.string.rehearsal_settings_title)
+            .setView(scroll)
+            .setPositiveButton(android.R.string.ok, null)
+            .create();
+        List<View> rows = new ArrayList<>();
+        if (mode == Mode.PRACTICE) {
+            rows.add(ui.listRow(R.drawable.ic_eye, getString(R.string.visibility_title),
+                getString(visibilityLabel(lineVisibility)), view -> {
+                    panel.dismiss();
+                    showVisibilityOptions();
+                }));
+        }
+        rows.add(ui.listRow(R.drawable.ic_next, getString(R.string.speed_title), speedLabel(readingSpeed()),
+            view -> {
+                panel.dismiss();
+                showSpeedOptions();
+            }));
+        if (mode == Mode.PRACTICE) {
+            boolean cue = preferences.getBoolean(TURN_CUE_PREFERENCE, true);
+            rows.add(ui.listRow(R.drawable.ic_volume, getString(R.string.turn_cue_title),
+                getString(cue ? R.string.turn_cue_on : R.string.turn_cue_off), ui.toggle(cue), view -> {
+                    panel.dismiss();
+                    preferences.edit().putBoolean(TURN_CUE_PREFERENCE, !cue).apply();
+                    render();
+                }));
+        }
+        if (sharedText()) {
+            // A shared text: the cast's recordings, or the voices the actor picked in the app.
+            boolean team = useTeamRecordings();
+            rows.add(ui.listRow(R.drawable.ic_people, getString(R.string.team_voices_title),
+                getString(team ? R.string.team_voices_on : R.string.team_voices_off), ui.toggle(team), view -> {
+                    panel.dismiss();
+                    preferences.edit().putBoolean(TEAM_RECORDINGS_PREFIX + scriptId, !team).apply();
+                    render();
+                }));
+        }
+        if (mode == Mode.PRACTICE) {
+            boolean on = handsFreeEnabled();
+            rows.add(premiumRow(R.drawable.ic_mic, R.string.premium_voice_cue,
+                getString(on ? R.string.hands_free_on : R.string.hands_free_off),
+                premium() ? ui.toggle(on) : null, () -> {
+                    panel.dismiss();
+                    toggleHandsFree();
+                }));
+        }
+        for (int i = 0; i < rows.size(); i++) {
+            if (i > 0) {
+                list.addView(ui.divider(70));
+            }
+            list.addView(rows.get(i), Ui.matchWidth());
+        }
+        panel.show();
+        if (panel.getWindow() != null) {
+            panel.getWindow().setGravity(Gravity.BOTTOM);
+        }
+    }
+
+    /** Editing the text in one place: its lines, its characters, or the plain text. */
+    private void editCard() {
+        sectionLabel(R.string.edit_section);
+        LinearLayout card = ui.card(SURFACE, null);
+        card.setPadding(0, ui.dp(4), 0, ui.dp(4));
+        if (category.hasRoles()) {
+            card.addView(ui.listRow(R.drawable.ic_edit, getString(R.string.lines_title),
+                getString(R.string.edit_lines_detail), view -> editLines()), Ui.matchWidth());
+            card.addView(ui.divider(70));
+            card.addView(ui.listRow(R.drawable.ic_people, getString(R.string.roles_edit),
+                getString(R.string.edit_roles_detail), view -> editSavedRoles()), Ui.matchWidth());
+            card.addView(ui.divider(70));
+        }
+        card.addView(ui.listRow(R.drawable.ic_texts, getString(R.string.edit_as_text),
+            getString(R.string.edit_text_detail), view -> editCurrent()), Ui.matchWidth());
+        content.addView(card, ui.spaced(10));
     }
 
     private void showSpeedOptions() {
@@ -4013,6 +4148,7 @@ public final class MainActivity extends Activity {
         if (total > 0) {
             barAction(bar, R.drawable.ic_list, R.string.overview_title, view -> showOverview()).setTag(TIP_FLOW);
         }
+        barAction(bar, R.drawable.ic_settings, R.string.rehearsal_settings_title, view -> showRehearsalSettings());
         if (mode == Mode.PRACTICE && position < total) {
             boolean on = handsFreeEnabled();
             barAction(bar, on ? R.drawable.ic_mic : R.drawable.ic_mic_off,

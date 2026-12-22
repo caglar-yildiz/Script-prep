@@ -421,6 +421,11 @@
     <string name="overview_title">Panoramica della scena</string>
     <string name="overview_hint">Tocca una battuta per provare da lì.</string>
     <string name="lines_title">Modifica battute</string>
+    <string name="rehearsal_settings_title">Impostazioni della prova</string>
+    <string name="edit_section">Modifica</string>
+    <string name="edit_lines_detail">Cambia, aggiungi o elimina una battuta</string>
+    <string name="edit_roles_detail">Rinomina o unisci i personaggi</string>
+    <string name="edit_text_detail">Tutto il testo in un campo</string>
     <string name="lines_hint">Tocca una battuta per cambiarla. Usa ⋮ per inserire una battuta o una nota in mezzo, o per eliminarla.</string>
     <string name="line_edit">Modifica battuta</string>
     <string name="line_add_below">Aggiungi battuta sotto</string>
@@ -448,7 +453,11 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Prova di gruppo</string>
+    <string name="text_team_open_detail">Ruoli, membri e registrazione delle tue battute</string>
+    <string name="text_team_share_detail">Invialo alla compagnia; ognuno registra il suo ruolo</string>
     <string name="ensemble_home_detail">Condividi un testo con la tua compagnia e provate insieme.</string>
+    <string name="ensemble_more_groups_title">Più di una compagnia</string>
+    <string name="ensemble_more_groups_message">Una compagnia è gratuita. Provare in più compagnie contemporaneamente fa parte di Premium.</string>
     <string name="ensemble_sign_in_title">Prova con la tua compagnia</string>
     <string name="ensemble_sign_in_body">Scrivi il tuo nome così la compagnia sa chi sei. Non serve un account.</string>
     <string name="ensemble_sign_in">Accedi con Google</string>
@@ -519,6 +528,8 @@
     <string name="record_again">Registra di nuovo</string>
     <string name="record_start">Registra</string>
     <string name="record_next">Battuta successiva</string>
+    <string name="record_whole_text">Tutto il testo</string>
+    <string name="record_show_scene">Mostra la scena</string>
     <string name="record_failed">Impossibile registrare. Controlla che nessun’altra app stia usando il microfono.</string>
     <string name="record_silent">Al microfono non è arrivato alcun suono, quindi questa registrazione non è stata salvata. Controlla che l’accesso al microfono sia attivo e che nessun’altra app lo stia usando, poi riprova.</string>
     <string name="record_too_short">Troppo breve. Registra un po’ più a lungo.</string>
@@ -742,4 +753,7 @@
     <string name="feedback_no_app">Nessuna app email o browser trovato.</string>
     <string name="rate_title">Valuta Memo Everything</string>
     <string name="rate_detail">Una recensione su Google Play aiuta altri attori a trovare l’app</string>
+    <string name="team_voices_title">Altri ruoli</string>
+    <string name="team_voices_on">Registrazioni della compagnia</string>
+    <string name="team_voices_off">Voci dell’app</string>
 </resources>

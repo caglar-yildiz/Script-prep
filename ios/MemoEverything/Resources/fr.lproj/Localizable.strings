@@ -117,7 +117,11 @@
 "discard_message" = "Les modifications non enregistrées de ce texte seront perdues.";
 "discard_title" = "Abandonner les modifications ?";
 "edit_as_text" = "Modifier en texte brut";
+"edit_lines_detail" = "Modifier, ajouter ou supprimer une réplique";
+"edit_roles_detail" = "Renommer ou fusionner des personnages";
 "edit_scene" = "Modifier le texte";
+"edit_section" = "Modifier";
+"edit_text_detail" = "Tout le texte dans un champ";
 "editor_description" = "Modifie ton texte ici. Exemple : PERSONNAGE : Réplique ou PERSONNAGE — Réplique.";
 "editor_new_title" = "Nouveau texte";
 "editor_title" = "Modifier le texte";
@@ -192,6 +196,8 @@
 "ensemble_link_apple" = "Associer le compte Apple";
 "ensemble_link_detail" = "Ouvre tes groupes aussi sur une tablette ou un nouveau téléphone";
 "ensemble_linked" = "Compte associé. Tu peux maintenant te connecter de la même façon sur tes autres appareils.";
+"ensemble_more_groups_message" = "Une troupe est gratuite. Répéter dans plusieurs troupes à la fois fait partie de Premium.";
+"ensemble_more_groups_title" = "Plus d’une troupe";
 "ensemble_my_roles" = "Mes rôles";
 "ensemble_name_hint" = "ex. : Camille Martin";
 "ensemble_name_label" = "Ton nom";
@@ -455,6 +461,7 @@
 "record_progress" = "%1$d répliques enregistrées sur %2$d";
 "record_recording" = "Enregistrement…";
 "record_saved" = "Enregistrée";
+"record_show_scene" = "Voir la scène";
 "record_silent" = "Aucun son n’est arrivé au micro, donc cette prise n’a pas été enregistrée. Vérifie que l’accès au micro est activé et qu’aucune autre app ne l’utilise, puis réessaie.";
 "record_start" = "Enregistrer";
 "record_stop" = "Arrêter";
@@ -464,10 +471,12 @@
 "record_too_short" = "Trop court. Enregistre un peu plus longtemps.";
 "record_upload_failed" = "Envoi impossible. La prise est gardée sur ce téléphone et sera envoyée quand tu seras de nouveau en ligne.";
 "record_uploading" = "Envoi…";
+"record_whole_text" = "Tout le texte";
 "record_your_line" = "Toi · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Répétition";
 "rehearsal_notification_stop" = "Arrêter";
 "rehearsal_notification_title" = "Répétition en cours";
+"rehearsal_settings_title" = "Réglages de la répétition";
 "restart" = "Recommencer";
 "results_clean" = "Aucun accroc cette fois. Bravo !";
 "results_practice" = "Travailler ces répliques (%1$d)";
@@ -563,10 +572,15 @@
 "studio_voice_traits_8" = "Rauque";
 "studio_voice_traits_9" = "Claire";
 "studio_waiting" = "En attente : une autre scène est préparée d’abord";
+"team_voices_off" = "Voix de l’app";
+"team_voices_on" = "Enregistrements de la troupe";
+"team_voices_title" = "Autres rôles";
 "text_actions" = "Plus d’options pour %1$@";
 "text_cleared" = "Texte effacé";
 "text_deleted" = "« %1$@ » supprimé";
 "text_language" = "Langue du texte";
+"text_team_open_detail" = "Rôles, membres et enregistrement de tes répliques";
+"text_team_share_detail" = "Envoie-le à ta troupe ; chacun enregistre son rôle";
 "tidy_partial" = "L’IA n’a mis en forme que %1$d pages sur %2$d : elle était injoignable pour les autres, qui restent telles que le téléphone les a lues, couverture et préface comprises. Importe à nouveau plus tard pour toutes les mettre en forme.";
 "tip_flow_body" = "Vois toutes les répliques de la scène, les tiennes en évidence, et va directement à n’importe laquelle.";
 "tip_flow_title" = "Vue de la scène";

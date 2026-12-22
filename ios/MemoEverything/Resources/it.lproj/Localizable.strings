@@ -117,7 +117,11 @@
 "discard_message" = "Le modifiche non salvate a questo testo andranno perse.";
 "discard_title" = "Annullare le modifiche?";
 "edit_as_text" = "Modifica come testo";
+"edit_lines_detail" = "Cambia, aggiungi o elimina una battuta";
+"edit_roles_detail" = "Rinomina o unisci i personaggi";
 "edit_scene" = "Modifica testo";
+"edit_section" = "Modifica";
+"edit_text_detail" = "Tutto il testo in un campo";
 "editor_description" = "Modifica qui il tuo copione. Esempio: PERSONAGGIO: Battuta oppure PERSONAGGIO — Battuta.";
 "editor_new_title" = "Nuovo testo";
 "editor_title" = "Modifica testo";
@@ -192,6 +196,8 @@
 "ensemble_link_apple" = "Collega account Apple";
 "ensemble_link_detail" = "Apri i tuoi gruppi anche su un tablet o un nuovo telefono";
 "ensemble_linked" = "Account collegato. Ora puoi accedere allo stesso modo sugli altri dispositivi.";
+"ensemble_more_groups_message" = "Una compagnia è gratuita. Provare in più compagnie contemporaneamente fa parte di Premium.";
+"ensemble_more_groups_title" = "Più di una compagnia";
 "ensemble_my_roles" = "I miei ruoli";
 "ensemble_name_hint" = "es. Giulia Rossi";
 "ensemble_name_label" = "Il tuo nome";
@@ -455,6 +461,7 @@
 "record_progress" = "%1$d battute registrate su %2$d";
 "record_recording" = "Registrazione…";
 "record_saved" = "Registrata";
+"record_show_scene" = "Mostra la scena";
 "record_silent" = "Al microfono non è arrivato alcun suono, quindi questa registrazione non è stata salvata. Controlla che l’accesso al microfono sia attivo e che nessun’altra app lo stia usando, poi riprova.";
 "record_start" = "Registra";
 "record_stop" = "Ferma";
@@ -464,10 +471,12 @@
 "record_too_short" = "Troppo breve. Registra un po’ più a lungo.";
 "record_upload_failed" = "Caricamento non riuscito. La registrazione è salvata su questo telefono e verrà inviata quando sarai di nuovo online.";
 "record_uploading" = "Caricamento…";
+"record_whole_text" = "Tutto il testo";
 "record_your_line" = "Tu · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Prova";
 "rehearsal_notification_stop" = "Ferma";
 "rehearsal_notification_title" = "Prova in corso";
+"rehearsal_settings_title" = "Impostazioni della prova";
 "restart" = "Ricomincia";
 "results_clean" = "Nessun inciampo questa volta. Bravo!";
 "results_practice" = "Ripassa queste battute (%1$d)";
@@ -563,10 +572,15 @@
 "studio_voice_traits_8" = "Roca";
 "studio_voice_traits_9" = "Chiara";
 "studio_waiting" = "In attesa: prima si prepara un’altra scena";
+"team_voices_off" = "Voci dell’app";
+"team_voices_on" = "Registrazioni della compagnia";
+"team_voices_title" = "Altri ruoli";
 "text_actions" = "Altre opzioni per %1$@";
 "text_cleared" = "Testo cancellato";
 "text_deleted" = "“%1$@” eliminato";
 "text_language" = "Lingua del testo";
+"text_team_open_detail" = "Ruoli, membri e registrazione delle tue battute";
+"text_team_share_detail" = "Invialo alla compagnia; ognuno registra il suo ruolo";
 "tidy_partial" = "L’IA ha sistemato solo %1$d pagine su %2$d: per le altre non era raggiungibile, quindi restano come le ha lette il telefono, copertina e prefazione comprese. Importa di nuovo più tardi per sistemarle tutte.";
 "tip_flow_body" = "Vedi tutte le battute della scena, con le tue evidenziate, e salta a quella che vuoi.";
 "tip_flow_title" = "Panoramica della scena";

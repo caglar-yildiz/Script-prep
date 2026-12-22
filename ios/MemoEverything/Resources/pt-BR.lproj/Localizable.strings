@@ -117,7 +117,11 @@
 "discard_message" = "As alterações não salvas deste texto serão perdidas.";
 "discard_title" = "Descartar alterações?";
 "edit_as_text" = "Editar como texto";
+"edit_lines_detail" = "Mude, adicione ou apague uma fala";
+"edit_roles_detail" = "Renomeie ou junte personagens";
 "edit_scene" = "Editar texto";
+"edit_section" = "Editar";
+"edit_text_detail" = "O texto inteiro em um campo";
 "editor_description" = "Edite seu roteiro aqui. Exemplo: PERSONAGEM: Fala ou PERSONAGEM — Fala.";
 "editor_new_title" = "Novo texto";
 "editor_title" = "Editar texto";
@@ -192,6 +196,8 @@
 "ensemble_link_apple" = "Vincular conta Apple";
 "ensemble_link_detail" = "Abra seus grupos também em um tablet ou celular novo";
 "ensemble_linked" = "Conta vinculada. Agora você pode entrar do mesmo jeito nos seus outros dispositivos.";
+"ensemble_more_groups_message" = "Um grupo de ensaio é grátis. Ensaiar em vários grupos ao mesmo tempo faz parte do Premium.";
+"ensemble_more_groups_title" = "Mais de um grupo";
 "ensemble_my_roles" = "Meus papéis";
 "ensemble_name_hint" = "ex.: Ana Souza";
 "ensemble_name_label" = "Seu nome";
@@ -455,6 +461,7 @@
 "record_progress" = "%1$d de %2$d falas gravadas";
 "record_recording" = "Gravando…";
 "record_saved" = "Gravada";
+"record_show_scene" = "Ver a cena";
 "record_silent" = "Nenhum som chegou ao microfone, então esta gravação não foi salva. Verifique se o acesso ao microfone está ativado e se nenhum outro app está usando, depois tente de novo.";
 "record_start" = "Gravar";
 "record_stop" = "Parar";
@@ -464,10 +471,12 @@
 "record_too_short" = "Muito curta. Grave um pouco mais.";
 "record_upload_failed" = "Não foi possível enviar. A gravação está salva neste celular e será enviada quando você voltar a ficar online.";
 "record_uploading" = "Enviando…";
+"record_whole_text" = "Texto inteiro";
 "record_your_line" = "Você · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Ensaio";
 "rehearsal_notification_stop" = "Parar";
 "rehearsal_notification_title" = "Ensaio em andamento";
+"rehearsal_settings_title" = "Ajustes do ensaio";
 "restart" = "Recomeçar";
 "results_clean" = "Nenhum tropeço desta vez. Muito bem!";
 "results_practice" = "Praticar estas falas (%1$d)";
@@ -563,10 +572,15 @@
 "studio_voice_traits_8" = "Rouca";
 "studio_voice_traits_9" = "Clara";
 "studio_waiting" = "Na fila: outra cena está sendo preparada primeiro";
+"team_voices_off" = "Vozes do app";
+"team_voices_on" = "Gravações do elenco";
+"team_voices_title" = "Outros papéis";
 "text_actions" = "Mais opções para %1$@";
 "text_cleared" = "Texto apagado";
 "text_deleted" = "“%1$@” excluído";
 "text_language" = "Idioma do texto";
+"text_team_open_detail" = "Papéis, membros e gravar suas falas";
+"text_team_share_detail" = "Envie ao elenco; cada um grava o seu papel";
 "tidy_partial" = "A IA organizou só %1$d de %2$d páginas: não foi possível alcançá-la para o resto, que ficou como o telefone leu, capa e prefácio incluídos. Importe de novo mais tarde para organizar todas.";
 "tip_flow_body" = "Veja todas as falas da cena, com as suas destacadas, e pule para qualquer uma.";
 "tip_flow_title" = "Visão da cena";

@@ -421,6 +421,11 @@
     <string name="overview_title">Visão da cena</string>
     <string name="overview_hint">Toque numa fala para ensaiar a partir dela.</string>
     <string name="lines_title">Editar falas</string>
+    <string name="rehearsal_settings_title">Ajustes do ensaio</string>
+    <string name="edit_section">Editar</string>
+    <string name="edit_lines_detail">Mude, adicione ou apague uma fala</string>
+    <string name="edit_roles_detail">Renomeie ou junte personagens</string>
+    <string name="edit_text_detail">O texto inteiro em um campo</string>
     <string name="lines_hint">Toque numa fala para mudá-la. Use ⋮ para inserir uma fala ou nota no meio, ou para excluí-la.</string>
     <string name="line_edit">Editar fala</string>
     <string name="line_add_below">Adicionar fala abaixo</string>
@@ -448,7 +453,11 @@
 
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensaio em grupo</string>
+    <string name="text_team_open_detail">Papéis, membros e gravar suas falas</string>
+    <string name="text_team_share_detail">Envie ao elenco; cada um grava o seu papel</string>
     <string name="ensemble_home_detail">Compartilhe um texto com seu elenco e ensaiem juntos.</string>
+    <string name="ensemble_more_groups_title">Mais de um grupo</string>
+    <string name="ensemble_more_groups_message">Um grupo de ensaio é grátis. Ensaiar em vários grupos ao mesmo tempo faz parte do Premium.</string>
     <string name="ensemble_sign_in_title">Ensaie com seu elenco</string>
     <string name="ensemble_sign_in_body">Digite seu nome para que seu elenco saiba quem você é. Não precisa de conta.</string>
     <string name="ensemble_sign_in">Entrar com o Google</string>
@@ -519,6 +528,8 @@
     <string name="record_again">Gravar de novo</string>
     <string name="record_start">Gravar</string>
     <string name="record_next">Próxima fala</string>
+    <string name="record_whole_text">Texto inteiro</string>
+    <string name="record_show_scene">Ver a cena</string>
     <string name="record_failed">Não foi possível gravar. Verifique se nenhum outro app está usando o microfone.</string>
     <string name="record_silent">Nenhum som chegou ao microfone, então esta gravação não foi salva. Verifique se o acesso ao microfone está ativado e se nenhum outro app está usando, depois tente de novo.</string>
     <string name="record_too_short">Muito curta. Grave um pouco mais.</string>
@@ -742,4 +753,7 @@
     <string name="feedback_no_app">Nenhum app de e-mail ou navegador encontrado.</string>
     <string name="rate_title">Avaliar o Memo Everything</string>
     <string name="rate_detail">Uma avaliação no Google Play ajuda outros atores a encontrar o app</string>
+    <string name="team_voices_title">Outros papéis</string>
+    <string name="team_voices_on">Gravações do elenco</string>
+    <string name="team_voices_off">Vozes do app</string>
 </resources>
