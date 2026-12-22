@@ -32,6 +32,16 @@ final class Scene {
     private static final Pattern ACT = titledHeading("PERDE|ACT|ACTO|AKT|AUFZUG|ACTE|ATO|ATTO");
     private static final Pattern STAGE = titledHeading("SAHNE|SCENE|TABLO|ESCENA|CUADRO|SZENE|AUFTRITT|BILD|TABLEAU|CENA|QUADRO|SCENA");
     private static final Pattern TRADITIONAL = Pattern.compile("^(?:MUKADDIME|MUHAVERE|FASIL|BITIS)[.:]?$");
+    /** "FİNAL BÖLÜMÜ", "2. Bölüm", "Birinci Kısım". */
+    private static final Pattern PART = Pattern.compile("^(?:(?:" + NUMBER + "|FINAL|SON|ILK)\\.?\\s+)?"
+        + "(?:BOLUM|BOLUMU|KISIM|KISMI)(?:\\s+" + NUMBER + ")?(?:\\s*[:.‒–—−-]\\s*.*|\\s*\\(.*\\))?$");
+    /** Section words that head a part on their own, in capitals: "PROLOG", "FİNAL". */
+    private static final Pattern PART_WORD = Pattern.compile("^(?:PROLOG|PROLOGUE|EPILOG|EPILOGUE|FINAL)[.:]?$");
+    /** Words that name a part of the text, never a character: "SAHNE", "PERDE", "BÖLÜM". */
+    private static final Pattern SECTION_WORD = Pattern.compile("^(?:PERDE|SAHNE|TABLO|BOLUM|BOLUMU|KISIM|KISMI|"
+        + "FINAL|PROLOG|PROLOGUE|EPILOG|EPILOGUE|ACT|SCENE|ACTO|ESCENA|AKT|SZENE|ACTE|SCENA|ATO|CENA|ATTO)$");
+    /** A name with a Turkish case ending after an apostrophe, "Richmond'ı", "Ali'nin": a sentence, not a cue. */
+    private static final Pattern CASE_ENDING = Pattern.compile("['’ʼ]\\p{Ll}{1,4}$");
     private static final Pattern SCREEN = Pattern.compile(
         "^(?:\\d+[A-Z]?\\s+)?(?:INT\\.?/EXT|I/E|IC\\s*/\\s*DIS|INT|EXT|EST|IC|DIS)[.\\s]+.+$"
     );
@@ -257,7 +267,7 @@ final class Scene {
 
     private static Pattern titledHeading(String label) {
         return Pattern.compile("^(?:(?:" + label + ")(?:\\s+" + NUMBER + ")?|"
-            + NUMBER + "\\.?\\s+(?:" + label + "))(?:\\s*[:.‒–—−-]\\s*.*)?$");
+            + NUMBER + "\\.?\\s+(?:" + label + "))(?:\\s*[:.‒–—−-]\\s*.*|\\s*\\(.*\\))?$");
     }
 
     private static String heading(String row) {
@@ -267,7 +277,8 @@ final class Scene {
         }
         String folded = fold(plain);
         if (ACT.matcher(folded).matches() || STAGE.matcher(folded).matches()
-            || TRADITIONAL.matcher(folded).matches()) {
+            || TRADITIONAL.matcher(folded).matches() || PART.matcher(folded).matches()
+            || (PART_WORD.matcher(folded).matches() && isCapitals(plain))) {
             return plain;
         }
         // "İç çeker." and "Dış kapı açılır." are directions; a screenplay heading is in capitals
@@ -329,9 +340,9 @@ final class Scene {
                 name = note.group(1).trim();
                 remaining = note.group(2) + " " + remaining;
             }
-            if (isRoleName(name)) {
+            if (isRoleName(name) && !notACharacter(name)) {
                 return new Cue(name, remaining.replaceFirst("^[:‒–—−-]\\s*", ""), Cue.STRONG,
-                    LABELS.contains(fold(name)));
+                    LABELS.contains(fold(name)) || isJointCue(name));
             }
         }
 
@@ -356,14 +367,16 @@ final class Scene {
                     name = bare;
                 }
             }
-            if (isRoleName(name)) {
+            if (isRoleName(name) && !notACharacter(name)) {
                 // A dash after an ordinary word is as likely a sentence as a cue: "Evet - dedi Ali".
-                if (style == Cue.STRONG && !colon && !isCapitals(name)) {
+                // So is a colon after a word that starts in lower case: a wrapped line, "husus var: …".
+                if (style == Cue.STRONG && (!colon && !isCapitals(name) || !startsUpper(name))) {
                     style = Cue.DASH;
                 }
                 String aside = separated.group(2);
+                // "BLORE ve VERA aynı anda: …" is a direction about two characters, kept as a note.
                 return new Cue(name, (aside == null ? "" : aside + " ") + separated.group(3), style,
-                    colon && LABELS.contains(fold(name)));
+                    colon && (LABELS.contains(fold(name)) || isJointCue(name)));
             }
         }
         return null;
@@ -404,10 +417,41 @@ final class Scene {
             aside = note.group(2);
         }
         if (!isRoleName(name) || !name.equals(name.toUpperCase(TURKISH))
-            || name.equals(name.toLowerCase(TURKISH))) {
+            || name.equals(name.toLowerCase(TURKISH)) || notACharacter(name)) {
             return null;
         }
         return new Cue(name, aside);
+    }
+
+    /**
+     * Words that look like a cue but cannot be a character: a part of the text ("SAHNE", "FİNAL
+     * BÖLÜMÜ") or a name with a case ending ("Arthur Richmond'ı: …" is a sentence).
+     */
+    static boolean notACharacter(String name) {
+        return SECTION_WORD.matcher(fold(name)).matches() || PART.matcher(fold(name)).matches()
+            || CASE_ENDING.matcher(name).find();
+    }
+
+    /**
+     * "BLORE ve VERA aynı anda": names in capitals joined by ordinary words, a direction about
+     * several characters rather than one character's name.
+     */
+    static boolean isJointCue(String name) {
+        boolean capitals = false;
+        boolean lower = false;
+        for (String word : name.split("\\s+")) {
+            if (word.length() > 1 && isCapitals(word)) {
+                capitals = true;
+            } else if (!word.isEmpty() && word.equals(word.toLowerCase(TURKISH))
+                && !word.equals(word.toUpperCase(TURKISH))) {
+                lower = true;
+            }
+        }
+        return capitals && lower;
+    }
+
+    private static boolean startsUpper(String name) {
+        return !name.isEmpty() && Character.isUpperCase(name.codePointAt(0));
     }
 
     private static boolean nextIsDialogue(String[] rows, int index) {
