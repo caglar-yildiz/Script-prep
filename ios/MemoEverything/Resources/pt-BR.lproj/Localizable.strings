@@ -192,6 +192,8 @@
 "ensemble_link_apple" = "Vincular conta Apple";
 "ensemble_link_detail" = "Abra seus grupos também em um tablet ou celular novo";
 "ensemble_linked" = "Conta vinculada. Agora você pode entrar do mesmo jeito nos seus outros dispositivos.";
+"ensemble_more_groups_message" = "Um grupo de ensaio é grátis. Ensaiar em vários grupos ao mesmo tempo faz parte do Premium.";
+"ensemble_more_groups_title" = "Mais de um grupo";
 "ensemble_my_roles" = "Meus papéis";
 "ensemble_name_hint" = "ex.: Ana Souza";
 "ensemble_name_label" = "Seu nome";

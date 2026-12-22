@@ -436,6 +436,8 @@
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ekip provası</string>
     <string name="ensemble_home_detail">Metni ekibinle paylaş, birlikte prova edin.</string>
+    <string name="ensemble_more_groups_title">Birden fazla ekip</string>
+    <string name="ensemble_more_groups_message">Bir ekip ücretsiz. Aynı anda birden fazla ekipte prova etmek Premium’a dahil.</string>
     <string name="ensemble_sign_in_title">Ekibinle prova et</string>
     <string name="ensemble_sign_in_body">Adını yaz, ekibin seni bu adla görsün. Hesap açman gerekmez.</string>
     <string name="ensemble_sign_in">Google ile giriş yap</string>

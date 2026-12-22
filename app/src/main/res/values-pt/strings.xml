@@ -449,6 +449,8 @@
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensaio em grupo</string>
     <string name="ensemble_home_detail">Compartilhe um texto com seu elenco e ensaiem juntos.</string>
+    <string name="ensemble_more_groups_title">Mais de um grupo</string>
+    <string name="ensemble_more_groups_message">Um grupo de ensaio é grátis. Ensaiar em vários grupos ao mesmo tempo faz parte do Premium.</string>
     <string name="ensemble_sign_in_title">Ensaie com seu elenco</string>
     <string name="ensemble_sign_in_body">Digite seu nome para que seu elenco saiba quem você é. Não precisa de conta.</string>
     <string name="ensemble_sign_in">Entrar com o Google</string>

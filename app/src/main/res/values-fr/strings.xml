@@ -449,6 +449,8 @@
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Répétition en troupe</string>
     <string name="ensemble_home_detail">Partage un texte avec ta troupe et répétez ensemble.</string>
+    <string name="ensemble_more_groups_title">Plus d’une troupe</string>
+    <string name="ensemble_more_groups_message">Une troupe est gratuite. Répéter dans plusieurs troupes à la fois fait partie de Premium.</string>
     <string name="ensemble_sign_in_title">Répète avec ta troupe</string>
     <string name="ensemble_sign_in_body">Écris ton nom pour que ta troupe sache qui tu es. Aucun compte nécessaire.</string>
     <string name="ensemble_sign_in">Se connecter avec Google</string>

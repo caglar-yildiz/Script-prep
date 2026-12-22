@@ -192,6 +192,8 @@
 "ensemble_link_apple" = "Link Apple account";
 "ensemble_link_detail" = "Open your groups on a tablet or a new phone too";
 "ensemble_linked" = "Account linked. You can now sign in the same way on your other devices.";
+"ensemble_more_groups_message" = "One ensemble group is free. Rehearsing in more groups at the same time is part of Premium.";
+"ensemble_more_groups_title" = "More than one group";
 "ensemble_my_roles" = "My roles";
 "ensemble_name_hint" = "e.g. Alex Morgan";
 "ensemble_name_label" = "Your name";

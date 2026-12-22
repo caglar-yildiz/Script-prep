@@ -192,6 +192,8 @@
 "ensemble_link_apple" = "Vincular cuenta de Apple";
 "ensemble_link_detail" = "Abre tus grupos también en una tableta o un teléfono nuevo";
 "ensemble_linked" = "Cuenta vinculada. Ahora puedes iniciar sesión igual en tus otros dispositivos.";
+"ensemble_more_groups_message" = "Un grupo de ensayo es gratis. Ensayar en varios grupos a la vez forma parte de Premium.";
+"ensemble_more_groups_title" = "Más de un grupo";
 "ensemble_my_roles" = "Mis papeles";
 "ensemble_name_hint" = "p. ej., Lucía García";
 "ensemble_name_label" = "Tu nombre";
