@@ -436,6 +436,8 @@
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensembleprobe</string>
     <string name="ensemble_home_detail">Teile einen Text mit deinem Ensemble und probt gemeinsam.</string>
+    <string name="ensemble_more_groups_title">Mehr als ein Ensemble</string>
+    <string name="ensemble_more_groups_message">Ein Ensemble ist kostenlos. In mehreren Ensembles gleichzeitig zu proben gehört zu Premium.</string>
     <string name="ensemble_sign_in_title">Mit deinem Ensemble proben</string>
     <string name="ensemble_sign_in_body">Gib deinen Namen ein, damit dein Ensemble weiß, wer du bist. Kein Konto nötig.</string>
     <string name="ensemble_sign_in">Mit Google anmelden</string>
@@ -727,6 +729,4 @@
     <string name="feedback_no_app">Keine E-Mail-App und kein Browser gefunden.</string>
     <string name="rate_title">Memo Everything bewerten</string>
     <string name="rate_detail">Eine Bewertung bei Google Play hilft anderen Schauspielern, die App zu finden</string>
-    <string name="ensemble_more_groups_title">Mehr als ein Ensemble</string>
-    <string name="ensemble_more_groups_message">Ein Ensemble ist kostenlos. In mehreren Ensembles gleichzeitig zu proben gehört zu Premium.</string>
 </resources>

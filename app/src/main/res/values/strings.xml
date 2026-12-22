@@ -443,6 +443,8 @@
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensemble rehearsal</string>
     <string name="ensemble_home_detail">Share a text with your cast and rehearse together.</string>
+    <string name="ensemble_more_groups_title">More than one group</string>
+    <string name="ensemble_more_groups_message">One ensemble group is free. Rehearsing in more groups at the same time is part of Premium.</string>
     <string name="ensemble_sign_in_title">Rehearse with your cast</string>
     <string name="ensemble_sign_in_body">Type your name so your cast knows who you are. No account needed.</string>
     <string name="ensemble_sign_in">Sign in with Google</string>
@@ -735,6 +737,4 @@
     <string name="feedback_no_app">No email app or browser found.</string>
     <string name="rate_title">Rate Memo Everything</string>
     <string name="rate_detail">A review on Google Play helps other actors find the app</string>
-    <string name="ensemble_more_groups_title">More than one group</string>
-    <string name="ensemble_more_groups_message">One ensemble group is free. Rehearsing in more groups at the same time is part of Premium.</string>
 </resources>

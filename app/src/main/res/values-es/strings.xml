@@ -449,6 +449,8 @@
     <!-- Ensemble rehearsal -->
     <string name="ensemble_title">Ensayo en grupo</string>
     <string name="ensemble_home_detail">Comparte un texto con tu elenco y ensayad juntos.</string>
+    <string name="ensemble_more_groups_title">Más de un grupo</string>
+    <string name="ensemble_more_groups_message">Un grupo de ensayo es gratis. Ensayar en varios grupos a la vez forma parte de Premium.</string>
     <string name="ensemble_sign_in_title">Ensaya con tu elenco</string>
     <string name="ensemble_sign_in_body">Escribe tu nombre para que tu elenco sepa quién eres. No necesitas cuenta.</string>
     <string name="ensemble_sign_in">Iniciar sesión con Google</string>
@@ -742,6 +744,4 @@
     <string name="feedback_no_app">No se encontró ninguna app de correo ni navegador.</string>
     <string name="rate_title">Valora Memo Everything</string>
     <string name="rate_detail">Una reseña en Google Play ayuda a otros actores a encontrar la app</string>
-    <string name="ensemble_more_groups_title">Más de un grupo</string>
-    <string name="ensemble_more_groups_message">Un grupo de ensayo es gratis. Ensayar en varios grupos a la vez forma parte de Premium.</string>
 </resources>
