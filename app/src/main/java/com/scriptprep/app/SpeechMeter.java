@@ -106,7 +106,12 @@ final class SpeechMeter {
 
     /** How loud the microphone hears the actor, as speech recognition reports it. */
     synchronized void heardVoice(float decibels) {
-        microphone = Math.max(0, Math.min(1, (decibels + 2) / 12));
+        microphone(Math.max(0, Math.min(1, (decibels + 2) / 12)));
+    }
+
+    /** The same from a recorder, 0–1. */
+    synchronized void microphone(float level) {
+        microphone = level;
         microphoneAt = SystemClock.uptimeMillis();
     }
 

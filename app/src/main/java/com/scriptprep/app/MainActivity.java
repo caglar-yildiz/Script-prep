@@ -15,6 +15,7 @@ import static com.scriptprep.app.Ui.TEXT_SECONDARY;
 import static com.scriptprep.app.Ui.TEXT_TERTIARY;
 import static com.scriptprep.app.Ui.VIOLET;
 import static com.scriptprep.app.Ui.VIOLET_CONTAINER;
+import static com.scriptprep.app.Ui.VIOLET_TEXT;
 
 import android.Manifest;
 import android.app.Activity;
@@ -116,7 +117,7 @@ public final class MainActivity extends Activity {
     private static final double LINE_SAID = 0.6;
     private static final double LINE_CLEAN = 0.8;
     private static final int LISTEN_RETRIES = 6;
-    private enum Screen { HOME, SOURCE, NEW_TEXT, EDITOR, SECTIONS, SETUP, READER, REHEARSAL, VOICES, SETTINGS, PREMIUM, LINES, NOTES,
+    private enum Screen { HOME, SOURCE, NEW_TEXT, EDITOR, SECTIONS, SETUP, READER, REHEARSAL, VOICES, SETTINGS, VOICE_SETTINGS, ACCOUNT, PREMIUM, LINES, NOTES,
         READY, READY_PLAY, READY_ROLE, READY_MONOLOGUE, MEMORIZE }
     private enum SpeechState { LOADING, READY, UNAVAILABLE }
 
@@ -230,6 +231,8 @@ public final class MainActivity extends Activity {
     private Screen screen = Screen.HOME;
     /** Where the Premium screen goes back to: Settings, or the screen that asked for Premium. */
     private Screen premiumReturn = Screen.SETTINGS;
+    /** The yearly plan is picked first. */
+    private boolean monthlyChosen;
     private TextCategory category = TextCategory.ROLE_REHEARSAL;
     /** Language of the open text. */
     private ScriptLanguage language = ScriptLanguage.TURKISH;
@@ -395,7 +398,11 @@ public final class MainActivity extends Activity {
 
     /** A shared text the ensemble screen asks to rehearse when it was opened from an invite link. */
     private void openFromIntent(Intent intent) {
-        if (intent != null && intent.getBooleanExtra(EnsembleActivity.RESULT_OPEN_PREMIUM, false)) {
+        if (intent != null && intent.hasExtra(EnsembleActivity.RESULT_TAB)) {
+            Tabs.Tab tab = Tabs.Tab.valueOf(intent.getStringExtra(EnsembleActivity.RESULT_TAB));
+            intent.removeExtra(EnsembleActivity.RESULT_TAB);
+            openTab(tab);
+        } else if (intent != null && intent.getBooleanExtra(EnsembleActivity.RESULT_OPEN_PREMIUM, false)) {
             intent.removeExtra(EnsembleActivity.RESULT_OPEN_PREMIUM);
             openPremium();
         } else if (intent != null && intent.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
@@ -568,7 +575,9 @@ public final class MainActivity extends Activity {
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == ENSEMBLE) {
-            if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(EnsembleActivity.RESULT_OPEN_PREMIUM, false)) {
+            if (resultCode == RESULT_OK && data != null && data.hasExtra(EnsembleActivity.RESULT_TAB)) {
+                openTab(Tabs.Tab.valueOf(data.getStringExtra(EnsembleActivity.RESULT_TAB)));
+            } else if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(EnsembleActivity.RESULT_OPEN_PREMIUM, false)) {
                 openPremium();
             } else if (resultCode == RESULT_OK && data != null && data.getBooleanExtra(EnsembleActivity.RESULT_ADD_TEXT, false)) {
                 startTextForEnsemble();
@@ -1017,7 +1026,7 @@ public final class MainActivity extends Activity {
             } else {
                 render();
             }
-        } else if (screen == Screen.SETTINGS) {
+        } else if (onProfile()) {
             render();
         }
     }
@@ -1374,9 +1383,18 @@ public final class MainActivity extends Activity {
         switch (tab) {
             case PRACTISE -> show(Screen.HOME);
             case READY -> show(Screen.READY);
-            case TEAM -> openEnsemble();
+            case TEAM -> {
+                openEnsemble();
+                noTransition();
+            }
             case PROFILE -> show(Screen.SETTINGS);
         }
+    }
+
+    /** Tabs change in place, also the one with its own activity. */
+    @SuppressWarnings("deprecation")
+    private void noTransition() {
+        overridePendingTransition(0, 0);
     }
 
     private static Screen screenOf(ReadyScreens.Page page) {
@@ -1556,6 +1574,8 @@ public final class MainActivity extends Activity {
         switch (screen) {
             case HOME -> renderLibrary();
             case SETTINGS -> renderSettings();
+            case VOICE_SETTINGS -> renderVoiceSettings();
+            case ACCOUNT -> renderAccount();
             case PREMIUM -> renderPremium();
             case SOURCE -> renderSource();
             case NEW_TEXT -> renderNewText();
@@ -2044,12 +2064,11 @@ public final class MainActivity extends Activity {
 
             @Override
             public void changed(Ensemble.Connection connection) {
-                if (screen == Screen.SETTINGS && !isDestroyed()) {
+                if (onProfile() && !isDestroyed()) {
                     render();
                 }
             }
         };
-        sectionLabel(R.string.ensemble_account_section);
         content.addView(ui.text(EnsembleAccount.status(this, ensemble), Type.BODY, TEXT_SECONDARY), ui.spaced(8));
         LinearLayout account = ui.card(SURFACE, null);
         account.setPadding(0, ui.dp(4), 0, ui.dp(4));
@@ -2135,30 +2154,16 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void onboardingStep(LinearLayout parent, int drawable, int label) {
-        LinearLayout row = horizontal();
-        row.setPadding(0, ui.dp(10), 0, ui.dp(10));
-        row.addView(ui.iconTile(drawable, ACCENT, ACCENT_CONTAINER, 36));
-        TextView text = ui.text(getString(label), Type.BODY_LARGE, TEXT);
-        row.addView(text, weighted(14, ui));
-        parent.addView(row, Ui.matchWidth());
-    }
-
-    private void feature(LinearLayout parent, int drawable, int title, int description, boolean divider) {
+    private void feature(LinearLayout parent, int drawable, int title, int description) {
         LinearLayout row = new LinearLayout(this);
-        row.setPadding(ui.dp(16), ui.dp(14), ui.dp(16), ui.dp(14));
-        row.addView(ui.iconTile(drawable, ACCENT, SURFACE_HIGHEST, 40));
+        row.setPadding(0, ui.dp(11), 0, ui.dp(11));
+        row.addView(ui.icon(drawable, VIOLET, 28));
         LinearLayout labels = new LinearLayout(this);
         labels.setOrientation(LinearLayout.VERTICAL);
         labels.addView(ui.text(getString(title), Type.SUBTITLE, TEXT));
-        TextView detail = ui.text(getString(description), Type.BODY, TEXT_SECONDARY);
-        detail.setPadding(0, ui.dp(2), 0, 0);
-        labels.addView(detail);
-        row.addView(labels, weighted(14, ui));
+        labels.addView(ui.text(getString(description), Type.BODY, TEXT_SECONDARY), ui.spaced(2));
+        row.addView(labels, weighted(16, ui));
         parent.addView(row, Ui.matchWidth());
-        if (divider) {
-            parent.addView(ui.divider(0));
-        }
     }
 
     // ---------------------------------------------------------------- Settings
@@ -2230,27 +2235,111 @@ public final class MainActivity extends Activity {
         return ScriptLanguage.forLocale(getResources().getConfiguration().locale);
     }
 
+    /** The profile: Premium, then short boxes; the longer settings open on their own screens. */
     private void renderSettings() {
         content.addView(ui.text(getString(R.string.tab_profile), Type.DISPLAY, TEXT), ui.spaced(8));
+        Ensemble ensemble = Ensemble.available(this) ? new Ensemble(this) : null;
+        boolean signedIn = ensemble != null && ensemble.user() != null;
+        if (signedIn && !ensemble.name().isEmpty()) {
+            content.addView(ui.text(ensemble.name(), Type.BODY_LARGE, TEXT_SECONDARY), ui.spaced(2));
+        }
 
-        sectionLabel(R.string.premium_tab);
-        LinearLayout premiumCard = ui.card(premium() ? ACCENT_CONTAINER : SURFACE, null);
-        premiumCard.setPadding(0, ui.dp(4), 0, ui.dp(4));
-        premiumCard.addView(ui.listRow(R.drawable.ic_star, getString(R.string.app_name) + " " + getString(R.string.premium_tab),
-            getString(premium() ? R.string.premium_active_chip : R.string.premium_see_plans),
-            view -> openPremium()), Ui.matchWidth());
-        content.addView(premiumCard, ui.spaced(10));
+        LinearLayout premiumCard = ui.card(VIOLET_CONTAINER, view -> openPremium());
+        premiumCard.setOrientation(LinearLayout.HORIZONTAL);
+        premiumCard.setGravity(Gravity.CENTER_VERTICAL);
+        premiumCard.setPadding(ui.dp(20), ui.dp(18), ui.dp(16), ui.dp(18));
+        premiumCard.addView(ui.icon(R.drawable.ic_star, VIOLET, 24));
+        LinearLayout labels = new LinearLayout(this);
+        labels.setOrientation(LinearLayout.VERTICAL);
+        labels.addView(ui.text(getString(premium() ? R.string.premium_active_title : R.string.profile_premium),
+            Type.SUBTITLE, TEXT));
+        labels.addView(ui.text(getString(premium() ? R.string.premium_active_description
+            : R.string.profile_premium_detail), Type.BODY, VIOLET_TEXT), ui.spaced(2));
+        premiumCard.addView(labels, weighted(16, ui));
+        premiumCard.addView(ui.icon(R.drawable.ic_chevron_right, VIOLET, 22));
+        content.addView(premiumCard, ui.spaced(16));
 
-        sectionLabel(R.string.settings_general);
-        LinearLayout general = ui.card(SURFACE, null);
-        general.setPadding(0, ui.dp(4), 0, ui.dp(4));
-        general.addView(ui.listRow(R.drawable.ic_translate, getString(R.string.language_title),
-            getString(AppLanguage.current(this).label), view -> showLanguageOptions()), Ui.matchWidth());
-        content.addView(general, ui.spaced(10));
+        sectionLabel(R.string.settings_tab);
+        Engine engine = voiceEngine();
+        content.addView(ui.box(List.of(
+            ui.listRow(R.drawable.ic_volume, getString(R.string.profile_voice),
+                getString(!premium() || engine == Engine.DEVICE ? R.string.voice_engine_device
+                    : engine == Engine.AI ? R.string.ai_voice_title : R.string.studio_title),
+                view -> show(Screen.VOICE_SETTINGS)),
+            ui.listRow(R.drawable.ic_translate, getString(R.string.language_title),
+                getString(AppLanguage.current(this).label), view -> showLanguageOptions()))), ui.spaced(12));
 
-        renderEnsembleAccount();
+        List<View> mine = new ArrayList<>();
+        if (ensemble != null) {
+            boolean linked = signedIn && ensemble.linked();
+            mine.add(ui.listRow(R.drawable.ic_person,
+                getString(linked ? R.string.profile_account : R.string.profile_account_link),
+                linked ? ensemble.user().getEmail() : getString(R.string.profile_account_detail),
+                view -> show(Screen.ACCOUNT)));
+        }
+        int count = library.list().size();
+        mine.add(ui.listRow(R.drawable.ic_file, getString(R.string.profile_backup),
+            getResources().getQuantityString(R.plurals.library_count, count, count), view -> showBackup(count)));
+        content.addView(ui.box(mine), ui.spaced(14));
 
-        sectionLabel(R.string.voice_settings);
+        content.addView(ui.box(List.of(
+            ui.listRow(R.drawable.ic_eye, getString(R.string.walkthrough_title),
+                getString(R.string.profile_tour_detail), view -> {
+                    // The tour turns the tips of each screen back on, too.
+                    Tips.setAllOff(preferences, false);
+                    showWalkthrough("settings");
+                }),
+            ui.listRow(R.drawable.ic_feedback, getString(R.string.feedback_title), null,
+                view -> Feedback.send(this, appVersion())),
+            ui.listRow(R.drawable.ic_info, getString(R.string.settings_about),
+                getString(R.string.profile_about_detail), view -> showAbout()))), ui.spaced(14));
+    }
+
+    private void showBackup(int count) {
+        Sheet sheet = new Sheet(this, ui, getString(R.string.profile_backup), null);
+        sheet.body.addView(ui.text(getString(R.string.backup_description), Type.BODY, TEXT_SECONDARY));
+        sheet.body.addView(new View(this), new LinearLayout.LayoutParams(1, ui.dp(14)));
+        addSheetRow(sheet, ui.listRow(R.drawable.ic_file, getString(R.string.backup_export),
+            getResources().getQuantityString(R.plurals.library_count, count, count), view -> {
+                sheet.dismiss();
+                startBackupExport();
+            }));
+        addSheetRow(sheet, ui.listRow(R.drawable.ic_texts, getString(R.string.backup_import),
+            getString(R.string.backup_import_detail), view -> {
+                sheet.dismiss();
+                startBackupImport();
+            }));
+        sheet.show();
+    }
+
+    private void showAbout() {
+        Sheet sheet = new Sheet(this, ui, getString(R.string.app_name), null);
+        sheet.body.addView(ui.text(getString(R.string.settings_version) + " " + appVersion(), Type.BODY,
+            TEXT_SECONDARY));
+        sheet.body.addView(new View(this), new LinearLayout.LayoutParams(1, ui.dp(14)));
+        addSheetRow(sheet, ui.listRow(R.drawable.ic_star, getString(R.string.rate_title),
+            getString(R.string.rate_detail), view -> {
+                sheet.dismiss();
+                markReviewAsked();
+                Feedback.rate(this);
+            }));
+        addSheetRow(sheet, ui.listRow(R.drawable.ic_book, getString(R.string.licenses_title),
+            getString(R.string.licenses_value), view -> {
+                sheet.dismiss();
+                showLicenses();
+            }));
+        sheet.show();
+    }
+
+    private void addSheetRow(Sheet sheet, LinearLayout row) {
+        sheet.body.addView(ui.divider(0));
+        row.setPadding(0, ui.dp(12), 0, ui.dp(12));
+        sheet.body.addView(row, Ui.matchWidth());
+    }
+
+    /** Which device voice reads each language, and the AI voice. */
+    private void renderVoiceSettings() {
+        topBar(R.drawable.ic_back, getString(R.string.profile_voice), this::goBack);
         TextView explanation = ui.text(getString(R.string.voice_settings_description), Type.BODY, TEXT_SECONDARY);
         content.addView(explanation, ui.spaced(8));
         LinearLayout voice = ui.card(SURFACE, null);
@@ -2286,47 +2375,17 @@ public final class MainActivity extends Activity {
         content.addView(voice, ui.spaced(12));
 
         renderAiVoiceSettings();
-
-        sectionLabel(R.string.backup_title);
-        content.addView(ui.text(getString(R.string.backup_description), Type.BODY, TEXT_SECONDARY), ui.spaced(8));
-        LinearLayout backup = ui.card(SURFACE, null);
-        backup.setPadding(0, ui.dp(4), 0, ui.dp(4));
-        int count = library.list().size();
-        backup.addView(ui.listRow(R.drawable.ic_file, getString(R.string.backup_export),
-            getResources().getQuantityString(R.plurals.library_count, count, count), view -> startBackupExport()),
-            Ui.matchWidth());
-        backup.addView(ui.divider(0));
-        backup.addView(ui.listRow(R.drawable.ic_texts, getString(R.string.backup_import),
-            getString(R.string.backup_import_detail), view -> startBackupImport()), Ui.matchWidth());
-        content.addView(backup, ui.spaced(12));
-
-        sectionLabel(R.string.settings_about);
-        LinearLayout about = ui.card(SURFACE, null);
-        about.setPadding(0, ui.dp(4), 0, ui.dp(4));
-        about.addView(ui.listRow(R.drawable.ic_lightbulb, getString(R.string.walkthrough_title),
-            getString(R.string.walkthrough_settings_detail), view -> {
-                // The tour turns the tips of each screen back on, too.
-                Tips.setAllOff(preferences, false);
-                showWalkthrough("settings");
-            }), Ui.matchWidth());
-        about.addView(ui.divider(0));
-        about.addView(ui.listRow(R.drawable.ic_feedback, getString(R.string.feedback_title),
-            getString(R.string.feedback_detail), view -> Feedback.send(this, appVersion())), Ui.matchWidth());
-        about.addView(ui.divider(0));
-        about.addView(ui.listRow(R.drawable.ic_star, getString(R.string.rate_title),
-            getString(R.string.rate_detail), view -> {
-                markReviewAsked();
-                Feedback.rate(this);
-            }), Ui.matchWidth());
-        about.addView(ui.divider(0));
-        about.addView(ui.listRow(R.drawable.ic_info, getString(R.string.settings_version), appVersion(), null),
-            Ui.matchWidth());
-        about.addView(ui.divider(0));
-        about.addView(ui.listRow(R.drawable.ic_book, getString(R.string.licenses_title),
-            getString(R.string.licenses_value), view -> showLicenses()), Ui.matchWidth());
-        content.addView(about, ui.spaced(10));
     }
 
+    private void renderAccount() {
+        topBar(R.drawable.ic_back, getString(R.string.profile_account), this::goBack);
+        renderEnsembleAccount();
+    }
+
+    /** The profile and the screens opened from it show the state of voices, billing and the account. */
+    private boolean onProfile() {
+        return screen == Screen.SETTINGS || screen == Screen.VOICE_SETTINGS || screen == Screen.ACCOUNT;
+    }
     @SuppressWarnings("deprecation")
     private String appVersion() {
         try {
@@ -2612,22 +2671,6 @@ public final class MainActivity extends Activity {
             case ROLE_REHEARSAL -> R.string.category_role;
             case SPEECH -> R.string.category_speech;
             case POEM_OR_MONOLOGUE -> R.string.category_poem;
-        };
-    }
-
-    private int categoryIcon(TextCategory selected) {
-        return switch (selected) {
-            case ROLE_REHEARSAL -> R.drawable.ic_people;
-            case SPEECH -> R.drawable.ic_mic;
-            case POEM_OR_MONOLOGUE -> R.drawable.ic_quote;
-        };
-    }
-
-    private int[] categoryColors(TextCategory selected) {
-        return switch (selected) {
-            case ROLE_REHEARSAL -> new int[] {ACCENT, ACCENT_CONTAINER};
-            case SPEECH -> new int[] {TEAL, TEAL_CONTAINER};
-            case POEM_OR_MONOLOGUE -> new int[] {VIOLET, VIOLET_CONTAINER};
         };
     }
 
@@ -3898,14 +3941,6 @@ public final class MainActivity extends Activity {
         return value > 0.5f && value < 2f ? value : 1f;
     }
 
-    private String speedLabel(float value) {
-        int name = value < 0.9f ? R.string.speed_slow : value < 1.1f ? R.string.speed_normal
-            : value < 1.4f ? R.string.speed_fast : R.string.speed_faster;
-        NumberFormat format = NumberFormat.getNumberInstance();
-        format.setMaximumFractionDigits(2);
-        return getString(name) + " · " + format.format(value) + "×";
-    }
-
     private boolean sharedText() {
         return category.hasRoles() && scriptId != null && scriptId.startsWith(Ensemble.LOCAL_PREFIX);
     }
@@ -4963,55 +4998,34 @@ public final class MainActivity extends Activity {
 
     private void renderPremium() {
         boolean active = premium();
-        boolean purchased = Premium.isPurchased(preferences);
-        topBar(R.drawable.ic_back, getString(R.string.premium_tab), () -> show(premiumReturn, false));
-
-        LinearLayout hero = new LinearLayout(this);
-        hero.setOrientation(LinearLayout.VERTICAL);
-        hero.setPadding(ui.dp(22), ui.dp(22), ui.dp(22), ui.dp(24));
-        hero.setBackground(ui.heroWash());
-        LinearLayout top = horizontal();
-        top.addView(ui.iconTile(active ? R.drawable.ic_check : R.drawable.ic_star, ACCENT, ACCENT_CONTAINER, 44));
-        top.addView(new View(this), new LinearLayout.LayoutParams(0, 1, 1));
+        topBar(R.drawable.ic_close, null, () -> show(premiumReturn, false));
+        content.addView(ui.text(getString(active ? R.string.premium_active_title : R.string.premium_headline),
+            Type.DISPLAY, TEXT), ui.spaced(8));
         if (active) {
-            top.addView(ui.chip(getString(R.string.premium_active_chip), ON_ACCENT_CONTAINER, ACCENT_CONTAINER));
+            content.addView(ui.text(getString(R.string.premium_active_description), Type.BODY_LARGE, TEXT_SECONDARY),
+                ui.spaced(6));
         }
-        hero.addView(top, Ui.matchWidth());
-        hero.addView(ui.text(getString(active ? R.string.premium_active_title : R.string.premium_headline),
-            Type.HEADLINE, TEXT), ui.spaced(18));
-        hero.addView(ui.text(getString(active ? R.string.premium_active_description : R.string.premium_description),
-            Type.BODY_LARGE, TEXT_SECONDARY), ui.spaced(6));
-        if (purchased) {
-            hero.addView(ui.button(getString(R.string.billing_manage), 0, Kind.OUTLINE,
-                view -> manageSubscription()), ui.spaced(20));
-        }
-        content.addView(hero, ui.spaced(20));
-
-        if (!active) {
+        LinearLayout list = new LinearLayout(this);
+        list.setOrientation(LinearLayout.VERTICAL);
+        feature(list, R.drawable.ic_volume, R.string.premium_voices, R.string.premium_voices_description);
+        feature(list, R.drawable.ic_mic, R.string.premium_voice_cue, R.string.premium_voice_cue_description);
+        feature(list, R.drawable.ic_video, R.string.premium_video, R.string.premium_video_description);
+        feature(list, R.drawable.ic_insights, R.string.premium_review, R.string.premium_review_description);
+        content.addView(list, ui.spaced(12));
+        if (active) {
+            content.addView(ui.text(getString(R.string.premium_where), Type.BODY, TEXT_TERTIARY), ui.spaced(16));
+            if (Premium.isPurchased(preferences)) {
+                content.addView(ui.button(getString(R.string.billing_manage), 0, Kind.OUTLINE,
+                    view -> manageSubscription()), ui.spaced(20));
+            }
+        } else {
             renderPlans();
-        }
-
-        sectionLabel(R.string.premium_features);
-        LinearLayout list = ui.card(SURFACE, null);
-        list.setPadding(0, ui.dp(4), 0, ui.dp(4));
-        feature(list, R.drawable.ic_volume, R.string.premium_voices, R.string.premium_voices_description, true);
-        feature(list, R.drawable.ic_mic, R.string.premium_voice_cue, R.string.premium_voice_cue_description, true);
-        feature(list, R.drawable.ic_insights, R.string.premium_review, R.string.premium_review_description, true);
-        feature(list, R.drawable.ic_video, R.string.premium_video, R.string.premium_video_description, false);
-        content.addView(list, ui.spaced(10));
-        if (active) {
-            TextView where = ui.text(getString(R.string.premium_where), Type.BODY, TEXT_TERTIARY);
-            content.addView(where, ui.spaced(12));
         }
 
         if (Premium.canSwitchForTesting(this)) {
             boolean testing = Premium.isTesting(preferences);
             LinearLayout note = ui.card(SURFACE, null);
-            LinearLayout heading = horizontal();
-            heading.addView(ui.icon(R.drawable.ic_info, TEXT_SECONDARY, 20));
-            TextView title = ui.text(getString(R.string.premium_test_title), Type.SUBTITLE, TEXT);
-            heading.addView(title, weighted(12, ui));
-            note.addView(heading, Ui.matchWidth());
+            note.addView(ui.text(getString(R.string.premium_test_title), Type.SUBTITLE, TEXT));
             note.addView(ui.text(getString(R.string.premium_test_description), Type.BODY, TEXT_SECONDARY),
                 ui.spaced(6));
             note.addView(ui.button(getString(testing ? R.string.premium_switch_off : R.string.premium_switch_on),
@@ -5020,9 +5034,8 @@ public final class MainActivity extends Activity {
         }
     }
 
-    /** The subscription plans from Google Play, or why they cannot be shown. */
     private void renderPlans() {
-        sectionLabel(R.string.premium_choose_plan);
+        footerBar();
         Billing.Status status = billing.status();
         Billing.Plan yearly = billing.plan(Billing.YEARLY);
         Billing.Plan monthly = billing.plan(Billing.MONTHLY);
@@ -5030,7 +5043,8 @@ public final class MainActivity extends Activity {
             content.addView(ui.text(getString(R.string.billing_pending), Type.BODY_LARGE, ON_ACCENT_CONTAINER),
                 ui.spaced(10));
         }
-        if (yearly == null && monthly == null) {
+        Billing.Plan chosen = monthlyChosen && monthly != null || yearly == null ? monthly : yearly;
+        if (chosen == null) {
             LinearLayout card = ui.card(SURFACE, null);
             card.setOrientation(LinearLayout.HORIZONTAL);
             card.setGravity(Gravity.CENTER_VERTICAL);
@@ -5049,57 +5063,65 @@ public final class MainActivity extends Activity {
                     render();
                 }));
             }
-            content.addView(card, ui.spaced(10));
+            content.addView(card, ui.spaced(20));
         } else {
             if (yearly != null) {
-                content.addView(planCard(yearly, R.string.plan_yearly, true), ui.spaced(10));
+                content.addView(planCard(yearly, R.string.plan_yearly, chosen == yearly, () -> {
+                    monthlyChosen = false;
+                    render();
+                }), ui.spaced(20));
             }
             if (monthly != null) {
-                content.addView(planCard(monthly, R.string.plan_monthly, false), ui.spaced(10));
+                content.addView(planCard(monthly, R.string.plan_monthly, chosen == monthly, () -> {
+                    monthlyChosen = true;
+                    render();
+                }), ui.spaced(10));
             }
+            LinearLayout buy = ui.button(getString(R.string.premium_go), 0, Kind.PRIMARY, view -> {
+                if (!billing.purchase(this, chosen)) {
+                    notifyUser(R.string.billing_failed);
+                }
+            });
+            buy.setMinimumHeight(ui.dp(56));
+            footer.addView(buy, Ui.matchWidth());
         }
+        TextView terms = ui.text(getString(R.string.premium_cancel_any), Type.CAPTION, TEXT_SECONDARY);
+        terms.setGravity(Gravity.CENTER);
         LinearLayout restore = ui.button(getString(R.string.billing_restore), 0, Kind.TEXT, view -> {
             billing.restore();
             notifyUser(R.string.billing_loading);
         });
-        content.addView(restore, ui.wrapSpaced(6));
-        TextView terms = ui.text(getString(R.string.billing_terms), Type.CAPTION, TEXT_TERTIARY);
-        terms.setPadding(ui.dp(4), 0, ui.dp(4), 0);
-        content.addView(terms, ui.spaced(2));
+        footer.addView(terms, ui.spaced(chosen == null ? 0 : 10));
+        footer.addView(restore, Ui.matchWidth());
     }
 
-    private LinearLayout planCard(Billing.Plan plan, int name, boolean highlight) {
-        LinearLayout card = ui.card(highlight ? ACCENT_CONTAINER : SURFACE, view -> {
-            if (!billing.purchase(this, plan)) {
-                notifyUser(R.string.billing_failed);
-            }
-        });
-        if (highlight) {
-            card.setBackground(ui.ripple(ui.outlined(ACCENT_CONTAINER, 20, 0x80F4A98A), 0x22FFFFFF));
-        }
-        card.setOrientation(LinearLayout.HORIZONTAL);
+    private LinearLayout planCard(Billing.Plan plan, int name, boolean chosen, Runnable pick) {
+        LinearLayout card = new LinearLayout(this);
         card.setGravity(Gravity.CENTER_VERTICAL);
-        card.setPadding(ui.dp(18), ui.dp(16), ui.dp(12), ui.dp(16));
+        card.setMinimumHeight(ui.dp(68));
+        card.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(12));
+        GradientDrawable surface = ui.shape(chosen ? ACCENT_CONTAINER : BACKGROUND, 22);
+        surface.setStroke(ui.dp(2), chosen ? ACCENT : SURFACE_HIGHEST);
+        card.setBackground(ui.ripple(surface, 0x22FFFFFF));
         LinearLayout labels = new LinearLayout(this);
         labels.setOrientation(LinearLayout.VERTICAL);
-        LinearLayout heading = horizontal();
-        heading.addView(ui.text(getString(name), Type.TITLE, highlight ? ON_ACCENT_CONTAINER : TEXT));
-        if (highlight) {
-            TextView best = ui.chip(getString(R.string.plan_best_value), Ui.ON_ACCENT, ACCENT);
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-2, -2);
-            params.leftMargin = ui.dp(8);
-            heading.addView(best, params);
-        }
-        labels.addView(heading);
-        labels.addView(ui.text(priceLabel(plan), Type.BODY_LARGE, highlight ? ON_ACCENT_CONTAINER : TEXT_SECONDARY),
-            ui.spaced(4));
+        labels.addView(ui.text(getString(name), Type.TITLE, TEXT));
         String trial = trialLabel(plan.trial);
-        if (trial != null) {
-            labels.addView(ui.text(trial, Type.LABEL, ACCENT), ui.spaced(4));
+        String detail = plan.basePlan.equals(Billing.YEARLY) ? getString(R.string.plan_best_value) : null;
+        detail = trial == null ? detail : detail == null ? trial : detail + " · " + trial;
+        if (detail != null) {
+            labels.addView(ui.text(detail, Type.BODY, chosen ? ON_ACCENT_CONTAINER : TEXT_SECONDARY));
         }
         card.addView(labels, new LinearLayout.LayoutParams(0, -2, 1));
-        card.addView(ui.icon(R.drawable.ic_chevron_right, highlight ? ON_ACCENT_CONTAINER : TEXT_TERTIARY, 22));
-        card.setContentDescription(getString(name) + ", " + priceLabel(plan) + (trial == null ? "" : ", " + trial));
+        TextView price = ui.text(priceLabel(plan), Type.SUBTITLE, TEXT);
+        price.setGravity(Gravity.END);
+        price.setMaxWidth(ui.dp(170));
+        card.addView(price);
+        card.setContentDescription(getString(name) + ", " + priceLabel(plan) + (detail == null ? "" : ", " + detail));
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setSelected(chosen);
+        card.setOnClickListener(view -> pick.run());
         return card;
     }
 
@@ -5146,7 +5168,7 @@ public final class MainActivity extends Activity {
         if (!premium()) {
             stopListening();
         }
-        if (screen == Screen.PREMIUM || screen == Screen.SETTINGS || screen == Screen.SETUP) {
+        if (screen == Screen.PREMIUM || onProfile() || screen == Screen.SETUP) {
             render();
         }
     }
@@ -6125,7 +6147,7 @@ public final class MainActivity extends Activity {
         if (state == NeuralVoice.State.READY && screen == Screen.REHEARSAL) {
             prefetchAhead();
         }
-        if (screen == Screen.SETTINGS || screen == Screen.VOICES || screen == Screen.SETUP
+        if (onProfile() || screen == Screen.VOICES || screen == Screen.SETUP
             || (screen == Screen.REHEARSAL && activeUtterance == null)) {
             render();
         }

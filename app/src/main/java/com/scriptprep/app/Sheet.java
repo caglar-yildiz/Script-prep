@@ -79,6 +79,23 @@ final class Sheet {
         body.addView(choice, ui.spaced(body.getChildCount() == 0 ? 0 : 10));
     }
 
+    /** What cannot be undone stands apart, in red. */
+    void addDanger(int icon, String title, String detail, android.view.View.OnClickListener action) {
+        LinearLayout row = ui.listRow(icon, title, detail, null, action);
+        row.setBackground(ui.ripple(ui.shape(0xFF46262A, 22), 0x22FFFFFF));
+        ((android.widget.ImageView) row.getChildAt(0)).setImageTintList(
+            android.content.res.ColorStateList.valueOf(0xFFFFB3AC));
+        LinearLayout labels = (LinearLayout) row.getChildAt(1);
+        for (int i = 0; i < labels.getChildCount(); i++) {
+            ((TextView) labels.getChildAt(i)).setTextColor(0xFFFFB3AC);
+        }
+        body.addView(row, ui.spaced(14));
+    }
+
+    void addCancel(String label) {
+        body.addView(ui.button(label, 0, Ui.Kind.TONAL, view -> dialog.dismiss()), ui.spaced(12));
+    }
+
     /** A list that scrolls by itself in place of {@link #body}. */
     void fill(android.view.View list, int height) {
         panel.removeViewAt(1);

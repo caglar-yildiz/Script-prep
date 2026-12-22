@@ -3,12 +3,13 @@ package com.scriptprep.app;
 import static com.scriptprep.app.Ui.ACCENT;
 import static com.scriptprep.app.Ui.ACCENT_CONTAINER;
 import static com.scriptprep.app.Ui.BACKGROUND;
-import static com.scriptprep.app.Ui.ON_ACCENT_CONTAINER;
 import static com.scriptprep.app.Ui.SURFACE;
-import static com.scriptprep.app.Ui.SURFACE_HIGHEST;
 import static com.scriptprep.app.Ui.TEXT;
 import static com.scriptprep.app.Ui.TEXT_SECONDARY;
 import static com.scriptprep.app.Ui.TEXT_TERTIARY;
+import static com.scriptprep.app.Ui.VIOLET;
+import static com.scriptprep.app.Ui.VIOLET_CONTAINER;
+import static com.scriptprep.app.Ui.VIOLET_TEXT;
 
 import android.app.Activity;
 import android.app.AlertDialog;
@@ -59,6 +60,8 @@ public final class EnsembleActivity extends Activity {
     static final String EXTRA_SHARE_SCRIPT = "share_script";
     /** Opens straight on one group, as back does from a shared text opened there. */
     static final String EXTRA_OPEN = "open_production";
+    /** The tab picked in the bar at the bottom, for the main screens to open. */
+    static final String RESULT_TAB = "open_tab";
     private static final int MAX_GROUP_NAME = 80;
     /** Invite links: https://…/join/?c=CODE opens memoeverything://join/CODE. */
     static final String INVITE_PAGE = "https://caglar-yildiz.github.io/Script-prep/join/?c=";
@@ -82,6 +85,9 @@ public final class EnsembleActivity extends Activity {
     private String pendingCode;
 
     private LinearLayout header;
+    private LinearLayout footer;
+    /** The only group opens by itself; not again after opening it failed. */
+    private boolean openedOnly;
     private LinearLayout content;
 
     @Override
@@ -162,7 +168,7 @@ public final class EnsembleActivity extends Activity {
     @Override
     @SuppressWarnings("deprecation")
     public void onBackPressed() {
-        if (screen == Screen.LIST) {
+        if (screen == Screen.LIST || screen == Screen.DETAIL && entries != null && entries.size() == 1) {
             super.onBackPressed();
         } else {
             showList();
@@ -193,6 +199,11 @@ public final class EnsembleActivity extends Activity {
             public void done(List<Ensemble.Entry> value) {
                 busy = false;
                 entries = value;
+                if (value.size() == 1 && !openedOnly && screen == Screen.LIST) {
+                    openedOnly = true;
+                    open(value.get(0).id);
+                    return;
+                }
                 render();
             }
 
@@ -233,6 +244,7 @@ public final class EnsembleActivity extends Activity {
         ensemble.members(production.id, new Ensemble.Callback<>() {
             @Override
             public void done(List<Ensemble.Member> value) {
+                openedOnly = false;
                 busy = false;
                 members = value;
                 recordings.rememberCast(production.id, value);
@@ -316,6 +328,9 @@ public final class EnsembleActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(ui.dp(20), ui.dp(8), ui.dp(20), ui.dp(28));
         scroll.addView(content, new FrameLayout.LayoutParams(-1, -2));
+        footer = new LinearLayout(this);
+        footer.setOrientation(LinearLayout.VERTICAL);
+        column.addView(footer, Ui.matchWidth());
 
         if (ensemble.user() == null) {
             renderSignIn();
@@ -326,12 +341,53 @@ public final class EnsembleActivity extends Activity {
                 case DETAIL -> renderDetail();
             }
         }
+        if (screen != Screen.PICK || ensemble.user() == null) {
+            Tabs.fill(footer, this, ui, Tabs.Tab.TEAM, this::openTab);
+        }
+        int below = footer.getPaddingBottom();
+        boolean tabs = footer.getChildCount() > 0;
         column.setOnApplyWindowInsetsListener((view, insets) -> {
             int[] bars = systemInsets(insets);
-            view.setPadding(bars[0], bars[1], bars[2], bars[3]);
+            view.setPadding(bars[0], bars[1], bars[2], tabs ? 0 : bars[3]);
+            footer.setPadding(footer.getPaddingLeft(), footer.getPaddingTop(), footer.getPaddingRight(),
+                below + (tabs ? bars[3] : 0));
             return insets;
         });
         setContentView(column);
+    }
+
+    private void openTab(Tabs.Tab tab) {
+        deliver(new Intent().putExtra(RESULT_TAB, tab.name()));
+        noTransition();
+    }
+
+    @SuppressWarnings("deprecation")
+    private void noTransition() {
+        overridePendingTransition(0, 0);
+    }
+
+    /** Hands a wish to the main screens, also when this screen was opened from an invite link. */
+    private void deliver(Intent result) {
+        if (getCallingActivity() == null) {
+            result.setClass(this, MainActivity.class);
+            result.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(result);
+        } else {
+            setResult(RESULT_OK, result);
+        }
+        finish();
+    }
+
+    /** A main screen's title with a button beside it. */
+    private void tabTitle(int more, Runnable action) {
+        LinearLayout row = new LinearLayout(this);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setMinimumHeight(ui.dp(56));
+        row.addView(ui.text(getString(R.string.team_title), Type.DISPLAY, TEXT), new LinearLayout.LayoutParams(0, -2, 1));
+        if (action != null) {
+            row.addView(ui.iconButton(R.drawable.ic_more, getString(more), TEXT_SECONDARY, 0, 48, view -> action.run()));
+        }
+        content.addView(row, ui.spaced(8));
     }
 
     private LinearLayout topBar(String title, Runnable navigate) {
@@ -363,7 +419,7 @@ public final class EnsembleActivity extends Activity {
     }
 
     private void sectionLabel(String label) {
-        content.addView(ui.text(label, Type.OVERLINE, TEXT_TERTIARY), ui.spaced(28));
+        content.addView(ui.text(label, Type.SUBTITLE, TEXT), ui.spaced(28));
     }
 
     private void spinner() {
@@ -380,8 +436,8 @@ public final class EnsembleActivity extends Activity {
     private EditText nameField;
 
     private void renderSignIn() {
-        topBar(null, this::finish);
-        pageTitle(getString(R.string.ensemble_title), getString(pendingCode == null
+        tabTitle(0, null);
+        pageTitle(null, getString(pendingCode == null
             ? R.string.ensemble_sign_in_title : R.string.ensemble_invited_title),
             getString(R.string.ensemble_sign_in_body));
         if (busy) {
@@ -571,49 +627,43 @@ public final class EnsembleActivity extends Activity {
     // ------------------------------------------------------------ List
 
     private void renderList() {
-        LinearLayout bar = topBar(null, this::finish);
-        bar.addView(ui.iconButton(R.drawable.ic_more, getString(R.string.ensemble_account),
-            TEXT_SECONDARY, 0, 48, view -> showAccount()));
-        pageTitle(getString(R.string.app_name), getString(R.string.ensemble_title), null);
-
-        LinearLayout actions = new LinearLayout(this);
-        actions.setOrientation(LinearLayout.VERTICAL);
-        actions.addView(ui.button(getString(R.string.ensemble_share), R.drawable.ic_add, Kind.PRIMARY,
-            view -> {
-                screen = Screen.PICK;
-                render();
-            }), Ui.matchWidth());
-        actions.addView(ui.button(getString(R.string.ensemble_join), R.drawable.ic_people, Kind.TONAL,
-            view -> askCode()), ui.spaced(10));
-        content.addView(actions, ui.spaced(24));
-
-        sectionLabel(getString(R.string.ensemble_groups));
+        tabTitle(R.string.ensemble_account, this::showAccount);
         if (busy || entries == null) {
             spinner();
             return;
         }
         if (entries.isEmpty()) {
-            content.addView(ui.text(getString(R.string.ensemble_empty), Type.BODY_LARGE, TEXT_SECONDARY),
-                ui.spaced(10));
-            return;
+            LinearLayout empty = ui.card(VIOLET_CONTAINER, null);
+            empty.setPadding(ui.dp(20), ui.dp(20), ui.dp(20), ui.dp(20));
+            empty.addView(ui.text(getString(R.string.ensemble_sign_in_title), Type.TITLE, TEXT));
+            empty.addView(ui.text(getString(R.string.ensemble_empty), Type.BODY, VIOLET_TEXT), ui.spaced(4));
+            content.addView(empty, ui.spaced(12));
         }
-        boolean first = true;
         for (Ensemble.Entry entry : entries) {
-            LinearLayout card = ui.card(SURFACE, view -> open(entry.id));
+            LinearLayout card = ui.card(VIOLET_CONTAINER, view -> open(entry.id));
             card.setOrientation(LinearLayout.HORIZONTAL);
             card.setGravity(Gravity.CENTER_VERTICAL);
-            card.addView(ui.iconTile(R.drawable.ic_people, ACCENT, ACCENT_CONTAINER, 44));
-            TextView name = ui.text(entry.title.isEmpty() ? getString(R.string.imported_title) : entry.title,
-                Type.SUBTITLE, TEXT);
+            card.setPadding(ui.dp(20), ui.dp(20), ui.dp(16), ui.dp(20));
+            TextView name = ui.serif(entry.title.isEmpty() ? getString(R.string.imported_title) : entry.title, 22, TEXT);
+            name.setTypeface(Ui.SERIF_MEDIUM);
             name.setMaxLines(2);
             name.setEllipsize(TextUtils.TruncateAt.END);
-            LinearLayout.LayoutParams nameParams = new LinearLayout.LayoutParams(0, -2, 1);
-            nameParams.leftMargin = ui.dp(14);
-            card.addView(name, nameParams);
-            card.addView(ui.icon(R.drawable.ic_chevron_right, TEXT_TERTIARY, 22));
-            content.addView(card, ui.spaced(first ? 10 : 8));
-            first = false;
+            card.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+            card.addView(ui.icon(R.drawable.ic_chevron_right, VIOLET, 22));
+            content.addView(card, ui.spaced(10));
         }
+        addJoinRows();
+    }
+
+    /** Joining with a code and starting a group, under the groups there are. */
+    private void addJoinRows() {
+        content.addView(ui.box(List.of(
+            ui.listRow(R.drawable.ic_people, getString(R.string.ensemble_join), getString(R.string.team_join_detail),
+                view -> askCode()),
+            ui.listRow(R.drawable.ic_add, getString(R.string.team_new), getString(R.string.team_new_detail), view -> {
+                screen = Screen.PICK;
+                render();
+            }))), ui.spaced(20));
     }
 
     private void askCode() {
@@ -738,14 +788,7 @@ public final class EnsembleActivity extends Activity {
     /** Goes to the text creation screens; the new text is shared once saved. */
     private void addText() {
         Intent result = new Intent().putExtra(RESULT_ADD_TEXT, true);
-        if (getCallingActivity() == null) {
-            result.setClass(this, MainActivity.class);
-            result.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(result);
-        } else {
-            setResult(RESULT_OK, result);
-        }
-        finish();
+        deliver(result);
     }
 
     /** Shares the built-in sample scene, so a cast can try ensemble rehearsal right away. */
@@ -821,14 +864,7 @@ public final class EnsembleActivity extends Activity {
     /** Hands over to the main screen's Premium page. */
     private void openPremium() {
         Intent result = new Intent().putExtra(RESULT_OPEN_PREMIUM, true);
-        if (getCallingActivity() == null) {
-            result.setClass(this, MainActivity.class);
-            result.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(result);
-        } else {
-            setResult(RESULT_OK, result);
-        }
-        finish();
+        deliver(result);
     }
 
     private void create(ScriptLibrary.Script script, String title) {
@@ -873,55 +909,70 @@ public final class EnsembleActivity extends Activity {
     }
 
     private void renderDetail() {
-        LinearLayout bar = topBar(null, this::showList);
         if (production == null || members == null || busy) {
+            topBar(null, this::showList);
             spinner();
             return;
         }
-        bar.addView(ui.iconButton(R.drawable.ic_more, getString(R.string.ensemble_group_actions),
-            TEXT_SECONDARY, 0, 48, view -> showGroupActions()));
-        pageTitle(getString(R.string.ensemble_title), production.title, null);
-
-        // Invite code
-        LinearLayout invite = ui.card(ACCENT_CONTAINER, null);
-        invite.addView(ui.text(getString(R.string.ensemble_invite_code), Type.OVERLINE, ON_ACCENT_CONTAINER));
-        TextView code = ui.text(production.inviteCode, Type.DISPLAY, ON_ACCENT_CONTAINER);
-        code.setLetterSpacing(0.25f);
-        code.setTextIsSelectable(true);
-        invite.addView(code, ui.spaced(6));
-        TextView inviteDetail = ui.text(getString(R.string.ensemble_invite_detail), Type.BODY, ON_ACCENT_CONTAINER);
-        inviteDetail.setAlpha(0.8f);
-        invite.addView(inviteDetail, ui.spaced(4));
-        LinearLayout inviteActions = new LinearLayout(this);
-        inviteActions.addView(ui.button(getString(R.string.ensemble_send_code), 0, Kind.PRIMARY,
-            view -> sendCode()));
-        LinearLayout.LayoutParams copyParams = new LinearLayout.LayoutParams(-2, -2);
-        copyParams.leftMargin = ui.dp(8);
-        inviteActions.addView(ui.button(getString(R.string.ensemble_copy_code), 0, Kind.TEXT,
-            view -> copyCode()), copyParams);
-        invite.addView(inviteActions, ui.spaced(14));
-        content.addView(invite, ui.spaced(20));
-
-        // My roles
+        if (entries != null && entries.size() == 1) {
+            tabTitle(R.string.team_options, this::showGroupActions);
+        } else {
+            topBar(null, this::showList).addView(ui.iconButton(R.drawable.ic_more, getString(R.string.team_options),
+                TEXT_SECONDARY, 0, 48, view -> showGroupActions()));
+        }
         Scene parsed = production.category.parse(production.text, getString(R.string.solo_role));
         Ensemble.Member me = me();
         List<String> mine = me == null ? new ArrayList<>() : me.roles;
-        sectionLabel(getString(R.string.ensemble_my_roles));
-        LinearLayout mineCard = ui.card(SURFACE, null);
-        mineCard.setPadding(0, ui.dp(4), 0, ui.dp(4));
-        mineCard.addView(ui.listRow(R.drawable.ic_person, getString(R.string.ensemble_choose_roles),
-            mine.isEmpty() ? getString(R.string.ensemble_no_roles) : TextUtils.join(", ", mine),
-            view -> chooseRoles(parsed.roles, mine)), Ui.matchWidth());
-        if (hasNamedSections(parsed)) {
-            if (sceneChoice >= parsed.sections.size()) {
-                sceneChoice = -1;
-            }
-            mineCard.addView(ui.divider(0));
-            mineCard.addView(ui.listRow(R.drawable.ic_list, getString(R.string.scene_title),
-                sceneLabel(parsed, sceneChoice), view -> chooseScene(parsed)), Ui.matchWidth());
-        }
-        content.addView(mineCard, ui.spaced(10));
 
+        LinearLayout group = ui.card(VIOLET_CONTAINER, null);
+        group.setPadding(ui.dp(20), ui.dp(20), ui.dp(20), ui.dp(20));
+        TextView title = ui.serif(production.title, 28, TEXT);
+        title.setTypeface(Ui.SERIF_MEDIUM);
+        title.setLineSpacing(0, 1.05f);
+        group.addView(title);
+        String detail = getResources().getQuantityString(R.plurals.team_members, members.size(), members.size());
+        if (!mine.isEmpty()) {
+            detail += " · " + getString(R.string.team_your_roles, properNames(mine));
+        }
+        group.addView(ui.text(detail, Type.BODY, VIOLET_TEXT), ui.spaced(3));
+        LinearLayout invite = new LinearLayout(this);
+        invite.setGravity(Gravity.CENTER_VERTICAL);
+        invite.setPadding(ui.dp(18), ui.dp(9), ui.dp(9), ui.dp(9));
+        invite.setBackground(ui.shape(BACKGROUND, 22));
+        LinearLayout codeLabels = new LinearLayout(this);
+        codeLabels.setOrientation(LinearLayout.VERTICAL);
+        codeLabels.addView(ui.text(getString(R.string.ensemble_invite_code), Type.CAPTION, TEXT_SECONDARY));
+        TextView code = ui.text(production.inviteCode, Type.HEADLINE, TEXT);
+        code.setTextSize(22);
+        code.setLetterSpacing(0.12f);
+        code.setSingleLine(true);
+        codeLabels.addView(code);
+        codeLabels.setContentDescription(getString(R.string.ensemble_invite_code) + ": " + production.inviteCode
+            + ". " + getString(R.string.ensemble_copy_code));
+        codeLabels.setOnClickListener(view -> copyCode());
+        invite.addView(codeLabels, new LinearLayout.LayoutParams(0, -2, 1));
+        LinearLayout send = new LinearLayout(this);
+        send.setGravity(Gravity.CENTER);
+        send.setMinimumHeight(ui.dp(48));
+        send.setPadding(ui.dp(18), 0, ui.dp(18), 0);
+        send.setBackground(ui.ripple(ui.shape(VIOLET, 999), 0x33000000));
+        send.addView(ui.icon(R.drawable.ic_share, Ui.ON_VIOLET, 20));
+        TextView sendLabel = ui.text(getString(R.string.team_send), Type.SUBTITLE, Ui.ON_VIOLET);
+        sendLabel.setPadding(ui.dp(8), 0, 0, 0);
+        send.addView(sendLabel);
+        send.setContentDescription(getString(R.string.ensemble_send_code));
+        send.setClickable(true);
+        send.setFocusable(true);
+        send.setOnClickListener(view -> sendCode());
+        invite.addView(send);
+        group.addView(invite, ui.spaced(18));
+        LinearLayout rehearse = ui.button(getString(R.string.team_rehearse), R.drawable.ic_play, Kind.PRIMARY,
+            view -> rehearse(mine.isEmpty() ? null : mine.get(0)));
+        rehearse.setMinimumHeight(ui.dp(56));
+        group.addView(rehearse, ui.spaced(14));
+        content.addView(group, ui.spaced(8));
+
+        List<View> rows = new ArrayList<>();
         if (!mine.isEmpty()) {
             int total = RecordLinesActivity.ownLines(parsed, mine).size();
             int done = 0;
@@ -930,25 +981,30 @@ public final class EnsembleActivity extends Activity {
                     done++;
                 }
             }
-            mineCard.addView(ui.divider(0));
-            mineCard.addView(ui.listRow(R.drawable.ic_mic, getString(R.string.record_title),
+            rows.add(ui.listRow(R.drawable.ic_mic, getString(R.string.record_title),
                 getString(R.string.record_progress, done, total), view -> startActivity(
-                    RecordLinesActivity.intent(this, production, mine, ensemble.name(), sceneChoice))),
-                Ui.matchWidth());
+                    RecordLinesActivity.intent(this, production, mine, ensemble.name(), sceneChoice))));
         }
+        rows.add(ui.listRow(R.drawable.ic_person, getString(R.string.ensemble_my_roles),
+            mine.isEmpty() ? getString(R.string.ensemble_choose_roles) : properNames(mine),
+            view -> chooseRoles(parsed.roles, mine)));
+        if (hasNamedSections(parsed)) {
+            if (sceneChoice >= parsed.sections.size()) {
+                sceneChoice = -1;
+            }
+            rows.add(ui.valueRow(R.drawable.ic_list, getString(R.string.scene_title),
+                sceneLabel(parsed, sceneChoice), view -> chooseScene(parsed)));
+        }
+        content.addView(ui.box(rows), ui.spaced(16));
+        content.addView(ui.text(getString(R.string.ensemble_recordings_hint), Type.CAPTION, TEXT_TERTIARY),
+            ui.spaced(10));
 
-        LinearLayout rehearse = ui.button(getString(R.string.ensemble_rehearse), R.drawable.ic_play, Kind.PRIMARY,
-            view -> rehearse(mine.isEmpty() ? null : mine.get(0)));
-        content.addView(rehearse, ui.spaced(14));
-        TextView how = ui.text(getString(R.string.ensemble_recordings_hint), Type.CAPTION, TEXT_TERTIARY);
-        content.addView(how, ui.spaced(10));
-
-        // Roles and who plays them
-        sectionLabel(getString(R.string.ensemble_roles));
+        sectionLabel(getString(R.string.team_who));
         Map<String, List<String>> cast = new LinkedHashMap<>();
         for (String role : parsed.roles) {
             cast.put(role, new ArrayList<>());
         }
+        List<String> waiting = new ArrayList<>();
         for (Ensemble.Member member : members) {
             for (String role : member.roles) {
                 List<String> actors = cast.get(role);
@@ -956,43 +1012,40 @@ public final class EnsembleActivity extends Activity {
                     actors.add(memberName(member));
                 }
             }
+            if (member.roles.isEmpty()) {
+                waiting.add(memberName(member));
+            }
         }
-        LinearLayout rolesCard = ui.card(SURFACE, null);
-        rolesCard.setPadding(ui.dp(16), ui.dp(6), ui.dp(16), ui.dp(6));
-        boolean firstRole = true;
+        List<View> roles = new ArrayList<>();
         for (Map.Entry<String, List<String>> entry : cast.entrySet()) {
-            if (!firstRole) {
-                rolesCard.addView(ui.divider(0));
-            }
-            firstRole = false;
-            LinearLayout row = new LinearLayout(this);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            row.setPadding(0, ui.dp(12), 0, ui.dp(12));
-            TextView roleName = ui.text(entry.getKey(), Type.SUBTITLE, TEXT);
-            row.addView(roleName, new LinearLayout.LayoutParams(0, -2, 1));
             boolean open = entry.getValue().isEmpty();
-            TextView actors = ui.text(open ? getString(R.string.ensemble_role_open)
-                : TextUtils.join(", ", entry.getValue()), Type.BODY, open ? TEXT_TERTIARY : TEXT_SECONDARY);
-            actors.setGravity(Gravity.END);
-            row.addView(actors, new LinearLayout.LayoutParams(0, -2, 1));
-            rolesCard.addView(row, Ui.matchWidth());
+            roles.add(castRow(RoleNames.proper(entry.getKey(), production.language.locale),
+                open ? getString(R.string.ensemble_role_open) : TextUtils.join(", ", entry.getValue()), open));
         }
-        content.addView(rolesCard, ui.spaced(10));
+        for (String name : waiting) {
+            roles.add(castRow(name, getString(R.string.ensemble_no_roles), false));
+        }
+        content.addView(ui.box(roles), ui.spaced(12));
+        if (entries != null && entries.size() == 1) {
+            addJoinRows();
+        }
+    }
 
-        // Members
-        sectionLabel(getResources().getQuantityString(R.plurals.ensemble_member_count, members.size(), members.size()));
-        LinearLayout membersCard = ui.card(SURFACE, null);
-        membersCard.setPadding(0, ui.dp(4), 0, ui.dp(4));
-        for (Ensemble.Member member : members) {
-            String detail = member.roles.isEmpty() ? getString(R.string.ensemble_no_roles)
-                : TextUtils.join(", ", member.roles);
-            if (member.owner) {
-                detail = getString(R.string.ensemble_owner) + " · " + detail;
-            }
-            membersCard.addView(ui.listRow(R.drawable.ic_person, memberName(member), detail, null),
-                Ui.matchWidth());
+    private LinearLayout castRow(String name, String value, boolean open) {
+        TextView actor = ui.text(value, open ? Type.SUBTITLE : Type.BODY_LARGE, open ? ACCENT : TEXT_SECONDARY);
+        actor.setGravity(Gravity.END);
+        actor.setMaxWidth(ui.dp(180));
+        LinearLayout row = ui.listRow(0, name, null, actor, null);
+        row.setMinimumHeight(ui.dp(56));
+        return row;
+    }
+
+    private String properNames(List<String> roles) {
+        List<String> names = new ArrayList<>();
+        for (String role : roles) {
+            names.add(RoleNames.proper(role, production.language.locale));
         }
-        content.addView(membersCard, ui.spaced(10));
+        return TextUtils.join(", ", names);
     }
 
     private String memberName(Ensemble.Member member) {
@@ -1092,19 +1145,36 @@ public final class EnsembleActivity extends Activity {
 
     private void showGroupActions() {
         boolean owner = isOwner();
-        String[] items = owner
-            ? new String[] {getString(R.string.ensemble_rename_group), getString(R.string.ensemble_delete)}
-            : new String[] {getString(R.string.ensemble_leave)};
-        new AlertDialog.Builder(this)
-            .setTitle(production.title)
-            .setItems(items, (dialog, which) -> {
-                if (owner && which == 0) {
-                    askGroupName(R.string.ensemble_rename_group, production.title, this::renameGroup);
-                } else {
-                    confirmLeaveOrDelete(owner);
-                }
-            })
-            .show();
+        Sheet sheet = new Sheet(this, ui, getString(R.string.team_options), null);
+        List<View> rows = new ArrayList<>();
+        if (owner) {
+            rows.add(ui.listRow(R.drawable.ic_edit, getString(R.string.team_rename), production.title, null, view -> {
+                sheet.dismiss();
+                askGroupName(R.string.ensemble_rename_group, production.title, this::renameGroup);
+            }));
+        }
+        rows.add(ui.listRow(R.drawable.ic_share, getString(R.string.team_send_code), production.inviteCode, null,
+            view -> {
+                sheet.dismiss();
+                sendCode();
+            }));
+        rows.add(ui.listRow(R.drawable.ic_person, getString(R.string.ensemble_account), ensemble.name(), null,
+            view -> {
+                sheet.dismiss();
+                showAccount();
+            }));
+        for (View row : rows) {
+            sheet.body.addView(ui.divider(0));
+            row.setPadding(0, ui.dp(10), 0, ui.dp(10));
+            sheet.body.addView(row, Ui.matchWidth());
+        }
+        sheet.addDanger(R.drawable.ic_delete, getString(owner ? R.string.ensemble_delete : R.string.ensemble_leave),
+            getString(owner ? R.string.team_delete_detail : R.string.team_leave_detail), view -> {
+                sheet.dismiss();
+                confirmLeaveOrDelete(owner);
+            });
+        sheet.addCancel(getString(R.string.sheet_cancel));
+        sheet.show();
     }
 
     private void confirmLeaveOrDelete(boolean owner) {
@@ -1230,15 +1300,7 @@ public final class EnsembleActivity extends Activity {
         if (sceneChoice >= 0) {
             result.putExtra(RESULT_SECTION, sceneChoice);
         }
-        if (getCallingActivity() == null) {
-            // Opened from an invite link: start the rehearsal app instead of returning to it.
-            result.setClass(this, MainActivity.class);
-            result.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            startActivity(result);
-        } else {
-            setResult(RESULT_OK, result);
-        }
-        finish();
+        deliver(result);
     }
 
     // ------------------------------------------------------------ Errors

@@ -212,6 +212,60 @@
 			<string>%d páginas fotografiadas</string>
 		</dict>
 	</dict>
+	<key>ready_monologue_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%1$d monólogo</string>
+			<key>many</key>
+			<string>%1$d monólogos</string>
+			<key>other</key>
+			<string>%1$d monólogos</string>
+		</dict>
+	</dict>
+	<key>ready_play_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%1$d obra</string>
+			<key>many</key>
+			<string>%1$d obras</string>
+			<key>other</key>
+			<string>%1$d obras</string>
+		</dict>
+	</dict>
+	<key>ready_scene_count</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%1$d escena</string>
+			<key>many</key>
+			<string>%1$d escenas</string>
+			<key>other</key>
+			<string>%1$d escenas</string>
+		</dict>
+	</dict>
 	<key>retry_count</key>
 	<dict>
 		<key>NSStringLocalizedFormatKey</key>
@@ -296,6 +350,24 @@
 			<string>%d frase no se pudo grabar; el motivo está en las notas del director</string>
 			<key>other</key>
 			<string>%d frases no se pudieron grabar; el motivo está en las notas del director</string>
+		</dict>
+	</dict>
+	<key>team_members</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>d</string>
+			<key>one</key>
+			<string>%d miembro</string>
+			<key>many</key>
+			<string>%d miembros</string>
+			<key>other</key>
+			<string>%d miembros</string>
 		</dict>
 	</dict>
 	<key>trial_days</key>

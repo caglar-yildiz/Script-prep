@@ -15,7 +15,6 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.SurfaceTexture;
-import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCaptureSession;
@@ -101,8 +100,9 @@ public final class VideoActivity extends Activity implements TextureView.Surface
     private TextView hintView;
     private FrameLayout recordButton;
     private View recordDot;
-    private FrameLayout flipButton;
-    private FrameLayout audioButton;
+    private LinearLayout flipButton;
+    private TextView countView;
+    private LinearLayout audioButton;
     private LinearLayout advanceButton;
     private LinearLayout permissionCard;
 
@@ -303,41 +303,44 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         // Teleprompter, close to the front camera so the eyes stay near the lens.
         LinearLayout top = new LinearLayout(this);
         top.setOrientation(LinearLayout.VERTICAL);
-        top.setPadding(ui.dp(12), ui.dp(8), ui.dp(12), ui.dp(24));
-        top.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            new int[] {0xCC000000, 0x00000000}));
-        LinearLayout bar = new LinearLayout(this);
-        bar.setGravity(Gravity.CENTER_VERTICAL);
-        bar.addView(ui.iconButton(R.drawable.ic_close, getString(R.string.action_close), Color.WHITE, 0x33000000,
-            48, view -> finish()));
-        TextView heading = ui.text(title == null ? "" : title, Ui.Type.SUBTITLE, Color.WHITE);
-        heading.setSingleLine(true);
-        LinearLayout.LayoutParams headingParams = new LinearLayout.LayoutParams(0, -2, 1);
-        headingParams.leftMargin = ui.dp(8);
-        bar.addView(heading, headingParams);
-        timerView = ui.chip("", Color.WHITE, 0xCCD93A3A);
-        timerView.setVisibility(View.GONE);
-        bar.addView(timerView);
-        top.addView(bar, Ui.matchWidth());
-
-        LinearLayout prompter = new LinearLayout(this);
-        prompter.setOrientation(LinearLayout.VERTICAL);
-        prompter.setPadding(ui.dp(18), ui.dp(14), ui.dp(18), ui.dp(16));
-        prompter.setBackground(ui.shape(0xB3000000, 20));
-        prompter.setOnClickListener(view -> {
+        GradientDrawable panel = new GradientDrawable();
+        panel.setColor(0xE6111015);
+        float round = ui.dp(28);
+        panel.setCornerRadii(new float[] {0, 0, 0, 0, round, round, round, round});
+        top.setBackground(panel);
+        top.setOnClickListener(view -> {
             if (recording) {
                 advance();
             }
         });
-        roleView = ui.text("", Ui.Type.OVERLINE, ACCENT);
-        prompter.addView(roleView);
-        lineView = ui.serif("", 23, Color.WHITE);
+        LinearLayout bar = new LinearLayout(this);
+        bar.setGravity(Gravity.CENTER_VERTICAL);
+        bar.addView(ui.iconButton(R.drawable.ic_close, getString(R.string.action_close), Color.WHITE, 0, 48,
+            view -> finish()));
+        roleView = ui.text("", Ui.Type.SUBTITLE, ACCENT);
+        roleView.setGravity(Gravity.CENTER);
+        roleView.setSingleLine(true);
+        roleView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        bar.addView(roleView, new LinearLayout.LayoutParams(0, -2, 1));
+        countView = ui.text("", Ui.Type.LABEL, Color.WHITE);
+        countView.setMinWidth(ui.dp(48));
+        countView.setGravity(Gravity.END);
+        bar.addView(countView);
+        timerView = ui.chip("", Color.WHITE, 0xCCD93A3A);
+        timerView.setVisibility(View.GONE);
+        LinearLayout.LayoutParams timerParams = new LinearLayout.LayoutParams(-2, -2);
+        timerParams.leftMargin = ui.dp(8);
+        bar.addView(timerView, timerParams);
+        top.addView(bar, Ui.matchWidth());
+        lineView = ui.serif("", 27, Color.WHITE);
+        lineView.setTypeface(Ui.SERIF_MEDIUM);
+        lineView.setLineSpacing(0, 1.12f);
         lineView.setMaxLines(7);
-        prompter.addView(lineView, ui.spaced(6));
-        nextView = ui.text("", Ui.Type.BODY, 0xB3FFFFFF);
+        top.addView(lineView, ui.spaced(4));
+        nextView = ui.text("", Ui.Type.BODY, 0xCCFFFFFF);
         nextView.setMaxLines(2);
-        prompter.addView(nextView, ui.spaced(10));
-        top.addView(prompter, ui.spaced(8));
+        nextView.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        top.addView(nextView, ui.spaced(8));
         root.addView(top, new FrameLayout.LayoutParams(-1, -2, Gravity.TOP));
 
         countdownView = ui.text("", Ui.Type.DISPLAY, Color.WHITE);
@@ -349,37 +352,31 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         LinearLayout bottom = new LinearLayout(this);
         bottom.setOrientation(LinearLayout.VERTICAL);
         bottom.setGravity(Gravity.CENTER_HORIZONTAL);
-        bottom.setPadding(ui.dp(20), ui.dp(32), ui.dp(20), ui.dp(20));
-        bottom.setBackground(new GradientDrawable(GradientDrawable.Orientation.BOTTOM_TOP,
-            new int[] {0xCC000000, 0x00000000}));
+        bottom.setBackgroundColor(0xE6111015);
+        hintView = ui.text(getString(R.string.video_hint), Ui.Type.CAPTION, TEXT_SECONDARY);
+        hintView.setGravity(Gravity.CENTER);
+        bottom.addView(hintView, Ui.matchWidth());
         advanceButton = ui.button(getString(R.string.video_next_line), R.drawable.ic_next, Ui.Kind.PRIMARY,
             view -> advance());
         advanceButton.setVisibility(View.GONE);
-        bottom.addView(advanceButton, new LinearLayout.LayoutParams(-2, -2));
-        hintView = ui.text(getString(R.string.video_hint), Ui.Type.BODY, TEXT_SECONDARY);
-        hintView.setGravity(Gravity.CENTER);
-        bottom.addView(hintView, ui.spaced(12));
+        bottom.addView(advanceButton, ui.spaced(10));
 
         LinearLayout controls = new LinearLayout(this);
         controls.setGravity(Gravity.CENTER);
-        flipButton = ui.iconButton(R.drawable.ic_switch_camera, getString(R.string.video_switch_camera),
-            Color.WHITE, 0x40FFFFFF, 52, view -> switchCamera());
-        controls.addView(flipButton);
+        audioButton = cameraTool(view -> togglePartnerAudio());
+        controls.addView(audioButton, new LinearLayout.LayoutParams(0, -2, 1));
         recordButton = new FrameLayout(this);
         recordButton.setBackground(ui.ripple(outlinedCircle(), 0x33FFFFFF));
         recordButton.setContentDescription(getString(R.string.video_record));
         recordButton.setOnClickListener(view -> toggleRecording());
         recordDot = new View(this);
-        recordDot.setBackground(ui.shape(0xFFE5484D, 999));
-        recordButton.addView(recordDot, new FrameLayout.LayoutParams(ui.dp(58), ui.dp(58), Gravity.CENTER));
-        LinearLayout.LayoutParams recordParams = new LinearLayout.LayoutParams(ui.dp(76), ui.dp(76));
-        recordParams.leftMargin = ui.dp(36);
-        recordParams.rightMargin = ui.dp(36);
-        controls.addView(recordButton, recordParams);
-        audioButton = ui.iconButton(R.drawable.ic_volume, "", Color.WHITE, 0x40FFFFFF, 52,
-            view -> togglePartnerAudio());
-        controls.addView(audioButton);
-        bottom.addView(controls, ui.spaced(16));
+        recordDot.setBackground(ui.shape(0xFFF4503A, 999));
+        recordButton.addView(recordDot, new FrameLayout.LayoutParams(ui.dp(62), ui.dp(62), Gravity.CENTER));
+        controls.addView(recordButton, new LinearLayout.LayoutParams(ui.dp(80), ui.dp(80)));
+        flipButton = cameraTool(view -> switchCamera());
+        fillCameraTool(flipButton, R.drawable.ic_switch_camera, R.string.video_flip_short);
+        controls.addView(flipButton, new LinearLayout.LayoutParams(0, -2, 1));
+        bottom.addView(controls, ui.spaced(12));
         root.addView(bottom, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
         updateAudioButton();
         if (!hasRoles) {
@@ -401,11 +398,33 @@ public final class VideoActivity extends Activity implements TextureView.Surface
 
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             int[] bars = systemInsets(insets);
-            top.setPadding(ui.dp(12) + bars[0], ui.dp(8) + bars[1], ui.dp(12) + bars[2], ui.dp(24));
-            bottom.setPadding(ui.dp(20), ui.dp(32), ui.dp(20), ui.dp(20) + bars[3]);
+            top.setPadding(ui.dp(22) + bars[0], ui.dp(8) + bars[1], ui.dp(22) + bars[2], ui.dp(22));
+            bottom.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(16) + bars[3]);
             return insets;
         });
         setContentView(root);
+    }
+
+    private LinearLayout cameraTool(View.OnClickListener action) {
+        LinearLayout tool = new LinearLayout(this);
+        tool.setOrientation(LinearLayout.VERTICAL);
+        tool.setGravity(Gravity.CENTER);
+        tool.setMinimumHeight(ui.dp(64));
+        tool.setBackground(ui.rippleMask(0x2EFFFFFF, 20));
+        tool.setClickable(true);
+        tool.setFocusable(true);
+        tool.setOnClickListener(action);
+        return tool;
+    }
+
+    private void fillCameraTool(LinearLayout tool, int drawable, int label) {
+        tool.removeAllViews();
+        tool.addView(ui.icon(drawable, Color.WHITE, 26));
+        TextView name = ui.text(getString(label), Ui.Type.CAPTION, Color.WHITE);
+        name.setTypeface(Ui.MEDIUM);
+        name.setGravity(Gravity.CENTER);
+        tool.addView(name, ui.spaced(4));
+        tool.setContentDescription(getString(label));
     }
 
     @SuppressWarnings("deprecation")
@@ -444,6 +463,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
     }
 
     private void showLine() {
+        countView.setText(getString(R.string.line_progress, Math.min(position + 1, texts.length), texts.length));
         if (position >= texts.length) {
             roleView.setText(R.string.video_finished_role);
             lineView.setText(R.string.video_finished_line);
@@ -451,33 +471,27 @@ public final class VideoActivity extends Activity implements TextureView.Surface
             return;
         }
         boolean mine = isMine(position);
-        roleView.setText(hasRoles ? (mine ? getString(R.string.your_turn, roles[position]) : roles[position])
+        roleView.setText(hasRoles ? getString(mine ? R.string.turn_mine : R.string.turn_partner, nameOf(position))
             : getString(R.string.solo_your_turn));
-        roleView.setTextColor(mine ? ACCENT : 0xFFC9B6F2);
+        roleView.setTextColor(mine ? ACCENT : Ui.VIOLET);
         lineView.setText(texts[position]);
-        lineView.setTypeface(Typeface.SERIF, mine ? Typeface.BOLD : Typeface.NORMAL);
-        lineView.setTextColor(mine ? Color.WHITE : 0xE6FFFFFF);
-        if (position + 1 < texts.length) {
-            String next = hasRoles ? roles[position + 1] + " · " + texts[position + 1] : texts[position + 1];
-            nextView.setText(getString(R.string.video_up_next, next));
-        } else {
-            nextView.setText("");
-        }
+        lineView.setTextColor(mine ? Color.WHITE : 0xCCFFFFFF);
+        nextView.setText(position + 1 < texts.length ? getString(R.string.video_then, hasRoles
+            ? nameOf(position + 1) + ": " + texts[position + 1] : texts[position + 1]) : "");
+    }
+
+    private String nameOf(int index) {
+        return RoleNames.proper(roles[index], language.locale);
     }
 
     private void updateAudioButton() {
-        audioButton.removeAllViews();
-        audioButton.addView(ui.icon(partnerAudio ? R.drawable.ic_volume : R.drawable.ic_volume_off, Color.WHITE, 24),
-            new FrameLayout.LayoutParams(ui.dp(24), ui.dp(24), Gravity.CENTER));
-        audioButton.setContentDescription(getString(partnerAudio ? R.string.video_partner_on
-            : R.string.video_partner_off));
+        fillCameraTool(audioButton, partnerAudio ? R.drawable.ic_volume : R.drawable.ic_volume_off,
+            partnerAudio ? R.string.video_partner_on : R.string.video_partner_off);
     }
 
     private void togglePartnerAudio() {
         partnerAudio = !partnerAudio;
         updateAudioButton();
-        Toast.makeText(this, partnerAudio ? R.string.video_partner_on : R.string.video_partner_off,
-            Toast.LENGTH_SHORT).show();
         if (!partnerAudio) {
             stopSpeech();
         } else if (recording) {
@@ -657,10 +671,10 @@ public final class VideoActivity extends Activity implements TextureView.Surface
     };
 
     private void setRecordingUi(boolean active) {
-        recordDot.setBackground(ui.shape(0xFFE5484D, active ? 8 : 999));
+        recordDot.setBackground(ui.shape(0xFFF4503A, active ? 8 : 999));
         FrameLayout.LayoutParams dot = (FrameLayout.LayoutParams) recordDot.getLayoutParams();
-        dot.width = ui.dp(active ? 30 : 58);
-        dot.height = ui.dp(active ? 30 : 58);
+        dot.width = ui.dp(active ? 30 : 62);
+        dot.height = ui.dp(active ? 30 : 62);
         recordDot.setLayoutParams(dot);
         recordButton.setContentDescription(getString(active ? R.string.video_stop : R.string.video_record));
         timerView.setVisibility(active ? View.VISIBLE : View.GONE);
