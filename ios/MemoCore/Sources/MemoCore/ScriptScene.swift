@@ -114,6 +114,7 @@ public struct ScriptScene: Equatable, Sendable {
     /// Labels before a colon in front matter and directions ("Yer: Bir köy kahvesi").
     private static let labels: Set<String> = [
         "NOT", "NOTLAR", "DIKKAT", "UYARI", "ORNEK", "KAYNAK", "YAZAN", "YAZAR", "CEVIREN", "CEVIRI",
+        "DUZENLEYEN", "UYARLAYAN", "HAZIRLAYAN", "YONETEN", "SAHNEYE KOYAN", "SAHNE DUZENI",
         "KISILER", "OYUN KISILERI", "OYUNUN KISILERI", "DEKOR", "ZAMAN", "YER", "MEKAN", "KONU", "SURE",
         "NOTE", "NOTES", "AUTHOR", "TRANSLATOR", "TRANSLATION", "CHARACTERS", "CAST", "SETTING", "TIME",
         "PLACE", "SOURCE", "NOTA", "NOTAS", "PERSONAJES", "LUGAR", "TIEMPO", "ANMERKUNG", "PERSONEN", "ORT",
@@ -603,7 +604,7 @@ public struct ScriptScene: Equatable, Sendable {
 
         func finish() -> ScriptScene {
             finishSection()
-            return ScriptScene(lines: lines, sections: sections)
+            return ScriptScene(lines: ScriptScene.oneSpelling(lines), sections: sections)
         }
 
         private func string(_ units: [unichar]) -> String {
@@ -680,5 +681,50 @@ public struct ScriptScene: Equatable, Sendable {
             }
         }
         return open.isEmpty ? value : JText.trim(whitespace.replaceAll(brackets.replaceAll(value, ""), " "))
+    }
+}
+
+extension ScriptScene {
+    /// One spelling per character, like the Android `Scene.oneSpelling`: "EMİLY" and "EMILY" (a dotted
+    /// or plain capital I, or an accent left out) are the same name, written the way most of their
+    /// lines write it.
+    static func oneSpelling(_ lines: [Line]) -> [Line] {
+        var spellings: [String: [(form: String, count: Int)]] = [:]
+        var order: [String] = []
+        for line in lines {
+            let key = whitespace.replaceAll(JText.fold(line.role), " ")
+            if spellings[key] == nil {
+                spellings[key] = []
+                order.append(key)
+            }
+            if let at = spellings[key]!.firstIndex(where: { $0.form == line.role }) {
+                spellings[key]![at].count += 1
+            } else {
+                spellings[key]!.append((line.role, 1))
+            }
+        }
+        var chosen: [String: String] = [:]
+        for key in order {
+            let forms = spellings[key]!
+            if forms.count < 2 {
+                continue
+            }
+            var best = forms[0]
+            for form in forms.dropFirst() where form.count > best.count {
+                best = form
+            }
+            for form in forms {
+                chosen[form.form] = best.form
+            }
+        }
+        if chosen.isEmpty {
+            return lines
+        }
+        return lines.map { line in
+            guard let role = chosen[line.role], role != line.role else {
+                return line
+            }
+            return Line(role: role, text: line.text, section: line.section, notes: line.notes)
+        }
     }
 }

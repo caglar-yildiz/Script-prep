@@ -200,4 +200,14 @@ public class SceneTest {
 
         assertEquals(Arrays.asList("D'ARTAGNAN", "O'Neil", "Ali Rıza"), scene.roles);
     }
+
+    @Test
+    public void writesANameOneWayAndSkipsCreditLines() {
+        Scene scene = Scene.parse("ON KİŞİYDİLER\nDüzenleyen: Ceyhun Bora\nBİRİNCİ PERDE\n"
+            + "EMILY: Bayan Owen nerede?\nVERA: Gelmedi.\nEMILY: İnanamıyorum.\n"
+            + "SAHNE DÜZENİ: Her şeyin sona erdiği salon.\nEMİLY: Ben Tanrıyı dinledim!");
+
+        assertEquals(Arrays.asList("EMILY", "VERA"), scene.roles);
+        assertEquals("EMILY", scene.lines.get(scene.lines.size() - 1).role);
+    }
 }
