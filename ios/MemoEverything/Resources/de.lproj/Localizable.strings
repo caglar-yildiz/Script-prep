@@ -457,6 +457,7 @@
 "record_progress" = "%1$d von %2$d Repliken aufgenommen";
 "record_recording" = "Aufnahme läuft…";
 "record_saved" = "Aufgenommen";
+"record_show_scene" = "Szene anzeigen";
 "record_silent" = "Am Mikrofon kam kein Ton an, deshalb wurde diese Aufnahme nicht gespeichert. Prüfe, ob der Mikrofonzugriff an ist und keine andere App das Mikrofon nutzt, und versuch es noch einmal.";
 "record_start" = "Aufnehmen";
 "record_stop" = "Stopp";
@@ -466,6 +467,7 @@
 "record_too_short" = "Zu kurz. Nimm etwas länger auf.";
 "record_upload_failed" = "Hochladen fehlgeschlagen. Die Aufnahme ist auf diesem Telefon gespeichert und wird gesendet, sobald du wieder online bist.";
 "record_uploading" = "Wird hochgeladen…";
+"record_whole_text" = "Ganzer Text";
 "record_your_line" = "Du · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Probe";
 "rehearsal_notification_stop" = "Stoppen";

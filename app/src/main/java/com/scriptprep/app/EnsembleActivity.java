@@ -49,6 +49,8 @@ import java.util.Map;
 public final class EnsembleActivity extends Activity {
     static final String RESULT_SCRIPT_ID = "script_id";
     static final String RESULT_ROLE = "role";
+    /** The scene chosen in the group, an index into the text's sections; absent for the whole text. */
+    static final String RESULT_SECTION = "section";
     /** Result: the user wants to add a new text, which is shared as soon as it is saved. */
     static final String RESULT_ADD_TEXT = "add_text";
     /** Asks the main screen to open Premium, after a second group was turned down. */
@@ -66,6 +68,8 @@ public final class EnsembleActivity extends Activity {
     private Ui ui;
     private Ensemble ensemble;
     private EnsembleRecordings recordings;
+    /** The scene picked in the open group for recording and rehearsing; -1 for the whole text. */
+    private int sceneChoice = -1;
     private ScriptLibrary library;
     private Screen screen = Screen.LIST;
     private boolean busy;
@@ -96,6 +100,7 @@ public final class EnsembleActivity extends Activity {
         if (state != null) {
             screen = Screen.valueOf(state.getString("screen", Screen.LIST.name()));
             openId = state.getString("open_id");
+            sceneChoice = state.getInt("scene_choice", -1);
             pendingCode = state.getString("pending_code");
         } else {
             pendingCode = inviteCode(getIntent());
@@ -124,6 +129,7 @@ public final class EnsembleActivity extends Activity {
         super.onSaveInstanceState(state);
         state.putString("screen", screen.name());
         state.putString("open_id", openId);
+        state.putInt("scene_choice", sceneChoice);
         state.putString("pending_code", pendingCode);
     }
 
@@ -166,6 +172,7 @@ public final class EnsembleActivity extends Activity {
     // ------------------------------------------------------------ Navigation
 
     private void showList() {
+        sceneChoice = -1;
         screen = Screen.LIST;
         production = null;
         members = null;
@@ -908,6 +915,14 @@ public final class EnsembleActivity extends Activity {
         mineCard.addView(ui.listRow(R.drawable.ic_person, getString(R.string.ensemble_choose_roles),
             mine.isEmpty() ? getString(R.string.ensemble_no_roles) : TextUtils.join(", ", mine),
             view -> chooseRoles(parsed.roles, mine)), Ui.matchWidth());
+        if (hasNamedSections(parsed)) {
+            if (sceneChoice >= parsed.sections.size()) {
+                sceneChoice = -1;
+            }
+            mineCard.addView(ui.divider(70));
+            mineCard.addView(ui.listRow(R.drawable.ic_list, getString(R.string.scene_title),
+                sceneLabel(parsed, sceneChoice), view -> chooseScene(parsed)), Ui.matchWidth());
+        }
         content.addView(mineCard, ui.spaced(10));
 
         if (!mine.isEmpty()) {
@@ -921,7 +936,8 @@ public final class EnsembleActivity extends Activity {
             mineCard.addView(ui.divider(70));
             mineCard.addView(ui.listRow(R.drawable.ic_mic, getString(R.string.record_title),
                 getString(R.string.record_progress, done, total), view -> startActivity(
-                    RecordLinesActivity.intent(this, production, mine, ensemble.name()))), Ui.matchWidth());
+                    RecordLinesActivity.intent(this, production, mine, ensemble.name(), sceneChoice))),
+                Ui.matchWidth());
         }
 
         LinearLayout rehearse = ui.button(getString(R.string.ensemble_rehearse), R.drawable.ic_play, Kind.PRIMARY,
@@ -986,6 +1002,40 @@ public final class EnsembleActivity extends Activity {
         String name = member.name.isEmpty() ? getString(R.string.ensemble_unnamed) : member.name;
         Ensemble.Member me = me();
         return me != null && me.uid.equals(member.uid) ? getString(R.string.ensemble_you, name) : name;
+    }
+
+    private static boolean hasNamedSections(Scene parsed) {
+        for (Scene.Section part : parsed.sections) {
+            if (!part.title.isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private String sceneLabel(Scene parsed, int index) {
+        if (index < 0) {
+            return getString(R.string.record_whole_text);
+        }
+        String sceneTitle = parsed.sections.get(index).title;
+        return sceneTitle.isEmpty() ? getString(R.string.scene_title) + " " + (index + 1) : sceneTitle;
+    }
+
+    /** Picks the scene that recording and Rehearse start in. */
+    private void chooseScene(Scene parsed) {
+        String[] items = new String[parsed.sections.size() + 1];
+        for (int i = -1; i < parsed.sections.size(); i++) {
+            items[i + 1] = sceneLabel(parsed, i);
+        }
+        new AlertDialog.Builder(this)
+            .setTitle(R.string.scene_title)
+            .setSingleChoiceItems(items, sceneChoice + 1, (dialog, which) -> {
+                dialog.dismiss();
+                sceneChoice = which - 1;
+                render();
+            })
+            .setNegativeButton(android.R.string.cancel, null)
+            .show();
     }
 
     private void chooseRoles(List<String> roles, List<String> mine) {
@@ -1179,6 +1229,9 @@ public final class EnsembleActivity extends Activity {
         result.putExtra(RESULT_SCRIPT_ID, Ensemble.LOCAL_PREFIX + production.id);
         if (role != null) {
             result.putExtra(RESULT_ROLE, role);
+        }
+        if (sceneChoice >= 0) {
+            result.putExtra(RESULT_SECTION, sceneChoice);
         }
         if (getCallingActivity() == null) {
             // Opened from an invite link: start the rehearsal app instead of returning to it.

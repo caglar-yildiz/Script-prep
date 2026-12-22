@@ -457,6 +457,7 @@
 "record_progress" = "%2$d replikten %1$d tanesi kaydedildi";
 "record_recording" = "Kaydediliyor…";
 "record_saved" = "Kaydedildi";
+"record_show_scene" = "Sahneyi göster";
 "record_silent" = "Bu çekimde mikrofondan hiç ses gelmedi, o yüzden kaydedilmedi. Mikrofon erişiminin açık olduğundan ve başka bir uygulamanın mikrofonu kullanmadığından emin olup yeniden dene.";
 "record_start" = "Kaydet";
 "record_stop" = "Durdur";
@@ -466,6 +467,7 @@
 "record_too_short" = "Çok kısa. Biraz daha uzun bas.";
 "record_upload_failed" = "Yüklenemedi. Kayıt bu telefonda duruyor; internete bağlanınca gönderilecek.";
 "record_uploading" = "Yükleniyor…";
+"record_whole_text" = "Tüm metin";
 "record_your_line" = "Sen · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Prova";
 "rehearsal_notification_stop" = "Durdur";

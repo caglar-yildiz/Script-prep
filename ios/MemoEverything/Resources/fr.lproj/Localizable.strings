@@ -457,6 +457,7 @@
 "record_progress" = "%1$d répliques enregistrées sur %2$d";
 "record_recording" = "Enregistrement…";
 "record_saved" = "Enregistrée";
+"record_show_scene" = "Voir la scène";
 "record_silent" = "Aucun son n’est arrivé au micro, donc cette prise n’a pas été enregistrée. Vérifie que l’accès au micro est activé et qu’aucune autre app ne l’utilise, puis réessaie.";
 "record_start" = "Enregistrer";
 "record_stop" = "Arrêter";
@@ -466,6 +467,7 @@
 "record_too_short" = "Trop court. Enregistre un peu plus longtemps.";
 "record_upload_failed" = "Envoi impossible. La prise est gardée sur ce téléphone et sera envoyée quand tu seras de nouveau en ligne.";
 "record_uploading" = "Envoi…";
+"record_whole_text" = "Tout le texte";
 "record_your_line" = "Toi · %1$@ · %2$d/%3$d";
 "rehearsal_notification_channel" = "Répétition";
 "rehearsal_notification_stop" = "Arrêter";
