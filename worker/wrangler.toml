@@ -32,8 +32,9 @@ MONTHLY_SCANNED_PAGES = "600"
 # "claude-opus-5-6") once the ANTHROPIC_API_KEY secret is set; Gemini takes over when Claude fails.
 TIDY_MODEL = "gemini"
 # Comma-separated Firebase user ids that may name the model per request, to compare models on the
-# same pages (worker/scripts/compare-tidy.mjs). Empty: nobody.
-TIDY_TESTERS = ""
+# same pages (worker/scripts/compare-tidy.mjs). The one listed is the anonymous test user made for
+# comparing tidying models on Dec 22, 2026; empty the list once the comparison is done.
+TIDY_TESTERS = "idIdSSYOr5Uuiibpewm6QiAK4qU2"
 
 # One small SQLite-backed Durable Object per user keeps the monthly counts (free plan).
 [[durable_objects.bindings]]
