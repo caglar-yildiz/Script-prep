@@ -9,6 +9,7 @@
  *   POST /v1/speak   one noted line -> Gemini's answer: candidates with base64 WAV (Google Cloud) or
  *                                      PCM (older voices), or an interaction whose steps hold WAV
  *   POST /v1/tidy    text read from scanned pages -> which pages are the play, and their script rows
+ *   POST /v1/tidy/cast the names that start speeches -> which are characters, the same one, or none
  *   GET  /v1/usage                  -> this month's counts and limits
  */
 import { ANALYSIS_SCHEMA, analyzePrompt, MAX_PLAY_CHARS, normalizeAnalysis, parseAnalyzeRequest } from "./analysis";
@@ -20,7 +21,9 @@ import { LEGAL_PAGES, LegalPage, legalPage, pageLanguage } from "./legal";
 import { Quota, QuotaKind } from "./quota";
 import { parseReviseRequest, revisedDirection, revisePrompt } from "./revise";
 import { legacyPrompt, parseSpeakRequest, SpeakRequest, VoiceInput, voiceInput } from "./speak";
-import { normalizeTidy, parseTidyRequest, TIDY_PROMPT, TIDY_SCHEMA, tidyDocument } from "./tidy";
+import { CAST_CHECK_PROMPT, CAST_CHECK_SCHEMA, castCheckDocument, CLAUDE_CAST_CHECK_SCHEMA, CLAUDE_TIDY_SCHEMA, normalizeCastCheck, normalizeTidy,
+  parseCastCheckRequest, parseTidyRequest, TIDY_PROMPT, TIDY_SCHEMA, tidyDocument } from "./tidy";
+import { claudeJson, isClaudeModel, type JsonAnswer, tidyModelFor } from "./claude";
 import { accessToken, parseServiceAccount } from "./vertex";
 import { APPLE_PREMIUM, AppleKey, Checked, checkAppleTransaction, checkPlayProduct, checkPlaySubscription,
   EXTRA_SCRIPT } from "./store";
@@ -47,6 +50,12 @@ export interface Env {
   QUOTA: DurableObjectNamespace<Quota>;
   /** The support address shown on the privacy, terms and support pages. */
   SUPPORT_EMAIL?: string;
+  /** Anthropic API key; with it, TIDY_MODEL can name a Claude model. Optional. */
+  ANTHROPIC_API_KEY?: string;
+  /** "gemini" (the default) or a Claude model such as "claude-haiku-5-5": who tidies scanned pages. */
+  TIDY_MODEL?: string;
+  /** Comma-separated user ids that may name the tidying model per request, to compare models. */
+  TIDY_TESTERS?: string;
 }
 
 const MAX_BODY_BYTES = 256 * 1024;
@@ -249,29 +258,84 @@ async function revise(request: Request, env: Env, quota: DurableObjectStub<Quota
 }
 
 /**
- * Text the apps read from scanned pages, tidied by Gemini. It needs no Premium (the apps keep their
- * own reading when this is refused) but counts the pages against a monthly allowance.
+ * Text the apps read from scanned pages, tidied by Gemini or Claude (TIDY_MODEL). It needs no
+ * Premium (the apps keep their own reading when this is refused) but counts the pages against a
+ * monthly allowance.
  */
-async function tidy(request: Request, env: Env, quota: DurableObjectStub<Quota>): Promise<Response> {
-  const pages = parseTidyRequest(await readBody(request));
+async function tidy(request: Request, env: Env, quota: DurableObjectStub<Quota>, uid: string): Promise<Response> {
+  const body = await readBody(request);
+  const pages = parseTidyRequest(body);
   const limit = limitFor(env, "scanned");
   if (!(await quota.check("scanned", pages.pages.length, limit)).allowed) {
     return problem(429, "monthly_limit", "Monthly limit for tidying scanned pages reached", 86_400);
   }
+  const answer = await jsonAnswer(env, tidyModelFor(env, uid, body), TIDY_PROMPT, tidyDocument(pages),
+    TIDY_SCHEMA, CLAUDE_TIDY_SCHEMA);
+  let tidied;
+  try {
+    tidied = normalizeTidy(pages, answer.value);
+  } catch {
+    throw new UpstreamError("The pages could not be tidied", 502);
+  }
+  await quota.add("scanned", pages.pages.length);
+  return json({ pages: tidied, model: answer.model, usage: answer.usage });
+}
+
+/**
+ * The last step of tidying a play: which of the names that start speeches are characters, which
+ * are the same character spelled another way, and which are no speaker. Counts as one page.
+ */
+async function tidyCast(request: Request, env: Env, quota: DurableObjectStub<Quota>, uid: string): Promise<Response> {
+  const body = await readBody(request);
+  const names = parseCastCheckRequest(body);
+  if (!(await quota.check("scanned", 1, limitFor(env, "scanned"))).allowed) {
+    return problem(429, "monthly_limit", "Monthly limit for tidying scanned pages reached", 86_400);
+  }
+  const answer = await jsonAnswer(env, tidyModelFor(env, uid, body), CAST_CHECK_PROMPT, castCheckDocument(names),
+    CAST_CHECK_SCHEMA, CLAUDE_CAST_CHECK_SCHEMA);
+  let decisions;
+  try {
+    decisions = normalizeCastCheck(names, answer.value);
+  } catch {
+    throw new UpstreamError("The names could not be checked", 502);
+  }
+  await quota.add("scanned", 1);
+  return json({ names: decisions, model: answer.model, usage: answer.usage });
+}
+
+/**
+ * A JSON answer from Claude when the model is one and its key is set, otherwise (or when Claude
+ * fails) from Gemini, so tidying keeps working whichever service has trouble.
+ */
+async function jsonAnswer(env: Env, model: string, instructions: string, document: string,
+  geminiSchema: unknown, claudeSchema: Record<string, unknown> & { type: "object" }): Promise<JsonAnswer> {
+  if (isClaudeModel(model) && env.ANTHROPIC_API_KEY) {
+    try {
+      return await claudeJson(env.ANTHROPIC_API_KEY, model, instructions, document, claudeSchema);
+    } catch (error) {
+      console.error(`Claude ${model} could not answer; Gemini takes over`, error);
+    }
+  }
   const response = await tidyAnswer(env, {
-    contents: [{ role: "user", parts: [{ text: TIDY_PROMPT }, { text: tidyDocument(pages) }] }],
-    generationConfig: { responseMimeType: "application/json", responseSchema: TIDY_SCHEMA, temperature: 0,
+    contents: [{ role: "user", parts: [{ text: instructions }, { text: document }] }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: geminiSchema, temperature: 0,
       // Thinking made the answer slower and no better.
       thinkingConfig: { thinkingBudget: 0 } },
   });
-  let tidied;
+  const body = (await response.json()) as {
+    candidates?: { content?: { parts?: { text?: string }[] } }[];
+    usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
+  };
+  const text = (body.candidates?.[0]?.content?.parts ?? []).map((p) => p.text ?? "").join("");
+  let value: unknown;
   try {
-    tidied = normalizeTidy(pages, JSON.parse(await answerText(response)));
-  } catch (error) {
-    throw error instanceof UpstreamError ? error : new UpstreamError("The pages could not be tidied", 502);
+    value = JSON.parse(text);
+  } catch {
+    throw new UpstreamError("The answer could not be read", 502);
   }
-  await quota.add("scanned", pages.pages.length);
-  return json({ pages: tidied });
+  const usage = body.usageMetadata ?? {};
+  return { value, model: "gemini", usage: { input: usage.promptTokenCount ?? 0,
+    output: (usage.candidatesTokenCount ?? 0) + (usage.thoughtsTokenCount ?? 0) } };
 }
 
 /**
@@ -389,7 +453,7 @@ export default {
         env.SUPPORT_EMAIL ?? "");
     }
     const routes: Record<string, string> = { "/v1/entitlement": "POST", "/v1/analyze": "POST", "/v1/cast": "POST", "/v1/revise": "POST", "/v1/direct": "POST", "/v1/speak": "POST",
-      "/v1/tidy": "POST", "/v1/usage": "GET" };
+      "/v1/tidy": "POST", "/v1/tidy/cast": "POST", "/v1/usage": "GET" };
     const method = routes[url.pathname];
     if (!method) {
       return problem(404, "not_found", "Unknown path");
@@ -419,7 +483,10 @@ export default {
         return await revise(request, env, quota);
       }
       if (url.pathname === "/v1/tidy") {
-        return await tidy(request, env, quota);
+        return await tidy(request, env, quota, uid);
+      }
+      if (url.pathname === "/v1/tidy/cast") {
+        return await tidyCast(request, env, quota, uid);
       }
       if (url.pathname === "/v1/cast") {
         return await cast(request, env);

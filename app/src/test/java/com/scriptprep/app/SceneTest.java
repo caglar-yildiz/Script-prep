@@ -177,4 +177,27 @@ public class SceneTest {
         }
         return texts;
     }
+
+    @Test
+    public void leavesHeadingsSentencesAndJointDirectionsOutOfTheRoles() {
+        Scene scene = Scene.parse("FİNAL BÖLÜMÜ\n\nSAHNE (Karanlık bir salon.)\n\n"
+            + "WARREN: Kim var orada?\n"
+            + "EMMA: Bilmiyorum. Ama önemli bir\n"
+            + "husus var: kapı kilitli.\n"
+            + "WARREN: Arthur Richmond'ı hatırlıyor musun?\n"
+            + "Arthur Richmond'ı: hepimiz tanırdık.\n"
+            + "BLORE ve VERA aynı anda: Hayır!\n"
+            + "EMMA: Sus.\n\n"
+            + "SES\nHepiniz suçlusunuz.");
+
+        assertEquals(Arrays.asList("WARREN", "EMMA", "SES"), scene.roles);
+        assertEquals("SAHNE (Karanlık bir salon.)", scene.sections.get(0).title);
+    }
+
+    @Test
+    public void keepsNamesWithApostrophesAndCapitalCuesAfterTheChange() {
+        Scene scene = Scene.parse("D'ARTAGNAN: Bir.\nO'Neil: İki.\nAli Rıza: Üç.\nD'ARTAGNAN: Dört.");
+
+        assertEquals(Arrays.asList("D'ARTAGNAN", "O'Neil", "Ali Rıza"), scene.roles);
+    }
 }
