@@ -117,7 +117,11 @@
 "discard_message" = "Deine nicht gespeicherten Änderungen an diesem Text gehen verloren.";
 "discard_title" = "Änderungen verwerfen?";
 "edit_as_text" = "Als Text bearbeiten";
+"edit_lines_detail" = "Repliken ändern, hinzufügen oder löschen";
+"edit_roles_detail" = "Figuren umbenennen oder zusammenführen";
 "edit_scene" = "Text bearbeiten";
+"edit_section" = "Bearbeiten";
+"edit_text_detail" = "Der ganze Text in einem Feld";
 "editor_description" = "Bearbeite hier dein Skript. Beispiel: FIGUR: Text oder FIGUR — Text.";
 "editor_new_title" = "Neuer Text";
 "editor_title" = "Text bearbeiten";
@@ -472,6 +476,7 @@
 "rehearsal_notification_channel" = "Probe";
 "rehearsal_notification_stop" = "Stoppen";
 "rehearsal_notification_title" = "Probe läuft";
+"rehearsal_settings_title" = "Probeneinstellungen";
 "restart" = "Von vorn beginnen";
 "results_clean" = "Diesmal ohne Hänger. Gut gemacht!";
 "results_practice" = "Diese Repliken üben (%1$d)";

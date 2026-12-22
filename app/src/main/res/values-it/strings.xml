@@ -421,6 +421,11 @@
     <string name="overview_title">Panoramica della scena</string>
     <string name="overview_hint">Tocca una battuta per provare da lì.</string>
     <string name="lines_title">Modifica battute</string>
+    <string name="rehearsal_settings_title">Impostazioni della prova</string>
+    <string name="edit_section">Modifica</string>
+    <string name="edit_lines_detail">Cambia, aggiungi o elimina una battuta</string>
+    <string name="edit_roles_detail">Rinomina o unisci i personaggi</string>
+    <string name="edit_text_detail">Tutto il testo in un campo</string>
     <string name="lines_hint">Tocca una battuta per cambiarla. Usa ⋮ per inserire una battuta o una nota in mezzo, o per eliminarla.</string>
     <string name="line_edit">Modifica battuta</string>
     <string name="line_add_below">Aggiungi battuta sotto</string>
