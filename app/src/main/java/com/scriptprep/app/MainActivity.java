@@ -419,6 +419,13 @@ public final class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     private void drawBehindSystemBars() {
         Window window = getWindow();
+        if (Build.VERSION.SDK_INT >= 29) {
+            window.setNavigationBarContrastEnforced(false);
+        }
+        if (Build.VERSION.SDK_INT >= 35) {
+            // Android 15 always draws apps edge to edge, behind clear system bars.
+            return;
+        }
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false);
         } else {
@@ -427,9 +434,6 @@ public final class MainActivity extends Activity {
         }
         window.setStatusBarColor(Color.TRANSPARENT);
         window.setNavigationBarColor(Color.TRANSPARENT);
-        if (Build.VERSION.SDK_INT >= 29) {
-            window.setNavigationBarContrastEnforced(false);
-        }
     }
 
     @Override
