@@ -233,6 +233,12 @@
     <string name="plan_monthly">Mensuel</string>
     <string name="plan_yearly">Annuel</string>
     <string name="plan_best_value">Meilleur prix</string>
+    <string name="tier_premium">Premium</string>
+    <string name="tier_plus">Premium Plus</string>
+    <string name="tier_premium_detail">Voix studio pour 2 textes par mois</string>
+    <string name="tier_plus_detail">Voix studio pour 5 textes par mois</string>
+    <string name="premium_upgrade">Passer à Premium Plus</string>
+    <string name="premium_plus_active_title">Premium Plus est actif</string>
     <string name="price_per_week">%1$s / semaine</string>
     <string name="price_per_month">%1$s / mois</string>
     <string name="price_per_year">%1$s / an</string>
@@ -452,7 +458,7 @@
     <string name="studio_failed_network">Pas encore de voix : la connexion a coupé. Préparer à nouveau la réessaie.</string>
     <string name="studio_retry">Réessayer</string>
     <string name="extra_title">Texte supplémentaire</string>
-    <string name="extra_message">Les textes de ce mois sont utilisés. Ajoute ce texte pour %1$s : acheté une fois, il reste toujours préparable.</string>
+    <string name="extra_message">Les textes de ce mois sont utilisés. Ajoute un texte de plus ce mois-ci pour %1$s.</string>
     <string name="extra_buy">Acheter</string>
     <string name="extra_price">49,99 TL</string>
     <string name="extra_unavailable">Impossible d’ouvrir la boutique pour l’instant. Réessaie dans un moment.</string>
@@ -465,7 +471,7 @@
     <string name="rehearsal_notification_channel">Répétition</string>
     <string name="rehearsal_notification_title">Répétition en cours</string>
     <string name="rehearsal_notification_stop">Arrêter</string>
-    <string name="studio_script_limit">Tu as utilisé les 2 textes de ce mois pour les voix studio. Les textes préparés restent jouables ; les nouveaux s’ouvrent le mois prochain.</string>
+    <string name="studio_script_limit">Tu as utilisé les textes de ce mois pour les voix studio. Les textes préparés restent jouables ; les nouveaux s’ouvrent le mois prochain.</string>
     <string name="cast_check_title">Vérifie d’abord les voix</string>
     <string name="cast_check_body">Les voix studio gardent la voix que chaque personnage a maintenant. Vérifie que les femmes et les hommes ont des voix de leur genre, puis prépare-les.</string>
     <string name="cast_check_guessing">Le metteur en scène lit la scène pour savoir le genre des personnages…</string>

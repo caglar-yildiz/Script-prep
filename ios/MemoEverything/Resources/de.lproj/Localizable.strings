@@ -234,7 +234,7 @@
 "entire_script" = "Ganzen Text proben";
 "extra_added" = "Zusätzlicher Text hinzugefügt; die Vorbereitung beginnt.";
 "extra_buy" = "Kaufen";
-"extra_message" = "Die Texte dieses Monats sind verbraucht. Füge diesen Text für %1$@ hinzu: einmal gekauft, bleibt er immer vorbereitbar.";
+"extra_message" = "Die Texte dieses Monats sind verbraucht. Füge für %1$@ einen weiteren Text für diesen Monat hinzu.";
 "extra_not_counted" = "Der Kauf konnte noch nicht geprüft werden. Die App versucht es beim nächsten Öffnen erneut.";
 "extra_price" = "49,99 TL";
 "extra_title" = "Zusätzlicher Text";
@@ -426,6 +426,12 @@
 "photo_title" = "Text aus Fotos";
 "photo_too_many" = "Nur die ersten %1$d Fotos werden gelesen.";
 "plan_best_value" = "Am günstigsten";
+"tier_premium" = "Premium";
+"tier_plus" = "Premium Plus";
+"tier_premium_detail" = "Studiostimmen für 2 Texte im Monat";
+"tier_plus_detail" = "Studiostimmen für 5 Texte im Monat";
+"premium_upgrade" = "Auf Premium Plus upgraden";
+"premium_plus_active_title" = "Premium Plus ist aktiv";
 "plan_monthly" = "Monatlich";
 "plan_yearly" = "Jährlich";
 "playing" = "Danach bist du dran.";
@@ -598,7 +604,7 @@
 "studio_progress" = "Wird vorbereitet… %1$d von %2$d Sätzen fertig";
 "studio_ready" = "%1$d von %2$d Sätzen fertig";
 "studio_retry" = "Erneut versuchen";
-"studio_script_limit" = "Du hast die 2 Texte dieses Monats für Studiostimmen genutzt. Vorbereitete Texte spielen weiter; neue gehen nächsten Monat.";
+"studio_script_limit" = "Du hast die Texte dieses Monats für Studiostimmen genutzt. Vorbereitete Texte spielen weiter; neue gehen nächsten Monat.";
 "studio_start" = "Vorbereiten";
 "studio_stop" = "Stoppen";
 "studio_stopping" = "Wird gestoppt … (%1$d von %2$d Sätzen fertig)";

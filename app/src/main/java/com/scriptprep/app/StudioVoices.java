@@ -1279,7 +1279,8 @@ final class StudioVoices {
                 }
                 if (code == 429) {
                     throw new LimitException(error.contains("script_limit") ? Stop.SCRIPT_LIMIT
-                        : error.contains("monthly_limit") ? Stop.MONTHLY_LIMIT : Stop.DAILY_LIMIT);
+                        : error.contains("monthly_limit") || error.contains("play_line_limit") ? Stop.MONTHLY_LIMIT
+                        : Stop.DAILY_LIMIT);
                 }
                 if (code == 401) {
                     idToken = null;

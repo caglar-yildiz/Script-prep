@@ -234,7 +234,7 @@
 "entire_script" = "Practice the whole text";
 "extra_added" = "Extra script added; preparing starts.";
 "extra_buy" = "Buy";
-"extra_message" = "This month’s scripts are used. Add this script for %1$@: you buy it once and it stays ready to prepare.";
+"extra_message" = "This month’s scripts are used. Add one more script this month for %1$@.";
 "extra_not_counted" = "The purchase couldn’t be checked yet. The app tries again the next time it opens.";
 "extra_price" = "49.99 TL";
 "extra_title" = "Extra script";
@@ -426,6 +426,12 @@
 "photo_title" = "Text from photos";
 "photo_too_many" = "Only the first %1$d photos are read.";
 "plan_best_value" = "Best value";
+"tier_premium" = "Premium";
+"tier_plus" = "Premium Plus";
+"tier_premium_detail" = "Studio voices for 2 scripts a month";
+"tier_plus_detail" = "Studio voices for 5 scripts a month";
+"premium_upgrade" = "Upgrade to Premium Plus";
+"premium_plus_active_title" = "Premium Plus is active";
 "plan_monthly" = "Monthly";
 "plan_yearly" = "Yearly";
 "playing" = "Then it’s your turn.";
@@ -598,7 +604,7 @@
 "studio_progress" = "Preparing… %1$d of %2$d lines ready";
 "studio_ready" = "%1$d of %2$d lines ready";
 "studio_retry" = "Try again";
-"studio_script_limit" = "You have used this month’s 2 scripts for studio voices. Scripts already prepared keep playing; new ones open next month.";
+"studio_script_limit" = "You have used this month’s scripts for studio voices. Scripts already prepared keep playing; new ones open next month.";
 "studio_start" = "Prepare";
 "studio_stop" = "Stop";
 "studio_stopping" = "Stopping… (%1$d of %2$d lines ready)";

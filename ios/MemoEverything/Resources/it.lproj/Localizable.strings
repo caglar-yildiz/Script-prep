@@ -234,7 +234,7 @@
 "entire_script" = "Prova tutto il testo";
 "extra_added" = "Copione extra aggiunto; la preparazione inizia.";
 "extra_buy" = "Acquista";
-"extra_message" = "Hai usato i copioni di questo mese. Aggiungi questo copione per %1$@: si compra una volta e resta sempre preparabile.";
+"extra_message" = "Hai usato i copioni di questo mese. Aggiungi un altro copione per questo mese a %1$@.";
 "extra_not_counted" = "Non è stato ancora possibile verificare l’acquisto. L’app riproverà alla prossima apertura.";
 "extra_price" = "49,99 TL";
 "extra_title" = "Copione extra";
@@ -426,6 +426,12 @@
 "photo_title" = "Testo da foto";
 "photo_too_many" = "Vengono lette solo le prime %1$d foto.";
 "plan_best_value" = "Più conveniente";
+"tier_premium" = "Premium";
+"tier_plus" = "Premium Plus";
+"tier_premium_detail" = "Voci da studio per 2 copioni al mese";
+"tier_plus_detail" = "Voci da studio per 5 copioni al mese";
+"premium_upgrade" = "Passa a Premium Plus";
+"premium_plus_active_title" = "Premium Plus è attivo";
 "plan_monthly" = "Mensile";
 "plan_yearly" = "Annuale";
 "playing" = "Poi tocca a te.";
@@ -598,7 +604,7 @@
 "studio_progress" = "Preparazione… %1$d battute pronte su %2$d";
 "studio_ready" = "%1$d battute pronte su %2$d";
 "studio_retry" = "Riprova";
-"studio_script_limit" = "Hai usato i 2 copioni di questo mese per le voci da studio. I copioni preparati continuano a suonare; i nuovi si aprono il mese prossimo.";
+"studio_script_limit" = "Hai usato i copioni di questo mese per le voci da studio. I copioni preparati continuano a suonare; i nuovi si aprono il mese prossimo.";
 "studio_start" = "Prepara";
 "studio_stop" = "Interrompi";
 "studio_stopping" = "Arresto in corso… (%1$d battute pronte su %2$d)";

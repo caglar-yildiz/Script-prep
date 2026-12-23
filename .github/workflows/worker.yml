@@ -1,6 +1,7 @@
 name: Studio voice worker
 
-# Tests the Cloudflare Worker that holds the Gemini key and deploys it.
+# Tests the Cloudflare Worker that holds the Gemini key and deploys it. Who gets studio voices, and
+# the store setup it needs: docs/studio-entitlements.md.
 # Secrets (Settings > Secrets and variables > Actions):
 #   CLOUDFLARE_API_TOKEN   token with the "Edit Cloudflare Workers" template
 #   CLOUDFLARE_ACCOUNT_ID  the Cloudflare account

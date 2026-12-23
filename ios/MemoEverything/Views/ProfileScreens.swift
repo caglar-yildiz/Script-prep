@@ -241,15 +241,33 @@ struct EnsembleAccountSection: View {
 struct PremiumScreen: View {
     @EnvironmentObject var model: AppViewModel
     @State private var monthlyChosen = false
+    /// The tier chosen: Premium Plus rather than Premium.
+    @State private var plusChosen = false
 
     private var billing: BillingController {
         model.billing
     }
 
+    private var plusOffered: Bool {
+        BillingController.plusProducts.contains { billing.plan($0) != nil }
+    }
+
+    /// A Premium owner may move up to Premium Plus.
+    private var upgrade: Bool {
+        model.subscription.premium && Premium.isPurchased && !billing.ownsPlus && plusOffered
+    }
+
+    /// The yearly and monthly products of the tier shown.
+    private var products: (yearly: String, monthly: String) {
+        upgrade || (plusChosen && plusOffered)
+            ? (BillingController.plusYearlyProduct, BillingController.plusMonthlyProduct)
+            : (BillingController.yearlyProduct, BillingController.monthlyProduct)
+    }
+
     /// The plan the button buys: the yearly one unless the monthly one was picked.
     private var chosen: BillingController.Plan? {
-        let yearly = billing.plan(BillingController.yearlyProduct)
-        let monthly = billing.plan(BillingController.monthlyProduct)
+        let yearly = billing.plan(products.yearly)
+        let monthly = billing.plan(products.monthly)
         return monthlyChosen && monthly != nil || yearly == nil ? monthly : yearly
     }
 
@@ -258,7 +276,8 @@ struct PremiumScreen: View {
         ScreenFrame(bar: {
             TopBar(icon: "ic_close", title: nil, navigate: { model.show(model.premiumReturn, remember: false) })
         }, content: {
-            Styled(L(active ? "premium_active_title" : "premium_headline"), .display)
+            Styled(L(!active ? "premium_headline" : billing.ownsPlus ? "premium_plus_active_title" : "premium_active_title"),
+                   .display)
             if active {
                 Styled(L("premium_active_description"), .bodyLarge, Palette.textSecondary).padding(.top, 6)
             }
@@ -275,7 +294,14 @@ struct PremiumScreen: View {
                     MemoButton(L("billing_manage"), kind: .outline, fill: true) { billing.manageSubscription() }
                         .padding(.top, 20)
                 }
+                if upgrade {
+                    // Premium owners can move up to Premium Plus for more scripts a month.
+                    Styled(L("premium_upgrade"), .title).padding(.top, 28)
+                    Styled(L("tier_plus_detail"), .body, Palette.textSecondary).padding(.top, 4)
+                    plans
+                }
             } else {
+                tiers
                 plans
             }
             if Premium.canSwitchForTesting {
@@ -291,10 +317,10 @@ struct PremiumScreen: View {
                 .padding(.top, 24)
             }
         }, footer: {
-            if !active {
+            if !active || upgrade {
                 FooterBar {
                     if let chosen {
-                        MemoButton(L("premium_go"), kind: .primary, fill: true, height: 56) {
+                        MemoButton(L(upgrade ? "premium_upgrade" : "premium_go"), kind: .primary, fill: true, height: 56) {
                             model.subscription.purchase(chosen)
                         }
                         .padding(.bottom, 10)
@@ -322,17 +348,49 @@ struct PremiumScreen: View {
         .accessibilityElement(children: .combine)
     }
 
+    /// Premium or Premium Plus, each with how many scripts a month it gives studio voices for.
+    @ViewBuilder private var tiers: some View {
+        if chosen != nil {
+            tierCard("tier_premium", "tier_premium_detail", on: !(plusChosen && plusOffered)) { plusChosen = false }
+                .padding(.top, 20)
+            if plusOffered {
+                tierCard("tier_plus", "tier_plus_detail", on: plusChosen) { plusChosen = true }
+                    .padding(.top, 10)
+            }
+        }
+    }
+
+    private func tierCard(_ name: String, _ detail: String, on: Bool, pick: @escaping () -> Void) -> some View {
+        let shape = RoundedRectangle(cornerRadius: 22, style: .continuous)
+        return Button(action: pick) {
+            VStack(alignment: .leading, spacing: 0) {
+                Styled(L(name), .title)
+                Styled(L(detail), .body, on ? Palette.onAccentContainer : Palette.textSecondary)
+            }
+            .multilineTextAlignment(.leading)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .background(shape.fill(on ? Palette.accentContainer : Palette.background))
+            .overlay(shape.strokeBorder(on ? Palette.accent : Palette.surfaceHighest, lineWidth: 2))
+            .contentShape(shape)
+        }
+        .buttonStyle(PressStyle(shape: ErasedShape(shape)))
+        .accessibilityLabel(L(name) + ", " + L(detail))
+        .accessibilityAddTraits(on ? .isSelected : [])
+    }
+
     /// The subscription plans from the App Store, or why they cannot be shown.
     @ViewBuilder private var plans: some View {
         if billing.pending {
             Styled(L("billing_pending"), .bodyLarge, Palette.onAccentContainer).padding(.top, 10)
         }
         if let chosen {
-            if let yearly = billing.plan(BillingController.yearlyProduct) {
+            if let yearly = billing.plan(products.yearly) {
                 planCard(yearly, "plan_yearly", best: true, on: chosen.id == yearly.id) { monthlyChosen = false }
                     .padding(.top, 20)
             }
-            if let monthly = billing.plan(BillingController.monthlyProduct) {
+            if let monthly = billing.plan(products.monthly) {
                 planCard(monthly, "plan_monthly", best: false, on: chosen.id == monthly.id) { monthlyChosen = true }
                     .padding(.top, 10)
             }

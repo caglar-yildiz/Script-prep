@@ -233,6 +233,8 @@ public final class MainActivity extends Activity {
     private Screen premiumReturn = Screen.SETTINGS;
     /** The yearly plan is picked first. */
     private boolean monthlyChosen;
+    /** The tier chosen on the paywall: Premium Plus rather than Premium. */
+    private boolean plusChosen;
     private TextCategory category = TextCategory.ROLE_REHEARSAL;
     /** Language of the open text. */
     private ScriptLanguage language = ScriptLanguage.TURKISH;
@@ -4999,7 +5001,9 @@ public final class MainActivity extends Activity {
     private void renderPremium() {
         boolean active = premium();
         topBar(R.drawable.ic_close, null, () -> show(premiumReturn, false));
-        content.addView(ui.text(getString(active ? R.string.premium_active_title : R.string.premium_headline),
+        boolean plusOwned = Billing.PLUS.equals(billing.ownedProduct());
+        content.addView(ui.text(getString(!active ? R.string.premium_headline
+            : plusOwned ? R.string.premium_plus_active_title : R.string.premium_active_title),
             Type.DISPLAY, TEXT), ui.spaced(8));
         if (active) {
             content.addView(ui.text(getString(R.string.premium_active_description), Type.BODY_LARGE, TEXT_SECONDARY),
@@ -5018,8 +5022,16 @@ public final class MainActivity extends Activity {
                 content.addView(ui.button(getString(R.string.billing_manage), 0, Kind.OUTLINE,
                     view -> manageSubscription()), ui.spaced(20));
             }
+            if (Premium.isPurchased(preferences) && !plusOwned && (billing.plan(Billing.PLUS, Billing.MONTHLY) != null
+                || billing.plan(Billing.PLUS, Billing.YEARLY) != null)) {
+                // Premium owners can move up to Premium Plus for more scripts a month.
+                content.addView(ui.text(getString(R.string.premium_upgrade), Type.TITLE, TEXT), ui.spaced(28));
+                content.addView(ui.text(getString(R.string.tier_plus_detail), Type.BODY, TEXT_SECONDARY),
+                    ui.spaced(4));
+                renderPlans(Billing.PLUS);
+            }
         } else {
-            renderPlans();
+            renderPlans(null);
         }
 
         if (Premium.canSwitchForTesting(this)) {
@@ -5034,11 +5046,36 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void renderPlans() {
+    /**
+     * The plans to buy: with {@code onlyProduct} null, a choice between Premium and Premium Plus
+     * first; with {@link Billing#PLUS}, Premium Plus only, to upgrade.
+     */
+    private void renderPlans(String onlyProduct) {
         footerBar();
         Billing.Status status = billing.status();
-        Billing.Plan yearly = billing.plan(Billing.YEARLY);
-        Billing.Plan monthly = billing.plan(Billing.MONTHLY);
+        boolean upgrade = onlyProduct != null;
+        if (!upgrade && billing.plan(Billing.PLUS, Billing.MONTHLY) == null
+            && billing.plan(Billing.PLUS, Billing.YEARLY) == null) {
+            plusChosen = false;
+        }
+        String product = upgrade ? onlyProduct : plusChosen ? Billing.PLUS : Billing.PRODUCT;
+        Billing.Plan yearly = billing.plan(product, Billing.YEARLY);
+        Billing.Plan monthly = billing.plan(product, Billing.MONTHLY);
+        if (!upgrade && (yearly != null || monthly != null)) {
+            LinearLayout tiers = new LinearLayout(this);
+            tiers.setOrientation(LinearLayout.VERTICAL);
+            tiers.addView(tierCard(R.string.tier_premium, R.string.tier_premium_detail, !plusChosen, () -> {
+                plusChosen = false;
+                render();
+            }));
+            if (billing.plan(Billing.PLUS, Billing.MONTHLY) != null || billing.plan(Billing.PLUS, Billing.YEARLY) != null) {
+                tiers.addView(tierCard(R.string.tier_plus, R.string.tier_plus_detail, plusChosen, () -> {
+                    plusChosen = true;
+                    render();
+                }), ui.spaced(10));
+            }
+            content.addView(tiers, ui.spaced(20));
+        }
         if (billing.isPending()) {
             content.addView(ui.text(getString(R.string.billing_pending), Type.BODY_LARGE, ON_ACCENT_CONTAINER),
                 ui.spaced(10));
@@ -5077,7 +5114,8 @@ public final class MainActivity extends Activity {
                     render();
                 }), ui.spaced(10));
             }
-            LinearLayout buy = ui.button(getString(R.string.premium_go), 0, Kind.PRIMARY, view -> {
+            LinearLayout buy = ui.button(getString(upgrade ? R.string.premium_upgrade : R.string.premium_go), 0,
+                Kind.PRIMARY, view -> {
                 if (!billing.purchase(this, chosen)) {
                     notifyUser(R.string.billing_failed);
                 }
@@ -5093,6 +5131,24 @@ public final class MainActivity extends Activity {
         });
         footer.addView(terms, ui.spaced(chosen == null ? 0 : 10));
         footer.addView(restore, Ui.matchWidth());
+    }
+
+    /** Premium or Premium Plus, with how many scripts a month it gives studio voices for. */
+    private LinearLayout tierCard(int name, int detail, boolean chosen, Runnable pick) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(12));
+        GradientDrawable surface = ui.shape(chosen ? ACCENT_CONTAINER : BACKGROUND, 22);
+        surface.setStroke(ui.dp(2), chosen ? ACCENT : SURFACE_HIGHEST);
+        card.setBackground(ui.ripple(surface, 0x22FFFFFF));
+        card.addView(ui.text(getString(name), Type.TITLE, TEXT));
+        card.addView(ui.text(getString(detail), Type.BODY, chosen ? ON_ACCENT_CONTAINER : TEXT_SECONDARY));
+        card.setContentDescription(getString(name) + ", " + getString(detail));
+        card.setClickable(true);
+        card.setFocusable(true);
+        card.setSelected(chosen);
+        card.setOnClickListener(view -> pick.run());
+        return card;
     }
 
     private LinearLayout planCard(Billing.Plan plan, int name, boolean chosen, Runnable pick) {
@@ -5154,7 +5210,8 @@ public final class MainActivity extends Activity {
 
     private void manageSubscription() {
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(
-            "https://play.google.com/store/account/subscriptions?sku=" + Billing.PRODUCT
+            "https://play.google.com/store/account/subscriptions?sku="
+                + (billing.ownedProduct() == null ? Billing.PRODUCT : billing.ownedProduct())
                 + "&package=" + getPackageName()));
         try {
             startActivity(intent);

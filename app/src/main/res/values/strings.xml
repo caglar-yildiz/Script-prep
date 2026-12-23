@@ -235,6 +235,12 @@
     <string name="plan_monthly">Monthly</string>
     <string name="plan_yearly">Yearly</string>
     <string name="plan_best_value">Best value</string>
+    <string name="tier_premium">Premium</string>
+    <string name="tier_plus">Premium Plus</string>
+    <string name="tier_premium_detail">Studio voices for 2 scripts a month</string>
+    <string name="tier_plus_detail">Studio voices for 5 scripts a month</string>
+    <string name="premium_upgrade">Upgrade to Premium Plus</string>
+    <string name="premium_plus_active_title">Premium Plus is active</string>
     <string name="price_per_week">%1$s / week</string>
     <string name="price_per_month">%1$s / month</string>
     <string name="price_per_year">%1$s / year</string>
@@ -450,7 +456,7 @@
     <string name="studio_failed_network">Not voiced yet: the connection dropped. Preparing again tries it.</string>
     <string name="studio_retry">Try again</string>
     <string name="extra_title">Extra script</string>
-    <string name="extra_message">This month’s scripts are used. Add this script for %1$s: you buy it once and it stays ready to prepare.</string>
+    <string name="extra_message">This month’s scripts are used. Add one more script this month for %1$s.</string>
     <string name="extra_buy">Buy</string>
     <string name="extra_price">49.99 TL</string>
     <string name="extra_unavailable">The store couldn’t open right now. Try again in a little while.</string>
@@ -463,7 +469,7 @@
     <string name="rehearsal_notification_channel">Rehearsal</string>
     <string name="rehearsal_notification_title">Rehearsal in progress</string>
     <string name="rehearsal_notification_stop">Stop</string>
-    <string name="studio_script_limit">You have used this month’s 2 scripts for studio voices. Scripts already prepared keep playing; new ones open next month.</string>
+    <string name="studio_script_limit">You have used this month’s scripts for studio voices. Scripts already prepared keep playing; new ones open next month.</string>
     <string name="cast_check_title">Check the voices first</string>
     <string name="cast_check_body">Studio voices keep the voice each character has now. Make sure women and men have voices of their gender, then prepare.</string>
     <string name="cast_check_guessing">The director is reading the scene to tell the characters’ genders…</string>

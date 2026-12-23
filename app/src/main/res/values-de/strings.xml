@@ -229,6 +229,12 @@
     <string name="plan_monthly">Monatlich</string>
     <string name="plan_yearly">Jährlich</string>
     <string name="plan_best_value">Am günstigsten</string>
+    <string name="tier_premium">Premium</string>
+    <string name="tier_plus">Premium Plus</string>
+    <string name="tier_premium_detail">Studiostimmen für 2 Texte im Monat</string>
+    <string name="tier_plus_detail">Studiostimmen für 5 Texte im Monat</string>
+    <string name="premium_upgrade">Auf Premium Plus upgraden</string>
+    <string name="premium_plus_active_title">Premium Plus ist aktiv</string>
     <string name="price_per_week">%1$s / Woche</string>
     <string name="price_per_month">%1$s / Monat</string>
     <string name="price_per_year">%1$s / Jahr</string>
@@ -442,7 +448,7 @@
     <string name="studio_failed_network">Noch nicht vertont: Die Verbindung brach ab. Erneutes Vorbereiten versucht es wieder.</string>
     <string name="studio_retry">Erneut versuchen</string>
     <string name="extra_title">Zusätzlicher Text</string>
-    <string name="extra_message">Die Texte dieses Monats sind verbraucht. Füge diesen Text für %1$s hinzu: einmal gekauft, bleibt er immer vorbereitbar.</string>
+    <string name="extra_message">Die Texte dieses Monats sind verbraucht. Füge für %1$s einen weiteren Text für diesen Monat hinzu.</string>
     <string name="extra_buy">Kaufen</string>
     <string name="extra_price">49,99 TL</string>
     <string name="extra_unavailable">Der Store konnte gerade nicht geöffnet werden. Versuch es gleich noch einmal.</string>
@@ -455,7 +461,7 @@
     <string name="rehearsal_notification_channel">Probe</string>
     <string name="rehearsal_notification_title">Probe läuft</string>
     <string name="rehearsal_notification_stop">Stoppen</string>
-    <string name="studio_script_limit">Du hast die 2 Texte dieses Monats für Studiostimmen genutzt. Vorbereitete Texte spielen weiter; neue gehen nächsten Monat.</string>
+    <string name="studio_script_limit">Du hast die Texte dieses Monats für Studiostimmen genutzt. Vorbereitete Texte spielen weiter; neue gehen nächsten Monat.</string>
     <string name="cast_check_title">Prüfe zuerst die Stimmen</string>
     <string name="cast_check_body">Die Studiostimmen behalten die Stimme, die jede Figur jetzt hat. Achte darauf, dass Frauen und Männer passende Stimmen haben, dann bereite sie vor.</string>
     <string name="cast_check_guessing">Die Regie liest die Szene, um das Geschlecht der Figuren zu erkennen …</string>

@@ -49,12 +49,14 @@ The app looks for exactly these product IDs.
 
 **Subscriptions** (App Store Connect → your app → *Monetization → Subscriptions*):
 1. Create a subscription group: Reference name `Memo Premium`.
-2. In it, create two subscriptions:
+2. In it, create four subscriptions. Premium gives studio voices for 2 scripts a month, Premium Plus for 5. Put Premium Plus on a **higher level** than Premium in the group (drag it above in *Subscription Group → levels*), so moving to it is an upgrade that starts at once. Prices for Premium Plus are examples; you decide.
 
-| Reference name | Product ID | Duration | Price (Türkiye) |
-|---|---|---|---|
-| Premium Monthly | `memo_premium_monthly` | 1 month | 149,99 TL |
-| Premium Yearly | `memo_premium_yearly` | 1 year | 1.199,99 TL |
+| Reference name | Product ID | Duration | Price (Türkiye) | Level |
+|---|---|---|---|---|
+| Premium Plus Monthly | `memo_premium_plus_monthly` | 1 month | e.g. 299,99 TL | 1 |
+| Premium Plus Yearly | `memo_premium_plus_yearly` | 1 year | e.g. 2.399,99 TL | 1 |
+| Premium Monthly | `memo_premium_monthly` | 1 month | 149,99 TL | 2 |
+| Premium Yearly | `memo_premium_yearly` | 1 year | 1.199,99 TL | 2 |
 
    Apple only allows prices from its price list; pick the nearest TL price and let Apple fill in the other countries.
 3. Each needs a display name and description (localization), and a **review screenshot** (a screenshot of the Premium screen) for the reviewer.
@@ -66,9 +68,9 @@ The app looks for exactly these product IDs.
 |---|---|---|---|
 | **Consumable** | Extra Script | `memo_extra_script` | 49,99 TL |
 
-Display name: "Extra studio voices script". Description: "Prepare studio voices for one more script this month."
+Display name: "Extra studio voices script". Description: "Prepare studio voices for one more script this month." It counts for the month it is bought in only.
 
-The **first** in-app purchases must be submitted **together with an app version**: on the version page, in the *In-App Purchases and Subscriptions* section, add all three before *Add for Review*.
+The **first** in-app purchases must be submitted **together with an app version**: on the version page, in the *In-App Purchases and Subscriptions* section, add all five before *Add for Review*.
 
 ## 3. App information
 
@@ -119,9 +121,9 @@ Answer **None / No** to all violence, sexual content, profanity, drugs, gambling
 >
 > To try it: tap + to add a text (or use the sample scene), choose your role, and start rehearsing; the other characters' lines are read aloud.
 >
-> Premium (auto-renewable subscription, memo_premium_monthly / memo_premium_yearly) unlocks hands-free cues, video practice and "studio voices": the script is sent to Google's Gemini AI through our server to prepare director's notes and natural voices for each line. The app asks for consent before a script is sent. The bundled sample scene ("Open sample scene" on the home screen) plays studio voices without a purchase.
+> Premium (auto-renewable subscription, memo_premium_monthly / memo_premium_yearly; studio voices for 2 scripts a month) and Premium Plus (memo_premium_plus_monthly / memo_premium_plus_yearly; 5 scripts a month) unlock hands-free cues, video practice and "studio voices": the script is sent to Google's Gemini AI through our server to prepare director's notes and natural voices for each line. The app asks for consent before a script is sent. The bundled sample scene ("Open sample scene" on the home screen) plays studio voices without a purchase.
 >
-> memo_extra_script is a consumable: one more studio voices script beyond the monthly allowance.
+> memo_extra_script is a consumable: one more studio voices script this month, beyond the monthly allowance.
 >
 > Ensemble rehearsal (optional, "Ensemble rehearsal" on the home screen) lets a cast share a text through an invite code. It needs no account either: type any name and tap "Start" (the app makes an anonymous identity on the device), then tap "Share a text" and pick a text (or "Try with the sample scene" when no text has been added yet) to create a group and rehearse in it. The "Sign in with Apple" and "Sign in with Google" buttons (on that screen under "Used it on another device?", and in Settings under "Ensemble rehearsal account") are optional; they only bring the same groups to another device, and any Apple ID works with them, including your own. Once started, the account can be deleted in Settings → Delete account.
 

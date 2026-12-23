@@ -25,16 +25,22 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Premium subscription through Google Play Billing. The Play Console needs a subscription with
- * the product id {@link #PRODUCT} and two auto-renewing base plans, {@link #MONTHLY} and
+ * Premium and Premium Plus subscriptions through Google Play Billing. The Play Console needs two
+ * subscriptions, {@link #PRODUCT} (Premium: studio voices for 2 scripts a month) and {@link #PLUS}
+ * (Premium Plus: 5 scripts a month), each with two auto-renewing base plans, {@link #MONTHLY} and
  * {@link #YEARLY}; an optional free-trial offer on either plan is picked up automatically.
- * An extra studio voice script is the one-time, consumable product {@link #EXTRA}: it is consumed
- * once the studio Worker has counted it, so it can be bought again.
+ * An extra studio voice script for the current month is the one-time, consumable product
+ * {@link #EXTRA}: it is consumed once the studio Worker has counted it, so it can be bought again.
  */
 final class Billing implements PurchasesUpdatedListener {
     static final String PRODUCT = "memo_premium";
+    static final String PLUS = "memo_premium_plus";
     static final String EXTRA = "memo_extra_script";
     private static final String TOKENS = "premium_tokens";
+    /** The subscription owned, {@link #PRODUCT} or {@link #PLUS}; empty without one. */
+    private static final String OWNED = "premium_owned_product";
+    /** The purchase token of the owned subscription, replaced when upgrading to Premium Plus. */
+    private static final String OWNED_TOKEN = "premium_owned_token";
 
     /** Told of extra scripts paid for and not yet counted by the Worker. */
     interface ExtraListener {
@@ -51,6 +57,8 @@ final class Billing implements PurchasesUpdatedListener {
 
     /** What the store shows for one base plan. */
     static final class Plan {
+        /** {@link #PRODUCT} or {@link #PLUS}. */
+        final String product;
         final String basePlan;
         final String offerToken;
         final String price;
@@ -58,7 +66,8 @@ final class Billing implements PurchasesUpdatedListener {
         /** ISO 8601 length of a free trial, or null when the plan has none. */
         final String trial;
 
-        Plan(String basePlan, String offerToken, String price, String period, String trial) {
+        Plan(String product, String basePlan, String offerToken, String price, String period, String trial) {
+            this.product = product;
             this.basePlan = basePlan;
             this.offerToken = offerToken;
             this.price = price;
@@ -75,7 +84,7 @@ final class Billing implements PurchasesUpdatedListener {
     private final BillingClient client;
     private Listener listener;
     private volatile Status status = Status.CONNECTING;
-    private volatile ProductDetails product;
+    private final java.util.Map<String, ProductDetails> products = new java.util.concurrent.ConcurrentHashMap<>();
     private volatile ProductDetails extraProduct;
     private ExtraListener extraListener;
     private volatile boolean pending;
@@ -127,9 +136,15 @@ final class Billing implements PurchasesUpdatedListener {
             });
     }
 
-    /** The purchase tokens of the active Premium subscription, for the studio Worker to check. */
+    /** The purchase tokens of the active subscriptions, for the studio Worker to check. */
     List<String> subscriptionTokens() {
         return new java.util.ArrayList<>(preferences.getStringSet(TOKENS, Collections.emptySet()));
+    }
+
+    /** The subscription owned, {@link #PRODUCT} or {@link #PLUS}, or null without one. */
+    String ownedProduct() {
+        String owned = preferences.getString(OWNED, "");
+        return owned.isEmpty() ? null : owned;
     }
 
     Status status() {
@@ -175,15 +190,20 @@ final class Billing implements PurchasesUpdatedListener {
     }
 
     private void refresh() {
-        QueryProductDetailsParams.Product query = QueryProductDetailsParams.Product.newBuilder()
-            .setProductId(PRODUCT)
-            .setProductType(BillingClient.ProductType.SUBS)
-            .build();
+        List<QueryProductDetailsParams.Product> queries = new java.util.ArrayList<>();
+        for (String id : new String[] {PRODUCT, PLUS}) {
+            queries.add(QueryProductDetailsParams.Product.newBuilder()
+                .setProductId(id).setProductType(BillingClient.ProductType.SUBS).build());
+        }
         client.queryProductDetailsAsync(QueryProductDetailsParams.newBuilder()
-            .setProductList(Collections.singletonList(query)).build(), (result, details) -> {
+            .setProductList(queries).build(), (result, details) -> {
                 List<ProductDetails> found = details == null ? null : details.getProductDetailsList();
-                product = result.getResponseCode() == BillingClient.BillingResponseCode.OK
-                    && found != null && !found.isEmpty() ? found.get(0) : null;
+                if (result.getResponseCode() == BillingClient.BillingResponseCode.OK && found != null) {
+                    products.clear();
+                    for (ProductDetails item : found) {
+                        products.put(item.getProductId(), item);
+                    }
+                }
                 changed();
             });
         client.queryPurchasesAsync(QueryPurchasesParams.newBuilder()
@@ -235,8 +255,9 @@ final class Billing implements PurchasesUpdatedListener {
         }
     }
 
-    Plan plan(String basePlan) {
-        ProductDetails details = product;
+    /** A base plan of {@link #PRODUCT} or {@link #PLUS}, or null while the store does not show it. */
+    Plan plan(String productId, String basePlan) {
+        ProductDetails details = products.get(productId);
         if (details == null || details.getSubscriptionOfferDetails() == null) {
             return null;
         }
@@ -261,7 +282,7 @@ final class Billing implements PurchasesUpdatedListener {
             return null;
         }
         ProductDetails.PricingPhase recurring = phases.get(phases.size() - 1);
-        return new Plan(basePlan, chosen.getOfferToken(), recurring.getFormattedPrice(),
+        return new Plan(productId, basePlan, chosen.getOfferToken(), recurring.getFormattedPrice(),
             recurring.getBillingPeriod(), freeTrial(chosen));
     }
 
@@ -280,9 +301,13 @@ final class Billing implements PurchasesUpdatedListener {
         return new int[] {Integer.parseInt(matcher.group(1)), matcher.group(2).charAt(0)};
     }
 
-    /** Opens Google Play's purchase sheet; the result arrives through the listener. */
+    /**
+     * Opens Google Play's purchase sheet; the result arrives through the listener. Moving from
+     * Premium to Premium Plus (or between plans) replaces the owned subscription, with the time
+     * left on it credited.
+     */
     boolean purchase(Activity activity, Plan plan) {
-        ProductDetails details = product;
+        ProductDetails details = products.get(plan.product);
         if (details == null || !client.isReady()) {
             return false;
         }
@@ -290,8 +315,17 @@ final class Billing implements PurchasesUpdatedListener {
             .setProductDetails(details)
             .setOfferToken(plan.offerToken)
             .build();
-        BillingResult result = client.launchBillingFlow(activity, BillingFlowParams.newBuilder()
-            .setProductDetailsParamsList(Collections.singletonList(item)).build());
+        BillingFlowParams.Builder flow = BillingFlowParams.newBuilder()
+            .setProductDetailsParamsList(Collections.singletonList(item));
+        String oldToken = preferences.getString(OWNED_TOKEN, "");
+        if (ownedProduct() != null && !oldToken.isEmpty()) {
+            flow.setSubscriptionUpdateParams(BillingFlowParams.SubscriptionUpdateParams.newBuilder()
+                .setOldPurchaseToken(oldToken)
+                .setSubscriptionReplacementMode(
+                    BillingFlowParams.SubscriptionUpdateParams.ReplacementMode.WITH_TIME_PRORATION)
+                .build());
+        }
+        BillingResult result = client.launchBillingFlow(activity, flow.build());
         return result.getResponseCode() == BillingClient.BillingResponseCode.OK;
     }
 
@@ -315,14 +349,21 @@ final class Billing implements PurchasesUpdatedListener {
     private void apply(List<Purchase> purchases, boolean complete) {
         boolean owned = false;
         boolean waiting = false;
+        String ownedProduct = "";
+        String ownedToken = "";
         java.util.Set<String> tokens = new java.util.HashSet<>();
         for (Purchase purchase : purchases) {
-            if (!purchase.getProducts().contains(PRODUCT)) {
+            boolean plus = purchase.getProducts().contains(PLUS);
+            if (!plus && !purchase.getProducts().contains(PRODUCT)) {
                 continue;
             }
             if (purchase.getPurchaseState() == Purchase.PurchaseState.PURCHASED) {
                 owned = true;
                 tokens.add(purchase.getPurchaseToken());
+                if (plus || ownedProduct.isEmpty()) {
+                    ownedProduct = plus ? PLUS : PRODUCT;
+                    ownedToken = purchase.getPurchaseToken();
+                }
                 if (!purchase.isAcknowledged()) {
                     acknowledge(purchase);
                 }
@@ -333,7 +374,8 @@ final class Billing implements PurchasesUpdatedListener {
         pending = waiting;
         if (owned || complete) {
             Premium.setPurchased(preferences, owned);
-            preferences.edit().putStringSet(TOKENS, tokens).apply();
+            preferences.edit().putStringSet(TOKENS, tokens).putString(OWNED, ownedProduct)
+                .putString(OWNED_TOKEN, ownedToken).apply();
         }
         changed();
     }

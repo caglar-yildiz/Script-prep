@@ -1,14 +1,21 @@
 import StoreKit
 import UIKit
 
-/// Premium subscription through the App Store. App Store Connect needs an auto-renewable
-/// subscription group with the products `monthlyProduct` and `yearlyProduct`; an introductory
-/// free trial on either is picked up automatically. An extra studio voice script is the consumable
-/// `extraProduct`: its transaction is finished only once the studio Worker has counted it.
+/// Premium and Premium Plus subscriptions through the App Store. App Store Connect needs one
+/// auto-renewable subscription group with Premium (`monthlyProduct`, `yearlyProduct`: studio voices
+/// for 2 scripts a month) and, ranked above it, Premium Plus (`plusMonthlyProduct`,
+/// `plusYearlyProduct`: 5 scripts a month), so moving up is an upgrade within the group; an
+/// introductory free trial on any is picked up automatically. An extra studio voice script for the
+/// current month is the consumable `extraProduct`: its transaction is finished only once the studio
+/// Worker has counted it.
 final class BillingController: ObservableObject {
     static let monthlyProduct = "memo_premium_monthly"
     static let yearlyProduct = "memo_premium_yearly"
+    static let plusMonthlyProduct = "memo_premium_plus_monthly"
+    static let plusYearlyProduct = "memo_premium_plus_yearly"
     static let extraProduct = "memo_extra_script"
+    static let premiumProducts = [monthlyProduct, yearlyProduct]
+    static let plusProducts = [plusMonthlyProduct, plusYearlyProduct]
 
     enum Status {
         case connecting, ready, unavailable
@@ -36,8 +43,10 @@ final class BillingController: ObservableObject {
     /// Called on the main thread with extra scripts paid for and not yet counted (transaction ids).
     var onExtraPaid: (([String]) -> Void)?
     @Published private(set) var extra: Product?
-    /// The Premium subscription's transaction ids, for the studio Worker to check.
+    /// The subscriptions' transaction ids, for the studio Worker to check.
     private(set) var subscriptionTransactions: [String] = []
+    /// Whether the subscription owned is Premium Plus.
+    @Published private(set) var ownsPlus = false
     private var unfinished: [String: Transaction] = [:]
 
     private var updates: Task<Void, Never>?
@@ -72,8 +81,8 @@ final class BillingController: ObservableObject {
                 status = .connecting
             }
             do {
-                let products = try await Product.products(for: [Self.monthlyProduct, Self.yearlyProduct,
-                                                                     Self.extraProduct])
+                let products = try await Product.products(for: Self.premiumProducts + Self.plusProducts
+                                                                     + [Self.extraProduct])
                 extra = products.first { $0.id == Self.extraProduct }
                 var loaded: [String: Plan] = [:]
                 for product in products where product.id != Self.extraProduct {
@@ -151,16 +160,19 @@ final class BillingController: ObservableObject {
     @MainActor
     private func refreshEntitlement() async {
         var active = false
+        var plus = false
         var transactions: [String] = []
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result,
-               [Self.monthlyProduct, Self.yearlyProduct].contains(transaction.productID),
+               (Self.premiumProducts + Self.plusProducts).contains(transaction.productID),
                transaction.revocationDate == nil {
                 active = true
+                plus = plus || Self.plusProducts.contains(transaction.productID)
                 transactions.append(String(transaction.id))
             }
         }
         subscriptionTransactions = transactions
+        ownsPlus = plus
         // Stored from the App Store's answer so Premium also works offline.
         Premium.setPurchased(active)
         onChange?(active)

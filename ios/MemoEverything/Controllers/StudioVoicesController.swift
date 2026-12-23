@@ -913,7 +913,7 @@ final class StudioVoicesController: ObservableObject {
             case 429:
                 let answer = String(decoding: data, as: UTF8.self)
                 throw Failure.limit(answer.contains("script_limit") ? .scriptLimit
-                    : answer.contains("monthly_limit") ? .monthlyLimit : .dailyLimit)
+                    : answer.contains("monthly_limit") || answer.contains("play_line_limit") ? .monthlyLimit : .dailyLimit)
             case 401:
                 idToken = nil
                 last = Failure.notSignedIn
