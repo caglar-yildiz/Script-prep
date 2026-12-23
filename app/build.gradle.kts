@@ -85,7 +85,9 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // R8 shrinks and renames the code; Google Play asks for it (DEX code optimization).
+            isMinifyEnabled = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             if (releaseKeystore != null) {
                 signingConfig = signingConfigs.getByName("release")
             }
