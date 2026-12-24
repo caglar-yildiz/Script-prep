@@ -84,18 +84,18 @@ Play Console'da **Play App Signing** açık kalsın (varsayılan): Google asıl 
 | --- | --- |
 | Product ID | `memo_premium` |
 | Name | Memo Everything Premium |
-| Base plan 1 | ID `monthly`, *Auto-renewing*, billing period 1 month, 149,99 TRY (*Backwards compatible*) |
-| Base plan 2 | ID `yearly`, *Auto-renewing*, billing period 1 year, 1.199,99 TRY |
+| Base plan 1 | ID `monthly`, *Auto-renewing*, billing period 1 month, 99,99 TRY (*Backwards compatible*) |
+| Base plan 2 | ID `yearly`, *Auto-renewing*, billing period 1 year, 999,99 TRY |
 | Tax and policy settings | Digital app sales, Service |
 
-**Premium Plus** (stüdyo sesleri ayda 5 metin; Premium 2): aynı şekilde ikinci bir abonelik. Fiyatlar örnek, son kararı sen verirsin.
+**Premium Plus** (stüdyo sesleri ayda 5 metin; Premium 2): aynı şekilde ikinci bir abonelik. Play Console yerine `worker/scripts/play-products.mjs` ile oluşturulur (*Play products* workflow, `apply`).
 
 | Alan | Değer |
 | --- | --- |
 | Product ID | `memo_premium_plus` |
 | Name | Memo Everything Premium Plus |
-| Base plan 1 | ID `monthly`, *Auto-renewing*, billing period 1 month, ör. 299,99 TRY (*Backwards compatible*) |
-| Base plan 2 | ID `yearly`, *Auto-renewing*, billing period 1 year, ör. 2.399,99 TRY |
+| Base plan 1 | ID `monthly`, *Auto-renewing*, billing period 1 month, 199,99 TRY (*Backwards compatible*) |
+| Base plan 2 | ID `yearly`, *Auto-renewing*, billing period 1 year, 1.999,99 TRY |
 | Tax and policy settings | Digital app sales, Service |
 
 Premium'dan Premium Plus'a geçiş uygulamada eski aboneliğin yerine geçer (kalan süre yeni aboneliğe sayılır, `WITH_TIME_PRORATION`). Metin hakları Worker'da: `PREMIUM_PLAYS` ve `PLUS_PLAYS` (`worker/wrangler.toml`).

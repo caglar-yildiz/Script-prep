@@ -49,12 +49,12 @@ The app looks for exactly these product IDs.
 
 **Subscriptions** (App Store Connect → your app → *Monetization → Subscriptions*):
 1. Create a subscription group: Reference name `Memo Premium`.
-2. In it, create four subscriptions. Premium gives studio voices for 2 scripts a month, Premium Plus for 5. Put Premium Plus on a **higher level** than Premium in the group (drag it above in *Subscription Group → levels*), so moving to it is an upgrade that starts at once. Prices for Premium Plus are examples; you decide.
+2. In it, create four subscriptions. Premium gives studio voices for 2 scripts a month, Premium Plus for 5. Put Premium Plus on a **higher level** than Premium in the group (drag it above in *Subscription Group → levels*), so moving to it is an upgrade that starts at once. Premium Plus costs twice Premium; use the nearest prices on Apple's list.
 
 | Reference name | Product ID | Duration | Price (Türkiye) | Level |
 |---|---|---|---|---|
-| Premium Plus Monthly | `memo_premium_plus_monthly` | 1 month | e.g. 299,99 TL | 1 |
-| Premium Plus Yearly | `memo_premium_plus_yearly` | 1 year | e.g. 2.399,99 TL | 1 |
+| Premium Plus Monthly | `memo_premium_plus_monthly` | 1 month | 199,99 TL | 1 |
+| Premium Plus Yearly | `memo_premium_plus_yearly` | 1 year | 1.999,99 TL | 1 |
 | Premium Monthly | `memo_premium_monthly` | 1 month | 149,99 TL | 2 |
 | Premium Yearly | `memo_premium_yearly` | 1 year | 1.199,99 TL | 2 |
 

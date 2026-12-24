@@ -11,8 +11,8 @@
           "benefits": ["Ayda 5 senaryo için stüdyo sesleri", "Eller serbest prova", "Her role ayrı ses"] }
       },
       "basePlans": [
-        { "basePlanId": "monthly", "period": "P1M", "price": { "currencyCode": "TRY", "amount": "299.99" } },
-        { "basePlanId": "yearly", "period": "P1Y", "price": { "currencyCode": "TRY", "amount": "2399.99" } }
+        { "basePlanId": "monthly", "period": "P1M", "price": { "currencyCode": "TRY", "amount": "199.99" } },
+        { "basePlanId": "yearly", "period": "P1Y", "price": { "currencyCode": "TRY", "amount": "1999.99" } }
       ]
     }
   ]
