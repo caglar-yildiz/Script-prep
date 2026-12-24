@@ -223,10 +223,18 @@ final class ReadyViewModel: ObservableObject, AppFeature {
         for line in scene.lines {
             counts[line.role, default: 0] += 1
         }
-        return scene.roles.enumerated()
-            .map { (index: $0.offset, name: $0.element, lines: counts[$0.element] ?? 0) }
-            .sorted { $0.lines != $1.lines ? $0.lines > $1.lines : $0.index < $1.index }
-            .map { ($0.name, $0.lines) }
+        // Spelled out step by step: as one chained expression it takes the compiler too long.
+        var ranked: [(index: Int, name: String, lines: Int)] = []
+        for (index, name) in scene.roles.enumerated() {
+            ranked.append((index: index, name: name, lines: counts[name] ?? 0))
+        }
+        ranked.sort { first, second in
+            if first.lines != second.lines {
+                return first.lines > second.lines
+            }
+            return first.index < second.index
+        }
+        return ranked.map { entry in (name: entry.name, lines: entry.lines) }
     }
 
     func start(_ action: Action, role: String?) {
