@@ -198,6 +198,10 @@ public final class VideoActivity extends Activity implements TextureView.Surface
 
     @SuppressWarnings("deprecation")
     private void drawBehindSystemBars(Window window) {
+        if (Build.VERSION.SDK_INT >= 35) {
+            // Android 15 always draws apps edge to edge, behind clear system bars.
+            return;
+        }
         if (Build.VERSION.SDK_INT >= 30) {
             window.setDecorFitsSystemWindows(false);
         } else {

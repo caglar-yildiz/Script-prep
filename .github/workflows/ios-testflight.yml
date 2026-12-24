@@ -9,6 +9,12 @@ name: iOS TestFlight
 # Run it by hand from the Actions tab (on main) when a build should go to testers.
 on:
   workflow_dispatch:
+    inputs:
+      runner:
+        description: Mac to build on (pick macos-15 when GitHub has no macos-26 machine free)
+        type: choice
+        options: [macos-26, macos-15]
+        default: macos-26
 
 permissions:
   contents: read
@@ -20,7 +26,7 @@ concurrency:
 jobs:
   testflight:
     name: Build and send to TestFlight
-    runs-on: macos-26
+    runs-on: ${{ inputs.runner || 'macos-26' }}
     timeout-minutes: 90
     env:
       BUNDLE_ID: com.memoeverything.app
@@ -48,6 +54,9 @@ jobs:
           xcode=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
           sudo xcode-select -s "$xcode"
           xcodebuild -version
+          # App Store Connect only takes builds made with Xcode 26 or later.
+          major=$(xcodebuild -version | head -1 | awk '{print $2}' | cut -d. -f1)
+          if [ "$major" -lt 26 ]; then echo "::error::This Mac has no Xcode 26 ($xcode)"; exit 1; fi
 
       - name: Make a certificate and a profile for this build
         run: |

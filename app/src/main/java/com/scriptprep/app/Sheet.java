@@ -58,7 +58,10 @@ final class Sheet {
             window.setBackgroundDrawable(new ColorDrawable(0));
             window.setGravity(Gravity.BOTTOM);
             window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, WindowManager.LayoutParams.WRAP_CONTENT);
-            window.setNavigationBarColor(Ui.SURFACE);
+            if (android.os.Build.VERSION.SDK_INT < 35) {
+                // Android 15 keeps the navigation bar clear; the panel's own padding covers it.
+                window.setNavigationBarColor(Ui.SURFACE);
+            }
             window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
             window.setDimAmount(0.62f);
         }
