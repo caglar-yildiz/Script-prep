@@ -229,6 +229,12 @@
     <string name="plan_monthly">Aylık</string>
     <string name="plan_yearly">Yıllık</string>
     <string name="plan_best_value">En avantajlı</string>
+    <string name="tier_premium">Premium</string>
+    <string name="tier_plus">Premium Plus</string>
+    <string name="tier_premium_detail">Ayda 2 senaryo için stüdyo sesleri</string>
+    <string name="tier_plus_detail">Ayda 5 senaryo için stüdyo sesleri</string>
+    <string name="premium_upgrade">Premium Plus’a yükselt</string>
+    <string name="premium_plus_active_title">Premium Plus aktif</string>
     <string name="price_per_week">%1$s / hafta</string>
     <string name="price_per_month">%1$s / ay</string>
     <string name="price_per_year">%1$s / yıl</string>
@@ -442,7 +448,7 @@
     <string name="studio_failed_network">Henüz seslendirilmedi: bağlantı koptu. Tekrar hazırlayınca denenir.</string>
     <string name="studio_retry">Tekrar dene</string>
     <string name="extra_title">Ek senaryo</string>
-    <string name="extra_message">Bu ayki senaryo hakkını kullandın. Bu senaryoyu %1$s karşılığında ekleyebilirsin: bir kez alınır ve bu senaryo hep hazırlanabilir kalır.</string>
+    <string name="extra_message">Bu ayki senaryo hakkını kullandın. %1$s karşılığında bu ay için bir senaryo daha ekleyebilirsin.</string>
     <string name="extra_buy">Satın al</string>
     <string name="extra_price">49,99 TL</string>
     <string name="extra_unavailable">Mağaza şu an açılamadı. Biraz sonra tekrar dene.</string>
@@ -455,7 +461,7 @@
     <string name="rehearsal_notification_channel">Prova</string>
     <string name="rehearsal_notification_title">Prova sürüyor</string>
     <string name="rehearsal_notification_stop">Durdur</string>
-    <string name="studio_script_limit">Bu ayki 2 senaryoluk stüdyo sesi hakkını kullandın. Hazırlanan senaryolar çalmaya devam eder; yenileri gelecek ay açılır.</string>
+    <string name="studio_script_limit">Bu ayki stüdyo sesi senaryo hakkını kullandın. Hazırlanan senaryolar çalmaya devam eder; yenileri gelecek ay açılır.</string>
     <string name="cast_check_title">Önce sesleri kontrol et</string>
     <string name="cast_check_body">Stüdyo sesleri her karakterin şu anki sesiyle hazırlanır. Kadın ve erkek karakterlerin kendi cinsiyetlerine uygun sesleri olduğundan emin ol, sonra hazırla.</string>
     <string name="cast_check_guessing">Yönetmen karakterlerin cinsiyetini anlamak için sahneyi okuyor…</string>

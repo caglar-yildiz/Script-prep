@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { analyzePrompt, normalizeAnalysis, parseAnalyzeRequest } from "../src/analysis";
-import { decide } from "../src/allowance";
+import { activeTier, addLines, AllowanceState, checkLines, claimFor, decide, monthlyLines, playsAllowed } from "../src/allowance";
 import { AuthError, verifyIdToken } from "../src/auth";
-import { appleToken, checkAppleTransaction, jwsPayload } from "../src/store";
+import { appleToken, baseOrderId, better, checkAppleSubscription, checkAppleTransaction, checkPlayProduct, checkPlaySubscription,
+  jwsPayload, StoreRefusal } from "../src/store";
 import { castPrompt, directorPrompt, normalizeCast, normalizeDirections, parseDirectRequest, RequestError, scriptOf } from "../src/director";
 import { audioAnswer, generate, UpstreamError } from "../src/gemini";
 import { parseReviseRequest, revisedDirection, revisePrompt } from "../src/revise";
@@ -306,27 +307,86 @@ describe("fixing one line", () => {
   });
 });
 
-describe("who may prepare a script", () => {
+describe("who may prepare a play", () => {
   const now = 1_800_000_000_000;
-  const premium = { month: [], kept: [], credits: 0, premiumUntil: now + 1000 };
+  const plays = { premium: 2, plus: 5 };
+  const premium: AllowanceState = { month: [], kept: [], extras: 0, tier: "premium", until: now + 1000 };
 
-  it("needs Premium, then gives the month's scripts, then extra scripts bought", () => {
-    expect(decide({ ...premium, premiumUntil: 0 }, "a", 2, now)).toEqual({ allowed: false, reason: "premium_required" });
-    const first = decide(premium, "a", 2, now);
-    expect(first.allowed && first.state.month).toEqual(["a"]);
-    const full = { ...premium, month: ["a", "b"] };
-    expect(decide(full, "a", 2, now)).toMatchObject({ allowed: true, changed: false });
-    expect(decide(full, "c", 2, now)).toEqual({ allowed: false, reason: "extra_script_needed" });
-    const bought = decide({ ...full, credits: 1 }, "c", 2, now);
-    expect(bought.allowed && [bought.state.kept, bought.state.credits]).toEqual([["c"], 0]);
+  it("needs Premium or Premium Plus", () => {
+    expect(decide({ ...premium, tier: "none", until: 0 }, "a", plays, now)).toEqual({ allowed: false, reason: "premium_required" });
+    expect(decide({ ...premium, until: now - 1 }, "a", plays, now)).toEqual({ allowed: false, reason: "premium_required" });
+    expect(activeTier({ tier: "plus", until: now - 1 }, now)).toBe("none");
   });
 
-  it("keeps a script bought open even after Premium ends", () => {
-    expect(decide({ ...premium, premiumUntil: 0, kept: ["c"] }, "c", 2, now)).toMatchObject({ allowed: true });
+  it("gives Premium 2 plays a month and Premium Plus 5", () => {
+    const first = decide(premium, "a", plays, now);
+    expect(first.allowed && first.state.month).toEqual(["a"]);
+    const full = { ...premium, month: ["a", "b"] };
+    expect(decide(full, "a", plays, now)).toMatchObject({ allowed: true, changed: false });
+    expect(decide(full, "c", plays, now)).toEqual({ allowed: false, reason: "extra_script_needed" });
+    const plus = { ...full, tier: "plus" as const };
+    expect(playsAllowed(plus, plays, now)).toBe(5);
+    expect(decide({ ...plus, month: ["a", "b", "c", "d"] }, "e", plays, now)).toMatchObject({ allowed: true });
+    expect(decide({ ...plus, month: ["a", "b", "c", "d", "e"] }, "f", plays, now))
+      .toEqual({ allowed: false, reason: "extra_script_needed" });
+  });
+
+  it("adds one play for each extra play bought this month, while a tier runs", () => {
+    const full = { ...premium, month: ["a", "b"], extras: 1 };
+    expect(playsAllowed(full, plays, now)).toBe(3);
+    const third = decide(full, "c", plays, now);
+    expect(third.allowed && third.state.month).toEqual(["a", "b", "c"]);
+    expect(decide({ ...full, month: ["a", "b", "c"] }, "d", plays, now)).toMatchObject({ allowed: false });
+    expect(decide({ ...full, tier: "none", until: 0 }, "c", plays, now)).toEqual({ allowed: false, reason: "premium_required" });
+  });
+
+  it("keeps a play opened for good with an earlier extra script", () => {
+    expect(decide({ ...premium, tier: "none", until: 0, kept: ["c"] }, "c", plays, now)).toMatchObject({ allowed: true });
+  });
+});
+
+describe("line caps", () => {
+  const limits = { perPlay: 4000, monthly: { directed: 7500, spoken: 5000 } };
+
+  it("caps each play's lines", () => {
+    const lines = addLines({}, "a", "directed", 3990);
+    expect(lines).toEqual({ a: { directed: 3990 } });
+    expect(checkLines(lines, "a", "directed", 10, limits, 5)).toEqual({ allowed: true });
+    expect(checkLines(lines, "a", "directed", 11, limits, 5)).toEqual({ allowed: false, code: "play_line_limit", limit: 4000 });
+    expect(checkLines(lines, "a", "spoken", 4000, limits, 5)).toEqual({ allowed: true });
+  });
+
+  it("caps the month's lines for all plays, more beyond 5 plays", () => {
+    let lines = {};
+    for (const play of ["a", "b"]) {
+      lines = addLines(lines, play, "spoken", 2500);
+    }
+    expect(checkLines(lines, "c", "spoken", 1, limits, 2)).toEqual({ allowed: false, code: "monthly_limit", limit: 5000 });
+    expect(monthlyLines(limits, "spoken", 6)).toBe(6000);
+    expect(checkLines(lines, "c", "spoken", 1, limits, 6)).toEqual({ allowed: true });
+  });
+});
+
+describe("binding a subscription to one user", () => {
+  it("lets the first user hold it and moves it at most 3 times a month", () => {
+    const first = claimFor(undefined, "u1", "2026-12");
+    expect(first).toEqual({ allowed: true, claim: { owner: "u1", month: "2026-12", moves: 0 } });
+    let claim = first.allowed ? first.claim : undefined;
+    expect(claimFor(claim, "u1", "2026-12")).not.toHaveProperty("previous");
+    for (const [uid, previous] of [["u2", "u1"], ["u3", "u2"], ["u4", "u3"]]) {
+      const moved = claimFor(claim, uid, "2026-12");
+      expect(moved).toMatchObject({ allowed: true, previous });
+      claim = moved.allowed ? moved.claim : undefined;
+    }
+    expect(claimFor(claim, "u5", "2026-12")).toEqual({ allowed: false });
+    expect(claimFor(claim, "u5", "2027-01")).toMatchObject({ allowed: true, previous: "u4", claim: { moves: 1 } });
   });
 });
 
 describe("store checks", () => {
+  const nowMs = 1_800_000_000_000;
+  const jws = (value: Record<string, unknown>) => `x.${btoa(JSON.stringify(value)).replace(/=+$/, "")}.y`;
+
   async function appleKey() {
     const pair = (await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"])) as CryptoKeyPair;
     const der = new Uint8Array(await crypto.subtle.exportKey("pkcs8", pair.privateKey) as ArrayBuffer);
@@ -334,6 +394,27 @@ describe("store checks", () => {
     der.forEach((b) => (binary += String.fromCharCode(b)));
     return { key: { keyId: "K1", issuerId: "I1", privateKey: btoa(binary), bundleId: "com.memoeverything.app" },
       publicKey: pair.publicKey };
+  }
+
+  async function serviceAccount() {
+    const pair = (await crypto.subtle.generateKey(
+      { name: "RSASSA-PKCS1-v1_5", modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" },
+      true, ["sign", "verify"])) as CryptoKeyPair;
+    const der = new Uint8Array(await crypto.subtle.exportKey("pkcs8", pair.privateKey) as ArrayBuffer);
+    let binary = "";
+    der.forEach((b) => (binary += String.fromCharCode(b)));
+    forgetToken();
+    return parseServiceAccount(JSON.stringify({ client_email: "play@memo.iam.gserviceaccount.com", project_id: "memo",
+      private_key: `-----BEGIN PRIVATE KEY-----\n${btoa(binary)}\n-----END PRIVATE KEY-----\n` }))!;
+  }
+
+  /** Answers Google's token exchange, then `answer` for the Play Developer API. */
+  function playFetcher(answer: (url: string) => Response, urls: string[] = []) {
+    return async (url: string) => {
+      urls.push(url);
+      return url.startsWith("https://oauth2.googleapis.com")
+        ? new Response(JSON.stringify({ access_token: "play-token", expires_in: 3600 })) : answer(url);
+    };
   }
 
   it("signs App Store requests with ES256", async () => {
@@ -346,23 +427,102 @@ describe("store checks", () => {
       iss: "I1", aud: "appstoreconnect-v1", bid: "com.memoeverything.app" });
   });
 
-  it("reads an App Store transaction, from the sandbox when production does not know it", async () => {
+  it("reads an App Store extra play, from the sandbox only when sandbox purchases count", async () => {
     const { key } = await appleKey();
     const info = { transactionId: "2000", productId: "memo_extra_script", bundleId: "com.memoeverything.app" };
-    const jws = `x.${btoa(JSON.stringify(info)).replace(/=+$/, "")}.y`;
-    expect(jwsPayload(jws)).toEqual(info);
+    expect(jwsPayload(jws(info))).toEqual(info);
     const hosts: string[] = [];
     const fetcher = async (url: string) => {
       hosts.push(new URL(url).host);
-      return url.includes("sandbox") ? new Response(JSON.stringify({ signedTransactionInfo: jws }))
+      return url.includes("sandbox") ? new Response(JSON.stringify({ signedTransactionInfo: jws(info) }))
         : new Response("", { status: 404 });
     };
-    expect(await checkAppleTransaction(key, "2000", fetcher)).toEqual({
-      id: "2000", product: "memo_extra_script", until: 0, paid: true });
+    expect(await checkAppleTransaction(key, "2000", true, fetcher)).toEqual({
+      id: "2000", product: "memo_extra_script", tier: "none", until: 0, paid: true, test: true });
     expect(hosts).toEqual(["api.storekit.itunes.apple.com", "api.storekit-sandbox.itunes.apple.com"]);
-    const other = `x.${btoa(JSON.stringify({ ...info, bundleId: "other" })).replace(/=+$/, "")}.y`;
-    await expect(checkAppleTransaction(key, "2000", async () => new Response(JSON.stringify({ signedTransactionInfo: other }))))
+    await expect(checkAppleTransaction(key, "2000", false, fetcher)).rejects.toThrow(StoreRefusal);
+    const refunded = jws({ ...info, revocationDate: nowMs });
+    expect(await checkAppleTransaction(key, "2000", false, async () =>
+      new Response(JSON.stringify({ signedTransactionInfo: refunded })))).toMatchObject({ paid: false, test: false });
+    const other = jws({ ...info, bundleId: "other" });
+    await expect(checkAppleTransaction(key, "2000", false, async () => new Response(JSON.stringify({ signedTransactionInfo: other }))))
       .rejects.toThrow("another app");
+  });
+
+  it("reads Premium Plus from the App Store's subscription statuses", async () => {
+    const { key } = await appleKey();
+    const last = (productId: string, status: number, expiresDate: number) => ({
+      originalTransactionId: "1000", status,
+      signedTransactionInfo: jws({ productId, bundleId: "com.memoeverything.app", expiresDate, originalTransactionId: "1000" }),
+    });
+    const paths: string[] = [];
+    const answer = { bundleId: "com.memoeverything.app", data: [{ subscriptionGroupIdentifier: "g",
+      lastTransactions: [last("memo_premium_monthly", 1, nowMs + 5000), last("memo_premium_plus_yearly", 1, nowMs + 1000),
+        last("memo_premium_plus_monthly", 2, nowMs + 9000)] }] };
+    const checked = await checkAppleSubscription(key, "1234", false, async (url) => {
+      paths.push(new URL(url).pathname);
+      return new Response(JSON.stringify(answer));
+    }, nowMs);
+    expect(paths).toEqual(["/inApps/v1/subscriptions/1234"]);
+    expect(checked).toEqual({ id: "1000", product: "memo_premium_plus_yearly", tier: "plus", until: nowMs + 1000,
+      paid: true, test: false });
+    const expired = { ...answer, data: [{ lastTransactions: [last("memo_premium_monthly", 2, nowMs - 1)] }] };
+    expect(await checkAppleSubscription(key, "1234", false, async () => new Response(JSON.stringify(expired)), nowMs))
+      .toMatchObject({ tier: "none", until: 0 });
+    const grace = { ...answer, data: [{ lastTransactions: [{ ...last("memo_premium_monthly", 4, nowMs - 1),
+      signedRenewalInfo: jws({ gracePeriodExpiresDate: nowMs + 7000 }) }] }] };
+    expect(await checkAppleSubscription(key, "1234", false, async () => new Response(JSON.stringify(grace)), nowMs))
+      .toMatchObject({ tier: "premium", until: nowMs + 7000 });
+    await expect(checkAppleSubscription(key, "1234", false, async () =>
+      new Response(JSON.stringify({ ...answer, bundleId: "other" })), nowMs)).rejects.toThrow("another app");
+  });
+
+  it("reads Premium and Premium Plus from Google Play", async () => {
+    const account = await serviceAccount();
+    const urls: string[] = [];
+    const subscription = (state: string, productId: string, expiry: number, extra: Record<string, unknown> = {}) =>
+      playFetcher(() => new Response(JSON.stringify({ subscriptionState: state, latestOrderId: "GPA.1234-5678..3",
+        lineItems: [{ productId, expiryTime: new Date(expiry).toISOString() }], ...extra })), urls);
+    expect(await checkPlaySubscription(account, "com.memoeverything.app", "tok/en",
+      subscription("SUBSCRIPTION_STATE_ACTIVE", "memo_premium_plus", nowMs + 1000), nowMs)).toEqual({
+      id: "GPA.1234-5678", product: "memo_premium_plus", tier: "plus", until: nowMs + 1000, paid: true, test: false });
+    expect(urls.at(-1)).toBe("https://androidpublisher.googleapis.com/androidpublisher/v3/applications/com.memoeverything.app/purchases/subscriptionsv2/tokens/tok%2Fen");
+    // Canceled: it runs until it expires.
+    expect(await checkPlaySubscription(account, "com.memoeverything.app", "t",
+      subscription("SUBSCRIPTION_STATE_CANCELED", "memo_premium", nowMs + 1000), nowMs)).toMatchObject({ tier: "premium" });
+    expect(await checkPlaySubscription(account, "com.memoeverything.app", "t",
+      subscription("SUBSCRIPTION_STATE_CANCELED", "memo_premium", nowMs - 1000), nowMs)).toMatchObject({ tier: "none", until: 0 });
+    expect(await checkPlaySubscription(account, "com.memoeverything.app", "t",
+      subscription("SUBSCRIPTION_STATE_ON_HOLD", "memo_premium", nowMs + 1000), nowMs)).toMatchObject({ tier: "none" });
+    expect(await checkPlaySubscription(account, "com.memoeverything.app", "t",
+      subscription("SUBSCRIPTION_STATE_ACTIVE", "some_other", nowMs + 1000), nowMs)).toMatchObject({ tier: "none" });
+    expect(await checkPlaySubscription(account, "com.memoeverything.app", "t",
+      subscription("SUBSCRIPTION_STATE_ACTIVE", "memo_premium", nowMs + 1000, { testPurchase: {} }), nowMs))
+      .toMatchObject({ tier: "premium", test: true });
+    await expect(checkPlaySubscription(account, "com.memoeverything.app", "t",
+      playFetcher(() => new Response("", { status: 410 })), nowMs)).rejects.toThrow(StoreRefusal);
+    await expect(checkPlaySubscription(account, "com.memoeverything.app", "t",
+      playFetcher(() => new Response("", { status: 503 })), nowMs)).rejects.toThrow("could not be asked");
+  });
+
+  it("reads a Google Play extra play", async () => {
+    const account = await serviceAccount();
+    const product = (answer: Record<string, unknown>) => playFetcher(() => new Response(JSON.stringify(answer)));
+    expect(await checkPlayProduct(account, "com.memoeverything.app", "memo_extra_script", "t",
+      product({ purchaseState: 0, orderId: "GPA.9" }))).toEqual({
+      id: "GPA.9", product: "memo_extra_script", tier: "none", until: 0, paid: true, test: false });
+    expect(await checkPlayProduct(account, "com.memoeverything.app", "memo_extra_script", "t",
+      product({ purchaseState: 1, orderId: "GPA.9" }))).toMatchObject({ paid: false });
+    expect(await checkPlayProduct(account, "com.memoeverything.app", "memo_extra_script", "t",
+      product({ purchaseState: 0, orderId: "GPA.9", purchaseType: 0 }))).toMatchObject({ test: true });
+  });
+
+  it("prefers the higher tier, then the later end", () => {
+    const sub = (tier: "premium" | "plus", until: number) => ({ id: tier, product: "", tier, until, paid: true, test: false });
+    expect(better(null, sub("premium", 1)).tier).toBe("premium");
+    expect(better(sub("plus", 1), sub("premium", 9)).tier).toBe("plus");
+    expect(better(sub("premium", 1), sub("premium", 9)).until).toBe(9);
+    expect(baseOrderId("GPA.3372-4150-9088-12345..12")).toBe("GPA.3372-4150-9088-12345");
   });
 });
 

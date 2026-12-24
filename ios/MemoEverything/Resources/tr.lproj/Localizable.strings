@@ -234,7 +234,7 @@
 "entire_script" = "Tüm metinle prova";
 "extra_added" = "Ek senaryo eklendi; hazırlık başlıyor.";
 "extra_buy" = "Satın al";
-"extra_message" = "Bu ayki senaryo hakkını kullandın. Bu senaryoyu %1$@ karşılığında ekleyebilirsin: bir kez alınır ve bu senaryo hep hazırlanabilir kalır.";
+"extra_message" = "Bu ayki senaryo hakkını kullandın. %1$@ karşılığında bu ay için bir senaryo daha ekleyebilirsin.";
 "extra_not_counted" = "Satın alma henüz doğrulanamadı. Uygulama bir sonraki açılışta tekrar deneyecek.";
 "extra_price" = "49,99 TL";
 "extra_title" = "Ek senaryo";
@@ -426,6 +426,12 @@
 "photo_title" = "Fotoğraftan metin";
 "photo_too_many" = "Yalnızca ilk %1$d fotoğraf okunur.";
 "plan_best_value" = "En avantajlı";
+"tier_premium" = "Premium";
+"tier_plus" = "Premium Plus";
+"tier_premium_detail" = "Ayda 2 senaryo için stüdyo sesleri";
+"tier_plus_detail" = "Ayda 5 senaryo için stüdyo sesleri";
+"premium_upgrade" = "Premium Plus’a yükselt";
+"premium_plus_active_title" = "Premium Plus aktif";
 "plan_monthly" = "Aylık";
 "plan_yearly" = "Yıllık";
 "playing" = "Bitince sıra sana gelecek.";
@@ -598,7 +604,7 @@
 "studio_progress" = "Hazırlanıyor… %2$d replikten %1$d tanesi hazır";
 "studio_ready" = "%2$d replikten %1$d tanesi hazır";
 "studio_retry" = "Tekrar dene";
-"studio_script_limit" = "Bu ayki 2 senaryoluk stüdyo sesi hakkını kullandın. Hazırlanan senaryolar çalmaya devam eder; yenileri gelecek ay açılır.";
+"studio_script_limit" = "Bu ayki stüdyo sesi senaryo hakkını kullandın. Hazırlanan senaryolar çalmaya devam eder; yenileri gelecek ay açılır.";
 "studio_start" = "Hazırla";
 "studio_stop" = "Durdur";
 "studio_stopping" = "Durduruluyor… (%2$d replikten %1$d tanesi hazır)";

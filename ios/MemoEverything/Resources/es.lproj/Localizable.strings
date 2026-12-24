@@ -234,7 +234,7 @@
 "entire_script" = "Ensayar el texto completo";
 "extra_added" = "Guion extra añadido; empieza la preparación.";
 "extra_buy" = "Comprar";
-"extra_message" = "Ya usaste los guiones de este mes. Añade este guion por %1$@: se compra una vez y siempre se puede preparar.";
+"extra_message" = "Ya usaste los guiones de este mes. Añade un guion más este mes por %1$@.";
 "extra_not_counted" = "Aún no se pudo comprobar la compra. La app lo volverá a intentar la próxima vez que se abra.";
 "extra_price" = "49,99 TL";
 "extra_title" = "Guion extra";
@@ -426,6 +426,12 @@
 "photo_title" = "Texto desde fotos";
 "photo_too_many" = "Solo se leen las primeras %1$d fotos.";
 "plan_best_value" = "Mejor precio";
+"tier_premium" = "Premium";
+"tier_plus" = "Premium Plus";
+"tier_premium_detail" = "Voces de estudio para 2 guiones al mes";
+"tier_plus_detail" = "Voces de estudio para 5 guiones al mes";
+"premium_upgrade" = "Mejorar a Premium Plus";
+"premium_plus_active_title" = "Premium Plus está activo";
 "plan_monthly" = "Mensual";
 "plan_yearly" = "Anual";
 "playing" = "Después te toca a ti.";
@@ -598,7 +604,7 @@
 "studio_progress" = "Preparando… %1$d de %2$d frases listas";
 "studio_ready" = "%1$d de %2$d frases listas";
 "studio_retry" = "Reintentar";
-"studio_script_limit" = "Ya usaste los 2 guiones de este mes con voces de estudio. Los guiones preparados siguen sonando; los nuevos se abren el mes que viene.";
+"studio_script_limit" = "Ya usaste los guiones de este mes con voces de estudio. Los guiones preparados siguen sonando; los nuevos se abren el mes que viene.";
 "studio_start" = "Preparar";
 "studio_stop" = "Detener";
 "studio_stopping" = "Deteniendo… (%1$d de %2$d frases listas)";

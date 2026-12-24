@@ -1,0 +1,19 @@
+{
+  "packageName": "com.memoeverything.app",
+  "template": "memo_premium",
+  "subscriptions": [
+    {
+      "productId": "memo_premium_plus",
+      "listings": {
+        "en-US": { "title": "Memo Everything Premium Plus", "description": "Studio voices for 5 scripts a month",
+          "benefits": ["Studio voices for 5 scripts a month", "Hands-free rehearsal", "Voice cast for every role"] },
+        "tr-TR": { "title": "Memo Everything Premium Plus", "description": "Ayda 5 senaryo için stüdyo sesleri",
+          "benefits": ["Ayda 5 senaryo için stüdyo sesleri", "Eller serbest prova", "Her role ayrı ses"] }
+      },
+      "basePlans": [
+        { "basePlanId": "monthly", "period": "P1M", "price": { "currencyCode": "TRY", "amount": "199.99" } },
+        { "basePlanId": "yearly", "period": "P1Y", "price": { "currencyCode": "TRY", "amount": "1999.99" } }
+      ]
+    }
+  ]
+}

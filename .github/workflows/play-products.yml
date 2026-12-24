@@ -1,0 +1,39 @@
+name: Play products
+
+# Lists and creates the Google Play subscriptions in worker/scripts/play-products.json through the
+# Play Developer API, with the Worker's service account (secret GCP_SERVICE_ACCOUNT_JSON). Creating
+# needs "Manage store presence" for that account in the Play Console. A push only shows the plan;
+# products are created only when "apply" is chosen by hand.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/play-products.yml'
+      - 'worker/scripts/play-products.*'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'list: what exists; plan: what apply would create; apply: create and activate'
+        type: choice
+        options: [plan, list, apply]
+        default: plan
+
+permissions:
+  contents: read
+
+jobs:
+  products:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - name: Play subscriptions
+        env:
+          GCP_SERVICE_ACCOUNT_JSON: ${{ secrets.GCP_SERVICE_ACCOUNT_JSON }}
+          MODE: ${{ inputs.mode || 'plan' }}
+        run: node worker/scripts/play-products.mjs "$MODE"

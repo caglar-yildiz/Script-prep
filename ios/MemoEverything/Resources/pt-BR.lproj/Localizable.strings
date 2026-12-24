@@ -234,7 +234,7 @@
 "entire_script" = "Ensaiar o texto inteiro";
 "extra_added" = "Roteiro extra adicionado; a preparação começa.";
 "extra_buy" = "Comprar";
-"extra_message" = "Você já usou os roteiros deste mês. Adicione este roteiro por %1$@: compra uma vez e ele fica sempre pronto para preparar.";
+"extra_message" = "Você já usou os roteiros deste mês. Adicione mais um roteiro neste mês por %1$@.";
 "extra_not_counted" = "Ainda não foi possível verificar a compra. O app tenta de novo na próxima vez que abrir.";
 "extra_price" = "49,99 TL";
 "extra_title" = "Roteiro extra";
@@ -426,6 +426,12 @@
 "photo_title" = "Texto de fotos";
 "photo_too_many" = "Só as primeiras %1$d fotos são lidas.";
 "plan_best_value" = "Melhor preço";
+"tier_premium" = "Premium";
+"tier_plus" = "Premium Plus";
+"tier_premium_detail" = "Vozes de estúdio para 2 roteiros por mês";
+"tier_plus_detail" = "Vozes de estúdio para 5 roteiros por mês";
+"premium_upgrade" = "Mudar para Premium Plus";
+"premium_plus_active_title" = "O Premium Plus está ativo";
 "plan_monthly" = "Mensal";
 "plan_yearly" = "Anual";
 "playing" = "Depois é a sua vez.";
@@ -598,7 +604,7 @@
 "studio_progress" = "Preparando… %1$d de %2$d falas prontas";
 "studio_ready" = "%1$d de %2$d falas prontas";
 "studio_retry" = "Tentar de novo";
-"studio_script_limit" = "Você já usou os 2 roteiros deste mês com vozes de estúdio. Os roteiros preparados continuam tocando; novos abrem no mês que vem.";
+"studio_script_limit" = "Você já usou os roteiros deste mês com vozes de estúdio. Os roteiros preparados continuam tocando; novos abrem no mês que vem.";
 "studio_start" = "Preparar";
 "studio_stop" = "Parar";
 "studio_stopping" = "Parando… (%1$d de %2$d falas prontas)";

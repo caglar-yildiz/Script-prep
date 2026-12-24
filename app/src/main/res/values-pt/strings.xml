@@ -233,6 +233,12 @@
     <string name="plan_monthly">Mensal</string>
     <string name="plan_yearly">Anual</string>
     <string name="plan_best_value">Melhor preço</string>
+    <string name="tier_premium">Premium</string>
+    <string name="tier_plus">Premium Plus</string>
+    <string name="tier_premium_detail">Vozes de estúdio para 2 roteiros por mês</string>
+    <string name="tier_plus_detail">Vozes de estúdio para 5 roteiros por mês</string>
+    <string name="premium_upgrade">Mudar para Premium Plus</string>
+    <string name="premium_plus_active_title">O Premium Plus está ativo</string>
     <string name="price_per_week">%1$s / semana</string>
     <string name="price_per_month">%1$s / mês</string>
     <string name="price_per_year">%1$s / ano</string>
@@ -452,7 +458,7 @@
     <string name="studio_failed_network">Ainda sem voz: a conexão caiu. Preparar de novo tenta outra vez.</string>
     <string name="studio_retry">Tentar de novo</string>
     <string name="extra_title">Roteiro extra</string>
-    <string name="extra_message">Você já usou os roteiros deste mês. Adicione este roteiro por %1$s: compra uma vez e ele fica sempre pronto para preparar.</string>
+    <string name="extra_message">Você já usou os roteiros deste mês. Adicione mais um roteiro neste mês por %1$s.</string>
     <string name="extra_buy">Comprar</string>
     <string name="extra_price">49,99 TL</string>
     <string name="extra_unavailable">Não foi possível abrir a loja agora. Tente daqui a pouco.</string>
@@ -465,7 +471,7 @@
     <string name="rehearsal_notification_channel">Ensaio</string>
     <string name="rehearsal_notification_title">Ensaio em andamento</string>
     <string name="rehearsal_notification_stop">Parar</string>
-    <string name="studio_script_limit">Você já usou os 2 roteiros deste mês com vozes de estúdio. Os roteiros preparados continuam tocando; novos abrem no mês que vem.</string>
+    <string name="studio_script_limit">Você já usou os roteiros deste mês com vozes de estúdio. Os roteiros preparados continuam tocando; novos abrem no mês que vem.</string>
     <string name="cast_check_title">Confira as vozes primeiro</string>
     <string name="cast_check_body">As vozes de estúdio mantêm a voz que cada personagem tem agora. Garanta que mulheres e homens tenham vozes do seu gênero e depois prepare.</string>
     <string name="cast_check_guessing">O diretor está lendo a cena para saber o gênero dos personagens…</string>

@@ -12,19 +12,30 @@ enabled = true
 
 [vars]
 FIREBASE_PROJECT_ID = "memo-70a45"
-# Only Premium users get studio voices, with extra scripts bought one at a time ("memo_premium*"
-# subscriptions and the one-time "memo_extra_script" on both stores). "false" lets anyone signed in
-# use them, for testing.
+# Only paying users get studio voices: Premium ("memo_premium" on Google Play, "memo_premium_monthly"
+# and "memo_premium_yearly" on the App Store), Premium Plus ("memo_premium_plus",
+# "memo_premium_plus_monthly", "memo_premium_plus_yearly") and the one-time extra play
+# ("memo_extra_script" on both stores). "false" lets anyone signed in use them as if on Premium Plus,
+# for testing.
 ENFORCE_PURCHASES = "true"
+# "true": purchases by Play license testers and in the App Store sandbox (TestFlight, sandbox
+# testers) count. TestFlight purchases are free, so set "false" once public TestFlight testers should
+# no longer get studio voices without paying.
+ALLOW_TEST_PURCHASES = "true"
 ANDROID_PACKAGE = "com.memoeverything.app"
 IOS_BUNDLE = "com.memoeverything.app"
 # Shown on /privacy, /terms and /support (the pages the App Store and Google Play link to).
 SUPPORT_EMAIL = "cayildiz01@gmail.com"
-# Each calendar month (UTC) Premium opens studio voices for this many scripts...
-MONTHLY_SCRIPTS = "2"
-# ...and, as a cost guard, directs and voices at most this many lines in all.
-MONTHLY_DIRECTED_LINES = "3000"
-MONTHLY_SPOKEN_LINES = "2000"
+# Plays (scripts) a calendar month (UTC) opens studio voices for, with Premium and with Premium Plus.
+# Each extra play bought adds one to the month it is counted in.
+PREMIUM_PLAYS = "2"
+PLUS_PLAYS = "5"
+# As cost guards: one play may have at most this many lines directed, and as many voiced, a month...
+PLAY_LINE_CAP = "4000"
+# ...and all plays together at most these many a month. Sized for 5 plays; they grow in step when
+# extra plays take a user past 5.
+MONTHLY_DIRECTED_LINES = "7500"
+MONTHLY_SPOKEN_LINES = "5000"
 # Scanned pages whose text Gemini tidies when a scanned PDF or photos are imported, for anyone
 # signed in; past this the apps keep their own reading. A long play is 60-150 pages.
 MONTHLY_SCANNED_PAGES = "600"
@@ -36,11 +47,21 @@ TIDY_MODEL = "gemini"
 # comparing tidying models on Dec 22, 2026; empty the list once the comparison is done.
 TIDY_TESTERS = "idIdSSYOr5Uuiibpewm6QiAK4qU2"
 
-# One small SQLite-backed Durable Object per user keeps the monthly counts (free plan).
+# One small SQLite-backed Durable Object per user keeps their subscription and monthly counts (free plan).
 [[durable_objects.bindings]]
 name = "QUOTA"
 class_name = "Quota"
 
+# One per purchase: which user holds a subscription and who counted an extra play, so a purchase
+# token passed around serves one user.
+[[durable_objects.bindings]]
+name = "PURCHASES"
+class_name = "Purchase"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Quota"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Purchase"]

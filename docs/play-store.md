@@ -9,6 +9,7 @@ Tamam:
 - [x] AAB **111** (main'deki *Build Play Store bundle* #11; arka planda prova düzeltmesi dahil) kapalı teste yüklendi ve ön plan hizmeti beyanıyla birlikte incelemeye gönderildi (2 Aralık).
 - [x] Ön plan hizmeti beyanı: Media playback, Microphone, Data sync; iki video (bkz. §5).
 - [x] Ürünler: `memo_premium` (`monthly`, `yearly`; 20 Kasım'dan beri aktif) ve `memo_extra_script` (2 Aralık).
+- [ ] `memo_premium_plus` (`monthly`, `yearly`) oluşturulacak (§4); stüdyo sesi kuralları: [docs/studio-entitlements.md](studio-entitlements.md).
 - [x] Firebase'e Play'in uygulama imzalama anahtarının SHA-1 ve SHA-256'sı eklendi (Google ile giriş için).
 - [x] `memo-studio` servis hesabı Play Console'a davet edildi (finansal veriler + sipariş/abonelik yönetimi).
 - [x] Lisans testi: geliştirici hesabının Gmail'i zaten lisans test edeni (hesap düzeyinde, bütün uygulamalara geçerli).
@@ -83,13 +84,25 @@ Play Console'da **Play App Signing** açık kalsın (varsayılan): Google asıl 
 | --- | --- |
 | Product ID | `memo_premium` |
 | Name | Memo Everything Premium |
-| Base plan 1 | ID `monthly`, *Auto-renewing*, billing period 1 month, 149,99 TRY (*Backwards compatible*) |
-| Base plan 2 | ID `yearly`, *Auto-renewing*, billing period 1 year, 1.199,99 TRY |
+| Base plan 1 | ID `monthly`, *Auto-renewing*, billing period 1 month, 99,99 TRY (*Backwards compatible*) |
+| Base plan 2 | ID `yearly`, *Auto-renewing*, billing period 1 year, 999,99 TRY |
 | Tax and policy settings | Digital app sales, Service |
+
+**Premium Plus** (stüdyo sesleri ayda 5 metin; Premium 2): aynı şekilde ikinci bir abonelik. Play Console yerine `worker/scripts/play-products.mjs` ile oluşturulur (*Play products* workflow, `apply`).
+
+| Alan | Değer |
+| --- | --- |
+| Product ID | `memo_premium_plus` |
+| Name | Memo Everything Premium Plus |
+| Base plan 1 | ID `monthly`, *Auto-renewing*, billing period 1 month, 199,99 TRY (*Backwards compatible*) |
+| Base plan 2 | ID `yearly`, *Auto-renewing*, billing period 1 year, 1.999,99 TRY |
+| Tax and policy settings | Digital app sales, Service |
+
+Premium'dan Premium Plus'a geçiş uygulamada eski aboneliğin yerine geçer (kalan süre yeni aboneliğe sayılır, `WITH_TIME_PRORATION`). Metin hakları Worker'da: `PREMIUM_PLAYS` ve `PLUS_PLAYS` (`worker/wrangler.toml`).
 
 Kimlikler kodla birebir aynı olmalı (`Billing.java`). Fiyatı Türkiye için gir, diğer ülkeleri Play çevirir. İstersen bir temel plana **Add offer** ile ücretsiz deneme ekle (ör. 7 gün); uygulama bunu kendisi algılar ve "7 gün ücretsiz deneme" yazar. *Benefits* alanı isteğe bağlı (kullanıcı aboneliğini yönetirken görür), ör. `Studio voices for your scripts`, `Hands-free rehearsal`, `Voice cast for every role`.
 
-**Ek metin** (stüdyo sesleri için aylık hakkın üstüne bir metin daha): **Monetize with Play → Products → One-time products → Create one-time product**
+**Ek metin** (stüdyo sesleri için yalnızca o ay geçerli bir metin hakkı daha; ay bitince kullanılmayan hak düşer): **Monetize with Play → Products → One-time products → Create one-time product**
 
 | Alan | Değer |
 | --- | --- |
@@ -114,6 +127,7 @@ Yetkinin API'ye yansıması 24 saati bulabilir (bir ürünü düzenleyip kaydetm
 - [ ] Premium → aylık plan satın al (test kartı).
 - [ ] **Stüdyo seslerini hazırla**: Worker satın almayı doğrulayıp sesleri üretmeli.
 - [ ] `memo_extra_script` satın al; ikinci kez de alınabilmeli.
+- [ ] Premium'dayken **Premium Plus'a yükselt**: eski abonelik kalkmalı, bu ay 5 metin hazırlanabilmeli.
 - [ ] Prova sırasında başka uygulamaya geç: ses ve sesle ilerleme devam etmeli, bildirimde *Durdur* çalışmalı.
 - [ ] Uzun bir taranmış PDF'i içe aktarırken uygulamadan çık: bildirimde ilerleme, bitince "Metnin hazır".
 - [ ] **Ayarlar → Hesabı sil**.

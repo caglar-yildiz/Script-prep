@@ -10,7 +10,12 @@
  *                                      PCM (older voices), or an interaction whose steps hold WAV
  *   POST /v1/tidy    text read from scanned pages -> which pages are the play, and their script rows
  *   POST /v1/tidy/cast the names that start speeches -> which are characters, the same one, or none
+ *   POST /v1/entitlement what the stores gave the apps -> the user's tier and this month's plays
  *   GET  /v1/usage                  -> this month's counts and limits
+ *
+ * Studio voices (analyze, direct, revise, speak) need Premium (2 plays a month) or Premium Plus
+ * (5), plus any extra plays bought this month; see allowance.ts. The bundled sample scene makes no
+ * requests, so it needs nothing.
  */
 import { ANALYSIS_SCHEMA, analyzePrompt, MAX_PLAY_CHARS, normalizeAnalysis, parseAnalyzeRequest } from "./analysis";
 import { AuthError, verifyIdToken } from "./auth";
@@ -18,29 +23,37 @@ import { CAST_SCHEMA, castPrompt, DIRECTION_SCHEMA, directorPrompt, normalizeCas
 import { answerText, audioAnswer, DIRECTOR_MODELS, TIDY_MODELS, VERTEX_TIDY_MODELS, generate, interact, LEGACY_VOICE_MODELS, UpstreamError, VERTEX_VOICE_MODELS,
   vertexGenerate, VOICE_MODELS } from "./gemini";
 import { LEGAL_PAGES, LegalPage, legalPage, pageLanguage } from "./legal";
-import { Quota, QuotaKind } from "./quota";
+import { Entitlement, Purchase, Quota } from "./quota";
 import { parseReviseRequest, revisedDirection, revisePrompt } from "./revise";
 import { legacyPrompt, parseSpeakRequest, SpeakRequest, VoiceInput, voiceInput } from "./speak";
 import { CAST_CHECK_PROMPT, CAST_CHECK_SCHEMA, castCheckDocument, CLAUDE_CAST_CHECK_SCHEMA, CLAUDE_TIDY_SCHEMA, normalizeCastCheck, normalizeTidy,
   parseCastCheckRequest, parseTidyRequest, TIDY_PROMPT, TIDY_SCHEMA, tidyDocument } from "./tidy";
 import { claudeJson, isClaudeModel, type JsonAnswer, tidyModelFor } from "./claude";
 import { accessToken, parseServiceAccount } from "./vertex";
-import { APPLE_PREMIUM, AppleKey, Checked, checkAppleTransaction, checkPlayProduct, checkPlaySubscription,
-  EXTRA_SCRIPT } from "./store";
+import { AppleKey, better, Checked, checkAppleSubscription, checkAppleTransaction, checkPlayProduct,
+  checkPlaySubscription, EXTRA_PLAY, StoreRefusal } from "./store";
+import { LineKind, LineLimits, monthlyLines, Plays } from "./allowance";
 
-export { Quota };
+export { Purchase, Quota };
 
 export interface Env {
   GEMINI_API_KEY: string;
   /** A Google Cloud service account's JSON key (role Vertex AI User); optional. */
   GCP_SERVICE_ACCOUNT_JSON?: string;
   FIREBASE_PROJECT_ID: string;
+  /** Lines directed, and lines voiced, in a month for all plays together, sized for 5 plays. */
   MONTHLY_DIRECTED_LINES: string;
   MONTHLY_SPOKEN_LINES: string;
   MONTHLY_SCANNED_PAGES: string;
-  MONTHLY_SCRIPTS: string;
+  /** Plays (scripts) a month with Premium and with Premium Plus. */
+  PREMIUM_PLAYS: string;
+  PLUS_PLAYS: string;
+  /** Lines one play may have directed, and voiced, in a month. */
+  PLAY_LINE_CAP: string;
   /** "true" once the store products exist: only paying users get studio voices. */
   ENFORCE_PURCHASES?: string;
+  /** "true": purchases by Play license testers and in the App Store sandbox (TestFlight) count. */
+  ALLOW_TEST_PURCHASES?: string;
   ANDROID_PACKAGE?: string;
   IOS_BUNDLE?: string;
   /** App Store Connect In-App Purchase key, for the App Store Server API. */
@@ -48,6 +61,8 @@ export interface Env {
   APPSTORE_ISSUER_ID?: string;
   APPSTORE_PRIVATE_KEY?: string;
   QUOTA: DurableObjectNamespace<Quota>;
+  /** Who holds each purchase, so one purchase serves one user. */
+  PURCHASES: DurableObjectNamespace<Purchase>;
   /** The support address shown on the privacy, terms and support pages. */
   SUPPORT_EMAIL?: string;
   /** Anthropic API key; with it, TIDY_MODEL can name a Claude model. Optional. */
@@ -87,102 +102,159 @@ async function readBody(request: Request): Promise<unknown> {
   }
 }
 
-function limitFor(env: Env, kind: QuotaKind): number {
-  return Number(kind === "directed" ? env.MONTHLY_DIRECTED_LINES : kind === "spoken" ? env.MONTHLY_SPOKEN_LINES
-    : env.MONTHLY_SCANNED_PAGES) || 0;
+function scannedLimit(env: Env): number {
+  return Number(env.MONTHLY_SCANNED_PAGES) || 0;
+}
+
+function plays(env: Env): Plays {
+  return { premium: Number(env.PREMIUM_PLAYS) || 0, plus: Number(env.PLUS_PLAYS) || 0 };
+}
+
+function lineLimits(env: Env): LineLimits {
+  return { perPlay: Number(env.PLAY_LINE_CAP) || 0,
+    monthly: { directed: Number(env.MONTHLY_DIRECTED_LINES) || 0, spoken: Number(env.MONTHLY_SPOKEN_LINES) || 0 } };
+}
+
+function enforced(env: Env): boolean {
+  return env.ENFORCE_PURCHASES === "true";
 }
 
 /**
- * Refuses a script the user may not prepare: without Premium (402 premium_required), or beyond the
- * month's scripts with no extra script bought (402 extra_script_needed). While purchases are not
- * enforced, only the monthly number of scripts applies (429 script_limit).
+ * Refuses a play the user may not prepare: without Premium or Premium Plus (402 premium_required),
+ * or beyond the month's plays (402 extra_script_needed: an extra play can be bought). The apps turn
+ * both into their paywall. Returns the play's id when it may go on.
  */
-async function openScript(body: unknown, env: Env, quota: DurableObjectStub<Quota>): Promise<Response | null> {
-  const limit = Number(env.MONTHLY_SCRIPTS) || 0;
-  const enforce = env.ENFORCE_PURCHASES === "true";
-  const decision = await quota.openScript(scriptOf(body), limit, enforce);
+async function openScript(body: unknown, env: Env, quota: DurableObjectStub<Quota>)
+  : Promise<{ script: string; refused?: undefined } | { refused: Response }> {
+  const script = scriptOf(body);
+  const decision = await quota.openScript(script, plays(env), enforced(env));
   if (decision.allowed) {
+    return { script };
+  }
+  return { refused: decision.reason === "premium_required"
+    ? problem(402, "premium_required", "Studio voices come with Premium or Premium Plus")
+    : problem(402, "extra_script_needed", "This month's plays are used; an extra play can be added") };
+}
+
+/**
+ * Refuses lines past the play's cap (429 play_line_limit) or the month's total (429 monthly_limit),
+ * guards against abuse that no real rehearsal reaches.
+ */
+async function checkLines(quota: DurableObjectStub<Quota>, env: Env, script: string, kind: LineKind, amount: number)
+  : Promise<Response | null> {
+  const check = await quota.checkLines(script, kind, amount, lineLimits(env), plays(env), enforced(env));
+  if (check.allowed) {
     return null;
   }
-  if (!enforce) {
-    return problem(429, "script_limit", `Studio voices can be prepared for ${limit} scripts a month`, 86_400);
-  }
-  return decision.reason === "premium_required"
-    ? problem(402, "premium_required", "Studio voices come with Premium")
-    : problem(402, "extra_script_needed", `This month's ${limit} scripts are used; an extra script can be added`);
+  return check.code === "play_line_limit"
+    ? problem(429, "play_line_limit", `A play can have ${check.limit} lines ${kind} a month`, 86_400)
+    : problem(429, "monthly_limit", `Monthly limit for ${kind === "directed" ? "performance notes" : "studio voices"} reached`, 86_400);
 }
 
 /**
  * The apps send what the stores gave them (Play purchase tokens, App Store transaction ids); the
- * Worker asks the store about each, keeps when Premium ends and counts paid extra scripts once.
- * The answer lists the extra scripts it accepted, which the apps may then consume.
+ * Worker asks the store about each, keeps the best subscription (its tier and end) and counts paid
+ * extra plays once. A subscription is bound to one user (see claimFor in allowance.ts). The answer
+ * lists the extra plays it accepted, which the apps may then consume.
  */
-async function entitlement(request: Request, env: Env, quota: DurableObjectStub<Quota>): Promise<Response> {
+async function entitlement(request: Request, env: Env, quota: DurableObjectStub<Quota>, uid: string): Promise<Response> {
   const body = (await readBody(request)) as Record<string, unknown>;
   const platform = body?.platform;
   const list = (value: unknown) => (Array.isArray(value) ? value : [])
     .filter((v): v is string => typeof v === "string" && v.length > 0 && v.length < 2000).slice(0, 5);
   const subscriptions = list(body?.subscriptions);
   const extras = list(body?.extras);
-  let check: (purchase: string, oneTime: boolean) => Promise<Checked>;
+  const allowTest = env.ALLOW_TEST_PURCHASES === "true";
+  let checkSubscription: (purchase: string) => Promise<Checked>;
+  let checkExtra: (purchase: string) => Promise<Checked>;
   if (platform === "android") {
     const account = parseServiceAccount(env.GCP_SERVICE_ACCOUNT_JSON);
     const packageName = env.ANDROID_PACKAGE ?? "com.memoeverything.app";
     if (!account) {
       return problem(503, "store_unavailable", "Google Play purchases cannot be checked yet");
     }
-    check = (purchase, oneTime) => oneTime ? checkPlayProduct(account, packageName, EXTRA_SCRIPT, purchase)
-      : checkPlaySubscription(account, packageName, purchase);
+    checkSubscription = (purchase) => checkPlaySubscription(account, packageName, purchase);
+    checkExtra = (purchase) => checkPlayProduct(account, packageName, EXTRA_PLAY, purchase);
   } else if (platform === "ios") {
     if (!env.APPSTORE_KEY_ID || !env.APPSTORE_ISSUER_ID || !env.APPSTORE_PRIVATE_KEY) {
       return problem(503, "store_unavailable", "App Store purchases cannot be checked yet");
     }
     const key: AppleKey = { keyId: env.APPSTORE_KEY_ID, issuerId: env.APPSTORE_ISSUER_ID,
       privateKey: env.APPSTORE_PRIVATE_KEY, bundleId: env.IOS_BUNDLE ?? "com.memoeverything.app" };
-    check = (purchase) => checkAppleTransaction(key, purchase);
+    checkSubscription = (purchase) => checkAppleSubscription(key, purchase, allowTest);
+    checkExtra = (purchase) => checkAppleTransaction(key, purchase, allowTest);
   } else {
     throw new RequestError("platform must be android or ios");
   }
-  if (subscriptions.length) {
-    let until = 0;
-    for (const purchase of subscriptions) {
-      try {
-        const checked = await check(purchase, false);
-        if (platform === "android" || APPLE_PREMIUM.includes(checked.product)) {
-          until = Math.max(until, checked.until);
-        }
-      } catch (error) {
-        console.error("A subscription could not be checked", error);
-      }
+  // The stored subscription changes only when a store answered; a network error keeps it.
+  let answered = false;
+  let best: Checked | null = null;
+  let inUse = false;
+  for (const purchase of subscriptions) {
+    let checked: Checked;
+    try {
+      checked = await checkSubscription(purchase);
+      answered = true;
+    } catch (error) {
+      answered ||= error instanceof StoreRefusal;
+      console.error("A subscription could not be checked", error);
+      continue;
     }
-    await quota.setPremium(until);
+    if (checked.tier === "none" || (checked.test && !allowTest)) {
+      continue;
+    }
+    const claim = await env.PURCHASES.get(env.PURCHASES.idFromName(`sub:${platform}:${checked.id}`))
+      .claimSubscription(uid);
+    if (!claim.allowed) {
+      inUse = true;
+      continue;
+    }
+    if (claim.previous) {
+      await quota.takeOver(await env.QUOTA.get(env.QUOTA.idFromName(claim.previous)).handOver(checked.id));
+    }
+    best = better(best, checked);
+  }
+  if (answered) {
+    const stored: Entitlement = best ? { tier: best.tier, until: best.until, purchase: best.id }
+      : { tier: "none", until: 0, purchase: "" };
+    await quota.setEntitlement(stored);
   }
   const accepted: string[] = [];
   for (const purchase of extras) {
     try {
-      const checked = await check(purchase, true);
-      if (checked.paid && checked.product === EXTRA_SCRIPT) {
-        await quota.addCredit(checked.id);
+      const checked = await checkExtra(purchase);
+      if (!checked.paid || checked.product !== EXTRA_PLAY || (checked.test && !allowTest)) {
+        continue;
+      }
+      const claim = await env.PURCHASES.get(env.PURCHASES.idFromName(`extra:${platform}:${checked.id}`)).claimOnce(uid);
+      if (claim === "new") {
+        await quota.addExtra();
+      }
+      if (claim !== "other") {
         accepted.push(purchase);
       }
     } catch (error) {
-      console.error("An extra script could not be checked", error);
+      console.error("An extra play could not be checked", error);
     }
   }
-  return json({ ...(await quota.entitlement()), accepted, enforced: env.ENFORCE_PURCHASES === "true" });
+  const summary = await quota.summary(plays(env), enforced(env));
+  if (inUse && !best) {
+    return json({ error: { code: "purchase_in_use", message: "This purchase is used by another device" },
+      ...summary, accepted }, 409);
+  }
+  return json({ ...summary, accepted, enforced: enforced(env) });
 }
 
 async function direct(request: Request, env: Env, quota: DurableObjectStub<Quota>): Promise<Response> {
   const body = await readBody(request);
   const scene = parseDirectRequest(body);
-  const refused = await openScript(body, env, quota);
-  if (refused) {
-    return refused;
+  const opened = await openScript(body, env, quota);
+  if (opened.refused) {
+    return opened.refused;
   }
-  const limit = limitFor(env, "directed");
-  const allowance = await quota.check("directed", scene.lines.length, limit);
-  if (!allowance.allowed) {
-    return problem(429, "monthly_limit", "Monthly limit for performance notes reached", 86_400);
+  const overLimit = await checkLines(quota, env, opened.script, "directed", scene.lines.length);
+  if (overLimit) {
+    return overLimit;
   }
   const response = await generate(DIRECTOR_MODELS, {
     contents: [{ parts: [{ text: directorPrompt(scene) }] }],
@@ -197,8 +269,8 @@ async function direct(request: Request, env: Env, quota: DurableObjectStub<Quota
   } catch (error) {
     throw error instanceof UpstreamError ? error : new UpstreamError("The director's answer could not be used", 502);
   }
-  const used = await quota.add("directed", scene.lines.length);
-  return json({ lines: directions, cast, usage: { directed: used, limit } });
+  const used = await quota.addLines(opened.script, "directed", scene.lines.length);
+  return json({ lines: directions, cast, usage: { directed: used, limit: lineLimits(env).perPlay } });
 }
 
 /**
@@ -216,9 +288,9 @@ async function analyze(request: Request, env: Env, quota: DurableObjectStub<Quot
     // A title that cannot be read is left out.
   }
   const play = parseAnalyzeRequest(request.headers.get("x-memo-language"), title, await request.text());
-  const refused = await openScript({ script: request.headers.get("x-memo-script") ?? undefined }, env, quota);
-  if (refused) {
-    return refused;
+  const opened = await openScript({ script: request.headers.get("x-memo-script") ?? undefined }, env, quota);
+  if (opened.refused) {
+    return opened.refused;
   }
   const response = await generate(DIRECTOR_MODELS, {
     contents: [{ parts: [{ text: analyzePrompt(play) }] }],
@@ -235,13 +307,13 @@ async function analyze(request: Request, env: Env, quota: DurableObjectStub<Quot
 async function revise(request: Request, env: Env, quota: DurableObjectStub<Quota>): Promise<Response> {
   const body = await readBody(request);
   const wish = parseReviseRequest(body);
-  const refused = await openScript(body, env, quota);
-  if (refused) {
-    return refused;
+  const opened = await openScript(body, env, quota);
+  if (opened.refused) {
+    return opened.refused;
   }
-  const limit = limitFor(env, "directed");
-  if (!(await quota.check("directed", 1, limit)).allowed) {
-    return problem(429, "monthly_limit", "Monthly limit for performance notes reached", 86_400);
+  const overLimit = await checkLines(quota, env, opened.script, "directed", 1);
+  if (overLimit) {
+    return overLimit;
   }
   const response = await generate(DIRECTOR_MODELS, {
     contents: [{ parts: [{ text: revisePrompt(wish) }] }],
@@ -253,7 +325,7 @@ async function revise(request: Request, env: Env, quota: DurableObjectStub<Quota
   } catch (error) {
     throw error instanceof UpstreamError ? error : new UpstreamError("The director's answer could not be used", 502);
   }
-  await quota.add("directed", 1);
+  await quota.addLines(opened.script, "directed", 1);
   return json({ line });
 }
 
@@ -265,7 +337,7 @@ async function revise(request: Request, env: Env, quota: DurableObjectStub<Quota
 async function tidy(request: Request, env: Env, quota: DurableObjectStub<Quota>, uid: string): Promise<Response> {
   const body = await readBody(request);
   const pages = parseTidyRequest(body);
-  const limit = limitFor(env, "scanned");
+  const limit = scannedLimit(env);
   if (!(await quota.check("scanned", pages.pages.length, limit)).allowed) {
     return problem(429, "monthly_limit", "Monthly limit for tidying scanned pages reached", 86_400);
   }
@@ -288,7 +360,7 @@ async function tidy(request: Request, env: Env, quota: DurableObjectStub<Quota>,
 async function tidyCast(request: Request, env: Env, quota: DurableObjectStub<Quota>, uid: string): Promise<Response> {
   const body = await readBody(request);
   const names = parseCastCheckRequest(body);
-  if (!(await quota.check("scanned", 1, limitFor(env, "scanned"))).allowed) {
+  if (!(await quota.check("scanned", 1, scannedLimit(env))).allowed) {
     return problem(429, "monthly_limit", "Monthly limit for tidying scanned pages reached", 86_400);
   }
   const answer = await jsonAnswer(env, tidyModelFor(env, uid, body), CAST_CHECK_PROMPT, castCheckDocument(names),
@@ -374,18 +446,17 @@ async function cast(request: Request, env: Env): Promise<Response> {
 async function speak(request: Request, env: Env, quota: DurableObjectStub<Quota>): Promise<Response> {
   const body = await readBody(request);
   const line = parseSpeakRequest(body);
-  const refused = await openScript(body, env, quota);
-  if (refused) {
-    return refused;
+  const opened = await openScript(body, env, quota);
+  if (opened.refused) {
+    return opened.refused;
   }
-  const limit = limitFor(env, "spoken");
-  const allowance = await quota.check("spoken", 1, limit);
-  if (!allowance.allowed) {
-    return problem(429, "monthly_limit", "Monthly limit for studio voices reached", 86_400);
+  const overLimit = await checkLines(quota, env, opened.script, "spoken", 1);
+  if (overLimit) {
+    return overLimit;
   }
   const input = voiceInput(line);
   const { body: answer, source } = await voice(line, input, env);
-  await quota.add("spoken", 1);
+  await quota.addLines(opened.script, "spoken", 1);
   // The audio answer is passed on as it came. What the voice was asked goes along in headers, so the
   // apps can show how a line was made.
   return new Response(answer, { headers: {
@@ -470,14 +541,17 @@ export default {
       const quota = env.QUOTA.get(env.QUOTA.idFromName(uid));
       if (url.pathname === "/v1/usage") {
         const used = await quota.usage();
-        return json({ used, limits: { directed: limitFor(env, "directed"), spoken: limitFor(env, "spoken"),
-          scanned: limitFor(env, "scanned"), scripts: Number(env.MONTHLY_SCRIPTS) || 0 } });
+        const summary = await quota.summary(plays(env), enforced(env));
+        const limits = lineLimits(env);
+        return json({ used, tier: summary.tier, until: summary.until, extras: summary.extras,
+          limits: { directed: monthlyLines(limits, "directed", summary.plays), spoken: monthlyLines(limits, "spoken", summary.plays),
+            perPlay: limits.perPlay, scanned: scannedLimit(env), scripts: summary.plays } });
       }
       if (url.pathname === "/v1/analyze") {
         return await analyze(request, env, quota);
       }
       if (url.pathname === "/v1/entitlement") {
-        return await entitlement(request, env, quota);
+        return await entitlement(request, env, quota, uid);
       }
       if (url.pathname === "/v1/revise") {
         return await revise(request, env, quota);

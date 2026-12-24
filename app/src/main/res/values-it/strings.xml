@@ -233,6 +233,12 @@
     <string name="plan_monthly">Mensile</string>
     <string name="plan_yearly">Annuale</string>
     <string name="plan_best_value">Più conveniente</string>
+    <string name="tier_premium">Premium</string>
+    <string name="tier_plus">Premium Plus</string>
+    <string name="tier_premium_detail">Voci da studio per 2 copioni al mese</string>
+    <string name="tier_plus_detail">Voci da studio per 5 copioni al mese</string>
+    <string name="premium_upgrade">Passa a Premium Plus</string>
+    <string name="premium_plus_active_title">Premium Plus è attivo</string>
     <string name="price_per_week">%1$s / settimana</string>
     <string name="price_per_month">%1$s / mese</string>
     <string name="price_per_year">%1$s / anno</string>
@@ -452,7 +458,7 @@
     <string name="studio_failed_network">Non ancora registrata: la connessione è caduta. Preparando di nuovo si riprova.</string>
     <string name="studio_retry">Riprova</string>
     <string name="extra_title">Copione extra</string>
-    <string name="extra_message">Hai usato i copioni di questo mese. Aggiungi questo copione per %1$s: si compra una volta e resta sempre preparabile.</string>
+    <string name="extra_message">Hai usato i copioni di questo mese. Aggiungi un altro copione per questo mese a %1$s.</string>
     <string name="extra_buy">Acquista</string>
     <string name="extra_price">49,99 TL</string>
     <string name="extra_unavailable">Non è stato possibile aprire lo store ora. Riprova tra poco.</string>
@@ -465,7 +471,7 @@
     <string name="rehearsal_notification_channel">Prova</string>
     <string name="rehearsal_notification_title">Prova in corso</string>
     <string name="rehearsal_notification_stop">Ferma</string>
-    <string name="studio_script_limit">Hai usato i 2 copioni di questo mese per le voci da studio. I copioni preparati continuano a suonare; i nuovi si aprono il mese prossimo.</string>
+    <string name="studio_script_limit">Hai usato i copioni di questo mese per le voci da studio. I copioni preparati continuano a suonare; i nuovi si aprono il mese prossimo.</string>
     <string name="cast_check_title">Controlla prima le voci</string>
     <string name="cast_check_body">Le voci da studio mantengono la voce che ogni personaggio ha ora. Assicurati che donne e uomini abbiano voci del loro genere, poi preparale.</string>
     <string name="cast_check_guessing">Il regista sta leggendo la scena per capire il genere dei personaggi…</string>
