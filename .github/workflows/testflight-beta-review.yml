@@ -1,0 +1,47 @@
+name: TestFlight beta review
+
+# Adds a build to an external TestFlight group and sends it to Beta App Review through the
+# App Store Connect API, printing Apple's own reason when it refuses (the website often only says
+# "There was an error processing your request"). Uses the TestFlight build's API key.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version, e.g. 1.0.1
+        default: '1.0.1'
+      build:
+        description: Build number, e.g. 16
+        default: '16'
+      group:
+        description: External group name
+        default: Friends
+  push:
+    branches: [ci/testflight-beta-review]
+    paths: ['.github/workflows/testflight-beta-review.yml', 'ios/scripts/beta_review.py']
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      BUNDLE_ID: com.memoeverything.app
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      WHAT_TO_TEST: >-
+        Rehearse a script: add a text or open a ready text, pick your role and start. Try ensemble
+        rehearsal, the studio voices in the sample scene and the Premium purchase (sandbox, no charge).
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Submit
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" ios/scripts/beta_review.py \
+            "${{ inputs.version || '1.0.1' }}" "${{ inputs.build || '16' }}" "${{ inputs.group || 'Friends' }}" "$WHAT_TO_TEST"
