@@ -1,6 +1,6 @@
 name: App Store products
 
-# Shows, and by hand creates, the App Store subscriptions in ios/scripts/app_store_products.json with
+# Shows, and by hand creates and prices, the App Store subscriptions in ios/scripts/app_store_products.json with
 # the App Store Connect API key of the TestFlight build. A push only shows the plan; products are
 # created only when "apply" is chosen by hand, because a product ID can never be used twice.
 
@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'plan: what exists and what apply would create; apply: create it'
+        description: 'plan: what exists and what apply would change; apply: change it'
         type: choice
         options: [plan, apply]
         default: plan

@@ -2,19 +2,59 @@
   "group": "Memo Premium",
   "subscriptions": [
     {
-      "productId": "memo_premium_plus_monthly", "name": "Premium Plus Monthly", "period": "ONE_MONTH",
-      "twiceThePriceOf": "memo_premium_monthly", "prices": { "TUR": "199.99" },
-      "localizations": {
-        "en-US": { "name": "Premium Plus Monthly", "description": "Studio voices for 5 scripts a month" },
-        "tr": { "name": "Premium Plus Aylık", "description": "Ayda 5 senaryo için stüdyo sesleri" }
+      "productId": "memo_premium_monthly",
+      "level": 2,
+      "prices": {
+        "USA": "2.99",
+        "TUR": "99.99"
       }
     },
     {
-      "productId": "memo_premium_plus_yearly", "name": "Premium Plus Yearly", "period": "ONE_YEAR",
-      "twiceThePriceOf": "memo_premium_yearly", "prices": { "TUR": "1999.99" },
+      "productId": "memo_premium_yearly",
+      "level": 2,
+      "prices": {
+        "USA": "29.99",
+        "TUR": "999.99"
+      }
+    },
+    {
+      "productId": "memo_premium_plus_monthly",
+      "level": 1,
+      "prices": {
+        "USA": "5.99",
+        "TUR": "199.99"
+      },
+      "name": "Premium Plus Monthly",
+      "period": "ONE_MONTH",
       "localizations": {
-        "en-US": { "name": "Premium Plus Yearly", "description": "Studio voices for 5 scripts a month" },
-        "tr": { "name": "Premium Plus Yıllık", "description": "Ayda 5 senaryo için stüdyo sesleri" }
+        "en-US": {
+          "name": "Premium Plus Monthly",
+          "description": "Studio voices for 5 scripts a month"
+        },
+        "tr": {
+          "name": "Premium Plus Aylık",
+          "description": "Ayda 5 senaryo için stüdyo sesleri"
+        }
+      }
+    },
+    {
+      "productId": "memo_premium_plus_yearly",
+      "level": 1,
+      "prices": {
+        "USA": "59.99",
+        "TUR": "1999.99"
+      },
+      "name": "Premium Plus Yearly",
+      "period": "ONE_YEAR",
+      "localizations": {
+        "en-US": {
+          "name": "Premium Plus Yearly",
+          "description": "Studio voices for 5 scripts a month"
+        },
+        "tr": {
+          "name": "Premium Plus Yıllık",
+          "description": "Ayda 5 senaryo için stüdyo sesleri"
+        }
       }
     }
   ]
