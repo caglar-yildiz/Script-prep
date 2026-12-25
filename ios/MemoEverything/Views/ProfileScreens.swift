@@ -348,15 +348,17 @@ struct PremiumScreen: View {
         .accessibilityElement(children: .combine)
     }
 
-    /// Premium or Premium Plus, each with how many scripts a month it gives studio voices for.
+    /// Premium or Premium Plus, each with how many scripts a month it gives studio voices for;
+    /// a choice only while the store sells both.
     @ViewBuilder private var tiers: some View {
-        if chosen != nil {
-            tierCard("tier_premium", "tier_premium_detail", on: !(plusChosen && plusOffered)) { plusChosen = false }
+        if plusOffered {
+            tierCard("tier_premium", "tier_premium_detail", on: !plusChosen) { plusChosen = false }
                 .padding(.top, 20)
-            if plusOffered {
-                tierCard("tier_plus", "tier_plus_detail", on: plusChosen) { plusChosen = true }
-                    .padding(.top, 10)
-            }
+            tierCard("tier_plus", "tier_plus_detail", on: plusChosen) { plusChosen = true }
+                .padding(.top, 10)
+        } else if chosen != nil {
+            // Only Premium is sold: nothing to choose, but its monthly allowance is still said.
+            Styled(L("tier_premium_detail"), .body, Palette.textSecondary).padding(.top, 20)
         }
     }
 
