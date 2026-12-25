@@ -9,11 +9,11 @@ A product ID can never be used again once it is created, even after deleting it,
 run by hand. Prices: the United States and the other countries named under "prices" get those, every
 other country Apple's equal price to the American one. Apply can be run again: it only changes what
 differs. A change Apple refuses (for example while a product is in review) is reported and the rest
-goes on. The review screenshot is added in App Store Connect.
+goes on. A product without a review screenshot gets the picture under "reviewScreenshot".
 
 Needs ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8 and BUNDLE_ID, and PyJWT and cryptography.
 """
-import json, os, sys, time, urllib.error, urllib.request
+import hashlib, json, os, sys, time, urllib.error, urllib.request
 from decimal import Decimal
 from pathlib import Path
 
@@ -87,6 +87,30 @@ def nearest(subscription, territory, amount):
     return min(points, key=lambda p: abs(Decimal(p["attributes"]["customerPrice"]) - amount))
 
 
+def has_screenshot(subscription):
+    try:
+        return bool(call("GET", f"/v1/subscriptions/{subscription}/appStoreReviewScreenshot").get("data"))
+    except Refused as error:
+        if " -> 404" in str(error):
+            return False
+        raise
+
+
+def add_screenshot(subscription, path):
+    """Reserve, upload in the parts Apple asks for, and confirm."""
+    picture = path.read_bytes()
+    kind = "subscriptionAppStoreReviewScreenshots"
+    shot = create(kind, {"fileName": path.name, "fileSize": len(picture)},
+                  {"subscription": link("subscriptions", subscription)})
+    for part in shot["attributes"]["uploadOperations"]:
+        request = urllib.request.Request(
+            part["url"], method=part["method"], data=picture[part["offset"]:part["offset"] + part["length"]],
+            headers={h["name"]: h["value"] for h in part["requestHeaders"]})
+        urllib.request.urlopen(request).close()
+    call("PATCH", f"/v1/{kind}/{shot['id']}", {"data": {"type": kind, "id": shot["id"], "attributes": {
+        "uploaded": True, "sourceFileChecksum": hashlib.md5(picture).hexdigest()}}})
+
+
 def wanted_prices(subscription, spec):
     """Country -> (price, price point) for every country."""
     base = nearest(subscription, BASE, Decimal(spec["prices"][BASE]))
@@ -157,6 +181,9 @@ def main():
         if item["attributes"].get("groupLevel") != spec["level"]:
             attempt(call, "PATCH", f"/v1/subscriptions/{item['id']}", {"data": {
                 "type": "subscriptions", "id": item["id"], "attributes": {"groupLevel": spec["level"]}}})
+
+        if not has_screenshot(item["id"]):
+            attempt(add_screenshot, item["id"], Path(__file__).parents[2] / wanted["reviewScreenshot"])
 
     if apply:
         print()

@@ -1,5 +1,6 @@
 {
   "group": "Memo Premium",
+  "reviewScreenshot": "marketing/store-screenshots/ios/screens/en/premium.png",
   "subscriptions": [
     {
       "productId": "memo_premium_monthly",

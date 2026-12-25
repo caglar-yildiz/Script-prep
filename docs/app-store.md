@@ -36,7 +36,7 @@ The version waiting for review (25 December 2026) is 1.0 with build 11, which st
 4. **Screenshots**, iPhone 6.9": the files in `marketing/store-screenshots/ios/out/en` and `…/out/tr`, in number order. Remove the old ones.
 5. Paste the **description** again (§8, English and Turkish: they now mention the ready texts) and the **review notes** (§6: the old ones describe the old screens).
 6. **App Information → Content Rights**: change the answer (§3).
-7. **In-App Purchases and Subscriptions** on the version page: check that they are all still ticked, and add `memo_premium_monthly` (it was not sent with 1.0). Premium Plus only when its products exist (§2); until then the app does not show it.
+7. **In-App Purchases and Subscriptions** on the version page: check that they are all still ticked, and add `memo_premium_monthly` (it was not sent with 1.0). Also add `memo_premium_plus_monthly` and `memo_premium_plus_yearly`.
 8. *Add for Review* → *Submit*.
 
 ## 0. What is already done
@@ -68,10 +68,10 @@ The app looks for exactly these product IDs.
 |---|---|---|---|---|
 | Premium Plus Monthly | `memo_premium_plus_monthly` | 1 month | 199,99 TL | 1 |
 | Premium Plus Yearly | `memo_premium_plus_yearly` | 1 year | 1.999,99 TL | 1 |
-| Premium Monthly | `memo_premium_monthly` | 1 month | 149,99 TL | 2 |
-| Premium Yearly | `memo_premium_yearly` | 1 year | 1.199,99 TL | 2 |
+| Premium Monthly | `memo_premium_monthly` | 1 month | 99,99 TL | 2 |
+| Premium Yearly | `memo_premium_yearly` | 1 year | 999,99 TL | 2 |
 
-   Apple only allows prices from its price list; pick the nearest TL price and let Apple fill in the other countries.
+   The prices are the same as on Google Play. They live in `ios/scripts/app_store_products.json` (with the American ones, from which Apple works out the other countries); GitHub → Actions → *App Store products* shows what differs (`plan`) and sets it (`apply`). All four were created and priced this way on 25 December 2026.
 3. Each needs a display name and description (localization), and a **review screenshot** (a screenshot of the Premium screen) for the reviewer.
 4. Optional: an introductory offer (e.g. a 7-day free trial). The app shows it automatically.
 
