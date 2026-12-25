@@ -426,12 +426,6 @@
 "photo_title" = "Texto desde fotos";
 "photo_too_many" = "Solo se leen las primeras %1$d fotos.";
 "plan_best_value" = "Mejor precio";
-"tier_premium" = "Premium";
-"tier_plus" = "Premium Plus";
-"tier_premium_detail" = "Voces de estudio para 2 guiones al mes";
-"tier_plus_detail" = "Voces de estudio para 5 guiones al mes";
-"premium_upgrade" = "Mejorar a Premium Plus";
-"premium_plus_active_title" = "Premium Plus está activo";
 "plan_monthly" = "Mensual";
 "plan_yearly" = "Anual";
 "playing" = "Después te toca a ti.";
@@ -443,6 +437,7 @@
 "premium_headline" = "Ensaya como si tuvieras todo el reparto";
 "premium_now_off" = "De vuelta al plan Gratis";
 "premium_now_on" = "Premium activado";
+"premium_plus_active_title" = "Premium Plus está activo";
 "premium_review" = "Réplicas en que te atascaste";
 "premium_review_description" = "Mira las difíciles y ensáyalas aparte";
 "premium_switch_off" = "Volver a Gratis";
@@ -450,6 +445,7 @@
 "premium_tab" = "Premium";
 "premium_test_description" = "Las compras aún no están conectadas al App Store. En esta versión de desarrollo puedes cambiar de plan aquí para probar ambas experiencias.";
 "premium_test_title" = "Modo de prueba";
+"premium_upgrade" = "Mejorar a Premium Plus";
 "premium_video" = "Grabar con la cámara";
 "premium_video_description" = "Selftape con teleprompter";
 "premium_voice_cue" = "Manos libres";
@@ -649,6 +645,10 @@
 "text_section" = "Escena";
 "text_team_open_detail" = "Papeles, miembros y grabar tus frases";
 "tidy_partial" = "La IA solo ordenó %1$d de %2$d páginas: no pudo alcanzarse para el resto, que quedan como las leyó el teléfono, portada y prólogo incluidos. Vuelve a importar más tarde para ordenarlas todas.";
+"tier_plus" = "Premium Plus";
+"tier_plus_detail" = "Voces de estudio para 5 guiones al mes";
+"tier_premium" = "Premium";
+"tier_premium_detail" = "Voces de estudio para 2 guiones al mes";
 "tip_flow_body" = "Voz, velocidad y la lista de réplicas están aquí, sin salir de la escena.";
 "tip_flow_title" = "Herramientas";
 "tip_hands_free_body" = "Con Premium, la app escucha mientras dices tu réplica y avanza cuando terminas, para que ensayes sin tocar el teléfono.";

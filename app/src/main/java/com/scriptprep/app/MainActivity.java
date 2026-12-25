@@ -5065,20 +5065,23 @@ public final class MainActivity extends Activity {
         String product = upgrade ? onlyProduct : plusChosen ? Billing.PLUS : Billing.PRODUCT;
         Billing.Plan yearly = billing.plan(product, Billing.YEARLY);
         Billing.Plan monthly = billing.plan(product, Billing.MONTHLY);
-        if (!upgrade && (yearly != null || monthly != null)) {
+        boolean plusOffered = billing.plan(Billing.PLUS, Billing.MONTHLY) != null
+            || billing.plan(Billing.PLUS, Billing.YEARLY) != null;
+        if (!upgrade && plusOffered && (yearly != null || monthly != null)) {
             LinearLayout tiers = new LinearLayout(this);
             tiers.setOrientation(LinearLayout.VERTICAL);
             tiers.addView(tierCard(R.string.tier_premium, R.string.tier_premium_detail, !plusChosen, () -> {
                 plusChosen = false;
                 render();
             }));
-            if (billing.plan(Billing.PLUS, Billing.MONTHLY) != null || billing.plan(Billing.PLUS, Billing.YEARLY) != null) {
-                tiers.addView(tierCard(R.string.tier_plus, R.string.tier_plus_detail, plusChosen, () -> {
-                    plusChosen = true;
-                    render();
-                }), ui.spaced(10));
-            }
+            tiers.addView(tierCard(R.string.tier_plus, R.string.tier_plus_detail, plusChosen, () -> {
+                plusChosen = true;
+                render();
+            }), ui.spaced(10));
             content.addView(tiers, ui.spaced(20));
+        } else if (!upgrade && (yearly != null || monthly != null)) {
+            // Only Premium is sold: nothing to choose, but its monthly allowance is still said.
+            content.addView(ui.text(getString(R.string.tier_premium_detail), Type.BODY, TEXT_SECONDARY), ui.spaced(20));
         }
         if (billing.isPending()) {
             content.addView(ui.text(getString(R.string.billing_pending), Type.BODY_LARGE, ON_ACCENT_CONTAINER),

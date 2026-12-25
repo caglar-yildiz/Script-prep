@@ -426,12 +426,6 @@
 "photo_title" = "Texto de fotos";
 "photo_too_many" = "Só as primeiras %1$d fotos são lidas.";
 "plan_best_value" = "Melhor preço";
-"tier_premium" = "Premium";
-"tier_plus" = "Premium Plus";
-"tier_premium_detail" = "Vozes de estúdio para 2 roteiros por mês";
-"tier_plus_detail" = "Vozes de estúdio para 5 roteiros por mês";
-"premium_upgrade" = "Mudar para Premium Plus";
-"premium_plus_active_title" = "O Premium Plus está ativo";
 "plan_monthly" = "Mensal";
 "plan_yearly" = "Anual";
 "playing" = "Depois é a sua vez.";
@@ -443,6 +437,7 @@
 "premium_headline" = "Ensaie como se tivesse o elenco inteiro";
 "premium_now_off" = "De volta ao plano Gratuito";
 "premium_now_on" = "Premium ativado";
+"premium_plus_active_title" = "O Premium Plus está ativo";
 "premium_review" = "Falas em que você travou";
 "premium_review_description" = "Veja as difíceis e ensaie separado";
 "premium_switch_off" = "Voltar para o Gratuito";
@@ -450,6 +445,7 @@
 "premium_tab" = "Premium";
 "premium_test_description" = "As compras ainda não estão conectadas à App Store. Nesta versão de desenvolvimento, você pode trocar de plano aqui para testar as duas experiências.";
 "premium_test_title" = "Modo de teste";
+"premium_upgrade" = "Mudar para Premium Plus";
 "premium_video" = "Gravar com a câmera";
 "premium_video_description" = "Self-tape com teleprompter";
 "premium_voice_cue" = "Mãos livres";
@@ -649,6 +645,10 @@
 "text_section" = "Cena";
 "text_team_open_detail" = "Papéis, membros e gravar suas falas";
 "tidy_partial" = "A IA organizou só %1$d de %2$d páginas: não foi possível alcançá-la para o resto, que ficou como o telefone leu, capa e prefácio incluídos. Importe de novo mais tarde para organizar todas.";
+"tier_plus" = "Premium Plus";
+"tier_plus_detail" = "Vozes de estúdio para 5 roteiros por mês";
+"tier_premium" = "Premium";
+"tier_premium_detail" = "Vozes de estúdio para 2 roteiros por mês";
 "tip_flow_body" = "Voz, velocidade e a lista de falas estão aqui, sem sair da cena.";
 "tip_flow_title" = "Ferramentas";
 "tip_hands_free_body" = "Com o Premium, o app escuta enquanto você diz sua fala e avança quando você termina, para ensaiar sem tocar no celular.";

@@ -426,12 +426,6 @@
 "photo_title" = "Texte depuis des photos";
 "photo_too_many" = "Seules les %1$d premières photos sont lues.";
 "plan_best_value" = "Meilleur prix";
-"tier_premium" = "Premium";
-"tier_plus" = "Premium Plus";
-"tier_premium_detail" = "Voix studio pour 2 textes par mois";
-"tier_plus_detail" = "Voix studio pour 5 textes par mois";
-"premium_upgrade" = "Passer à Premium Plus";
-"premium_plus_active_title" = "Premium Plus est actif";
 "plan_monthly" = "Mensuel";
 "plan_yearly" = "Annuel";
 "playing" = "Ensuite, c’est à toi.";
@@ -443,6 +437,7 @@
 "premium_headline" = "Répète comme avec toute la troupe";
 "premium_now_off" = "Retour à l’offre gratuite";
 "premium_now_on" = "Premium activé";
+"premium_plus_active_title" = "Premium Plus est actif";
 "premium_review" = "Répliques où tu bloques";
 "premium_review_description" = "Vois les plus dures et travaille-les à part";
 "premium_switch_off" = "Revenir à Gratuit";
@@ -450,6 +445,7 @@
 "premium_tab" = "Premium";
 "premium_test_description" = "Les achats ne sont pas encore reliés à l’App Store. Dans cette version de développement, tu peux changer d’offre ici pour essayer les deux expériences.";
 "premium_test_title" = "Mode test";
+"premium_upgrade" = "Passer à Premium Plus";
 "premium_video" = "Filmer";
 "premium_video_description" = "Self-tape avec téléprompteur";
 "premium_voice_cue" = "Mains libres";
@@ -649,6 +645,10 @@
 "text_section" = "Scène";
 "text_team_open_detail" = "Rôles, membres et enregistrement de tes répliques";
 "tidy_partial" = "L’IA n’a mis en forme que %1$d pages sur %2$d : elle était injoignable pour les autres, qui restent telles que le téléphone les a lues, couverture et préface comprises. Importe à nouveau plus tard pour toutes les mettre en forme.";
+"tier_plus" = "Premium Plus";
+"tier_plus_detail" = "Voix studio pour 5 textes par mois";
+"tier_premium" = "Premium";
+"tier_premium_detail" = "Voix studio pour 2 textes par mois";
 "tip_flow_body" = "Voix, vitesse et liste des répliques sont ici, sans quitter la scène.";
 "tip_flow_title" = "Outils";
 "tip_hands_free_body" = "Avec Premium, l’app écoute pendant que tu dis ta réplique et avance quand tu as fini : tu répètes sans toucher le téléphone.";
