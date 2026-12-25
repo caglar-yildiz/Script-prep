@@ -18,6 +18,8 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
     private static let lineSaid = 0.6
     private static let lineClean = 0.8
     private static let listenRetries = 6
+    /// Most of a line was heard but not its end: a silence this long after that still moves on.
+    private static let unsureEndMillis = 3000
     /// Rehearsals run to the last line since the app last asked for a store review.
     private static let reviewCompletedKey = "review_completed"
     /// When the app last asked for a store review, or the actor opened the store page to rate.
@@ -68,8 +70,10 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
 
     @Published var listening = false
     @Published var listeningPaused = false
-    @Published var heardSoFar = ""
-    @Published var partialHeard = ""
+    @Published private var heardText = HeardText()
+    /// Moves on once the end of the line was heard and nothing followed.
+    private var lineEnd: DispatchWorkItem?
+    private var bestCoverage = 0.0
     private var listenAttempts = 0
     private lazy var listenerBridge = ListenerBridge(rehearsal: self)
 
@@ -721,8 +725,9 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
         guard handsFreeEnabled, rehearsalActive, screen == .rehearsal, isMyTurn else {
             return
         }
-        heardSoFar = ""
-        partialHeard = ""
+        cancelLineEnd()
+        heardText.clear()
+        bestCoverage = 0
         listenAttempts = 0
         listeningPaused = false
         startListening()
@@ -744,12 +749,11 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
         }
         listening = true
         listeningPaused = false
-        partialHeard = ""
     }
 
     fileprivate func onPartial(_ target: Int, _ text: String) {
-        if !listenerStale(target) {
-            partialHeard = text
+        if !listenerStale(target), heardText.partial(text) {
+            awaitLineEnd(target, result: false)
         }
     }
 
@@ -758,24 +762,65 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
         guard !listenerStale(target) else {
             return
         }
-        heardSoFar = JText.trim(heardSoFar + " " + text)
-        partialHeard = ""
-        let said = LineCoverage.coverage(expected: scene.lines[target].text, heard: heardSoFar,
-                                         locale: session.language.locale)
-        if said >= Self.lineSaid {
-            if said < Self.lineClean {
-                missedLines.insert(target)
-            }
-            moveTo(target + 1, autoPlay: true)
-        } else {
-            listenAttempts += 1
-            if listenAttempts < Self.listenRetries {
-                startListening()
-            } else {
-                missedLines.insert(target)
-                pauseListening()
-            }
+        heardText.result(text)
+        let said = heardCoverage(target)
+        if said > bestCoverage {
+            // The line is coming along, however many pauses it has.
+            bestCoverage = said
+            listenAttempts = 0
         }
+        if awaitLineEnd(target, result: true) {
+            startListening()
+            return
+        }
+        listenAttempts += 1
+        if listenAttempts < Self.listenRetries {
+            startListening()
+        } else {
+            missedLines.insert(target)
+            pauseListening()
+        }
+    }
+
+    private func heardCoverage(_ target: Int) -> Double {
+        LineCoverage.coverage(expected: scene.lines[target].text, heard: heardText.all, locale: session.language.locale)
+    }
+
+    /// Moves on shortly after the end of the line was heard, unless more words come. When a result
+    /// ends with most of the line but not its last words, the actor may be holding a pause or may
+    /// have ended it differently: only a long silence then moves on. False when neither is the case.
+    @discardableResult
+    private func awaitLineEnd(_ target: Int, result: Bool) -> Bool {
+        var pause = LineEnd.pauseAfter(line: scene.lines[target].text, heard: heardText.all,
+                                       locale: session.language.locale)
+        if pause == nil && result && heardCoverage(target) >= Self.lineSaid {
+            pause = Self.unsureEndMillis
+        }
+        cancelLineEnd()
+        guard let pause else {
+            return false
+        }
+        let task = DispatchWorkItem { [weak self] in
+            guard let self else {
+                return
+            }
+            self.lineEnd = nil
+            guard !self.listenerStale(target) else {
+                return
+            }
+            if self.heardCoverage(target) < Self.lineClean {
+                self.missedLines.insert(target)
+            }
+            self.moveTo(target + 1, autoPlay: true)
+        }
+        lineEnd = task
+        DispatchQueue.main.asyncAfter(deadline: .now() + .milliseconds(pause), execute: task)
+        return true
+    }
+
+    private func cancelLineEnd() {
+        lineEnd?.cancel()
+        lineEnd = nil
     }
 
     fileprivate func onSilence(_ target: Int) {
@@ -783,6 +828,7 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
         guard !listenerStale(target) else {
             return
         }
+        heardText.keepRunning()
         listenAttempts += 1
         if listenAttempts < Self.listenRetries {
             startListening()
@@ -822,6 +868,7 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
     func stopListening() {
         listening = false
         listeningPaused = false
+        cancelLineEnd()
         handsFree.stop()
     }
 
@@ -829,7 +876,7 @@ final class RehearsalViewModel: ObservableObject, AppFeature {
         if listeningPaused {
             return L("listening_paused")
         }
-        let heard = JText.trim(heardSoFar + " " + partialHeard)
+        let heard = heardText.all
         return heard.isEmpty ? L("listening") : L("heard", heard)
     }
 }

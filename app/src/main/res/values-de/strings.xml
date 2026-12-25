@@ -187,6 +187,11 @@
     <string name="video_next_line">Nächste Replik</string>
     <string name="video_hint">Partnerrepliken werden vorgelesen. Tippe nach deiner Replik auf den Text oder auf Nächste Replik.</string>
     <string name="video_hint_recording">Aufnahme läuft · tippe auf den Text, um weiterzugehen</string>
+    <string name="video_by_touch">Antippen</string>
+    <string name="video_hint_hands_free">Die App hört zu und geht weiter, wenn deine Replik zu Ende ist. Pausen sind kein Problem.</string>
+    <string name="video_hint_recording_hands_free">Aufnahme läuft · weiter am Ende deiner Replik oder per Tippen</string>
+    <string name="video_hands_free_unsupported">Dieses Handy kann beim Filmen nicht zuhören. Dafür ist Android 13 oder neuer nötig; geh per Tippen weiter.</string>
+    <string name="video_hands_free_failed">Deine Stimme war nicht zu verfolgen. Diese Aufnahme geht per Tippen weiter.</string>
     <string name="video_record">Aufnahme starten</string>
     <string name="video_stop">Aufnahme beenden</string>
     <string name="video_partner_on">Partnerstimme an</string>
