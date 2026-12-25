@@ -26,6 +26,19 @@ Still to do (from the report):
 5. There is also a **macOS 1.0** version in *Prepare for Submission*. It is not needed and is never sent unless you submit it, so leave it.
 6. Apple's warning ITMS-90725 on every upload: from **April 2027** uploads must be built with the iOS 27 SDK (Xcode 27). The *iOS TestFlight* workflow needs a runner image with Xcode 27 by then.
 
+## Replacing 1.0 in review with the new design (1.0.1)
+
+The version waiting for review (25 December 2026) is 1.0 with build 11, which still has the old design. To send the new design instead:
+
+1. Try the new build on a real iPhone in TestFlight first (the list in §9).
+2. App Store Connect → the app → **iOS App 1.0** → *Remove this version from review*. It goes back to an editable state; its place in the queue is lost.
+3. On the same page set the **Version** to `1.0.1`, as in the build, and choose the new build.
+4. **Screenshots**, iPhone 6.9": the files in `marketing/store-screenshots/ios/out/en` and `…/out/tr`, in number order. Remove the old ones.
+5. Paste the **description** again (§8, English and Turkish: they now mention the ready texts) and the **review notes** (§6: the old ones describe the old screens).
+6. **App Information → Content Rights**: change the answer (§3).
+7. **In-App Purchases and Subscriptions** on the version page: check that they are all still ticked, and add `memo_premium_monthly` (it was not sent with 1.0). Premium Plus only when its products exist (§2); until then the app does not show it.
+8. *Add for Review* → *Submit*.
+
 ## 0. What is already done
 
 - Business: Paid Apps agreement, bank account, tax form and the DSA trader declaration.
@@ -77,7 +90,7 @@ The **first** in-app purchases must be submitted **together with an app version*
 | Field | Value |
 |---|---|
 | Category | Primary: **Education**; secondary: **Entertainment** |
-| Content rights | "Does not contain, show or access third-party content" → **No** (the user brings their own texts) |
+| Content rights | **Yes**, it contains third-party content, and you have the rights: since 1.0.1 the app carries ready plays, scenes and monologues. They are public-domain texts, but check the translations first: Sabahattin Ali's Antigone (1941) is free in Türkiye, and may be protected in the United States until the end of 2036. |
 | Age rating | See section 5 |
 | Privacy Policy URL | `https://memo-studio.cayildiz01.workers.dev/privacy` |
 | Terms of Use (EULA) | Use Apple's standard EULA (default). Our own terms are linked from the app and the description. |
@@ -119,17 +132,17 @@ Answer **None / No** to all violence, sexual content, profanity, drugs, gambling
 
 > Memo Everything helps actors and students learn their lines. The app has no login and needs no account: every feature works without signing in, so there is no demo account to provide.
 >
-> To try it: tap + to add a text (or use the sample scene), choose your role, and start rehearsing; the other characters' lines are read aloud.
+> To try it: tap "Try the sample scene first" on the Practise tab, or pick a play, scene or monologue in the Ready texts tab, choose your role and start rehearsing; the other characters' lines are read aloud. You can also add your own text with "Add your own text".
 >
-> Premium (auto-renewable subscription, memo_premium_monthly / memo_premium_yearly; studio voices for 2 scripts a month) and Premium Plus (memo_premium_plus_monthly / memo_premium_plus_yearly; 5 scripts a month) unlock hands-free cues, video practice and "studio voices": the script is sent to Google's Gemini AI through our server to prepare director's notes and natural voices for each line. The app asks for consent before a script is sent. The bundled sample scene ("Open sample scene" on the home screen) plays studio voices without a purchase.
+> Premium (auto-renewable subscription, memo_premium_monthly / memo_premium_yearly; studio voices for 2 scripts a month) and Premium Plus (memo_premium_plus_monthly / memo_premium_plus_yearly; 5 scripts a month) unlock hands-free cues, video practice and "studio voices": the script is sent to Google's Gemini AI through our server to prepare director's notes and natural voices for each line. The app asks for consent before a script is sent. The bundled sample scene (on the Practise tab) plays studio voices without a purchase.
 >
 > memo_extra_script is a consumable: one more studio voices script this month, beyond the monthly allowance.
 >
-> Ensemble rehearsal (optional, "Ensemble rehearsal" on the home screen) lets a cast share a text through an invite code. It needs no account either: type any name and tap "Start" (the app makes an anonymous identity on the device), then tap "Share a text" and pick a text (or "Try with the sample scene" when no text has been added yet) to create a group and rehearse in it. The "Sign in with Apple" and "Sign in with Google" buttons (on that screen under "Used it on another device?", and in Settings under "Ensemble rehearsal account") are optional; they only bring the same groups to another device, and any Apple ID works with them, including your own. Once started, the account can be deleted in Settings → Delete account.
+> Ensemble rehearsal (optional, the Team tab) lets a cast share a text through an invite code. It needs no account either: type any name and tap "Start" (the app makes an anonymous identity on the device), then tap "Share a text" and pick a text (or "Try with the sample scene" when no text has been added yet) to create a group and rehearse in it. The "Sign in with Apple" and "Sign in with Google" buttons (on that screen under "Used it on another device?", and in the Profile tab under "Account") are optional; they only bring the same groups to another device, and any Apple ID works with them, including your own. Once started, the account can be deleted in the Profile tab → Delete account.
 
 ## 7. Screenshots
 
-Required: **iPhone 6.9"** (1320 × 2868 portrait), 3–10 images. Apple scales them down for the smaller iPhones. The *iOS app* workflow in GitHub Actions takes screenshots of the main screens in the simulator (artifact `screenshots`); good candidates: home, rehearsal, studio voices/director's notes, Premium. You can add a caption frame later.
+Required: **iPhone 6.9"** (1320 × 2868 portrait), 3–10 images. Apple scales them down for the smaller iPhones. The *iOS app* workflow in GitHub Actions takes screenshots of the main screens in the simulator (artifact `screenshots`); the ones for the store, with captions, are in `marketing/store-screenshots/ios/out` (English and Turkish; how to make them again: `marketing/store-screenshots/README.md`).
 
 ## 8. Version page texts
 
@@ -147,6 +160,10 @@ The name, subtitle and keywords are the only texts App Store search reads, and e
 
 ```
 Memo Everything is your scene partner. Add a script, pick your role, and rehearse: the app reads everyone else's lines out loud and waits for yours.
+
+READY TEXTS
+• Plays, scenes and monologues inside the app: pick one, choose your role and start
+• Learn a monologue part by part
 
 REHEARSE YOUR WAY
 • Paste text, open a PDF, or photograph script pages
@@ -188,6 +205,10 @@ Privacy Policy: https://memo-studio.cayildiz01.workers.dev/privacy
 
 ```
 Memo Everything sahne partnerin. Senaryonu ekle, rolünü seç ve prova et: uygulama diğer herkesin repliklerini sesli okur, seninkini bekler.
+
+HAZIR METİNLER
+• Uygulamanın içinde oyunlar, sahneler ve tiratlar: birini aç, rolünü seç, başla
+• Tiradı bölüm bölüm ezberle
 
 İSTEDİĞİN GİBİ PROVA
 • Metni yapıştır, PDF aç ya da senaryo sayfalarının fotoğrafını çek

@@ -40,3 +40,13 @@ adb exec-out screencap -p > marketing/store-screenshots/screens/tr/rehearse.png
 Sıra: tanıtımın son sayfasında **Örnek sahneyi aç** → ipuçlarından üçüncüsü `handsfree` → **Provayı başlat**, ipuçlarını geç → **Devam et**: karşı replik `studio`, sonraki sıra sende `rehearse` → çıkınca ayarlar `practice` → **Replik görünümü** `hide` → ana ekran → **İlk metnini oluştur → Rol provası** `import` → **Ekip provası** `cast`.
 
 Bir ekran yoksa o görüntü atlanır: örneğin bir self-tape ekranı eklemek için `SHOTS` listesine ve `CAPTIONS`'a yeni bir ad ekleyip ekranı gerçek bir telefonda çekmek yeterli (emülatörün gerçek kamerası olmadığı için self-tape bu sete girmedi).
+
+## App Store (iPhone 6,9")
+
+`ios/` klasörü App Store'un istediği 1320×2868 görüntüleri üretir: `ios/screens/<dil>/` GitHub Actions'taki *iOS app* işinin `screenshots` çıktısından alınan gerçek ekranlar, `ios/out/<dil>/` yüklenecek dosyalar (en, tr). Başlıklar `ios/frame.html` içinde.
+
+```sh
+node marketing/store-screenshots/ios/render.js
+```
+
+Simülatörde Firebase dosyası olmadığı için alt çubukta **Ekip** sekmesi görünmez; gerçek uygulamada vardır.

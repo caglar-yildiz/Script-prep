@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memo Everything – App Store screenshot</title>
+<style>
+  @font-face { font-family: Hanken; font-weight: 400; src: url(/fonts/HankenGrotesk_400Regular.ttf); }
+  @font-face { font-family: Hanken; font-weight: 700; src: url(/fonts/HankenGrotesk_700Bold.ttf); }
+  /* App palette (Theme.swift) */
+  :root { --bg: #111015; --text: #F5F2F8; --text2: #B4ADBF; --accent: #F4A98A; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1320px; height: 2868px; overflow: hidden; background: var(--bg); }
+  body { font-family: Hanken, sans-serif; color: var(--text); position: relative;
+    background: linear-gradient(180deg, #2a1d1c 0%, #15131a 34%, #111015 100%); }
+  body.violet { background: linear-gradient(180deg, #282138 0%, #16141d 34%, #111015 100%); }
+  .caption { position: absolute; left: 96px; right: 96px; top: 128px; text-align: center; }
+  h1 { font-size: 116px; font-weight: 700; line-height: 1.06; letter-spacing: -2.5px; text-wrap: balance; }
+  h1 em { font-style: normal; white-space: nowrap; color: var(--accent); }
+  .violet h1 em { color: #C9B6F2; }
+  p { margin-top: 30px; font-size: 50px; line-height: 1.3; color: var(--text2); text-wrap: balance; }
+  /* The phone: the real screen of the app, running off the bottom edge only when it must. */
+  .phone { position: absolute; left: 50%; top: 640px; transform: translateX(-50%); padding: 20px;
+    border-radius: 150px; background: #050507; box-shadow: 0 0 0 4px #37323f, 0 60px 140px rgba(0,0,0,.6); }
+  .phone img { display: block; width: 980px; border-radius: 130px; }
+</style>
+</head>
+<body>
+<div class="caption"><h1 id="title"></h1><p id="sub"></p></div>
+<div class="phone"><img id="shot" alt=""></div>
+<script>
+  // ?lang=en&shot=rehearsal. The screen is screens/<lang>/<shot>.png, 1320x2868 from the iPhone simulator.
+  const VIOLET = ['ready', 'memorize'];
+  const CAPTIONS = {
+    en: {
+      rehearsal: ['Your <em>scene partner</em>, any time', 'The app reads the other parts aloud and waits for your line.'],
+      ready: ['No script? <em>Pick a play</em>', 'Plays, scenes and monologues, ready to rehearse.'],
+      add: ['Or bring <em>your own script</em>', 'PDF, photo, Word, Final Draft or pasted text.'],
+      tools: ['Hide your lines <em>step by step</em>', 'All of it, the first word, the first letters, then nothing.'],
+      memorize: ['Learn a monologue <em>part by part</em>', 'One short part at a time, until you know it by heart.'],
+      voices: ['A <em>different voice</em> for every character', 'Acted studio voices are part of Premium.'],
+    },
+    tr: {
+      rehearsal: ['<em>Sahne partnerin</em> hep yanında', 'Uygulama diğer rolleri sesli okur, senin repliğini bekler.'],
+      ready: ['Metnin yok mu? <em>Bir oyun seç</em>', 'Provaya hazır oyunlar, sahneler ve tiratlar.'],
+      add: ['Ya da <em>kendi metnini</em> ekle', 'PDF, fotoğraf, Word, Final Draft ya da yapıştırılan metin.'],
+      tools: ['Repliklerini <em>adım adım</em> gizle', 'Önce hepsi, sonra ilk kelime, ilk harf, en son hiçbiri.'],
+      memorize: ['Tiradı <em>bölüm bölüm</em> ezberle', 'Her seferinde kısa bir bölüm, ezberleyene kadar.'],
+      voices: ['Her karaktere <em>ayrı bir ses</em>', 'Oynanmış stüdyo sesleri Premium’a dahildir.'],
+    },
+  };
+  const params = new URLSearchParams(location.search);
+  const lang = params.get('lang') || 'en', shot = params.get('shot') || 'rehearsal';
+  const title = document.getElementById('title');
+  document.documentElement.lang = lang;
+  document.body.classList.toggle('violet', VIOLET.includes(shot));
+  title.innerHTML = CAPTIONS[lang][shot][0];
+  document.getElementById('sub').textContent = CAPTIONS[lang][shot][1];
+  const img = document.getElementById('shot');
+  img.src = `/screens/${lang}/${shot}.png`;
+  window.ready = Promise.all([img.decode(), document.fonts.ready]).then(() => {
+    // A long caption gets a smaller font so it stays clear of the phone.
+    for (let size = 116; document.querySelector('.caption').getBoundingClientRect().bottom > 590 && size > 80;) {
+      title.style.fontSize = `${size -= 4}px`;
+    }
+  });
+</script>
+</body>
+</html>
