@@ -1,0 +1,41 @@
+name: App Store products
+
+# Shows, and by hand creates, the App Store subscriptions in ios/scripts/app_store_products.json with
+# the App Store Connect API key of the TestFlight build. A push only shows the plan; products are
+# created only when "apply" is chosen by hand, because a product ID can never be used twice.
+
+on:
+  push:
+    paths:
+      - '.github/workflows/app-store-products.yml'
+      - 'ios/scripts/app_store_products.*'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'plan: what exists and what apply would create; apply: create it'
+        type: choice
+        options: [plan, apply]
+        default: plan
+
+permissions:
+  contents: read
+
+jobs:
+  products:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BUNDLE_ID: com.memoeverything.app
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+      MODE: ${{ inputs.mode || 'plan' }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: App Store subscriptions
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet pyjwt cryptography
+          "$RUNNER_TEMP/venv/bin/python" ios/scripts/app_store_products.py "$MODE"
