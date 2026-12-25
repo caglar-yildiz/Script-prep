@@ -419,7 +419,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             int[] bars = systemInsets(insets);
             top.setPadding(ui.dp(22) + bars[0], ui.dp(8) + bars[1], ui.dp(22) + bars[2], ui.dp(22));
-            bottom.setPadding(ui.dp(12), ui.dp(12), ui.dp(12), ui.dp(16) + bars[3]);
+            bottom.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(16) + bars[3]);
             return insets;
         });
         setContentView(root);
@@ -442,6 +442,8 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         tool.addView(ui.icon(drawable, Color.WHITE, 26));
         TextView name = ui.text(getString(label), Ui.Type.CAPTION, Color.WHITE);
         name.setTypeface(Ui.MEDIUM);
+        // Four controls share the row: one long word must still fit on a narrow phone.
+        name.setTextSize(11);
         name.setGravity(Gravity.CENTER);
         tool.addView(name, ui.spaced(4));
         tool.setContentDescription(getString(label));

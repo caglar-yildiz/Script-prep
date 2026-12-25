@@ -706,8 +706,8 @@
 "video_hint_recording" = "Aufnahme läuft · tippe auf den Text, um weiterzugehen";
 "video_hint_recording_hands_free" = "Aufnahme läuft · weiter am Ende deiner Replik oder per Tippen";
 "video_next_line" = "Nächste Replik";
-"video_partner_off" = "Partnerstimme aus";
-"video_partner_on" = "Partnerstimme an";
+"video_partner_off" = "Partner aus";
+"video_partner_on" = "Partner an";
 "video_permission" = "Für dein Self-Tape braucht die App Zugriff auf Kamera und Mikrofon.";
 "video_record" = "Aufnahme starten";
 "video_record_failed" = "Das Video konnte nicht aufgenommen werden. Versuche es erneut.";

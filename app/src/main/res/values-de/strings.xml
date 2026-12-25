@@ -194,8 +194,8 @@
     <string name="video_hands_free_failed">Deine Stimme war nicht zu verfolgen. Diese Aufnahme geht per Tippen weiter.</string>
     <string name="video_record">Aufnahme starten</string>
     <string name="video_stop">Aufnahme beenden</string>
-    <string name="video_partner_on">Partnerstimme an</string>
-    <string name="video_partner_off">Partnerstimme aus</string>
+    <string name="video_partner_on">Partner an</string>
+    <string name="video_partner_off">Partner aus</string>
     <string name="video_permission">Für dein Self-Tape braucht die App Zugriff auf Kamera und Mikrofon.</string>
     <string name="video_allow">Zugriff erlauben</string>
     <string name="video_finished_role">Ende</string>

@@ -636,7 +636,7 @@ struct VideoView: View {
             }
             .padding(.top, 12)
         }
-        .padding(EdgeInsets(top: 16, leading: 12, bottom: 16, trailing: 12))
+        .padding(EdgeInsets(top: 16, leading: 8, bottom: 16, trailing: 8))
         .frame(maxWidth: .infinity)
         .background(Self.panel.ignoresSafeArea(edges: .bottom))
     }
@@ -645,7 +645,10 @@ struct VideoView: View {
         Button(action: action) {
             VStack(spacing: 6) {
                 Icon(name: icon, color: .white, size: 26)
-                Styled(L(label), .label, .white).multilineTextAlignment(.center).lineLimit(2)
+                // Four controls share the row: one long word must still fit on a narrow phone.
+                Text(L(label)).font(.app(11, .medium)).foregroundColor(.white)
+                    .multilineTextAlignment(.center).lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, minHeight: 64)
             .contentShape(Rectangle())
