@@ -426,12 +426,6 @@
 "photo_title" = "Text from photos";
 "photo_too_many" = "Only the first %1$d photos are read.";
 "plan_best_value" = "Best value";
-"tier_premium" = "Premium";
-"tier_plus" = "Premium Plus";
-"tier_premium_detail" = "Studio voices for 2 scripts a month";
-"tier_plus_detail" = "Studio voices for 5 scripts a month";
-"premium_upgrade" = "Upgrade to Premium Plus";
-"premium_plus_active_title" = "Premium Plus is active";
 "plan_monthly" = "Monthly";
 "plan_yearly" = "Yearly";
 "playing" = "Then it’s your turn.";
@@ -443,6 +437,7 @@
 "premium_headline" = "Rehearse like you have a full cast";
 "premium_now_off" = "Back on the Free plan";
 "premium_now_on" = "Premium enabled";
+"premium_plus_active_title" = "Premium Plus is active";
 "premium_review" = "Lines you got stuck on";
 "premium_review_description" = "See the hard ones and work on them alone";
 "premium_switch_off" = "Back to Free";
@@ -450,6 +445,7 @@
 "premium_tab" = "Premium";
 "premium_test_description" = "Purchases aren’t connected to the App Store yet. In this development build you can switch plans here to try both experiences.";
 "premium_test_title" = "Test mode";
+"premium_upgrade" = "Upgrade to Premium Plus";
 "premium_video" = "Record on camera";
 "premium_video_description" = "Self-tape with a teleprompter";
 "premium_voice_cue" = "Hands-free";
@@ -649,6 +645,10 @@
 "text_section" = "Scene";
 "text_team_open_detail" = "Roles, members and recording your lines";
 "tidy_partial" = "Pages tidied by AI: %1$d of %2$d. It could not be reached for the rest, so they are as the phone read them, covers and prefaces included. Import again later to tidy them all.";
+"tier_plus" = "Premium Plus";
+"tier_plus_detail" = "Studio voices for 5 scripts a month";
+"tier_premium" = "Premium";
+"tier_premium_detail" = "Studio voices for 2 scripts a month";
 "tip_flow_body" = "Voice, speed and the list of all lines are here, without leaving the scene.";
 "tip_flow_title" = "Tools";
 "tip_hands_free_body" = "With Premium, the app listens while you say your line and moves on when you finish, so you can rehearse without touching the phone.";

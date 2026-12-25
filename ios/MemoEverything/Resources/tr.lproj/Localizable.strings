@@ -426,12 +426,6 @@
 "photo_title" = "Fotoğraftan metin";
 "photo_too_many" = "Yalnızca ilk %1$d fotoğraf okunur.";
 "plan_best_value" = "En avantajlı";
-"tier_premium" = "Premium";
-"tier_plus" = "Premium Plus";
-"tier_premium_detail" = "Ayda 2 senaryo için stüdyo sesleri";
-"tier_plus_detail" = "Ayda 5 senaryo için stüdyo sesleri";
-"premium_upgrade" = "Premium Plus’a yükselt";
-"premium_plus_active_title" = "Premium Plus aktif";
 "plan_monthly" = "Aylık";
 "plan_yearly" = "Yıllık";
 "playing" = "Bitince sıra sana gelecek.";
@@ -443,6 +437,7 @@
 "premium_headline" = "Tüm oyuncu kadrosu yanındaymış gibi çalış";
 "premium_now_off" = "Ücretsiz plana dönüldü";
 "premium_now_on" = "Premium açıldı";
+"premium_plus_active_title" = "Premium Plus aktif";
 "premium_review" = "Takıldığın replikler";
 "premium_review_description" = "Zorlandıklarını gör ve ayrı çalış";
 "premium_switch_off" = "Ücretsiz plana dön";
@@ -450,6 +445,7 @@
 "premium_tab" = "Premium";
 "premium_test_description" = "Satın alma henüz App Store’a bağlı değil. Bu geliştirme sürümünde planı buradan değiştirerek iki deneyimi de deneyebilirsin.";
 "premium_test_title" = "Test modu";
+"premium_upgrade" = "Premium Plus’a yükselt";
 "premium_video" = "Kameraya çek";
 "premium_video_description" = "Teleprompter ile self-tape";
 "premium_voice_cue" = "Eller serbest";
@@ -649,6 +645,10 @@
 "text_section" = "Bölüm";
 "text_team_open_detail" = "Roller, üyeler ve repliklerini kaydetme";
 "tidy_partial" = "Yapay zekâ %2$d sayfanın yalnızca %1$d tanesini düzenleyebildi: kalanlara ulaşamadığı için onlar telefonun okuduğu gibi, kapak ve önsöz dahil geldi. Hepsini düzenletmek için daha sonra yeniden içe aktar.";
+"tier_plus" = "Premium Plus";
+"tier_plus_detail" = "Ayda 5 senaryo için stüdyo sesleri";
+"tier_premium" = "Premium";
+"tier_premium_detail" = "Ayda 2 senaryo için stüdyo sesleri";
 "tip_flow_body" = "Ses, hız ve bütün repliklerin listesi burada; sahneden çıkman gerekmez.";
 "tip_flow_title" = "Araçlar";
 "tip_hands_free_body" = "Premium ile sen repliğini söylerken uygulama dinler, bitirince ilerler; telefona dokunmadan prova yaparsın.";

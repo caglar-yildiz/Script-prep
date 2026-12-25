@@ -426,12 +426,6 @@
 "photo_title" = "Testo da foto";
 "photo_too_many" = "Vengono lette solo le prime %1$d foto.";
 "plan_best_value" = "Più conveniente";
-"tier_premium" = "Premium";
-"tier_plus" = "Premium Plus";
-"tier_premium_detail" = "Voci da studio per 2 copioni al mese";
-"tier_plus_detail" = "Voci da studio per 5 copioni al mese";
-"premium_upgrade" = "Passa a Premium Plus";
-"premium_plus_active_title" = "Premium Plus è attivo";
 "plan_monthly" = "Mensile";
 "plan_yearly" = "Annuale";
 "playing" = "Poi tocca a te.";
@@ -443,6 +437,7 @@
 "premium_headline" = "Prova come se avessi tutto il cast";
 "premium_now_off" = "Di nuovo nel piano Gratis";
 "premium_now_on" = "Premium attivato";
+"premium_plus_active_title" = "Premium Plus è attivo";
 "premium_review" = "Battute difficili";
 "premium_review_description" = "Vedi quelle difficili e provale a parte";
 "premium_switch_off" = "Torna a Gratis";
@@ -450,6 +445,7 @@
 "premium_tab" = "Premium";
 "premium_test_description" = "Gli acquisti non sono ancora collegati all’App Store. In questa versione di sviluppo puoi cambiare piano qui per provare entrambe le esperienze.";
 "premium_test_title" = "Modalità di prova";
+"premium_upgrade" = "Passa a Premium Plus";
 "premium_video" = "Registra con la camera";
 "premium_video_description" = "Self-tape con teleprompter";
 "premium_voice_cue" = "Mani libere";
@@ -649,6 +645,10 @@
 "text_section" = "Scena";
 "text_team_open_detail" = "Ruoli, membri e registrazione delle tue battute";
 "tidy_partial" = "L’IA ha sistemato solo %1$d pagine su %2$d: per le altre non era raggiungibile, quindi restano come le ha lette il telefono, copertina e prefazione comprese. Importa di nuovo più tardi per sistemarle tutte.";
+"tier_plus" = "Premium Plus";
+"tier_plus_detail" = "Voci da studio per 5 copioni al mese";
+"tier_premium" = "Premium";
+"tier_premium_detail" = "Voci da studio per 2 copioni al mese";
 "tip_flow_body" = "Voce, velocità ed elenco delle battute sono qui, senza uscire dalla scena.";
 "tip_flow_title" = "Strumenti";
 "tip_hands_free_body" = "Con Premium l’app ascolta mentre dici la battuta e va avanti quando finisci, così provi senza toccare il telefono.";

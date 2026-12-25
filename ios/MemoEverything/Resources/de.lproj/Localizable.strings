@@ -426,12 +426,6 @@
 "photo_title" = "Text aus Fotos";
 "photo_too_many" = "Nur die ersten %1$d Fotos werden gelesen.";
 "plan_best_value" = "Am günstigsten";
-"tier_premium" = "Premium";
-"tier_plus" = "Premium Plus";
-"tier_premium_detail" = "Studiostimmen für 2 Texte im Monat";
-"tier_plus_detail" = "Studiostimmen für 5 Texte im Monat";
-"premium_upgrade" = "Auf Premium Plus upgraden";
-"premium_plus_active_title" = "Premium Plus ist aktiv";
 "plan_monthly" = "Monatlich";
 "plan_yearly" = "Jährlich";
 "playing" = "Danach bist du dran.";
@@ -443,6 +437,7 @@
 "premium_headline" = "Probe, als hättest du das ganze Ensemble";
 "premium_now_off" = "Wieder im kostenlosen Tarif";
 "premium_now_on" = "Premium aktiviert";
+"premium_plus_active_title" = "Premium Plus ist aktiv";
 "premium_review" = "Repliken, bei denen du stockst";
 "premium_review_description" = "Sieh die schwierigen und übe sie einzeln";
 "premium_switch_off" = "Zurück zu Kostenlos";
@@ -450,6 +445,7 @@
 "premium_tab" = "Premium";
 "premium_test_description" = "Käufe sind noch nicht mit dem App Store verbunden. In dieser Entwicklungsversion kannst du hier den Tarif wechseln, um beide Varianten auszuprobieren.";
 "premium_test_title" = "Testmodus";
+"premium_upgrade" = "Auf Premium Plus upgraden";
 "premium_video" = "Mit der Kamera aufnehmen";
 "premium_video_description" = "Self-Tape mit Teleprompter";
 "premium_voice_cue" = "Freihändig";
@@ -649,6 +645,10 @@
 "text_section" = "Szene";
 "text_team_open_detail" = "Rollen, Mitglieder und deine Texte aufnehmen";
 "tidy_partial" = "Die KI hat nur %1$d von %2$d Seiten überarbeitet: Für die übrigen war sie nicht erreichbar, sie stehen so da, wie das Telefon sie gelesen hat, samt Titelblatt und Vorwort. Importiere später erneut, um alle zu überarbeiten.";
+"tier_plus" = "Premium Plus";
+"tier_plus_detail" = "Studiostimmen für 5 Texte im Monat";
+"tier_premium" = "Premium";
+"tier_premium_detail" = "Studiostimmen für 2 Texte im Monat";
 "tip_flow_body" = "Stimme, Tempo und alle Repliken findest du hier, ohne die Szene zu verlassen.";
 "tip_flow_title" = "Werkzeuge";
 "tip_hands_free_body" = "Mit Premium hört die App zu, während du deine Replik sprichst, und geht weiter, wenn du fertig bist – du probst, ohne das Telefon zu berühren.";
