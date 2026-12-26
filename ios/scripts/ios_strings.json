@@ -214,5 +214,23 @@
     "fr": "Renouvellement automatique jusqu’à résiliation. Résilie quand tu veux dans les réglages de ton identifiant Apple.",
     "pt": "Renova sozinha até você cancelar. Cancele quando quiser nos ajustes do seu ID Apple.",
     "it": "Si rinnova da solo finché non annulli. Annulla quando vuoi nelle impostazioni del tuo ID Apple."
+  },
+  "video_hands_free_unsupported": {
+    "en": "Speech recognition is not available on this iPhone right now. Move on by touch.",
+    "tr": "Konuşma tanıma şu anda bu iPhone’da kullanılamıyor. Dokunarak ilerle.",
+    "es": "El reconocimiento de voz no está disponible ahora en este iPhone. Avanza tocando.",
+    "de": "Die Spracherkennung ist auf diesem iPhone gerade nicht verfügbar. Geh per Tippen weiter.",
+    "fr": "La reconnaissance vocale n’est pas disponible sur cet iPhone pour le moment. Avance au toucher.",
+    "pt": "O reconhecimento de fala não está disponível neste iPhone agora. Avance por toque.",
+    "it": "Il riconoscimento vocale non è al momento disponibile su questo iPhone. Vai avanti al tocco."
+  },
+  "video_hands_free_permission": {
+    "en": "Hands-free self-tapes need speech recognition. Allow it for Memo Everything in the iPhone’s Settings.",
+    "tr": "Eller serbest çekim için konuşma tanıma izni gerekiyor. iPhone Ayarları’nda Memo Everything için izin ver.",
+    "es": "Las tomas manos libres necesitan el reconocimiento de voz. Permítelo para Memo Everything en los Ajustes del iPhone.",
+    "de": "Freihändige Aufnahmen brauchen die Spracherkennung. Erlaube sie für Memo Everything in den iPhone-Einstellungen.",
+    "fr": "Les prises mains libres ont besoin de la reconnaissance vocale. Autorise-la pour Memo Everything dans les Réglages de l’iPhone.",
+    "pt": "As gravações com mãos livres precisam do reconhecimento de fala. Permita para o Memo Everything nos Ajustes do iPhone.",
+    "it": "Le riprese a mani libere richiedono il riconoscimento vocale. Consentilo per Memo Everything nelle Impostazioni dell’iPhone."
   }
 }

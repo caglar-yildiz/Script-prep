@@ -1,6 +1,7 @@
 import AVFoundation
 import MemoCore
 import Photos
+import Speech
 import SwiftUI
 
 /// What camera practice needs to know about the scene.
@@ -19,6 +20,8 @@ struct VideoSetup {
 /// Premium camera practice: a self-tape with a teleprompter; partner lines are read aloud.
 final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecordingDelegate {
     private static let tailSeconds = 2.0
+    /// Whether the actor's lines move on by voice; kept for the next take.
+    private static let handsFreeKey = "video_hands_free"
 
     @Published var position = 0
     @Published var recording = false
@@ -26,6 +29,7 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
     @Published var elapsed = 0
     @Published var front = true
     @Published var partnerAudio = true
+    @Published var handsFree = false
     @Published var permissionNeeded = false
     @Published var saved: URL?
     @Published var message: String?
@@ -34,6 +38,7 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
     let session = AVCaptureSession()
     private let output = AVCaptureMovieFileOutput()
     private let queue = DispatchQueue(label: "camera.session")
+    private let listener = TakeListener()
     private let voice = DeviceVoiceController()
     private var neural: NeuralVoiceController?
     private var activeUtterance: String?
@@ -46,6 +51,9 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
     init(setup: VideoSetup) {
         self.setup = setup
         super.init()
+        handsFree = UserDefaults.standard.bool(forKey: Self.handsFreeKey) && HandsFreeController.isAuthorized
+        listener.onLineSaid = { [weak self] in self?.advance() }
+        listener.onUnavailable = { [weak self] in self?.handsFreeFailed() }
         if setup.aiVoice {
             neural = NeuralVoiceController.shared
             neural?.load()
@@ -116,6 +124,9 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
             if !self.configured, self.session.canAddOutput(self.output) {
                 self.session.addOutput(self.output)
                 self.configured = true
+                if self.session.canAddOutput(self.listener.output) {
+                    self.session.addOutput(self.listener.output)
+                }
             }
             if let connection = self.output.connection(with: .video) {
                 if connection.isVideoOrientationSupported {
@@ -200,6 +211,7 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
             self.output.startRecording(to: file, recordingDelegate: self)
         }
         readIfPartner()
+        listenIfNeeded()
     }
 
     func stopRecording(showResult: Bool) {
@@ -208,6 +220,7 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
         timer?.invalidate()
         timer = nil
         stopSpeech()
+        listener.pause()
         queue.async {
             if self.output.isRecording {
                 self.output.stopRecording()
@@ -301,6 +314,60 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
             readIfPartner()
             prefetchNext()
         }
+        listenIfNeeded()
+    }
+
+    // MARK: Hands-free
+
+    /// By touch or hands-free; it can also change in the middle of a take.
+    func toggleHandsFree() {
+        if handsFree {
+            setHandsFree(false)
+            listener.pause()
+            return
+        }
+        if !(SFSpeechRecognizer(locale: setup.language.locale)?.isAvailable ?? false) {
+            message = L("video_hands_free_unsupported")
+            return
+        }
+        HandsFreeController.requestPermission { granted in
+            if granted {
+                self.setHandsFree(true)
+                self.listenIfNeeded()
+            } else {
+                self.message = L("video_hands_free_permission")
+            }
+        }
+    }
+
+    private func setHandsFree(_ on: Bool) {
+        handsFree = on
+        UserDefaults.standard.set(on, forKey: Self.handsFreeKey)
+    }
+
+    /// Follows the line on the prompter unless the app is reading it aloud. With the partner voice
+    /// off, somebody in the room reads those lines, so they are followed too.
+    private func listenIfNeeded() {
+        guard recording, handsFree else {
+            return
+        }
+        // Without its place in the camera session the listener gets no sound.
+        guard listener.output.connection(with: .audio) != nil else {
+            handsFreeFailed()
+            return
+        }
+        if position < setup.lines.count && activeUtterance == nil {
+            listener.listen(setup.lines[position].text, locale: setup.language.locale)
+        } else {
+            listener.pause()
+        }
+    }
+
+    /// The take goes on by touch; the choice is kept for the next time.
+    private func handsFreeFailed() {
+        listener.pause()
+        handsFree = false
+        message = L("video_hands_free_failed")
     }
 
     func togglePartnerAudio() {
@@ -310,6 +377,10 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
             stopSpeech()
         } else if recording {
             readIfPartner()
+        }
+        if position < setup.lines.count && !isMine(position) {
+            // The actor's own line is already being followed; starting over would forget its beginning.
+            listenIfNeeded()
         }
     }
 
@@ -327,6 +398,8 @@ final class VideoRecorder: NSObject, ObservableObject, AVCaptureFileOutputRecord
                 self.activeUtterance = nil
                 if ok {
                     self.advance()
+                } else {
+                    self.listenIfNeeded()
                 }
             }
         }
@@ -528,18 +601,24 @@ struct VideoView: View {
 
     private var bottom: some View {
         VStack(spacing: 0) {
-            Styled(L(recorder.recording ? "video_hint_recording" : "video_hint"), .caption, Palette.textSecondary)
+            Styled(L((recorder.recording ? "video_hint_recording" : "video_hint") + (recorder.handsFree ? "_hands_free" : "")), .caption, Palette.textSecondary)
                 .multilineTextAlignment(.center)
             if recorder.recording {
                 MemoButton(L("video_next_line"), icon: "ic_next", kind: .primary, fill: true, action: recorder.advance)
                     .padding(.top, 10)
             }
             HStack(spacing: 0) {
-                tool(recorder.partnerAudio ? "ic_volume" : "ic_volume_off",
-                     recorder.partnerAudio ? "video_partner_on" : "video_partner_off", action: recorder.togglePartnerAudio)
-                    .opacity(recorder.setup.hasRoles ? 1 : 0)
-                    .disabled(!recorder.setup.hasRoles)
-                    .accessibilityHidden(!recorder.setup.hasRoles)
+                // Two tools left of the record button, which stays in the middle.
+                HStack(spacing: 0) {
+                    if recorder.setup.hasRoles {
+                        tool(recorder.partnerAudio ? "ic_volume" : "ic_volume_off",
+                             recorder.partnerAudio ? "video_partner_on" : "video_partner_off",
+                             action: recorder.togglePartnerAudio)
+                    }
+                    tool(recorder.handsFree ? "ic_mic" : "ic_touch",
+                         recorder.handsFree ? "tool_hands_free" : "video_by_touch", action: recorder.toggleHandsFree)
+                }
+                .frame(maxWidth: .infinity)
                 Button(action: recorder.toggleRecording) {
                     ZStack {
                         Circle().strokeBorder(Color.white, lineWidth: 4)
@@ -557,7 +636,7 @@ struct VideoView: View {
             }
             .padding(.top, 12)
         }
-        .padding(EdgeInsets(top: 16, leading: 20, bottom: 16, trailing: 20))
+        .padding(EdgeInsets(top: 16, leading: 8, bottom: 16, trailing: 8))
         .frame(maxWidth: .infinity)
         .background(Self.panel.ignoresSafeArea(edges: .bottom))
     }
@@ -566,7 +645,10 @@ struct VideoView: View {
         Button(action: action) {
             VStack(spacing: 6) {
                 Icon(name: icon, color: .white, size: 26)
-                Styled(L(label), .label, .white).multilineTextAlignment(.center).lineLimit(2)
+                // Four controls share the row: one long word must still fit on a narrow phone.
+                Text(L(label)).font(.app(11, .medium)).foregroundColor(.white)
+                    .multilineTextAlignment(.center).lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .frame(maxWidth: .infinity, minHeight: 64)
             .contentShape(Rectangle())

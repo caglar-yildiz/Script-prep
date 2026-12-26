@@ -188,6 +188,11 @@
     <string name="video_next_line">Next line</string>
     <string name="video_hint">Partners are read aloud. After your line, tap the prompter or Next line.</string>
     <string name="video_hint_recording">Recording · tap the prompter to move on</string>
+    <string name="video_by_touch">By touch</string>
+    <string name="video_hint_hands_free">The app listens and moves on when you finish your line. Take your pauses.</string>
+    <string name="video_hint_recording_hands_free">Recording · moves on when your line ends, or tap the prompter</string>
+    <string name="video_hands_free_unsupported">This phone cannot listen while it films. It needs Android 13 or later; move on by touch.</string>
+    <string name="video_hands_free_failed">Could not follow your voice. This take goes on by touch.</string>
     <string name="video_record">Start recording</string>
     <string name="video_stop">Stop recording</string>
     <string name="video_partner_on">Partner voice on</string>
