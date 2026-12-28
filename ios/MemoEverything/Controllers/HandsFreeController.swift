@@ -1,4 +1,5 @@
 import AVFoundation
+import MemoCore
 import Speech
 
 protocol HandsFreeListener: AnyObject {
@@ -24,7 +25,7 @@ final class HandsFreeController {
     private var task: SFSpeechRecognitionTask?
     private weak var listener: Listener?
     private var token = 0
-    private var best = ""
+    private var heard = HeardText()
     private var timer: Timer?
     /// Gets the sound as it comes in, on the audio thread.
     var onSound: ((AVAudioPCMBuffer) -> Void)?
@@ -60,7 +61,7 @@ final class HandsFreeController {
         token += 1
         let current = token
         listener = target
-        best = ""
+        heard.clear()
         guard Self.isAuthorized else {
             listener = nil
             target.onFailure(permanent: true)
@@ -115,9 +116,8 @@ final class HandsFreeController {
         }
         if let result {
             let text = result.bestTranscription.formattedString
-            if !text.isEmpty && text != best {
-                best = text
-                target.onPartial(text)
+            if heard.partial(text) {
+                target.onPartial(heard.all)
                 restartTimer(Self.silenceSeconds, token: current)
             }
             if result.isFinal {
@@ -126,7 +126,7 @@ final class HandsFreeController {
             }
         }
         if error != nil {
-            if best.isEmpty {
+            if heard.all.isEmpty {
                 end()
                 target.onSilence()
             } else {
@@ -146,7 +146,7 @@ final class HandsFreeController {
         guard current == token, let target = listener else {
             return
         }
-        let heard = best
+        let heard = heard.all
         end()
         if heard.isEmpty {
             target.onSilence()

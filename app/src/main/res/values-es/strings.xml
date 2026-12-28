@@ -191,6 +191,11 @@
     <string name="video_next_line">Siguiente réplica</string>
     <string name="video_hint">Las réplicas del compañero se leen en voz alta. Después de la tuya, toca el texto o Siguiente réplica.</string>
     <string name="video_hint_recording">Grabando · toca el texto para avanzar</string>
+    <string name="video_by_touch">Al tocar</string>
+    <string name="video_hint_hands_free">La app escucha y avanza cuando terminas tu réplica. Haz tus pausas con calma.</string>
+    <string name="video_hint_recording_hands_free">Grabando · avanza al terminar tu réplica, o toca el texto</string>
+    <string name="video_hands_free_unsupported">Este teléfono no puede escuchar mientras graba. Necesita Android 13 o posterior; avanza tocando.</string>
+    <string name="video_hands_free_failed">No se pudo seguir tu voz. Esta toma continúa al tocar.</string>
     <string name="video_record">Empezar a grabar</string>
     <string name="video_stop">Detener grabación</string>
     <string name="video_partner_on">Voz del otro: sí</string>

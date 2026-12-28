@@ -191,6 +191,11 @@
     <string name="video_next_line">Próxima fala</string>
     <string name="video_hint">As falas do parceiro são lidas em voz alta. Depois da sua, toque no texto ou em Próxima fala.</string>
     <string name="video_hint_recording">Gravando · toque no texto para avançar</string>
+    <string name="video_by_touch">Por toque</string>
+    <string name="video_hint_hands_free">O app escuta e avança quando você termina sua fala. Faça suas pausas à vontade.</string>
+    <string name="video_hint_recording_hands_free">Gravando · avança no fim da sua fala, ou toque no texto</string>
+    <string name="video_hands_free_unsupported">Este celular não consegue escutar enquanto filma. É preciso Android 13 ou mais recente; avance por toque.</string>
+    <string name="video_hands_free_failed">Não foi possível acompanhar sua voz. Esta gravação continua por toque.</string>
     <string name="video_record">Começar a gravar</string>
     <string name="video_stop">Parar a gravação</string>
     <string name="video_partner_on">Voz do outro ligada</string>

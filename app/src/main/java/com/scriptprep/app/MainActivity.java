@@ -117,6 +117,8 @@ public final class MainActivity extends Activity {
     private static final double LINE_SAID = 0.6;
     private static final double LINE_CLEAN = 0.8;
     private static final int LISTEN_RETRIES = 6;
+    /** Most of a line was heard but not its end: a silence this long after that still moves on. */
+    private static final int UNSURE_END_MILLIS = 3000;
     private enum Screen { HOME, SOURCE, NEW_TEXT, EDITOR, SECTIONS, SETUP, READER, REHEARSAL, VOICES, SETTINGS, VOICE_SETTINGS, ACCOUNT, PREMIUM, LINES, NOTES,
         READY, READY_PLAY, READY_ROLE, READY_MONOLOGUE, MEMORIZE }
     private enum SpeechState { LOADING, READY, UNAVAILABLE }
@@ -152,7 +154,10 @@ public final class MainActivity extends Activity {
     private Billing billing;
     private boolean listening;
     private boolean listeningPaused;
-    private String heardSoFar = "";
+    private final HeardText heardText = new HeardText();
+    /** Moves on once the end of the line was heard and nothing followed. */
+    private Runnable lineEnd;
+    private double bestCoverage;
     private int listenAttempts;
     private TextView heardView;
     private final Map<String, Scene> parsedCache = new HashMap<>();
@@ -4761,7 +4766,7 @@ public final class MainActivity extends Activity {
         footer.addView(hint, Ui.matchWidth());
         if (listens) {
             heardView = hint;
-            updateListeningPanel("");
+            updateListeningPanel();
             if (listeningPaused) {
                 LinearLayout again = ui.button(getString(R.string.listen_again), R.drawable.ic_mic, Kind.TEXT, view -> {
                     listenIfNeeded();
@@ -6536,7 +6541,9 @@ public final class MainActivity extends Activity {
         if (!handsFreeEnabled() || !rehearsalActive() || screen != Screen.REHEARSAL || !isMyTurn()) {
             return;
         }
-        heardSoFar = "";
+        cancelLineEnd();
+        heardText.clear();
+        bestCoverage = 0;
         listenAttempts = 0;
         listeningPaused = false;
         startListening();
@@ -6557,14 +6564,15 @@ public final class MainActivity extends Activity {
                 if (!stale()) {
                     listening = true;
                     listeningPaused = false;
-                    updateListeningPanel("");
+                    updateListeningPanel();
                 }
             }
 
             @Override
             public void onPartial(String text) {
-                if (!stale()) {
-                    updateListeningPanel(text);
+                if (!stale() && heardText.partial(text)) {
+                    updateListeningPanel();
+                    awaitLineEnd(target, false);
                 }
             }
 
@@ -6579,14 +6587,14 @@ public final class MainActivity extends Activity {
                 if (stale()) {
                     return;
                 }
-                heardSoFar = (heardSoFar + " " + text).trim();
-                double said = HandsFree.coverage(scene.lines.get(target).text, heardSoFar, language.locale);
-                if (said >= LINE_SAID) {
-                    if (said < LINE_CLEAN) {
-                        missedLines.add(target);
-                    }
-                    moveTo(target + 1, true);
-                } else if (++listenAttempts < LISTEN_RETRIES) {
+                heardText.result(text);
+                double said = heardCoverage(target);
+                if (said > bestCoverage) {
+                    // The line is coming along, however many pauses it has.
+                    bestCoverage = said;
+                    listenAttempts = 0;
+                }
+                if (awaitLineEnd(target, true) || ++listenAttempts < LISTEN_RETRIES) {
                     startListening();
                 } else {
                     missedLines.add(target);
@@ -6600,6 +6608,7 @@ public final class MainActivity extends Activity {
                 if (stale()) {
                     return;
                 }
+                heardText.keepRunning();
                 if (++listenAttempts < LISTEN_RETRIES) {
                     startListening();
                 } else {
@@ -6614,6 +6623,7 @@ public final class MainActivity extends Activity {
                     return;
                 }
                 if (permanent) {
+                    cancelLineEnd();
                     preferences.edit().putBoolean(HANDS_FREE_PREFERENCE, false).apply();
                     notifyUser(R.string.hands_free_permission);
                     render();
@@ -6630,6 +6640,45 @@ public final class MainActivity extends Activity {
         }, language.locale);
     }
 
+    private double heardCoverage(int target) {
+        return HandsFree.coverage(scene.lines.get(target).text, heardText.all(), language.locale);
+    }
+
+    /**
+     * Moves on shortly after the end of the line was heard, unless more words come. When a result
+     * ends with most of the line but not its last words, the actor may be holding a pause or may
+     * have ended it differently: only a long silence then moves on. False when neither is the case.
+     */
+    private boolean awaitLineEnd(int target, boolean result) {
+        int pause = LineEnd.pauseAfter(scene.lines.get(target).text, heardText.all(), language.locale);
+        if (pause == LineEnd.NOT_YET && result && heardCoverage(target) >= LINE_SAID) {
+            pause = UNSURE_END_MILLIS;
+        }
+        cancelLineEnd();
+        if (pause == LineEnd.NOT_YET) {
+            return false;
+        }
+        lineEnd = () -> {
+            lineEnd = null;
+            if (target != position || screen != Screen.REHEARSAL || !handsFreeEnabled() || !rehearsalActive()) {
+                return;
+            }
+            if (heardCoverage(target) < LINE_CLEAN) {
+                missedLines.add(target);
+            }
+            moveTo(target + 1, true);
+        };
+        main.postDelayed(lineEnd, pause);
+        return true;
+    }
+
+    private void cancelLineEnd() {
+        if (lineEnd != null) {
+            main.removeCallbacks(lineEnd);
+            lineEnd = null;
+        }
+    }
+
     private void pauseListening() {
         listening = false;
         listeningPaused = true;
@@ -6639,16 +6688,17 @@ public final class MainActivity extends Activity {
     private void stopListening() {
         listening = false;
         listeningPaused = false;
+        cancelLineEnd();
         if (handsFree != null) {
             handsFree.stop();
         }
     }
 
-    private void updateListeningPanel(String partial) {
+    private void updateListeningPanel() {
         if (heardView == null) {
             return;
         }
-        String heard = (heardSoFar + " " + partial).trim();
+        String heard = heardText.all();
         heardView.setText(listeningPaused ? getString(R.string.listening_paused)
             : heard.isEmpty() ? getString(R.string.listening) : getString(R.string.heard, heard));
     }

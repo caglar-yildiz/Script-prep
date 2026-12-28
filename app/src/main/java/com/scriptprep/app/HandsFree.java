@@ -2,7 +2,10 @@ package com.scriptprep.app;
 
 import android.content.Context;
 import android.content.Intent;
+import android.media.AudioFormat;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.ParcelFileDescriptor;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
@@ -28,6 +31,9 @@ final class HandsFree {
 
         void onHeard(String text);
 
+        /** One stretch of speech is done and listening goes on (only with a sound source). */
+        default void onSegment(String text) {}
+
         /** Nothing recognisable was said before the recogniser gave up. */
         void onSilence();
 
@@ -49,6 +55,14 @@ final class HandsFree {
     }
 
     void start(Listener target, Locale language) {
+        start(target, language, null);
+    }
+
+    /**
+     * Listens to {@code sound} (16 kHz, 16-bit, mono) instead of opening the microphone, which
+     * Android 13 and later can do; the caller closes it. Null listens to the microphone.
+     */
+    void start(Listener target, Locale language, ParcelFileDescriptor sound) {
         stop();
         if (recognizer == null) {
             recognizer = SpeechRecognizer.createSpeechRecognizer(context);
@@ -63,6 +77,14 @@ final class HandsFree {
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS, 1800L)
             .putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, 1500L)
             .putExtra(RecognizerIntent.EXTRA_CALLING_PACKAGE, context.getPackageName());
+        if (sound != null && Build.VERSION.SDK_INT >= 33) {
+            // One session until the sound is closed, so a pause does not end it.
+            intent.putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE, sound)
+                .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_CHANNEL_COUNT, 1)
+                .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_ENCODING, AudioFormat.ENCODING_PCM_16BIT)
+                .putExtra(RecognizerIntent.EXTRA_AUDIO_SOURCE_SAMPLING_RATE, TakeListener.SAMPLE_RATE)
+                .putExtra(RecognizerIntent.EXTRA_SEGMENTED_SESSION, RecognizerIntent.EXTRA_AUDIO_SOURCE);
+        }
         try {
             recognizer.startListening(intent);
         } catch (RuntimeException error) {
@@ -112,7 +134,7 @@ final class HandsFree {
         return matched / (double) wanted.size();
     }
 
-    private static List<String> words(String text, Locale language) {
+    static List<String> words(String text, Locale language) {
         // Accents and the Turkish dotless i are folded so small recognition differences still match.
         String folded = Normalizer.normalize(text.toLowerCase(language), Normalizer.Form.NFD)
             .replaceAll("\\p{M}+", "").replace('ı', 'i');
@@ -189,6 +211,21 @@ final class HandsFree {
         public void onPartialResults(Bundle results) {
             if (current()) {
                 target.onPartial(first(results));
+            }
+        }
+
+        @Override
+        public void onSegmentResults(Bundle results) {
+            if (current()) {
+                target.onSegment(first(results));
+            }
+        }
+
+        @Override
+        public void onEndOfSegmentedSession() {
+            if (current()) {
+                listener = null;
+                target.onSilence();
             }
         }
 

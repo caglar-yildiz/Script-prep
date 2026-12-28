@@ -187,6 +187,11 @@
     <string name="video_next_line">Sonraki replik</string>
     <string name="video_hint">Partner replikleri sesli okunur. Kendi repliğinden sonra metne ya da Sonraki replik’e dokun.</string>
     <string name="video_hint_recording">Kaydediliyor · ilerlemek için metne dokun</string>
+    <string name="video_by_touch">Dokunarak</string>
+    <string name="video_hint_hands_free">Repliğini bitirince kendiliğinden ilerler. Es verebilirsin, bitmeden geçmez.</string>
+    <string name="video_hint_recording_hands_free">Kaydediliyor · replik bitince ilerler, metne de dokunabilirsin</string>
+    <string name="video_hands_free_unsupported">Bu telefon çekim sırasında dinleyemiyor. Android 13 veya üzeri gerekir; dokunarak ilerle.</string>
+    <string name="video_hands_free_failed">Sesin takip edilemedi. Bu çekim dokunarak devam ediyor.</string>
     <string name="video_record">Kaydı başlat</string>
     <string name="video_stop">Kaydı durdur</string>
     <string name="video_partner_on">Karşı ses açık</string>

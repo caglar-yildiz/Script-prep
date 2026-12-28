@@ -191,6 +191,11 @@
     <string name="video_next_line">Battuta successiva</string>
     <string name="video_hint">Le battute del partner vengono lette ad alta voce. Dopo la tua, tocca il testo o Battuta successiva.</string>
     <string name="video_hint_recording">Registrazione · tocca il testo per andare avanti</string>
+    <string name="video_by_touch">Al tocco</string>
+    <string name="video_hint_hands_free">L’app ascolta e va avanti quando finisci la battuta. Prenditi le tue pause.</string>
+    <string name="video_hint_recording_hands_free">Registrazione · avanza a fine battuta, oppure tocca il testo</string>
+    <string name="video_hands_free_unsupported">Questo telefono non può ascoltare mentre filma. Serve Android 13 o successivo; vai avanti al tocco.</string>
+    <string name="video_hands_free_failed">Impossibile seguire la tua voce. Questa ripresa continua al tocco.</string>
     <string name="video_record">Avvia registrazione</string>
     <string name="video_stop">Interrompi registrazione</string>
     <string name="video_partner_on">Voce partner attiva</string>

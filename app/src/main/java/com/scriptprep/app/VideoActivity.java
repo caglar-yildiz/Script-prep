@@ -12,6 +12,7 @@ import android.content.ContentResolver;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.SurfaceTexture;
@@ -52,6 +53,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.ChecksSdkIntAtLeast;
+
 import java.io.File;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
@@ -67,6 +70,8 @@ public final class VideoActivity extends Activity implements TextureView.Surface
     private static final String TAG = "ScriptPrep";
     private static final int PERMISSIONS = 7;
     private static final int TAIL_MILLIS = 2000;
+    /** Whether the actor's lines move on by voice; kept for the next take. */
+    private static final String HANDS_FREE_PREFERENCE = "video_hands_free";
     private static final String EXTRA_TITLE = "title";
     private static final String EXTRA_ROLES = "roles";
     private static final String EXTRA_TEXTS = "texts";
@@ -103,6 +108,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
     private LinearLayout flipButton;
     private TextView countView;
     private LinearLayout audioButton;
+    private LinearLayout modeButton;
     private LinearLayout advanceButton;
     private LinearLayout permissionCard;
 
@@ -133,6 +139,8 @@ public final class VideoActivity extends Activity implements TextureView.Surface
     private String activeUtterance;
     private int utteranceNumber;
     private int position;
+    private boolean handsFree;
+    private TakeListener listener;
 
     static Intent intent(Context context, String title, Scene scene, String role, boolean hasRoles,
                          ScriptLanguage language,
@@ -188,6 +196,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
             partnerAudio = state.getBoolean("partner_audio", true);
             askedPermissions = state.getBoolean("asked_permissions");
         }
+        handsFree = handsFreeSupported() && preferences().getBoolean(HANDS_FREE_PREFERENCE, false);
         Window window = getWindow();
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         drawBehindSystemBars(window);
@@ -357,7 +366,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         bottom.setOrientation(LinearLayout.VERTICAL);
         bottom.setGravity(Gravity.CENTER_HORIZONTAL);
         bottom.setBackgroundColor(0xE6111015);
-        hintView = ui.text(getString(R.string.video_hint), Ui.Type.CAPTION, TEXT_SECONDARY);
+        hintView = ui.text("", Ui.Type.CAPTION, TEXT_SECONDARY);
         hintView.setGravity(Gravity.CENTER);
         bottom.addView(hintView, Ui.matchWidth());
         advanceButton = ui.button(getString(R.string.video_next_line), R.drawable.ic_next, Ui.Kind.PRIMARY,
@@ -368,7 +377,13 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         LinearLayout controls = new LinearLayout(this);
         controls.setGravity(Gravity.CENTER);
         audioButton = cameraTool(view -> togglePartnerAudio());
-        controls.addView(audioButton, new LinearLayout.LayoutParams(0, -2, 1));
+        modeButton = cameraTool(view -> toggleHandsFree());
+        // Two tools left of the record button, which stays in the middle.
+        LinearLayout left = new LinearLayout(this);
+        left.setGravity(Gravity.CENTER);
+        left.addView(audioButton, new LinearLayout.LayoutParams(0, -2, 1));
+        left.addView(modeButton, new LinearLayout.LayoutParams(0, -2, 1));
+        controls.addView(left, new LinearLayout.LayoutParams(0, -2, 1));
         recordButton = new FrameLayout(this);
         recordButton.setBackground(ui.ripple(outlinedCircle(), 0x33FFFFFF));
         recordButton.setContentDescription(getString(R.string.video_record));
@@ -383,8 +398,9 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         bottom.addView(controls, ui.spaced(12));
         root.addView(bottom, new FrameLayout.LayoutParams(-1, -2, Gravity.BOTTOM));
         updateAudioButton();
+        updateModeButton();
         if (!hasRoles) {
-            audioButton.setVisibility(View.INVISIBLE);
+            audioButton.setVisibility(View.GONE);
         }
 
         permissionCard = ui.card(Ui.SURFACE, null);
@@ -403,7 +419,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         root.setOnApplyWindowInsetsListener((view, insets) -> {
             int[] bars = systemInsets(insets);
             top.setPadding(ui.dp(22) + bars[0], ui.dp(8) + bars[1], ui.dp(22) + bars[2], ui.dp(22));
-            bottom.setPadding(ui.dp(20), ui.dp(12), ui.dp(20), ui.dp(16) + bars[3]);
+            bottom.setPadding(ui.dp(8), ui.dp(12), ui.dp(8), ui.dp(16) + bars[3]);
             return insets;
         });
         setContentView(root);
@@ -426,6 +442,8 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         tool.addView(ui.icon(drawable, Color.WHITE, 26));
         TextView name = ui.text(getString(label), Ui.Type.CAPTION, Color.WHITE);
         name.setTypeface(Ui.MEDIUM);
+        // Four controls share the row: one long word must still fit on a narrow phone.
+        name.setTextSize(11);
         name.setGravity(Gravity.CENTER);
         tool.addView(name, ui.spaced(4));
         tool.setContentDescription(getString(label));
@@ -501,6 +519,93 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         } else if (recording) {
             readIfPartner();
         }
+        if (position < texts.length && !isMine(position)) {
+            // The actor's own line is already being followed; starting over would forget its beginning.
+            listenIfNeeded();
+        }
+    }
+
+    // ---------------------------------------------------------------- Hands-free
+
+    private SharedPreferences preferences() {
+        return getSharedPreferences("script_prep", MODE_PRIVATE);
+    }
+
+    /** Listening during a take needs Android 13, where speech recognition takes the app's sound. */
+    @ChecksSdkIntAtLeast(api = 33)
+    private boolean handsFreeSupported() {
+        return Build.VERSION.SDK_INT >= 33 && HandsFree.isAvailable(this);
+    }
+
+    private void updateModeButton() {
+        fillCameraTool(modeButton, handsFree ? R.drawable.ic_mic : R.drawable.ic_touch,
+            handsFree ? R.string.tool_hands_free : R.string.video_by_touch);
+        modeButton.setAlpha(handsFreeSupported() ? 1f : 0.4f);
+        hintView.setText(recording ? handsFree ? R.string.video_hint_recording_hands_free : R.string.video_hint_recording
+            : handsFree ? R.string.video_hint_hands_free : R.string.video_hint);
+    }
+
+    /** By touch or hands-free; it can also change in the middle of a take. */
+    private void toggleHandsFree() {
+        if (!handsFreeSupported()) {
+            Toast.makeText(this, R.string.video_hands_free_unsupported, Toast.LENGTH_LONG).show();
+            return;
+        }
+        handsFree = !handsFree;
+        preferences().edit().putBoolean(HANDS_FREE_PREFERENCE, handsFree).apply();
+        updateModeButton();
+        if (handsFree) {
+            listenIfNeeded();
+        } else {
+            closeListener();
+        }
+    }
+
+    /**
+     * Follows the line on the prompter unless the app is reading it aloud. With the partner voice
+     * off, somebody in the room reads those lines, so they are followed too.
+     */
+    private void listenIfNeeded() {
+        if (!recording || !handsFree || !handsFreeSupported()) {
+            return;
+        }
+        if (listener == null) {
+            listener = new TakeListener(this, language.locale, new TakeListener.Callback() {
+                @Override
+                public void onLineSaid() {
+                    advance();
+                }
+
+                @Override
+                public void onUnavailable() {
+                    handsFreeFailed();
+                }
+            });
+            if (!listener.open()) {
+                handsFreeFailed();
+                return;
+            }
+        }
+        if (position < texts.length && activeUtterance == null) {
+            listener.listen(texts[position]);
+        } else {
+            listener.pause();
+        }
+    }
+
+    /** The take goes on by touch; the choice is kept for the next time. */
+    private void handsFreeFailed() {
+        closeListener();
+        handsFree = false;
+        updateModeButton();
+        Toast.makeText(this, R.string.video_hands_free_failed, Toast.LENGTH_LONG).show();
+    }
+
+    private void closeListener() {
+        if (listener != null && Build.VERSION.SDK_INT >= 33) {
+            listener.close();
+            listener = null;
+        }
     }
 
     // ---------------------------------------------------------------- Teleprompter flow
@@ -532,6 +637,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
                 main.post(() -> {
                     if (id.equals(activeUtterance)) {
                         activeUtterance = null;
+                        listenIfNeeded();
                     }
                 });
             }
@@ -572,6 +678,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
                     public void onError() {
                         if (id.equals(activeUtterance)) {
                             activeUtterance = null;
+                            listenIfNeeded();
                         }
                     }
                 });
@@ -635,6 +742,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
             readIfPartner();
             prefetchNext();
         }
+        listenIfNeeded();
     }
 
     private void toggleRecording() {
@@ -683,7 +791,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         recordButton.setContentDescription(getString(active ? R.string.video_stop : R.string.video_record));
         timerView.setVisibility(active ? View.VISIBLE : View.GONE);
         advanceButton.setVisibility(active ? View.VISIBLE : View.GONE);
-        hintView.setText(active ? R.string.video_hint_recording : R.string.video_hint);
+        updateModeButton();
         flipButton.setEnabled(!active);
         flipButton.setAlpha(active ? 0.4f : 1f);
     }
@@ -971,6 +1079,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         main.post(tick);
         readIfPartner();
         prefetchNext();
+        listenIfNeeded();
     }
 
     private void abortRecording(Exception error) {
@@ -987,6 +1096,10 @@ public final class VideoActivity extends Activity implements TextureView.Surface
     private void prepareRecorder() throws IOException {
         recorder = Build.VERSION.SDK_INT >= 31 ? new MediaRecorder(this) : new MediaRecorder();
         recorder.setAudioSource(MediaRecorder.AudioSource.MIC);
+        if (Build.VERSION.SDK_INT >= 30) {
+            // No other app, speech recognition included, can take the sound away from the video.
+            recorder.setPrivacySensitive(true);
+        }
         recorder.setVideoSource(MediaRecorder.VideoSource.SURFACE);
         recorder.setOutputFormat(MediaRecorder.OutputFormat.MPEG_4);
         prepareOutput();
@@ -1036,6 +1149,7 @@ public final class VideoActivity extends Activity implements TextureView.Surface
         recording = false;
         main.removeCallbacks(tick);
         stopSpeech();
+        closeListener();
         boolean saved = true;
         try {
             recorder.stop();
