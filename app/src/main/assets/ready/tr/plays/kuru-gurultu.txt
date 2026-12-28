@@ -421,7 +421,7 @@ BENEDİCK: Güzel Beatrice, zahmetiniz için teşekkür ederim.
 BEATRİCE: Bu teşekkür için, sizin bana teşekkür ederken çektiğiniz zahmetten fazlasını çekmedim: zahmetli olsaydı gelmezdim.
 BENEDİCK: Demek bu haberi getirmekten zevk aldınız?
 BEATRİCE: Evet, ancak bir bıçağın ucuna alıp bir karga yavrusunu boğacak kadar. İştahınız yok galiba sinyor: hoşça kalın. (Çıkar.)
-BENEDİCK: Ha! “İstemeye istemeye, sizi yemeğe çağırmaya gönderildim”; bunda bir çift anlam var. “Bu teşekkür için, sizin bana teşekkür ederken çektiğiniz zahmetten fazlasını çekmedim”; bu da demek oluyor ki: Sizin için çektiğim her zahmet bir teşekkür kadar kolaydır. Ona acımazsam alçağın tekiyim; onu sevmezsem kalpsizin tekiyim. Gidip resmini edineyim. (Çıkar.)
+BENEDİCK: Ha! “İstemeye istemeye, sizi yemeğe çağırmaya gönderildim”; bunda bir çift anlam var. “Bu teşekkür için, sizin bana teşekkür ederken çektiğiniz zahmetten fazlasını çekmedim”; bu da demek oluyor ki: Sizin için çektiğim her zahmet bir teşekkür kadar kolaydır. Ona acımazsam alçağın tekiyim; onu sevmezsem Yahudi'yim. Gidip resmini edineyim. (Çıkar.)
 
 3. Perde
 
@@ -624,7 +624,7 @@ MARGARET: Ah, ne gayrimeşru bir yorum! Onu topuklarımla tepiyorum.
 BEATRİCE: Saat neredeyse beş, kuzen; hazırlanma vaktin geldi. Vallahi, çok hastayım: ah, of!
 MARGARET: Ne için "ah"? Atmaca için mi, at için mi, adam için mi?
 BEATRİCE: Hepsinin başındaki harf için: A.
-MARGARET: Eh, siz de dönek çıkmadıysanız, artık yıldıza bakarak yol bulmanın anlamı kalmadı.
+MARGARET: Eh, siz de dininizden dönüp Türk olmadıysanız, artık yıldıza bakarak yol bulmanın anlamı kalmadı.
 BEATRİCE: Ne demek istiyor bu deli, acaba?
 MARGARET: Hiçbir şey; ama Tanrı herkese gönlünün dileğini versin!
 HERO: Bu eldivenleri Kont gönderdi; mis gibi kokuyorlar.
@@ -1043,7 +1043,7 @@ KEŞİŞ: Benim yardımım da. İşte Prens ile Klaudio geliyor.
 (Don Pedro ile Klaudio, iki üç kişiyle birlikte girer.)
 DON PEDRO: Bu güzel topluluğa günaydın.
 LEONATO: Günaydın Prensim; günaydın Klaudio. Burada sizi bekliyoruz. Bugün kardeşimin kızıyla evlenmeye hâlâ kararlı mısınız?
-KLAUDİO: Yüzü nasıl olursa olsun, kararımdan dönmem.
+KLAUDİO: Habeş bile olsa kararımdan dönmem.
 LEONATO: Onu çağır kardeşim; keşiş hazır. (Antonio çıkar.)
 DON PEDRO: Günaydın, Benedick. Ne o, ne oldu da yüzün böyle şubat gibi; ayaz, fırtına, bulut dolu?
 KLAUDİO: Herhalde yaban boğasını düşünüyor. Hadi, korkma adam; boynuzlarının ucunu altınla kaplarız, bütün Avrupa sana sevinir; tıpkı bir zamanlar güzel Avrupa'nın, aşk uğruna soylu hayvan kılığına giren azgın Jüpiter'e sevindiği gibi.

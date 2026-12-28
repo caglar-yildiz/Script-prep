@@ -1,0 +1,714 @@
+1. Perde: Prolog
+
+1. Sahne: Öykü
+PROLOG OYUNCUSU: Her şeyden önce, daha en başta, hem kendime hem size esenlik ve uğur diliyorum, seyirciler. Size Plautus'u getiriyorum; elimde değil, dilimde. Rica ederim, onu iyi niyetle dinleyin. Şimdi öyküye kulak verin, dikkatinizi toplayın; elimden geldiğince az sözle anlatacağım. Şairlerin komedyalarda hep yaptığı şudur: olan her şeyin Atina'da geçtiğini söylerler, size daha Yunanlı gelsin diye. Ben ise bir olay nerede geçtiyse orada geçti derim, başka yerde değil. Gerçi bu öykü de Yunanlaşır, ama Atinalaşmaz, Sicilyalaşır. Bu, öykünün önsözüydü. Şimdi öyküyü size ölçüp vereceğim: ölçekle değil, üç ölçekle de değil, bütün ambarla! Öykü anlatmaya gelince cömertliğimin sınırı yoktur. Siraküza'da yaşlı bir tüccar vardı. İki ikiz oğlu oldu. Çocuklar birbirine öyle benziyordu ki onları emziren sütanne bile ayırt edemiyordu, hatta onları doğuran öz anneleri bile. Hiç değilse çocukları görmüş biri bana böyle söyledi; ben görmedim, sakın içinizden biri gördüğümü sanmasın. Çocuklar yedi yaşına gelince babaları büyük bir gemiye bol bol mal yükledi. İkizlerden birini gemiye bindirdi, kendisiyle birlikte pazara, Tarentum'a götürdü; öbürünü evde, annesinin yanında bıraktı. Oraya vardıklarında Tarentum'da tesadüfen bayram oyunları vardı. Oyunlarda hep olduğu gibi bir sürü insan toplanmıştı; çocuk kalabalığın içinde babasından ayrılıp kayboldu. Orada Epidamnuslu bir tüccar vardı; çocuğu alıp Epidamnus'a götürdü. Çocuğun babası ise oğlunu yitirince yıkıldı ve bu kederle birkaç gün sonra Tarentum'da öldü. Çocuklardan birinin kaçırıldığı, babalarının da Tarentum'da öldüğü haberi Siraküza'ya, çocukların dedesine ulaşınca, dede evde kalan ikizin adını değiştirdi. Kaçırılanı öyle çok severdi ki onun adını evdekine verdi: Menaechmus, yani öbürünün adı neyse o. Dedenin kendi adı da buydu. Bu adı zaten bu yüzden kolay hatırlıyorum: alacaklıların onu bağıra çağıra sıkıştırdığını gördüm. Sonra şaşırmayasınız diye şimdiden söylüyorum: iki ikiz kardeşin adı aynıdır. Şimdi bu işi size tıpatıp anlatabilmek için yayan Epidamnus'a dönmem gerek. İçinizden biri Epidamnus'ta bir işini gördürmek isterse çekinmeden buyursun, söylesin; ama işin görülmesi için gerekeni de versin. Çünkü para vermeyen boşuna uğraşır; veren ise büsbütün boşuna. Ama ayrıldığım yere dönüyorum, yerimden de kıpırdamıyorum. Az önce sözünü ettiğim o Epidamnuslu, ikizlerden birini kaçıran adam, paradan başka çocuğu yoktu. Kaçırdığı çocuğu evlat edindi, onu çeyizli bir kızla evlendirdi, ölünce de onu mirasçısı yaptı. Çünkü bir gün, bol yağmur yağmışken tarlasına giderken, kentin hemen dışında azgın bir ırmağa girdi. Çocuk kaçıranı da ırmak kaçırdı: ayaklarını altından çekip adamı sürükledi, belasının ta dibine götürdü. Böylece delikanlıya kocaman bir servet kaldı. Kaçırılan ikiz işte şurada oturuyor. Siraküza'da yaşayan öbür ikiz ise bugün kölesiyle birlikte Epidamnus'a gelecek, buradaki öz ikiz kardeşini aramaya. Bu oyun oynandığı sürece bu kent Epidamnus'tur. Başka bir oyun oynanınca başka bir kent olur; tıpkı evlerde oturanların da değiştiği gibi: kâh bir genelev sahibi oturur, kâh bir delikanlı, kâh bir ihtiyar, bir yoksul, bir dilenci, bir kral, bir sofra asalağı, bir falcı…
+
+2. Perde: 1. perde
+
+1. Sahne: Peniculus'un zinciri
+PENİCULUS: Gençler bana Peniculus, yani Fırça adını taktı, çünkü yemek yerken masayı silip süpürürüm. Esirleri zincire vuranlar, kaçak kölelere pranga takanlar bence pek akılsızca davranıyor. Çünkü zavallı bir adamın başına bela üstüne bela gelince kaçma, kötülük etme hevesi daha da artar. Zincirden bir yolunu bulup kurtulurlar. Prangalılar da halkayı eğeyle keser ya da çiviyi taşla söker. Bunlar boş işler. Bir adamı kaçmasın diye gerçekten sıkı tutmak istiyorsan, onu yemekle içkiyle bağlayacaksın. Çenesini dolu bir sofraya bağla. Yiyeceğini, içeceğini her gün gönlünce, doya doya önüne koydukça, idamlık bir suç işlemiş olsa bile and olsun asla kaçmaz. O bağla bağladıkça onu kolayca tutarsın. Yemek bağları öyle esnektir ki ne kadar gerersen o kadar sıkı sarar. Ben de şimdi şu Menaechmus'a gidiyorum; çoktandır ona hükmen bağlıyım. Kendi isteğimle gidiyorum ki beni bağlasın. Çünkü o adam insanları beslemekle kalmaz, büyütür, yeniden canlandırır: ondan iyi hekimlik yapan yoktur. Öyle bir delikanlıdır ki kendisi de pek oburdur; Ceres'e layık şölenler verir, sofraları öyle yükseltir, tabakları öyle kule kule dizer ki, tepeden bir şey isteyeceksen sedirin üstüne çıkman gerekir. Ama epey gündür ara verdim: evde, pahası biçilmez yakınlarımın yanında evcilleşip kaldım. Çünkü yediğim de aldığım da hep pahalının pahalısı. Şimdi o pahalı sofralar da beni bırakıp gidiyor. Gidip ona bir bakayım. Ama kapı açılıyor. İşte Menaechmus'un ta kendisi, dışarı çıkıyor.
+
+2. Sahne: Çalınan şal
+MENAECHMUS: Kötü olmasaydın, akılsız olmasaydın, azgın ve kendini bilmez olmasaydın, kocanın nefret ettiği şeyden sen de nefret ederdin. Bundan sonra bana bir daha böyle bir şey yaparsan, seni dul olarak baba evine yollarım. Ne zaman dışarı çıkmak istesem beni tutuyorsun, geri çağırıyorsun, sorup duruyorsun: nereye gidiyorum, ne yapacağım, ne işim var, ne arıyorum, ne götürüyorum, dışarıda ne yaptım. Gümrükçüyle evlenmişim sanki: yaptığım, yapacağım her şeyi bildirmek zorundayım. Seni fazla şımarttım. Şimdi ne yapacağımı söyleyeyim. Madem sana hizmetçiler, kiler, yün, altın, giysi, mor kumaş, hepsini bol bol veriyorum, hiçbir eksiğin yok, aklın varsa başına bela almaktan sakınırsın, kocanı gözetlemeyi bırakırsın. Hatta boşuna gözetlemiş olma diye, bu gayretine karşılık bugün bir kapatmayı yemeğe götüreceğim, dışarıda bir yere davetli olacağım.
+PENİCULUS: Adam karısına sövüyormuş gibi yapıyor ama bana söylüyor. Çünkü dışarıda yemek yerse, karısından değil, benden öcünü almış olur.
+MENAECHMUS: Oh be! Sonunda kavgayla karımı kapıdan kovdum, and olsun. Nerede sevgilisi olan kocalar? Ne duruyorlar da bu kadar yiğitçe savaştığım için beni kutlayıp armağan getirmiyorlar? Az önce içeride karımdan şu şalı çaldım, kapatmaya götürüyorum. İşte böyle yapılır: kurnaz bekçiyi ustaca kandırmak. Ne güzel iş, ne doğru iş, ne zarif iş, ne usta işi! Kendi zararıma kötü kadından aldım bunu, zarara gidecek. Ganimeti düşmandan kaptım, müttefiklerimiz de sağ salim.
+PENİCULUS: Hey delikanlı, o ganimette bana da bir pay var mı?
+MENAECHMUS: Eyvah, pusuya düştüm.
+PENİCULUS: Yok, pusuya değil, yardım birliğine düştün; korkma.
+MENAECHMUS: Kim o?
+PENİCULUS: Benim.
+MENAECHMUS: Ey benim Kısmetim, ey benim Tam Zamanında Gelenim! Selam sana.
+PENİCULUS: Selam sana.
+MENAECHMUS: Ne yapıyorsun?
+PENİCULUS: Uğurumun sağ elini sıkıyorum.
+MENAECHMUS: Bana bundan daha tam zamanında gelemezdin.
+PENİCULUS: Âdetimdir: kısmetin her anını bilirim.
+MENAECHMUS: Parlak bir iş görmek ister misin?
+PENİCULUS: Hangi aşçı pişirdi onu? Artıklarını görünce bir aksaklık olmuş mu hemen anlarım.
+MENAECHMUS: Söyle bakalım, duvarda hiç kartalın Ganymedes'i ya da Venüs'ün Adonis'i kaçırdığı bir resim gördün mü?
+PENİCULUS: Çok. Ama o resimlerin benimle ne ilgisi var?
+MENAECHMUS: Haydi, bana bak. Onlara benziyor muyum?
+PENİCULUS: Bu ne kılık böyle?
+MENAECHMUS: De ki en zarif adam benim.
+PENİCULUS: Nerede yiyeceğiz?
+MENAECHMUS: Sen yalnız dediğimi söyle.
+PENİCULUS: Söylüyorum: ey en zarif adam.
+MENAECHMUS: Kendinden bir şey eklemeye cesaretin yok mu?
+PENİCULUS: Hem de en neşeli adam.
+MENAECHMUS: Devam et.
+PENİCULUS: Devam etmem, and olsun, ne karşılığında olduğunu bilmeden. Karınla kavgalısın; onun için senden pek sakınıyorum.
+MENAECHMUS: Karımdan habersiz bir yer var; orada güzelce eğlenip bu günü yakıp kül edeceğiz.
+PENİCULUS: Öyleyse haydi, madem makul konuşuyorsun: cenaze ateşini ne zaman yakayım? Günün göbeğine kadar yarısı ölmüş bile.
+MENAECHMUS: Sözümü kestikçe kendini oyalıyorsun.
+PENİCULUS: Dediğinden başka tek söz edersem, Menaechmus, gözümü dibinden oy.
+MENAECHMUS: Kapıdan şöyle uzaklaş.
+PENİCULUS: Olur.
+MENAECHMUS: Biraz daha uzaklaş.
+PENİCULUS: Peki.
+MENAECHMUS: Daha da uzaklaş, korkma, şu aslan ininden.
+PENİCULUS: And olsun, sen bence iyi bir araba yarışçısı olurdun.
+MENAECHMUS: Nasıl yani?
+PENİCULUS: Karın arkandan yetişmesin diye ikide bir dönüp bakıyorsun.
+MENAECHMUS: Peki ne diyorsun?
+PENİCULUS: Ben mi? Sen neye evet dersen ona evet, neye hayır dersen ona hayır derim.
+MENAECHMUS: Bir şey koklarsan, kokusundan bir tahmin yürütebilir misin?
+PENİCULUS: Kâhinler kurulunu cebimden çıkarırım.
+MENAECHMUS: Haydi öyleyse, elimdeki şu şalı kokla. Ne kokuyor? Ne o, geri mi çekiliyorsun?
+PENİCULUS: Kadın giysisinin üst ucunu koklamak gerekir; senin tuttuğun yerden koklarsan burun pis bir kokuyla kirlenir.
+MENAECHMUS: Öyleyse buradan kokla, Peniculus. Ne de kibar burun kıvırıyorsun!
+PENİCULUS: Yakışır.
+MENAECHMUS: Eee? Ne kokuyor? Cevap ver.
+PENİCULUS: Çalıntı, kapatma, ziyafet. Tam bildin. Şimdi bu şal sevgilime, kurtizan Erotium'a gidecek. Kendime, sana ve ona hemen yemek hazırlatacağım.
+PENİCULUS: Aferin!
+MENAECHMUS: Oradan da yarının sabah yıldızına kadar içeceğiz.
+PENİCULUS: Aferin! Ne güzel konuştun. Kapıyı çalayım mı artık?
+MENAECHMUS: Çal. Yok, dur biraz.
+PENİCULUS: Kadehi bin adım geciktirdin.
+MENAECHMUS: Yavaş vur.
+PENİCULUS: Kapı Samos çömleği mi, kırılır diye mi korkuyorsun?
+MENAECHMUS: Dur, dur, yalvarırım: işte kendisi çıkıyor. Ah, görüyor musun, bu bedenin parıltısı karşısında güneş nasıl da kararıyor?
+
+3. Sahne: Erotium'un kapısında
+EROTİUM: Selam sana, canım Menaechmus.
+PENİCULUS: Ya ben?
+EROTİUM: Sen benim için kadro dışısın.
+PENİCULUS: Lejyondaki yedek askerlere de hep böyle yapılır.
+MENAECHMUS: Bugün senin evinde bana bir savaş hazırlanmasını buyurdum.
+EROTİUM: Bugün olacak.
+MENAECHMUS: O savaşta ikimiz de içeceğiz. Kadehle hangimiz daha iyi savaşçı çıkacak, lejyon senin, hakem sensin: bu geceyi hangimizle geçireceğine sen karar ver. Sevincim, sana baktıkça karımdan nasıl da nefret ediyorum!
+EROTİUM: Bu arada onun bir şeyini sırtına geçirmeden edemiyorsun anlaşılan. Bu ne?
+MENAECHMUS: Senin için giysi, karım için soygun, gülüm.
+EROTİUM: Beni elde edenlerin hepsini kolayca geçiyorsun; benim gözümde hepsinden üstünsün.
+PENİCULUS: Kurtizan, kapacağı şeyi gördükçe tatlı dil döker. Onu gerçekten sevseydin, çoktan burnunu ısırıp koparmıştın.
+MENAECHMUS: Şunu tut, Peniculus: adadığım soygunu üstümden çıkarıp sunacağım.
+PENİCULUS: Ver; ama yalvarırım, sonra o şalla böyle bir dans et.
+MENAECHMUS: Ben mi dans edeceğim? Aklın başında değil, and olsun.
+PENİCULUS: Benim mi aklım başında değil, senin mi? Dans etmeyeceksen çıkar öyleyse.
+MENAECHMUS: Bunu bugün büyük bir tehlikeyi göze alıp çaldım. Bence Herkül, Hippolyta'nın kemerini alırken bile hiç bu kadar büyük tehlikeye girmemiştir. Al bunu, benim huyuma suyuma göre yaşayan tek kadın sensin.
+EROTİUM: İyi âşıkların gönlü işte böyle olmalı.
+PENİCULUS: Dilenciliğe yuvarlanmak için can atanların, demek istiyorsun.
+MENAECHMUS: Bunu geçen yıl karıma dört minaya aldım.
+PENİCULUS: Hesap ortada: dört mina düpedüz gitti.
+MENAECHMUS: Ne yapmanı istiyorum, biliyor musun?
+EROTİUM: Biliyorum, ne istersen yaparım.
+MENAECHMUS: Öyleyse evinde üçümüz için öğle yemeği hazırlat, meydandan da güzel şeyler aldır: Bezeoğlu Domuz, Jambonoğlu Pastırma, ya da domuz kellesi, ya da öyle bir şey; iyice pişmiş olsun, sofraya konunca bana çaylak iştahı versin. Hem de hemen.
+EROTİUM: Olur, and olsun.
+MENAECHMUS: Biz meydana gidiyoruz. Hemen burada oluruz; yemek pişerken biz de içeriz.
+EROTİUM: Ne zaman istersen gel, her şey hazır olacak.
+MENAECHMUS: Yeter ki acele et. Sen de arkamdan gel.
+PENİCULUS: And olsun, seni hem gözümden kaçırmam hem de peşinden ayrılmam. Bugün seni kaybetmem için tanrıların bütün zenginliğini verseler, razı olmam.
+EROTİUM: İçeriden aşçım Cylindrus'u hemen dışarı çağırın bana.
+
+4. Sahne: Aşçı çarşıya
+EROTİUM: Şu sepeti al, parayı da. İşte, üç sikke.
+CYLİNDRUS: Aldım.
+EROTİUM: Git, yiyecek al getir. Bak, üç kişiye yetecek kadar olsun: ne eksik kalsın ne artsın.
+CYLİNDRUS: Bunlar kimler olacak?
+EROTİUM: Ben, Menaechmus ve onun sofra asalağı.
+CYLİNDRUS: Bu şimdiden on kişi eder; asalak tek başına sekiz kişinin işini kolayca görür.
+EROTİUM: Konukları söyledim, gerisini sen düşün.
+CYLİNDRUS: Peki. Yemekler pişmiş sayılır; sofraya geçsinler diye haber verin.
+EROTİUM: Çabuk dön.
+CYLİNDRUS: Hemen buradayım.
+
+3. Perde: 2. perde
+
+1. Sahne: Epidamnus'a varış
+MENAECHMUS SOSİCLES: Denizciler için, Messenio, açık denizden uzaktan karayı gördükleri andan daha büyük bir sevinç yoktur bence.
+MESSENİO: Daha büyüğü var, yalan söylemeyeyim: insanın yurduna varırken karşısında kendi toprağını görmesi. Ama rica ederim, şimdi Epidamnus'a neden geldik? Deniz gibi biz de bütün adaların çevresini mi dolaşacağız?
+MENAECHMUS SOSİCLES: Öz kardeşimi, ikizimi aramaya.
+MESSENİO: Onu aramanın bir sonu olacak mı? Bu işle uğraşalı altı yıl oldu. İstrialıları, İspanyolları, Massilialıları, İlliryalıları, bütün Yukarı Deniz'i, denizaşırı Yunan topraklarını, denizin vurduğu bütün İtalya kıyılarını dolaştık. İğne arasaydınız, görünür bir yerdeyse, inanın, iğneyi çoktan bulmuştunuz. Biz ölü bir adamı dirilerin arasında arıyoruz; çünkü yaşasaydı çoktan bulmuştuk onu.
+MENAECHMUS SOSİCLES: Öyleyse bana bunu kesin olarak bildirecek birini arıyorum: onun öldüğünü bildiğini söyleyecek birini. O zaman bir daha onu aramak için hiç zahmete girmem. Ama başka türlü, yaşadığım sürece onu aramaktan asla vazgeçmeyeceğim. Onun yüreğime ne kadar yakın olduğunu ben bilirim.
+MESSENİO: Pürüzsüz sazda düğüm arıyorsunuz. Neden buradan evimize dönmüyoruz? Yoksa tarih kitabı mı yazacağız?
+MENAECHMUS SOSİCLES: Söyleneni yap, verileni ye, dayaktan sakın. Başımın etini yeme; bu iş senin dediğin gibi olmayacak.
+MESSENİO: İşte! Bu sözden köle olduğumu anlıyorum. Bu kadar az sözle bundan daha açık bir şey söylenemezdi. Ama yine de konuşmadan duramıyorum. Dinliyor musunuz, Menaechmus? Keseye bakıyorum da, and olsun, yol paramız yazlık giysi gibi incecik kalmış. Bence eve dönmezseniz, elinizde hiçbir şey kalmayınca, ikizinizi ararken iki büklüm olacaksınız. Çünkü buranın insanı böyledir: Epidamnuslular en büyük zevk düşkünleri, en büyük ayyaşlardır; sonra bu kentte sürüyle dolandırıcı, sürüyle dalkavuk yaşar; kurtizanları için de, dünyanın hiçbir yerinde bunlardan daha tatlı dillisi yoktur, derler. Bu kente boşuna Epidamnus denmemiş: buraya hemen hiç kimse damnum görmeden, yani zarar görmeden uğramaz.
+MENAECHMUS SOSİCLES: Ben ondan sakınırım. Ver şu keseyi bana.
+MESSENİO: Ne yapacaksınız onu?
+MENAECHMUS SOSİCLES: Senin sözlerinden sonra artık senden korkuyorum.
+MESSENİO: Neden korkuyorsunuz?
+MENAECHMUS SOSİCLES: Epidamnus'ta senin yüzünden bana zarar dokunmasın diye. Sen kadınlara pek düşkünsün, Messenio; ben de öfkesi burnunda, gözü dönük bir adamım. Para bende olunca ikisini birden önlemiş olurum: ne sen bir kabahat işlersin, ne de ben sana öfkelenirim.
+MESSENİO: Alın, saklayın. Seve seve.
+
+2. Sahne: Aşçının yanılgısı
+CYLİNDRUS: İyi alışveriş ettim, tam gönlümce: sofraya oturacaklara iyi bir öğle yemeği koyacağım. Ama işte Menaechmus'u görüyorum. Vay sırtımın haline! Ben çarşıdan dönmeden misafirler kapının önünde dolaşmaya başlamış bile. Yanına gidip konuşayım. Menaechmus, selam size.
+MENAECHMUS SOSİCLES: Tanrılar seni korusun, kim olursan ol.
+CYLİNDRUS: Kim olursam olayım mı? … Kim olduğumu bilmiyor musunuz?
+MENAECHMUS SOSİCLES: Hayır, and olsun, bilmiyorum.
+CYLİNDRUS: Öbür misafirler nerede?
+MENAECHMUS SOSİCLES: Hangi misafirleri arıyorsun?
+CYLİNDRUS: Asalağınızı.
+MENAECHMUS SOSİCLES: Benim asalağımı mı? Bu adam kesin delirmiş.
+MESSENİO: Size burada sürüyle dolandırıcı var demedim mi? …
+MENAECHMUS SOSİCLES: Hangi asalağımı arıyorsun, delikanlı?
+MESSENİO: Peniculus mu? Fırçamız sandıkta, sapasağlam duruyor.
+CYLİNDRUS: Menaechmus, yemeğe erken geldiniz. Ben daha şimdi çarşıdan dönüyorum.
+MENAECHMUS SOSİCLES: Söyle bana, delikanlı: burada kurbanlık, temiz domuzlar kaça satılıyor?
+CYLİNDRUS: Birer sikkeye.
+MENAECHMUS SOSİCLES: Al benden bir sikke: git, kendini arındırt, parası benden. Çünkü senin deli olduğunu kesin biliyorum, kim olursan ol; tanımadığın bir adamın başının etini yiyorsun.
+CYLİNDRUS: Ben Cylindrus'um. Adımı bilmiyor musunuz?
+MENAECHMUS SOSİCLES: İster Cylindrus ol, ister Kişnişus, belanı bul! Ben seni tanımıyorum, tanımak da istemiyorum.
+CYLİNDRUS: Sizin adınız Menaechmus, bildiğim kadarıyla.
+MENAECHMUS SOSİCLES: Beni adımla çağırırken aklı başında biri gibi konuşuyorsun. Ama beni nereden tanıyorsun?
+CYLİNDRUS: Sizi nereden mi tanıyacağım? Şuradaki hanımım Erotium sizin sevgiliniz değil mi?
+MENAECHMUS SOSİCLES: And olsun, ne öyle bir sevgilim var, ne de senin kim olduğunu biliyorum.
+CYLİNDRUS: Kim olduğumu bilmiyor musunuz? Bizde içki içtiğinizde size kaç kez kadeh dolduran beni?
+MESSENİO: Vah vah, şu herifin kafasını kıracak elimde hiçbir şey yok!
+MENAECHMUS SOSİCLES: Sen mi bana kadeh doldurursun? Ben ki bugünden önce Epidamnus'u ne gördüm ne de buraya geldim?
+CYLİNDRUS: İnkâr mı ediyorsunuz?
+MENAECHMUS SOSİCLES: Elbette inkâr ediyorum, and olsun.
+CYLİNDRUS: Şu evde oturmuyor musunuz siz?
+MENAECHMUS SOSİCLES: Tanrılar kahretsin orada oturanları!
+CYLİNDRUS: Bu adam gerçekten delirmiş, kendi kendine lanet okuyor. Bana bakın, Menaechmus.
+MENAECHMUS SOSİCLES: Ne istiyorsun?
+CYLİNDRUS: Bana danışırsanız, demin bana vermeye söz verdiğiniz o sikkeyle (çünkü and olsun sizin de aklınız pek yerinde değil, Menaechmus, baksanıza, kendi kendinize lanet okuyorsunuz), aklınız varsa, kendinize bir domuz yavrusu getirtirsiniz.
+MESSENİO: Of, ne çok konuşan, ne sinir bozucu bir herif!
+CYLİNDRUS: Benimle sık sık böyle şakalaşır. Karısı yanında olmayınca öyle şakacıdır ki! Ne dersiniz?
+MENAECHMUS SOSİCLES: Ne istiyorsun, diyorum.
+CYLİNDRUS: Gördüğünüz bu alışveriş üçünüze yeter mi, yoksa daha mı alayım: size, asalağınıza, bir de hanıma?
+MENAECHMUS SOSİCLES: Hangi hanımlardan, hangi asalaklardan söz ediyorsun sen?
+MESSENİO: Hangi uğursuzluk dürtüyor seni de bu adamın başının etini yiyorsun?
+CYLİNDRUS: Senden bana ne? Ben seni tanımam; tanıdığım adamla konuşuyorum.
+MESSENİO: And olsun, senin aklın başında değil, bunu kesin biliyorum.
+CYLİNDRUS: Öyleyse ben şimdi bunları pişireyim, hiç gecikmez. Siz de evin önünden uzağa gitmeyin. Başka bir isteğiniz var mı?
+MENAECHMUS SOSİCLES: Var: git, belanı bul, hem de en büyüğünü!
+CYLİNDRUS: And olsun, siz en iyisi bu arada içeri girip sofraya uzanın, ben de bunları Vulcanus'un öfkesine sunayım. İçeri girip Erotium'a sizin burada beklediğinizi söyleyeceğim; kapının dışında dikileceğinize sizi alıp içeri götürsün.
+MENAECHMUS SOSİCLES: Gitti mi o? And olsun, senin sözlerinin hiç de yalan olmadığını görüyorum.
+MESSENİO: Siz yalnız gözünüzü dört açın. Az önce buradan giden o delinin dediğine bakılırsa, şu evde bir kurtizan oturuyor sanırım.
+MENAECHMUS SOSİCLES: Ama şaşıyorum, o adam adımı nereden biliyor?
+MESSENİO: And olsun, hiç şaşılacak şey değil. Kurtizanların âdetidir bu: limana küçük köleler, küçük hizmetçi kızlar yollarlar; limana yabancı bir gemi geldi mi, sorup dururlar: nereli, adı ne? Sonra hemen yanaşırlar, tutkal gibi yapışırlar; ayartmayı başardılar mı, adamı mahvedip evine yollarlar. Şimdi şu limanda bir korsan gemisi demir atmış duruyor; bence ondan iyice sakınmalıyız.
+MENAECHMUS SOSİCLES: And olsun, doğru öğüt veriyorsun.
+MESSENİO: Doğru öğüt verdiğimi ancak siz doğru sakınırsanız anlarım.
+MENAECHMUS SOSİCLES: Biraz sus, kapı gıcırdadı: bakalım kim çıkıyor.
+MESSENİO: Ben bunu bu arada yere koyayım. Siz de, deniz piyadelerim, rica ederim şunlara göz kulak olun.
+
+3. Sahne: Erotium'un daveti
+EROTİUM: Kapıyı böyle bırak, git; kapanmasını istemem. İçeride hazırlık yapın, ilgilenin, gerekenin yapıldığına bakın: sedirleri döşeyin, buhurları yakın. Temizlik, âşıkların gönlünü çeler. Âşığa bu güzellik zarar, bize kâr. Ama aşçının kapının önünde dediği adam nerede? İşte, görüyorum: işime yarayan, bana en çok kazandıran adam. O da hak ettiği gibi, bu evde baş köşe hep onundur. Şimdi yanına gidip ilk ben konuşayım. Canımcığım, bu kapı sana ardına kadar açıkken, bu ev senin kendi evinden de çok senin evinken, burada kapının önünde dikilmen bana çok tuhaf geliyor. Her şey hazır, dediğin gibi, istediğin gibi; içeride seni bekleten hiçbir şey yok. Öğle yemeği, buyurduğun gibi hazırlandı: ne zaman istersen gelip sofraya uzanabilirsin.
+MENAECHMUS SOSİCLES: Bu kadın kiminle konuşuyor?
+EROTİUM: Seninle elbette.
+MENAECHMUS SOSİCLES: Sizin benimle ne zaman bir işiniz oldu, ya da şimdi ne işiniz var?
+EROTİUM: Çünkü Venüs, bütün erkekler içinden yalnız seni yüceltmemi istedi; sen de bunu fazlasıyla hak ettin. Doğrusu, yalnız senin iyiliklerinle çiçek gibi açıyorum.
+MENAECHMUS SOSİCLES: Bu kadın kesin ya deli ya sarhoş, Messenio; tanımadığı bir adama, bana, böyle senli benli sesleniyor.
+MESSENİO: Burada böyle şeyler olur demedim mi size? Bunlar daha yaprak dökümü; burada üç gün kalırsak, ağaçlar devrilir üstünüze. Buranın kurtizanları böyledir: hepsi para tuzağı. Ama bırakın da ben konuşayım şununla. Hey kadın, sana diyorum.
+EROTİUM: Ne var?
+MESSENİO: Bu adamı nereden tanıyorsun?
+EROTİUM: Onun beni çoktandır tanıdığı yerden: Epidamnus'tan.
+MESSENİO: Epidamnus'tan mı? Bu kente bugünden önce ayağını hiç basmamış bir adamı?
+EROTİUM: Hadi canım, şaka ediyorsun. Menaechmus'um, ne olur, içeri girsene; burada senin için daha iyi olur.
+MENAECHMUS SOSİCLES: And olsun, bu kadın beni adımla doğru çağırıyor. Çok şaşıyorum: bu da ne iş?
+MESSENİO: Elinizdeki şu kesenin kokusunu almış.
+MENAECHMUS SOSİCLES: Doğrusu iyi uyardın beni. Al şunu tut. Şimdi anlarım, beni mi daha çok seviyor, keseyi mi.
+EROTİUM: Haydi içeri girelim, yemek yiyelim.
+MENAECHMUS SOSİCLES: Davetiniz çok nazik; sağ olun, kalsın.
+EROTİUM: Peki öyleyse, demin bana yemek pişir diye neden sen buyurdun?
+MENAECHMUS SOSİCLES: Ben mi size pişir dedim?
+EROTİUM: Elbette; sana ve asalağına.
+MENAECHMUS SOSİCLES: Ne belası asalak? Bu kadının aklı kesin pek yerinde değil.
+EROTİUM: Peniculus'a.
+MENAECHMUS SOSİCLES: Peniculus da kim? Pabuç silinen fırça mı?
+EROTİUM: Kim olacak, demin seninle gelen; karından çaldığın şalı bana getirdiğinde.
+MENAECHMUS SOSİCLES: Ne? Karımdan çaldığım şalı size mi verdim? Aklınız başında mı? Bu kadın kesin at gibi ayakta uyuyup düş görüyor.
+EROTİUM: Benimle eğlenmek, yaptıklarını inkâr etmek neden hoşuna gidiyor?
+MENAECHMUS SOSİCLES: Söyleyin bakalım, yaptığım hâlde inkâr ettiğim şey ne?
+EROTİUM: Bugün bana karının şalını verdiğin.
+MENAECHMUS SOSİCLES: Şimdi de inkâr ediyorum. Ben ne hiç evlendim ne de evliyim; doğduğumdan beri de bu kentin kapısından içeri ayak basmadım. Gemide yemek yedim, oradan çıkıp buraya geldim, sizinle karşılaştım.
+EROTİUM: Eyvah, mahvoldum ben zavallı! Nasıl bir gemi bu anlattığın?
+MENAECHMUS SOSİCLES: Tahtadan bir gemi: çok aşınmış, çok çivilenmiş, çok tokmak yemiş. Kürkçü dükkânı gibi, kazık kazığa bitişik.
+EROTİUM: Ne olur, bırak artık şakayı da gel benimle.
+MENAECHMUS SOSİCLES: Hanım, siz başka birini arıyorsunuz, beni değil.
+EROTİUM: Ben seni tanımaz mıyım, Menaechmus? Moschus'un oğlusun; Sicilya'da, Siraküza'da doğduğun söylenir. Orada önce Kral Agathocles hüküm sürdü, sonra Phintias, üçüncü olarak Liparo; o da ölürken krallığı Hiero'ya bıraktı. Şimdi kral Hiero, değil mi?
+MENAECHMUS SOSİCLES: Yalan söylemiyorsunuz, hanım.
+MESSENİO: Jüpiter aşkına! Sizi bu kadar iyi tanıyan bu kadın oradan mı geliyor yoksa?
+MENAECHMUS SOSİCLES: And olsun, sanırım artık hayır diyemem.
+MESSENİO: Yapmayın! Eşikten içeri adım atarsanız mahvoldunuz.
+MENAECHMUS SOSİCLES: Sen sus yeter. İş iyi gidiyor. Burada konuk olabileceksem kadının her dediğine evet diyeceğim. Demin sana bile bile karşı çıktım, kadın: şundan korkuyordum, karıma şalı da yemeği de haber verir diye. Şimdi, ne zaman istersen, girelim içeri.
+EROTİUM: Asalağını da bekleyecek misin?
+MENAECHMUS SOSİCLES: Ne onu bekliyorum, ne de beş paralık umurumda; gelirse de içeri alınmasını istemem.
+EROTİUM: Doğrusu, bunu seve seve yaparım. Ama bilir misin, canım, ne yapmanı istiyorum?
+MENAECHMUS SOSİCLES: Ne istersen buyur yeter.
+EROTİUM: Demin bana verdiğin o şalı nakışçıya götürmeni; onarılsın, istediğim süslemeler de eklensin.
+MENAECHMUS SOSİCLES: And olsun, doğru diyorsun: böylece tanınmaz olur, karım sokakta görse bile sende olduğunu anlamaz.
+EROTİUM: Öyleyse birazdan giderken yanına alırsın.
+MENAECHMUS SOSİCLES: Elbette.
+EROTİUM: Girelim içeri.
+MENAECHMUS SOSİCLES: Hemen arkandan geliyorum. Şununla biraz daha konuşmak istiyorum. Hey Messenio, gel buraya.
+MESSENİO: Ne oluyor?
+MENAECHMUS SOSİCLES: Gel, sana bir şey söyleyeceğim.
+MESSENİO: Ne gerek var?
+MENAECHMUS SOSİCLES: Gerek var. Ne diyeceğini biliyorum.
+MESSENİO: Daha da kötü.
+MENAECHMUS SOSİCLES: Av elimde; ne büyük işe giriştim! Sen olabildiğince çabuk git, şunları hemen bir hana götür. Sonra güneş batmadan gelip beni karşıla.
+MESSENİO: Siz bu kurtizanları tanımıyorsunuz, efendim.
+MENAECHMUS SOSİCLES: Sus diyorum, … Bir aptallık edersem acısı bana çıkar, sana değil. Bu kadın aptal, cahil; demin gördüğüm kadarıyla burada bize av var.
+MESSENİO: Mahvoldum! Gidiyor musunuz şimdiden? Adam iyice mahvoldu: korsan gemisi kayığı yedeğine almış, doğru helake çekiyor. Ama efendimi yola getirmeye kalkan ben de ne akılsızım: beni söz dinleyeyim diye satın aldı, ona buyurayım diye değil. Siz ardımdan gelin de, buyrulduğu gibi onu vaktinde karşılayayım.
+
+4. Perde: 3. perde
+
+1. Sahne: Asalak yemeği kaçırdı
+PENİCULUS: Otuzu aşkın yaşım var; bunca yıl içinde bugünkünden daha kötü, daha uğursuz bir iş yapmadım: zavallı ben, gittim halk toplantısının ortasına daldım. Ben orada ağzım açık dikilirken Menaechmus benden sıvıştı; sevgilisine gitti herhalde, beni de götürmek istemedi. Tanrılar kahretsin halk toplantısı yapmayı ilk akıl edeni! Zaten işi başından aşkın adamları bir de bununla meşgul ediyor. Bu iş için boş gezen adamlar seçilmeliydi; çağrıldıklarında orada olmazlarsa hemen cezaları kesilmeliydi… Her gün tek öğün yiyen, hiçbir işi olmayan, ne yemeğe çağrılan ne yemeğe çağıran bir sürü adam var: halk toplantısıyla, seçimlerle onlar uğraşmalı. Öyle olsaydı bugün öğle yemeğimi kaybetmezdim; o yemeğin bana verilmesi, benim şu an yaşadığım kadar kesindi. Gideyim: hâlâ artıklardan bir şeyler kalmıştır diye umutlanıyorum. Ama ne görüyorum? Menaechmus başında taçla dışarı çıkıyor. Sofra kaldırılmış; doğrusu tam vaktinde karşılamaya geldim! Adamı gözetleyeyim, ne yapıyor bakayım. Sonra yanına gidip konuşurum.
+
+2. Sahne: Peniculus'un öfkesi
+MENAECHMUS SOSİCLES: Sen hiç merak etme! Bunu bugün güzelce, zarifçe düzelttirip zamanında sana geri getireceğim. Bu o değil diyeceksin; öyle tanınmaz hâle gelecek.
+PENİCULUS: Yemeği bitirdi, şarabı içti, asalağı kapı dışarı bıraktı, şimdi de şalı nakışçıya götürüyor. Bu haksızlığın ve kendimin öcünü güzelce almazsam, and olsun, ben ben değilim. Bak gör neler yapacağım.
+MENAECHMUS SOSİCLES: Ölümsüz tanrılar! Hiç beklemediği hâlde tek bir günde bundan fazla iyilik verdiğiniz bir adam oldu mu? Yedim, içtim, kapatmayla yattım, bir de şunu kaptım; bugünden sonra hiç kimse buna mirasçı olamayacak.
+PENİCULUS: Saklandığım yerden ne dediğini duyamıyorum. Karnı tok, şimdi benden ve benim payımdan söz ediyor.
+MENAECHMUS SOSİCLES: Kadın bunu kendisine benim verdiğimi, karımdan çaldığımı söylüyor. Yanıldığını anlayınca, sanki aramızda bir ilişki varmış gibi hemen onu onaylamaya başladım: kadın ne dediyse ben de aynısını dedim. Sözü uzatmaya ne gerek? Hiçbir yerde bu kadar az masrafla bu kadar iyi ağırlanmadım.
+PENİCULUS: Yanına gideyim; ortalığı karıştırmak için can atıyorum.
+MENAECHMUS SOSİCLES: Kim bu, karşıma çıkan?
+PENİCULUS: Ne diyorsun bakalım, tüyden hafif adam, alçağın alçağı, rezil herif, sinsi, beş paralık adam? Ben sana ne yaptım da beni mahvettin? Demin meydanda benden nasıl da sıvıştın! Ben yokken yemeğin cenazesini kaldırdın. Ben de ona senin kadar mirasçıyken bunu yapmaya nasıl cüret ettin?
+MENAECHMUS SOSİCLES: Delikanlı, rica ederim, benimle ne alıp veremediğin var da tanımadığın bir adama durup dururken sövüyorsun? Sövgülerine karşılık başına bir kötülük gelsin mi istiyorsun?
+PENİCULUS: O kötülüğü sen bana zaten ettin, and olsun, farkındayım.
+MENAECHMUS SOSİCLES: Söyle, delikanlı, lütfen: adın ne senin?
+PENİCULUS: Bir de alay mı ediyorsun, sanki adımı bilmiyormuşsun gibi?
+MENAECHMUS SOSİCLES: Bildiğim kadarıyla seni bugüne kadar ne gördüm ne tanırım. Ama kim olursan ol, şurası kesin: doğrusunu yapacaksan başımın belası olma.
+PENİCULUS: Menaechmus, uyan!
+MENAECHMUS SOSİCLES: Uyanığım, and olsun, bildiğim kadarıyla.
+PENİCULUS: Beni tanımıyor musun?
+MENAECHMUS SOSİCLES: Tanısam inkâr etmezdim.
+PENİCULUS: Kendi asalağını tanımıyor musun?
+MENAECHMUS SOSİCLES: Senin beynin yerinde değil, delikanlı, belli.
+PENİCULUS: Cevap ver: bugün karından o şalı çalıp Erotium'a verdin mi?
+MENAECHMUS SOSİCLES: And olsun, ne karım var, ne Erotium'a bir şey verdim, ne de şal çaldım.
+PENİCULUS: Aklın başında mı? Bu iş bitti. Ben seni o şalı giymiş, dışarı çıkarken görmedim mi?
+MENAECHMUS SOSİCLES: Başına bela gelsin! Sen kadın giysisiyle dolaşıyorsun diye herkesi kendin gibi mi sanıyorsun? Benim o şalı giydiğimi mi söylüyorsun?
+PENİCULUS: Evet, and olsun, söylüyorum.
+MENAECHMUS SOSİCLES: Hak ettiğin yere defolup gitmeyecek misin? Ya da git, kendini arındırt, zırdeli herif!
+PENİCULUS: Hiç kimse, and olsun, beni olan biten her şeyi karına olduğu gibi anlatmaktan vazgeçiremez. Bütün bu hakaretler senin başına dönecek. O yemeği cezasız yemiş olmayacaksın, ben bilirim.
+MENAECHMUS SOSİCLES: Bu da ne iş? Kime rastlasam benimle böyle alay mı ediyor? Ama kapı gıcırdadı.
+
+3. Sahne: Pazubent
+HİZMETÇİ: Menaechmus, Erotium çok rica ediyor: giderken bunu da onun için kuyumcuya götürün, üstüne bir ons altın ekletin, pazubenti yeniden yaptırın.
+MENAECHMUS SOSİCLES: Söyle ona, bununla da, yaptırmak istediği başka ne varsa onunla da ilgileneceğim; ne isterse.
+HİZMETÇİ: Bu pazubent ne, biliyor musunuz?
+MENAECHMUS SOSİCLES: Altın olduğundan başka bir şey bilmem.
+HİZMETÇİ: Hani bir zamanlar karınızın dolabından gizlice çaldığınızı söylediğiniz pazubent bu.
+MENAECHMUS SOSİCLES: And olsun, öyle bir şey olmadı.
+HİZMETÇİ: Hatırlamıyor musunuz, rica ederim? Hatırlamıyorsanız pazubenti geri verin öyleyse.
+MENAECHMUS SOSİCLES: Dur. Yok, hatırlıyorum. Ona verdiğim bu, değil mi?
+HİZMETÇİ: O işte.
+MENAECHMUS SOSİCLES: Onunla birlikte verdiğim bilezikler nerede?
+HİZMETÇİ: Hiç bilezik vermediniz.
+MENAECHMUS SOSİCLES: Doğru ya, yalnız bunu vermiştim.
+HİZMETÇİ: İlgileneceğinizi söyleyeyim mi?
+MENAECHMUS SOSİCLES: Söyle: ilgileneceğim. Şalı da pazubenti de birlikte geri getirteceğim.
+HİZMETÇİ: Ne olur, Menaechmus'cuğum, bana da iki sikke ağırlığında damla küpeler yaptırın da bize geldiğinizde sizi sevinçle karşılayayım.
+MENAECHMUS SOSİCLES: Olur. Altını ver, işçiliğini ben öderim.
+HİZMETÇİ: Lütfen, siz kendinizden verin; ben sonra size öderim.
+MENAECHMUS SOSİCLES: Yok, sen kendinden ver; ben sonra sana iki katını öderim.
+HİZMETÇİ: Bende yok.
+MENAECHMUS SOSİCLES: Olunca verirsin o zaman.
+HİZMETÇİ: Başka bir isteğiniz var mı?
+MENAECHMUS SOSİCLES: Bunların icabına bakacağımı söyle— hem de ne ederlerse o paraya satılsınlar diye. İçeri girdi mi? Girdi, kapıyı da kapattı. Bütün tanrılar bana yardım ediyor, bolluk veriyor, beni seviyor. Ama fırsat da vakit de elimdeyken bu genelev sokağından uzaklaşmayı ne diye geciktiriyorum? Çabuk ol, Menaechmus, aç adımını, hızlan! Bu tacı çıkarıp sol yanıma atayım ki biri peşime düşerse bu yoldan gittiğimi sansın. Gidip, becerebilirsem kölemi bulayım da tanrıların bana verdiği bu nimetleri benden öğrensin.
+
+5. Perde: 4. perde
+
+1. Sahne: Karı pusuda
+KARISI: Ben bu evlilikte boşu boşuna mı katlanacağım? Kocam evde ne varsa gizli gizli yağmalasın, metresine taşısın, ben de razı mı olayım?
+PENİCULUS: Susun artık! Şimdi onu suçüstü yakalamanızı sağlayacağım; siz yalnız peşimden gelin. Bugün evden size çaldığı şalı, sarhoş kafayla, çiçek tacıyla birlikte nakışçıya götürüyordu. Bakın, işte taktığı taç. Yalan mı söylüyorum? İzini sürmek isterseniz, şuradan gitti. Hah, and olsun, tam zamanında dönüyor; ama şal elinde değil.
+KARISI: Peki ben şimdi ona ne yapayım?
+PENİCULUS: Hep yaptığınızı: canına okuyun; benim fikrim bu. Şuraya çekilelim; pusuya yatın, kuş avlar gibi avlayın onu.
+
+2. Sahne: Şalın hesabı
+MENAECHMUS: Ne aptalca, ne sıkıcı bir âdetimiz var bizim! Hem de en iyilerimiz, en ileri gelenlerimiz bu âdete en çok uyanlar: hepsi himayesinde bir sürü adam olsun ister. İyi mi kötü mü olduklarını hiç sormazlar; himaye ettikleri adamın sözüne güvenilir mi, ona bakılmaz, malının ne kadar olduğuna bakılır. Yoksul ama dürüstse işe yaramaz sayılır; zengin ama kötüyse, makbul adam odur. Ne yasaya ne hakka ne iyiliğe saygısı olanlar koruyucularının başını hep derde sokar. Kendilerine verileni verilmedi diye inkâr ederler; davadan davaya koşan, açgözlü, hilekâr adamlardır; mallarını ya tefecilikle ya yalan yeminle edinmişlerdir; akılları fikirleri hep… Onlara mahkeme günü verildi mi, koruyucularına da verilmiş olur; çünkü onların kötü işlerini savunan biziz. Dava ya halkın önünde görülür, ya yargıcın önünde, ya da aedilin önünde. İşte bugün de beni himayemdeki bir adam öyle bir derde soktu ki: ne istediğimi yapabildim, ne de istediğim kişiyle; öyle tuttu, öyle alıkoydu ki beni. Aedilin önünde onun sayısız ve kapkara işleri için davasını savundum; eğri büğrü, dolambaçlı şartlar öne sürdüm; iş bahisle çözülsün diye, söylenmesi gerekenden ya fazlasını ya eksiğini söyledim. Peki o ne yaptı? … kefil gösterdi! Hiçbir adamın böyle suçüstü yakalandığını görmedim: bütün kötü işlerine üç tane amansız tanık vardı. Bütün tanrılar kahretsin onu, bugünümü öyle zehir etti ki! Beni de kahretsin, bugün meydanı gözümle görmeye kalkan beni de! En güzel günümü mahvettim. Öğle yemeği hazırlattım, sevgilim beni bekliyor, biliyorum. İzin çıkar çıkmaz hemen meydandan kaçtım. Şimdi bana kızgındır herhalde; ama verdiğim şal onu yatıştırır: bugün karımdan aşırıp şu Erotium'a getirdiğim şal.
+PENİCULUS: Ne dersiniz buna?
+KARISI: Kötü bir kocaya varmışım, ne kötü evlenmişim!
+PENİCULUS: Söylediklerini iyice duyuyor musunuz?
+KARISI: İyice.
+MENAECHMUS: Aklım varsa buradan içeri girerim, iyi ağırlanacağım yere.
+PENİCULUS: Dur hele: asıl kötü ağırlanacaksın.
+KARISI: And olsun, o şalı faiziyle ödeyeceksin.
+PENİCULUS: Al sana!
+KARISI: Bu rezillikleri gizli gizli yapabileceğini mi sandın?
+MENAECHMUS: Bu da ne iş, hanım?
+KARISI: Bana mı soruyorsun?
+MENAECHMUS: Ne yani, buna mı sorayım?
+KARISI: Bırak bu yaltaklanmaları.
+PENİCULUS: Üstüne gidin.
+MENAECHMUS: Neden suratın bu kadar asık bana?
+KARISI: Bilmen gerek.
+PENİCULUS: Biliyor, ama kötü herif bilmezden geliyor.
+MENAECHMUS: Ne oluyor?
+KARISI: Şal—
+MENAECHMUS: Şal mı?
+KARISI: Biri şalı—
+PENİCULUS: Ne o, şaşkına mı döndün?
+MENAECHMUS: Hiç de şaşkın değilim.
+PENİCULUS: Bir tek şey hariç: şal lafı seni şaşkına çevirdi. Benden gizli yemeği silip süpürmeyecektin! Üstüne gidin kocanızın.
+MENAECHMUS: Susmaz mısın?
+PENİCULUS: Hayır, and olsun, hiç de susmuyorum. Konuşmayayım diye bana başıyla işaret ediyor.
+MENAECHMUS: And olsun, ben sana hiçbir işaret etmiyorum; ne baş sallıyorum ne göz kırpıyorum.
+KARISI: Ah, ben ne zavallı bir kadınım!
+MENAECHMUS: Niye zavallısın? Anlat bana.
+PENİCULUS: Bundan yüzsüzü yok: gördüğünüz şeyi düpedüz inkâr ediyor.
+MENAECHMUS: Jüpiter ve bütün tanrılar adına yemin ederim, hanım (yetmez mi bu sana?), ben ona işaret etmedim.
+PENİCULUS: Bu konuda artık sana inanıyor: şimdi dön oraya.
+MENAECHMUS: Nereye döneyim?
+PENİCULUS: Bence nakışçıya. Git, şalı geri getir.
+MENAECHMUS: Ne şalı bu?
+PENİCULUS: Susuyorum artık, madem kadın kendi derdini unutuyor. …
+MENAECHMUS: Kölelerden biri bir kabahat mi işledi? Hizmetçiler ya da köleler sana karşılık mı veriyor? Söyle. Cezasız kalmayacak.
+KARISI: Saçmalıyorsun.
+MENAECHMUS: Suratın pek asık. Hiç hoşuma gitmiyor bu.
+KARISI: Saçmalıyorsun.
+MENAECHMUS: Ev halkından birine kızgınsın herhalde.
+KARISI: Saçmalıyorsun.
+MENAECHMUS: Yoksa bana mı kızgınsın?
+KARISI: İşte şimdi saçmalamıyorsun.
+MENAECHMUS: Ama and olsun, hiçbir kabahat işlemedim ki.
+KARISI: Hah, işte yine saçmalıyorsun.
+MENAECHMUS: Söyle, karıcığım, seni üzen ne?
+PENİCULUS: Yakışıklımız da size pek tatlı dil döküyor.
+MENAECHMUS: Başımın etini yemesen olmaz mı? Sana mı söylüyorum?
+KARISI: Çek elini.
+PENİCULUS: Al sana! Ben yokken yemeği aceleyle silip süpür, sonra da sarhoş kafayla, başında taç, kapının önünde benimle alay et!
+MENAECHMUS: And olsun, ne öğle yemeği yedim ne de bugün şu eve ayak bastım.
+PENİCULUS: Sen inkâr mı ediyorsun?
+MENAECHMUS: Elbette inkâr ediyorum.
+PENİCULUS: Bu adamdan yüzsüzü yok. Az önce burada, kapının önünde, başında çiçek tacıyla dururken görmedim mi seni? Hani bana kafan yerinde değil diyordun, beni tanımadığını, yabancı olduğunu söylüyordun?
+MENAECHMUS: Ama ben az önce senden ayrıldım, eve ancak şimdi dönüyorum.
+PENİCULUS: Bilirim ben seni. Senden öç alacak gücüm yok sandın. And olsun, karına her şeyi anlattım.
+MENAECHMUS: Ne anlattın?
+PENİCULUS: Bilmem, kendisine sor.
+MENAECHMUS: Bu da ne iş, hanım? Bu adam sana ne anlattı? Ne bu? Niye susuyorsun? Söylesene, ne olduğunu!
+KARISI: Sanki bilmiyorsun. … Evden şalım çalındı.
+MENAECHMUS: Şalın mı çalındı?
+KARISI: Bana mı soruyorsun?
+MENAECHMUS: Bilsem sana sormazdım ya.
+PENİCULUS: Ah, kötü adam, nasıl da bilmezden geliyor! Saklayamazsın: işi iyice biliyor. And olsun, her şeyi tek tek ben anlattım ona.
+MENAECHMUS: Ne o?
+KARISI: Madem hiç utanman yok, kendi isteğinle itiraf etmeye de niyetin yok, dinle de kulak ver. Neden üzgün olduğumu, bunun bana ne söylediğini öğreneceksin: evden şalım çalındı.
+MENAECHMUS: Benim şalım mı çalındı?
+PENİCULUS: Görüyor musunuz, alçak sizi nasıl kandırmaya çalışıyor? Şal ondan çalındı, senden değil. Çünkü senden çalınmış olsaydı— sağ salim kalmazdı.
+MENAECHMUS: Seninle bir işim yok. Ama sen ne diyorsun, hanım?
+KARISI: Şal, diyorum, evden kayboldu.
+MENAECHMUS: Kim çaldı onu?
+KARISI: Onu alıp götüren bilir, and olsun.
+MENAECHMUS: Kim bu adam?
+KARISI: Menaechmus diye biri.
+MENAECHMUS: And olsun, alçakça bir iş. Kim bu Menaechmus?
+KARISI: Sen işte, diyorum.
+MENAECHMUS: Ben mi?
+KARISI: Sen.
+MENAECHMUS: Kim suçluyor?
+KARISI: Ben.
+PENİCULUS: Ben de. Hem de götürüp sevgilin şu Erotium'a verdin.
+MENAECHMUS: Ben mi verdim?
+KARISI: Sen, sen diyorum! Baykuş mu getirteyim, durmadan 'sen-sen' diye ötsün sana? Biz artık yorulduk.
+MENAECHMUS: Jüpiter ve bütün tanrılar adına yemin ederim, hanım (yetmez mi bu sana?), vermedim.
+KARISI: Hayır, and olsun, biz yalan söylemiyoruz.
+MENAECHMUS: Ama ben onu hediye etmedim ki; yalnızca ödünç verdim.
+KARISI: Ben, and olsun, ne senin pelerinini ne cübbeni kimseye ödünç vermek için dışarı çıkarırım. Kadın kadın giysisini, erkek erkek giysisini dışarı versin, doğrusu budur. Hadi, şalı eve geri getirsene!
+MENAECHMUS: Geri getirilmesini sağlarım.
+KARISI: Sanırım kendi iyiliğin için yapmış olursun; çünkü şalı yanında getirmezsen eve asla adım atamazsın. Ben eve gidiyorum.
+PENİCULUS: Peki size bu hizmeti eden bana ne olacak?
+KARISI: Senin evinden bir şey çalındığında ben de sana aynı hizmeti ederim.
+PENİCULUS: Bu asla olmayacak, and olsun, çünkü evde kaybedecek hiçbir şeyim yok. Tanrılar kahretsin sizi, kocasıyla karısıyla! Meydana koşayım; bu evden tamamen silindiğimi anlıyorum.
+MENAECHMUS: Karım beni kapı dışarı edince bana kötülük ettiğini sanıyor; sanki girebileceğim daha iyi bir yerim yokmuş gibi. Sana yaramıyorsam, ne yapalım, katlanırım; ama şu Erotium'un hoşuna giderim: o beni kapı dışarı etmez, tersine kapıyı üstüme kilitler. Şimdi gideceğim, az önce verdiğim şalı geri vermesi için yalvaracağım; ona daha iyisini alırım. Hey, kapıcı yok mu burada? Açın, biri Erotium'u kapının önüne çağırsın!
+
+3. Sahne: Kapı dışarı
+EROTİUM: Kim arıyor beni burada?
+MENAECHMUS: Sana değil, daha çok kendine düşman biri.
+EROTİUM: Menaechmus'um, niye kapının önünde duruyorsun? Gel içeri.
+MENAECHMUS: Dur. Sana neden geldiğimi biliyor musun?
+EROTİUM: Biliyorum: benimle keyif sürmek için.
+MENAECHMUS: Hayır, and olsun; ne olur, az önce sana verdiğim o şalı bana geri ver. Karım her şeyi, nasıl olduysa sırasıyla öğrenmiş. Sana istediğin şalı alırım, bunun iki katı pahalısını.
+EROTİUM: Ama ben o şalı az önce sana verdim ya, nakışçıya götüresin diye; bir de şu pazubenti, kuyumcuya götürüp yeniden yaptırasın diye.
+MENAECHMUS: Sen bana şalı da pazubenti de verdin, öyle mi? Böyle bir şeyin olmadığını görürsün. Ben az önce o şalı sana verip meydana gittim, ancak şimdi dönüyorum; seni de o zamandan beri ilk kez görüyorum.
+EROTİUM: Ne yaptığını anlıyorum. Onları sana emanet ettim diye beni dolandırmanın yolunu arıyorsun.
+MENAECHMUS: And olsun, seni dolandırmak için istemiyorum; sana diyorum ya, karım öğrendi—
+EROTİUM: Ben de vermen için sana yalvarmadım ki: kendiliğinden getirdin, bana hediye ettin; şimdi aynı şeyi geri istiyorsun. Peki, katlanırım. Al, götür, kullan; ister sen, ister karın; isterseniz sandığınıza kilitleyin. Ama boşuna umutlanma: bugünden sonra buraya ayak basmayacaksın. Madem sana iyilik eden beni hor görüyorsun, para getirmedikçe beni boş yere oyalayamazsın. Bundan sonra kandıracak başka bir kadın bul kendine.
+MENAECHMUS: Bu kadar öfke de fazla, and olsun. Hey sen, sana söylüyorum, dur, geri dön! Durmaz mısın? Hatırım için bir dönmez misin? İçeri girdi, kapıyı kapattı. İşte şimdi kapı dışarıların en kapı dışarısıyım: ne evde ne sevgilimin yanında artık kimse bana inanmıyor. Gidip dostlarıma danışayım, ne yapmam gerektiğini söylesinler.
+
+6. Perde: 5. perde
+
+1. Sahne: Karı ile yabancı
+MENAECHMUS SOSİCLES: Az önce büyük aptallık ettim, kesemi parasıyla birlikte Messenio'ya emanet ettim. Herhalde bir batakhaneye dalıp gitti.
+KARISI: Bakayım, kocam eve ne zaman dönecek. Ama işte orada. Kurtuldum, şalı geri getiriyor.
+MENAECHMUS SOSİCLES: Messenio şimdi nerelerde dolaşıyor, çok merak ediyorum.
+KARISI: Yanına gidip adamı hak ettiği sözlerle karşılayayım. Bu kılıkla karşıma çıkmaya utanmıyor musun, rezil herif?
+MENAECHMUS SOSİCLES: Ne oluyor? Derdin ne, kadın?
+KARISI: Hâlâ tek kelime mırıldanmaya, benimle konuşmaya cüret ediyor musun, utanmaz?
+MENAECHMUS SOSİCLES: Ne suç işledim de konuşmaya cüret edemeyeyim?
+KARISI: Bir de bana mı soruyorsun? Ah, şu adamın yüzsüzlüğü!
+MENAECHMUS SOSİCLES: Kadın, Yunanlıların Hecuba'ya neden köpek dediklerini bilir misin?
+KARISI: Bilmem doğrusu.
+MENAECHMUS SOSİCLES: Çünkü Hecuba da senin şimdi yaptığını yapardı: kimi görse üstüne her türlü kötü sözü yağdırırdı. Bu yüzden ona haklı olarak köpek demeye başladılar.
+KARISI: Senin bu rezilliklerine katlanamam. Yaptığın bu rezilliklere katlanmaktansa ömrümün kalanını dul geçirmeyi yeğlerim.
+MENAECHMUS SOSİCLES: Kocana katlansan da, onu bırakıp gitsen de bana ne? Yoksa burada âdet mi böyle, gelen yabancıya masal anlatmak?
+KARISI: Ne masalı? Bundan sonra katlanmayacağım diyorum; senin huylarına dayanmaktansa dul yaşarım.
+MENAECHMUS SOSİCLES: Benden yana engel yok, and olsun, dul yaşa; istersen Jüpiter tahtında kaldıkça yaşa.
+KARISI: Az önce çalmadığını söylüyordun, şimdi aynı şalı gözümün önünde tutuyorsun. Utanmıyor musun?
+MENAECHMUS SOSİCLES: Vay, kadın, sen hem çok yüzsüz hem çok kötüsün! Bunu bana başka bir kadın süsletmem için verdi; sen kalkmış senden çalındığını söylemeye cüret ediyorsun, öyle mi?
+KARISI: And olsun ki sen bunu—Şimdi babamı çağıracağım, yaptığın rezillikleri bir bir anlatacağım ona. Deceo, git, babamı bul, seninle birlikte yanıma gelsin: durum böyle, de. Şimdi senin bu rezilliklerini ortaya dökeceğim.
+MENAECHMUS SOSİCLES: Aklın başında mı? Ne rezilliğimi?
+KARISI: Karının şalını, altınlarını evden aşırıp metresine taşıyorsun. Doğru anlatmıyor muyum?
+MENAECHMUS SOSİCLES: Rica ederim, kadın, biliyorsan söyle, ne içeyim de senin bu küstahlığına katlanabileyim? Beni kim sanıyorsun, bilmiyorum; ben seni ancak Porthaon'u tanıdığım kadar tanırım.
+KARISI: Benimle alay edebilirsin, ama işte gelen babamla edemezsin. Neden dönüp bakmıyorsun? Onu tanıyor musun?
+MENAECHMUS SOSİCLES: Calchas'ı ne kadar tanıyorsam onu da o kadar tanırım: onu da seni bugünden önce gördüğüm gün gördüm.
+KARISI: Beni tanımadığını mı söylüyorsun? Babamı da mı tanımıyorsun?
+MENAECHMUS SOSİCLES: Dedeni getirsen de aynısını söylerim, and olsun.
+KARISI: Doğrusu, öbür işlerde nasılsan bunda da öylesin.
+
+2. Sahne: Sahte delilik
+KAYINPEDER: Yaşım ne kadar izin veriyorsa, iş ne gerektiriyorsa adımımı açacağım, acele edeceğim. Ama bunun benim için hiç de kolay olmadığını iyi biliyorum. Çevikliğim beni bıraktı; ihtiyarlık sarmış her yanımı, gövdemi yük gibi taşıyorum, gücüm tükendi. İhtiyarlık ne kötü şey; kötü bir mal doğrusu. Gelince en kötü şeylerin çoğunu getirir; hepsini saysam söz çok uzar. Ama aklımı, yüreğimi kurcalayan şu: kızım beni böyle birden yanına çağırıyor, bu da ne iş? Ne olduğunu, ne istediğini, beni niçin çağırdığını açıkça söylemiyor. Gerçi ne olduğunu aşağı yukarı biliyorum. Herhalde kocasıyla bir kavga çıkmış. Bunlar hep böyledir: çeyizlerine güvenip kocalarını kendilerine hizmetçi etmek isteyen hırçın kadınlar. Gerçi kocalar da çoğu zaman kabahatten uzak durmaz. Ama karının katlanması gerekenin de bir sınırı var. Bir kız, ortada bir kabahat ya da kavga için haklı bir sebep olmadıkça babasını yanına çağırmaz. Neyse, ne olduğunu hemen öğrenirim. İşte kızım evin önünde, kocası da yanında, suratı asık. Sandığım gibiymiş. Ona sesleneyim.
+KARISI: Karşılamaya gideyim. Selam size, babacığım.
+KAYINPEDER: Selam sana. Her şey yolunda mı ki geldim? İyi bir şey için mi çağırttın beni? Neden suratın asık? O da neden kızgın kızgın senden uzak duruyor? Siz ikiniz aranızda bir şey yüzünden atışmışsınız. Söyle, hanginiz kabahatli? Kısa kes, uzun nutuk istemem.
+KARISI: Ben hiçbir kabahat işlemedim; önce bu konuda içiniz rahat olsun, babacığım. Ama burada yaşayamam, hiçbir şekilde dayanamam. Beni buradan alıp götürün.
+KAYINPEDER: Peki bu da ne demek?
+KARISI: Benimle alay ediliyor, babacığım.
+KAYINPEDER: Kim ediyor?
+KARISI: Beni teslim ettiğiniz o adam, kocam.
+KAYINPEDER: İşte yine kavga! Kaç kez tembih ettim sana: dikkat et, ikiniz de bana şikâyetle gelmeyin diye!
+KARISI: Bundan nasıl sakınabilirim ki, babacığım?
+KAYINPEDER: Bunu bana mı soruyorsun?
+KARISI: İstemezseniz sormam.
+KAYINPEDER: Kaç kez öğrettim sana: kocanın gönlünü yap; ne yaptığını, nereye gittiğini, ne işler çevirdiğini gözetleme.
+KARISI: Ama o şu yandaki kurtizanı seviyor.
+KAYINPEDER: Pek akıllıca. Senin bu hafiyeliğin yüzünden de onu daha çok sevecek, bak gör.
+KARISI: Orada içiyor da.
+KAYINPEDER: Orada ya da başka yerde canı içmek isterse, senin hatırın için daha mı az içecek? Bu ne belası yüzsüzlük? Bu gidişle onun yemek davetine söz vermesini, evine yabancı birini almasını da yasaklamaya kalkarsın. Kocaların sana hizmetçilik etmesini mi istiyorsun? Bu gidişle ona da günlük yün payını verip hizmetçilerin arasına oturtmayı, yün taratmayı istersin.
+KARISI: Anlaşılan sizi buraya kendime değil, kocama avukat olarak getirmişim, babacığım: benim yanımda duruyor, onun davasını savunuyorsunuz.
+KAYINPEDER: Eğer o bir kabahat işlemişse, onu seni suçladığımdan çok daha fazla suçlarım. Ama seni altına boğuyor, güzel giydiriyor, hizmetçilerini, kilerini eksiksiz sağlıyorsa, kadın, aklını başına toplasan iyi olur.
+KARISI: Ama o benim altınlarımı, şallarımı evdeki sandıklardan aşırıyor, beni soyuyor, süslerimi gizlice kurtizanlara taşıyor.
+KAYINPEDER: Bunu yapıyorsa kötü ediyor; yapmıyorsa suçsuz birini suçladığın için sen kötü ediyorsun.
+KARISI: Şu anda bile şal elinde, babacığım, pazubent de. Ona götürmüştü, şimdi öğrendiğim için geri getiriyor.
+KAYINPEDER: Olanı şimdi ondan öğrenirim. Adamın yanına gidip konuşayım. Söyle bana, Menaechmus, neyi tartışıyorsunuz, öğreneyim. Neden suratın asık? O da neden kızgın kızgın senden uzak duruyor?
+MENAECHMUS SOSİCLES: Kim olursan ol, adın ne olursa olsun, ihtiyar, yüce Jüpiter'i ve bütün tanrıları tanık tutarım ki—
+KAYINPEDER: Neye dair? Dünyadaki işlerin hangisine dair?
+MENAECHMUS SOSİCLES: Bu kadına hiçbir kötülük etmedim; o ise bunu evinden aşırıp götürdüğümü yeminle söylüyor. Onun oturduğu eve bir kez olsun adım attıysam, bütün insanların en zavallısı olayım.
+KAYINPEDER: Aklın başında mı ki böyle diliyorsun, oturduğun eve hiç adım atmadığını söylüyorsun, seni zırdeli?
+MENAECHMUS SOSİCLES: Sen, ihtiyar, benim şu evde oturduğumu mu söylüyorsun?
+KAYINPEDER: Sen inkâr mı ediyorsun?
+MENAECHMUS SOSİCLES: İnkâr ediyorum, and olsun.
+KAYINPEDER: Yok, and olsun, inkâr edemezsin; yoksa bu gece başka yere mi taşındınız? Buraya gel kızım. Ne diyorsun? Buradan taşındınız mı?
+KARISI: Nereye, neden taşınalım, rica ederim?
+KAYINPEDER: Doğrusu bilmiyorum.
+KARISI: Belli ki sizinle alay ediyor. Anlamıyor musunuz?
+KAYINPEDER: Artık yeter, Menaechmus, yeterince şaka ettin. Şimdi şu işe bakalım.
+MENAECHMUS SOSİCLES: Rica ederim, seninle ne işim var? Nereden geldin, kimsin sen? … Senin de, beni her nasılsa rahatsız eden şu kadının da benimle ne işi var?
+KARISI: Görüyor musunuz, gözleri nasıl yeşillendi? Bakın, şakaklarından, alnından nasıl yeşil bir renk yükseliyor, gözleri nasıl kıvılcım saçıyor.
+MENAECHMUS SOSİCLES: Madem deli olduğumu söylüyorlar, deli taklidi yapıp onları kendimden korkutup kaçırmaktan iyisi var mı?
+KARISI: Bakın, nasıl gerinip esniyor. Şimdi ne yapayım, babacığım?
+KAYINPEDER: Buraya gel kızım, ondan olabildiğince uzak dur.
+MENAECHMUS SOSİCLES: Evoe, Bacchus, Bromius! Beni ormanın neresine, ava çağırıyorsun? Duyuyorum, ama buralardan ayrılamam: solumdan şu kuduz köpek, şu kadın beni gözlüyor; arkamda da şu kokmuş teke var, ömründe yalancı tanıklıkla nice suçsuz yurttaşı mahvetmiş.
+KAYINPEDER: Başına bela gelsin!
+MENAECHMUS SOSİCLES: İşte, Apollon kehanetiyle bana buyuruyor: o kadının gözlerini yanan meşalelerle dağlayayım.
+KARISI: Mahvoldum, babacığım, gözlerimi yakmakla tehdit ediyor.
+MENAECHMUS SOSİCLES: Vay başıma! Asıl kendileri delirmişken bana deli diyorlar.
+KAYINPEDER: Kızım, hey!
+KARISI: Ne var? Ne yapalım?
+KAYINPEDER: Kölelerimi buraya çağırsam? Gidip getireyim, bunu buradan kaldırıp evde bağlasınlar, daha büyük bir kargaşa çıkarmadan.
+MENAECHMUS SOSİCLES: İşte sıkıştım; kendime bir çare bulmazsam bunlar beni evlerine götürecek. Gözümün önünden çekilip belasını bulmazsa, onun suratına yumruklarımı esirgememi buyuruyorsun. Buyurduğunu yapacağım, Apollon.
+KAYINPEDER: Kaç eve, olabildiğince çabuk, yoksa seni pataklayacak.
+KARISI: Kaçıyorum. Ne olur, babacığım, şunu gözünüzden ayırmayın, buradan bir yere gitmesin. Bunları duymak zorunda kalan ben zavallı bir kadın değil miyim?
+MENAECHMUS SOSİCLES: Fena değil, Apollon, onu uzaklaştırdım. Şimdi de şu pis herifi, şu sakallı, titrek Tithonus'u, Kuğu'nun oğlu diye anılanı, elindeki şu sopayla kolunu bacağını, kemiklerini kırıp parçalamamı buyuruyorsun.
+KAYINPEDER: Bana dokunursan ya da yanıma biraz daha yaklaşırsan, başına bela gelir.
+MENAECHMUS SOSİCLES: Buyurduğunu yapacağım: iki ağızlı baltayı alıp bu ihtiyarın etini kemiğine kadar yonga yonga yontacağım.
+KAYINPEDER: Bundan gerçekten sakınmalı, kendimi korumalıyım. Tehdit edişine bakılırsa, doğrusu bana bir kötülük yapmasından korkuyorum.
+MENAECHMUS SOSİCLES: Bana çok şey buyuruyorsun, Apollon: şimdi de koşulmuş, azgın, vahşi atları alıp arabaya binmemi, şu kokmuş, dişsiz, yaşlı aslanı çiğnememi buyuruyorsun. İşte arabaya bindim, işte dizginleri tutuyorum, işte kamçı elimde. Haydi atlar, toynaklarınızın sesi çınlasın, dörtnala koşun, çevik bacaklarınız bükülüp gerilsin!
+KAYINPEDER: Beni koşulmuş atlarla mı tehdit ediyorsun?
+MENAECHMUS SOSİCLES: İşte, Apollon, yine buyuruyorsun: şurada duranın üstüne saldırıp onu öldüreyim. Ama kim bu, beni saçımdan tutup arabadan aşağı çeken? Senin buyruğunu, Apollon'un fermanını bozuyor.
+KAYINPEDER: Vay, and olsun, ne şiddetli, ne amansız bir hastalık! … Tanrılar, yetişin! Bu deli az önce ne kadar sağlıklıydı; birden başına böyle büyük bir hastalık çöktü. Gidip olabildiğince çabuk hekim getireyim.
+
+3. Sahne: Hekimi beklerken
+MENAECHMUS SOSİCLES: Gittiler mi gözümün önünden, sapasağlamken beni zorla deli yerine koyanlar? Başıma bir şey gelmeden, fırsat varken gemiye gitmeyi neden geciktiriyorum? Hepinizden rica ederim, ihtiyar geri dönerse hangi sokaktan kaçtığımı ona söylemeyin.
+KAYINPEDER: Hekimin işinden dönmesini beklerken oturmaktan belim, bakmaktan gözlerim ağrıdı. Sonunda o can sıkıcı adam hastalarından zar zor kurtulup geliyor. Aesculapius'un kırık bacağını, Apollon'un da kolunu sardığını söylüyor. Şimdi düşünüyorum da, getirdiğim bir hekim mi, yoksa bir marangoz mu? İşte geliyor. Kıpırdat şu karınca adımlarını!
+
+4. Sahne: Hekim geliyor
+HEKİM: Ona ne hastalık var demiştiniz? Anlatın, ihtiyar. Hayalet mi çarpmış, Ceres mi çarpmış? Bilmem gerek. Uyuşukluk mu tuttu, vücudunda su mu toplandı?
+KAYINPEDER: Sizi zaten bunu bana söyleyesiniz, onu da iyileştiresiniz diye getiriyorum.
+HEKİM: Pek kolay. İyileşecek, sözüm söz.
+KAYINPEDER: Büyük bir özenle tedavi edilmesini istiyorum.
+HEKİM: Onun için günde altı yüz kereden fazla iç çekerim: sizin için onu öyle büyük bir özenle tedavi edeceğim.
+KAYINPEDER: İşte adamın kendisi. Bakalım ne yapıyor.
+
+5. Sahne: Muayene
+MENAECHMUS: And olsun, bugün bana ters, aksi bir gün oldu. Gizli yaptığımı sandığım her şeyi asalak açığa vurdu, beni rezilliğe ve korkuya boğdu; benim Ulixes'im, kralının başına ne belalar açtı! Yaşadıkça o adamın canını bedeninden çekip alacağım… ama ne aptalım, 'onun canı' diyorum, o can benim: benim yemeğimle, benim paramla beslendi. Canını alacağım herifin! Kurtizan da tam kurtizanlara yakışanı yaptı: şal karıma geri dönsün diye isteyince, onu bana verdiğini söylüyor. Vay, and olsun, ne zavallı adamım ben!
+KAYINPEDER: Ne dediğini duyuyor musunuz?
+HEKİM: Zavallı olduğunu söylüyor.
+KAYINPEDER: Yanına gitseniz iyi olur.
+HEKİM: Selam size, Menaechmus. Rica ederim, kolunuzu neden açıyorsunuz? Bunun şimdiki hastalığınıza ne kadar zarar verdiğini bilmiyor musunuz?
+MENAECHMUS: Git kendini assana!
+KAYINPEDER: Bir şey anlıyor musunuz?
+HEKİM: Anlamaz olur muyum? Bu derde bir tarla dolusu çöpleme otu bile yetmez. Peki ne diyorsunuz, Menaechmus?
+MENAECHMUS: Ne istiyorsun?
+HEKİM: Size sorduğumu söyleyin: beyaz şarap mı içersiniz, kırmızı mı?
+MENAECHMUS: Belanı bulsana!
+HEKİM: And olsun, delirmeye yeni yeni başlıyor. …
+MENAECHMUS: Neden bana mor ekmek mi, kızıl ekmek mi, sarı ekmek mi yerim diye sormuyorsun? Pullu kuşlar, tüylü balıklar yer miyim diye?
+KAYINPEDER: Vay vay! Ne saçmaladığını duyuyor musunuz? Delilik onu büsbütün ele geçirmeden ona bir ilaç vermekte niye gecikiyorsunuz?
+HEKİM: Durun biraz, daha başka şeyler de soracağım.
+KAYINPEDER: Lafla öldürüyorsunuz beni.
+HEKİM: Şunu söyleyin: gözleriniz hiç sertleşir mi?
+MENAECHMUS: Ne? Beni çekirge mi sandın, beceriksiz herif?
+HEKİM: Söyleyin: bağırsaklarınız hiç guruldar mı, duyacağınız kadar?
+MENAECHMUS: Doyunca hiç guruldamaz; acıkınca guruldar.
+HEKİM: Doğrusu bu cevap bir deliye yakışacak cevap değil. Sabaha kadar deliksiz uyur musunuz? Yatınca kolay uyur musunuz?
+MENAECHMUS: Borçlu olduğum adama parayı ödediysem deliksiz uyurum. Jüpiter ve bütün tanrılar kahretsin seni, soru sorup duran herif!
+HEKİM: İşte adam şimdi delirmeye başlıyor. Bu sözlerden sakının.
+KAYINPEDER: Yok, az öncesine göre şimdi sözleriyle Nestor kadar bilge. Az önce karısına kuduz köpek diyordu.
+MENAECHMUS: Ne? Ben mi?
+KAYINPEDER: Dedin diyorum; delirmiştin.
+MENAECHMUS: Ben mi?
+KAYINPEDER: Evet sen, oradaki, beni dört atlı arabayla ezmekle tehdit eden. Bunları senin yaptığını kendi gözümle gördüm, seni kendim suçluyorum.
+MENAECHMUS: Ben de senin Jüpiter'in kutsal tacını çaldığını biliyorum, bu yüzden zindana atıldığını biliyorum, çıkınca çatala bağlanıp sopayla dövüldüğünü biliyorum; sonra babanı öldürdüğünü, ananı sattığını da biliyorum. Aklı başında biri olarak hakaretine hakaretle yeterince karşılık veriyor muyum?
+KAYINPEDER: Yalvarırım, hekim, ne yapacaksanız çabuk yapın. Adamın delirdiğini görmüyor musunuz?
+HEKİM: Yapacağınız en iyi şey ne, biliyor musunuz? Onu bana taşıtın.
+KAYINPEDER: Öyle mi düşünüyorsunuz?
+HEKİM: Neden olmasın? Orada onu istediğim gibi tedavi edebilirim.
+KAYINPEDER: Nasıl isterseniz.
+HEKİM: Size yirmi gün kadar çöpleme otu içireceğim.
+MENAECHMUS: Ben de seni asıp otuz gün üvendireyle dürteceğim.
+HEKİM: Gidin, onu bana taşıyacak adamları getirin.
+KAYINPEDER: Kaç kişi yeter?
+HEKİM: Delirişine bakılırsa dört; daha az olmaz.
+KAYINPEDER: Hemen burada olurlar. Siz şunu gözetin, hekim.
+HEKİM: Yok, ben eve gideyim de gereken şeyler hazırlansın. Siz kölelerinize söyleyin, onu bana getirsinler.
+KAYINPEDER: Hemen orada olmasını sağlarım.
+HEKİM: Gidiyorum.
+KAYINPEDER: Hoşça kalın.
+MENAECHMUS: Kayınpeder gitti, hekim gitti. Yalnızım. Jüpiter aşkına, bu adamların bana deli demesi de ne? Doğduğumdan beri bir gün bile hastalanmadım; ne deliyim, ne kavga çıkarırım, ne dava açarım. Sağlıklıyım, başkalarını da sağlıklı görüyorum, insanları tanıyorum, onlarla konuşuyorum. Yoksa bana yanlışlıkla deli diyenler kendileri mi deli? Şimdi ne yapayım? Eve gitmek istiyorum: karım bırakmıyor. Buraya da kimse içeri almıyor. İşler ne kötü sonuçlandı! Burada bekleyeceğim; hiç değilse gece olunca eve alınırım sanırım.
+
+6. Sahne: İyi kölenin ölçüsü
+MESSENİO: İyi bir kölenin ölçüsü şudur: efendisinin işine bakar, gözetir, düzene koyar, düşünür; efendisi yokken onun malını, o oradaymış gibi, hatta daha iyi korur. Yüreği yerinde olan bir köle sırtını boğazından, bacaklarını karnından üstün tutmalı. Hiçbir işe yaramayanların, tembel, kötü kölelerin efendilerinden nasıl bir ödül aldığını unutmasın: dayak, pranga, değirmen, ağır yorgunluk, açlık, sert soğuk. Tembelliğin ödülü bunlardır. Ben bu kötülükten fena halde korkarım; bu yüzden kötü olmaktansa iyi olmaya kararlıyım. Çünkü söze katlanırım, sopaya değil; değirmende un öğütmektense öğütülmüş unun ekmeğini yemeyi severim. Bu yüzden efendimin buyruğunu yerine getiririm, iyi ve sakin hizmet ederim; bu benim de işime yarar. Başkaları nasıl işlerine geliyorsa öyle olsun; ben olmam gerektiği gibi olacağım. Korkuyu elden bırakmayacağım, kabahatten uzak duracağım, her yerde efendimin hizmetine hazır olacağım. Kabahatsizken bile korkan köleler efendilerine yararlı olur; hiç korkmayanlar ise ancak cezayı hak ettikten sonra korkar. Ben pek korkmayacağım: efendimin yaptıklarımın karşılığını ödeyeceği gün yakın. Ben sırtımın işine yarayacak biçimde hizmet ediyorum. Eşyaları ve köleleri, efendimin buyurduğu gibi hana yerleştirdim, şimdi onu karşılamaya geliyorum. Kapıyı çalayım da geldiğimi bilsin, onu bu zarar ormanından sağ salim çıkarayım. Ama korkarım, savaş bittikten sonra geç kalmış olacağım.
+
+7. Sahne: Messenio'nun yardımı
+KAYINPEDER: Tanrılar ve insanlar adına söylüyorum size: buyurduklarımı da, buyuracaklarımı da akıllıca yerine getirin. Şu adamı hemen havaya kaldırıp hekimin evine taşıyın; tabii bacaklarınızı, böğürlerinizi hiçe saymıyorsanız. Sakın hiçbiriniz onun tehditlerine zerre kadar aldırmasın. Ne duruyorsunuz? Ne bekliyorsunuz? Şimdiye çoktan kaldırmış olmalıydınız. Ben hekime gidiyorum; siz gelince orada hazır olacağım.
+MENAECHMUS: Mahvoldum! Bu da ne iş? Bu adamlar neden üstüme koşuyor, yalvarırım? Ne istiyorsunuz? Ne arıyorsunuz? Neden etrafımı sarıyorsunuz? Beni nereye sürüklüyorsunuz? Nereye taşıyorsunuz? Mahvoldum! Yetişin, Epidamnuslular, yurttaşlar, imdat! Bıraksanıza beni!
+MESSENİO: Ölümsüz tanrılar, yalvarırım, gözlerimle ne görüyorum? Birileri efendimi en utanç verici biçimde havada taşıyor.
+MENAECHMUS: Bana yardıma gelmeye cesaret eden yok mu?
+MESSENİO: Ben varım, efendim, hem de büyük bir cesaretle! Ey Epidamnuslu yurttaşlar, ne alçakça, ne kötü bir iş: barış içindeki bir kentte güpegündüz sokakta efendim kaçırılıyor, size özgür bir adam olarak gelmiş biri! Bırakın onu!
+MENAECHMUS: Kim olursan ol, yalvarırım, bana yardım et, bana böylesine apaçık bir haksızlık yapılmasına izin verme.
+MESSENİO: Elbette yardım edeceğim, sizi koruyacağım, var gücümle imdadınıza yetişeceğim. Ölmenize asla izin vermem; ölmek bana düşer. Efendim, yalvarırım, şu omzunuzdan tutanın gözünü oyun. Ben de şimdi bunların suratına tohum eker gibi yumruk dikeceğim. And olsun, onu götürmeniz bugün size pahalıya patlayacak. Bırakın!
+MENAECHMUS: Bunun gözünü yakaladım.
+MESSENİO: Kafasında gözünün yerinde yeller essin! Sizi alçaklar, sizi yağmacılar, sizi haydutlar!
+KÖLELER: Mahvolduk! Yalvarırız, and olsun!
+MESSENİO: Öyleyse bırakın.
+MENAECHMUS: Bana dokunmak da ne oluyor? Yumruklarınla tara şunları!
+MESSENİO: Haydi gidin, kaçın buradan, belanızı bulun! Al sana bir tane daha: en son sen çekildiğin için ödülün bu. Suratlarını pek güzel, tam istediğim gibi düzelttim. And olsun, efendim, size tam zamanında yetiştim.
+MENAECHMUS: Kim olursan ol, delikanlı, tanrılar sana hep iyilik versin. Sen olmasan bugün güneşin batışını göremezdim.
+MESSENİO: Öyleyse, and olsun, doğrusunu yapacaksanız, efendim, beni azat edin.
+MENAECHMUS: Seni ben mi azat edeyim?
+MESSENİO: Elbette, efendim, madem sizi kurtardım.
+MENAECHMUS: Ne diyorsun? Yanılıyorsun, delikanlı.
+MESSENİO: Nasıl, yanılıyor muyum?
+MENAECHMUS: Jüpiter baba adına yemin ederim, ben senin efendin değilim.
+MESSENİO: Susar mısınız?
+MENAECHMUS: Yalan söylemiyorum. Benim kölem bana hiçbir zaman senin yaptığın gibisini yapmadı.
+MESSENİO: Öyleyse, madem beni kendi köleniz saymıyorsunuz, özgür olarak gitmeme izin verin.
+MENAECHMUS: Benden yana engel yok, and olsun, özgür ol, istediğin yere git.
+MESSENİO: Yani buyuruyor musunuz?
+MENAECHMUS: Buyuruyorum, and olsun, sana buyurmaya hakkım varsa.
+MESSENİO: Selam size, patronum! 'Özgür oldun, Messenio, sevindim!' Sağ olun, and olsun, inanıyorum size. Ama, patronum, yalvarırım, bana köleniz olduğum zamandan daha az buyruk vermeyin. Sizin yanınızda oturacağım; eve gittiğinizde sizinle birlikte gideceğim.
+MENAECHMUS: Hiç de değil.
+MESSENİO: Şimdi hana gidip eşyalarınızı, paranızı getireceğim. Kese yol parasıyla birlikte sandıkta iyice mühürlü duruyor; onu hemen buraya getiririm.
+MENAECHMUS: Çabuk getir.
+MESSENİO: Bana nasıl verdiyseniz öyle, sapasağlam geri vereceğim. Burada bekleyin beni.
+MENAECHMUS: Bugün başıma şaşılacak işler, hem de şaşılacak biçimde geldi. Kimileri ben olmadığımı söylüyor, beni kapı dışarı ediyor … ya da şu az önceki adam: para getireceğini söyleyen, kölem olduğunu söyleyen, beni kurtaran, demin azat ettiğim adam. Bana parayla dolu bir kese getireceğini söylüyor. Getirirse, özgür olarak istediği yere gitmesini söyleyeceğim; aklı başına gelince benden para istemesin. Kayınpederimle hekim deli olduğumu söylüyordu. Ne olup bittiğini anlamak zor; şaşılacak şeyler. Bunlar bana rüyadan farksız geliyor. Şimdi, bana kızgın da olsa, şu kurtizanın evine gireyim; belki yalvarıp yakarıp şalı geri alırım da eve götürürüm.
+
+8. Sahne: Azat edilmedin
+MENAECHMUS SOSİCLES: Beni karşılamaya buraya gelmeni buyurduğumdan beri bugün bir yerde benimle karşılaştığını söylemeye cüret mi ediyorsun, yüzsüz?
+MESSENİO: Daha az önce, dört adam sizi havaya kaldırmış taşırken, şu evin önünde sizi kurtardım. Siz tanrılardan ve bütün insanlardan imdat diye bağırıyordunuz; ben koşup geldim, onlara rağmen yumruk yumruğa dövüşüp sizi zorla kurtardım. Sizi kurtardığım için de beni azat ettiniz. Ben paramı ve eşyaları almaya gideceğimi söyleyince, siz yaptığınızı inkâr edesiniz diye olanca hızla önüme geçtiniz.
+MENAECHMUS SOSİCLES: Ben mi sana özgür olarak gitmeni söyledim?
+MESSENİO: Kesinlikle.
+MENAECHMUS SOSİCLES: Asıl kesin olan şu: seni azat etmektense kendim köle olurum.
+
+9. Sahne: İkizler karşı karşıya
+MENAECHMUS: Gözleriniz üstüne yemin etseniz de, and olsun, bugün şalı ve pazubenti benim aldığımı kabul ettiremezsiniz bana, kötü kadınlar.
+MESSENİO: Ölümsüz tanrılar, ne görüyorum?
+MENAECHMUS SOSİCLES: Ne görüyorsun?
+MESSENİO: Aynanızı.
+MENAECHMUS SOSİCLES: Ne oluyor?
+MESSENİO: Bu sizin suretiniz. Size olabildiğince benziyor.
+MENAECHMUS SOSİCLES: Doğrusu, kendi yüzümü düşünürsem, bana epey benziyor.
+MENAECHMUS: Ey delikanlı, kim olursan ol, beni kurtaran, selam sana.
+MESSENİO: Delikanlı, rica ederim, sakıncası yoksa adınızı söyleyin.
+MENAECHMUS: Doğrusu bana öyle bir iyilik ettin ki, ne istersen yapmaktan geri durmam. Adım Menaechmus.
+MENAECHMUS SOSİCLES: Hayır, and olsun, benim adım o.
+MENAECHMUS: Sicilyalıyım, Siraküzalı.
+MENAECHMUS SOSİCLES: Benim de kentim, yurdum aynı.
+MENAECHMUS: Senden ne duyuyorum?
+MENAECHMUS SOSİCLES: Gerçek neyse onu.
+MESSENİO: Bunu tanıyorum: efendim bu. Ben bunun kölesiyim, ama ötekinin kölesi olduğumu sandım. Onu siz sandım, başına da dert açtım. Bilmeden size aptalca bir şey söylediysem, rica ederim bağışlayın.
+MENAECHMUS SOSİCLES: Bana sayıklıyorsun gibi geliyor. Bugün benimle birlikte gemiden indiğini hatırlamıyor musun?
+MESSENİO: Doğrusu haklısınız. Efendim siz, siz ise kendinize köle arayın. Size merhaba, size de elveda. Menaechmus budur, diyorum.
+MENAECHMUS: Ama Menaechmus benim.
+MENAECHMUS SOSİCLES: Bu ne masal? Sen Menaechmus musun?
+MENAECHMUS: Benim diyorum, Moschus'un oğlu.
+MENAECHMUS SOSİCLES: Sen benim babamın oğlu musun?
+MENAECHMUS: Hayır, delikanlı, kendi babamın. Seninkini ne kapmak ne de elinden almak isterim.
+MESSENİO: Ölümsüz tanrılar, sezdiğim o umulmadık umudu gerçekleştirin! Aklım beni yanıltmıyorsa bunlar iki ikiz kardeş. İkisi de yurtlarını, babalarını aynı biçimde anıyor. Efendimi bir kenara çağırayım. Menaechmus!
+İKİ MENAECHMUS: Ne istiyorsun?
+MESSENİO: İkinizi değil; hanginiz benimle gemiyle geldiyse onu.
+MENAECHMUS: Ben değilim.
+MENAECHMUS SOSİCLES: Benim.
+MESSENİO: Öyleyse sizi istiyorum. Buraya gelin.
+MENAECHMUS SOSİCLES: Geldim. Ne var?
+MESSENİO: Şu adam ya bir dolandırıcı ya da ikiz kardeşiniz. Bir insanın başka bir insana bundan çok benzediğini hiç görmedim. İnanın bana, hiçbir yerde su suya, süt süte, onun size, sizin ona benzediğinizden daha çok benzemez. Üstelik aynı yurdu, aynı babayı anıyor. Yanına gidip onu sorguya çeksek iyi olur.
+MENAECHMUS SOSİCLES: And olsun, bana iyi akıl verdin, sağ ol. Yalvarırım, bu işin peşini bırakma. Onun kardeşim olduğunu bulursan özgürsün.
+MESSENİO: Umarım.
+MENAECHMUS SOSİCLES: Ben de öyle olacağını umuyorum.
+MESSENİO: Bakın, siz! Galiba adınızın Menaechmus olduğunu söylemiştiniz.
+MENAECHMUS: Evet, öyle.
+MESSENİO: Bunun da adı Menaechmus. Sicilya'da, Siraküza'da doğduğunuzu söylediniz: bu da orada doğmuş. Babanızın Moschus olduğunu söylediniz: bunun da babası oymuş. Şimdi ikiniz de hem bana hem kendinize yardım edebilirsiniz.
+MENAECHMUS: Öyle bir iyilik ettin ki, ne istesen elde edersin. Beni parayla satın almışsın gibi, özgür bir adam olarak sana hizmet edeceğim.
+MESSENİO: Umarım sizin bir anadan, bir babadan, aynı gün doğmuş iki öz ikiz kardeş olduğunuzu bulacağım.
+MENAECHMUS: Şaşılacak şeyler söylüyorsun. Keşke söz verdiğini yapabilsen.
+MESSENİO: Yapabilirim. Ama şimdi ikiniz de soracaklarıma cevap verin.
+MENAECHMUS: Ne zaman istersen sor, cevap vereceğim. Bildiğim hiçbir şeyi saklamam.
+MESSENİO: Adınız Menaechmus mu?
+MENAECHMUS: Evet.
+MESSENİO: Sizinki de öyle mi?
+MENAECHMUS SOSİCLES: Öyle.
+MESSENİO: Babanızın Moschus olduğunu mu söylüyorsunuz?
+MENAECHMUS: Evet, öyle.
+MENAECHMUS SOSİCLES: Benimki de.
+MESSENİO: Siz Siraküzalı mısınız?
+MENAECHMUS: Elbette.
+MESSENİO: Ya siz?
+MENAECHMUS SOSİCLES: Neden olmayayım?
+MESSENİO: Şimdiye kadar işaretler çok iyi tutuyor. Dinlemeye devam edin. Söyleyin bana, yurdunuzda hatırladığınız en eski şey ne?
+MENAECHMUS: Babamla Tarentum'a, panayıra gidişimiz; sonra kalabalıkta babamdan ayrılıp yolumu kaybedişim, oradan da kaçırılışım.
+MENAECHMUS SOSİCLES: Yüce Jüpiter, koru beni!
+MESSENİO: Ne bağırıyorsunuz? Susar mısınız? Babanız sizi yurdunuzdan götürdüğünde kaç yaşındaydınız?
+MENAECHMUS: Yedi yaşında: o zaman ilk dişlerim düşüyordu. Babamı da ondan sonra hiç görmedim.
+MESSENİO: Peki, babanızın o zaman kaç oğlu vardı?
+MENAECHMUS: Şimdi en iyi hatırladığım kadarıyla iki.
+MESSENİO: Hanginiz büyüktü, siz mi, o mu?
+MENAECHMUS: İkimiz de aynı yaştaydık.
+MESSENİO: Nasıl olur?
+MENAECHMUS: İkizdik.
+MENAECHMUS SOSİCLES: Tanrılar beni kurtarmak istiyor.
+MESSENİO: Sözümü keserseniz ben susarım.
+MENAECHMUS SOSİCLES: Susuyorum.
+MESSENİO: Söyleyin: ikinizin de adı aynı mıydı?
+MENAECHMUS: Hayır. Benim adım şimdiki gibi Menaechmus'tu; onu o zaman Sosicles diye çağırırlardı.
+MENAECHMUS SOSİCLES: İşaretleri tanıdım, sarılmaktan kendimi alamıyorum. Öz kardeşim, ikizim, selam sana! Ben Sosicles'im.
+MENAECHMUS: Öyleyse sonradan sana nasıl Menaechmus adı verildi?
+MENAECHMUS SOSİCLES: Bize senin de babamızın da öldüğü haberi gelince dedemiz adımı değiştirdi: senin adını bana verdi.
+MENAECHMUS: Dediğin gibi olduğuna inanıyorum. Ama bana şunu söyle.
+MENAECHMUS SOSİCLES: Sor.
+MENAECHMUS: Annemizin adı neydi?
+MENAECHMUS SOSİCLES: Teuximarcha.
+MENAECHMUS: Tutuyor. Ah, selam sana, nice yıl sonra umulmadık anda gördüğüm kardeşim!
+MENAECHMUS SOSİCLES: Sana da selam, kardeşim, nice sıkıntıyla, emekle bugüne dek aradığım, bulduğuma sevindiğim kardeşim!
+MESSENİO: Demek bu yüzdenmiş: bu kurtizan size onun adıyla seslendi; sizi yemeğe çağırırken, galiba sizi o sanıyordu.
+MENAECHMUS: Gerçekten de bugün burada, karımdan gizli, kendime yemek hazırlatmıştım. Az önce evden aşırdığım şalı da ona verdim.
+MENAECHMUS SOSİCLES: Bu şalı mı diyorsun, kardeşim, şu elimdekini?
+MENAECHMUS: İşte o. Senin eline nasıl geçti?
+MENAECHMUS SOSİCLES: Kurtizan beni buraya yemeğe götürdü, şalı ona benim verdiğimi söylüyordu. Çok güzel bir yemek yedim, içtim, kapatmayla yattım, şalı da bu altını da aldım.
+MENAECHMUS: Benim sayemde başına iyi bir şey geldiyse, and olsun, sevinirim. Çünkü seni yanına çağırırken beni sanıyordu.
+MESSENİO: Buyurduğunuz gibi özgür olmama engel olacak bir şey var mı?
+MENAECHMUS: En iyisini, en doğrusunu istiyor, kardeşim. Benim hatırım için yap.
+MENAECHMUS SOSİCLES: Özgürsün.
+MENAECHMUS: Özgür olmana sevindim, Messenio.
+MESSENİO: Ama ömür boyu özgür kalabilmem için daha sağlam bir uğur gerek.
+MENAECHMUS SOSİCLES: Madem işler istediğimiz gibi sonuçlandı, kardeşim, ikimiz de yurdumuza dönelim.
+MENAECHMUS: Kardeşim, nasıl istersen öyle yapacağım. Burada mezat açıp neyim varsa satacağım. Şimdilik içeri girelim, kardeşim.
+MENAECHMUS SOSİCLES: Olsun.
+MESSENİO: Sizden ne isteyeceğimi biliyor musunuz?
+MENAECHMUS: Ne?
+MESSENİO: Tellallığı bana vermenizi.
+MENAECHMUS: Verilecek.
+MESSENİO: Öyleyse mezadın yapılacağını hemen şimdi ilan edeyim mi?
+MENAECHMUS: Evet, yedinci gün için.
+MESSENİO: Menaechmus'un mezadı yedinci gün sabah. Satılacak: köleler, eşyalar, tarlalar, ev, her şey. Ne verirlerse, peşin paraya. Alıcı çıkarsa karısı da satılacak. Bütün mezat, sanırım, ancak beş milyon sestertius getirir. Şimdi, seyirciler, hoşça kalın ve bizi yüksek sesle alkışlayın.

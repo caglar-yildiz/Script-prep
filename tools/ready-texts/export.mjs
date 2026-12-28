@@ -1,7 +1,10 @@
 // Writes the ready texts both apps list (plays, scenes and monologues) from the memostage.com source:
-//   node tools/ready-texts/export.mjs ../memostage
-// Output: app/src/main/assets/ready/<language>/ (the iPhone app copies the same folder, see ios/project.yml).
+//   node tools/ready-texts/export.mjs ../memostage [output folder]
+// Output: app/src/main/assets/ready/<language>/ (the iPhone app copies the same folder, see ios/project.yml),
+// and index.json, by which an installed app sees what is new on the site (ReadyStore in both apps).
 // The texts are never edited here. To change one, change it on the site and run this again.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { dirname, join, resolve } from 'node:path';
@@ -9,7 +12,7 @@ import { pathToFileURL } from 'node:url';
 import { markPath } from './svg-path.mjs';
 
 const site = resolve(process.argv[2] ?? join(import.meta.dirname, '../../../memostage'));
-const out = resolve(import.meta.dirname, '../../app/src/main/assets/ready');
+const out = resolve(process.argv[3] ?? join(import.meta.dirname, '../../app/src/main/assets/ready'));
 const src = (file) => join(site, 'src', file);
 
 // The site keeps its texts inside its page functions; these two hand each one over as it is built.
@@ -63,8 +66,10 @@ const direction = (d) => `(${oneLine(d).replace(/[([]/g, '').replace(/[)\]]/g, '
  * A name the way the app reads one: letters first ("1. MUHAFIZ" is "MUHAFIZ 1"), no commas, and all
  * in capitals where two speak together. PROLOG alone would be a heading.
  */
+const AND = { tr: 'VE', en: 'AND', it: 'E' };
+let lang = 'tr';
 const roleName = (r) => r.replace(/\s+/g, ' ').trim().replace(/^(\d+)\.?\s+(.+)$/, '$2 $1')
-  .replace(/ and /g, ' AND ').replace(/ e /g, ' E ').replace(/, /g, / ve /i.test(r) ? ' VE ' : / and /i.test(r) ? ' AND ' : ' E ')
+  .replace(/, etc\.?$/i, ' AND OTHERS').replace(/, and /gi, ' AND ').replace(/ and /g, ' AND ').replace(/ e /g, ' E ').replace(/, /g, ` ${AND[lang]} `)
   .replace(/^PROLOG$/, 'PROLOG OYUNCUSU').replace(/^PROLOGUE$/, 'PROLOGUE PLAYER');
 /** A turn with no words, only a gesture: the app has nothing to read there, so it is a direction. */
 const silent = (text) => !text.replace(/\([^()]*\)/g, '').replace(/[\s.…!?—-]/g, '');
@@ -99,9 +104,14 @@ function playText(lang, p, acts) {
 }
 
 rmSync(out, { recursive: true, force: true });
-const write = (file, data) => { mkdirSync(dirname(join(out, file)), { recursive: true }); writeFileSync(join(out, file), data); };
+const files = {};
+const write = (file, data) => {
+  mkdirSync(dirname(join(out, file)), { recursive: true });
+  writeFileSync(join(out, file), data);
+  files[file] = createHash('sha256').update(data).digest('hex');
+};
 
-for (const lang of ['tr', 'en', 'it']) {
+for (lang of ['tr', 'en', 'it']) {
   const w = L[lang];
   const pages = (await import(pathToFileURL(src(`${lang}.mjs`)))).default;
   const mine = (all) => all.filter(([code]) => code === lang).map(([, x]) => x);
@@ -161,3 +171,8 @@ for (const lang of ['tr', 'en', 'it']) {
   write(`${lang}/speeches.json`, JSON.stringify(speeches));
   console.log(lang, plays.length, 'plays', scenes.length, 'scenes', speeches.length, 'monologues');
 }
+
+// An app takes the texts of a later `made` than its own: when the site last changed, in seconds. `format` goes up
+// when an app of today could not read the files any more.
+const made = Number(execFileSync('git', ['-C', site, 'log', '-1', '--format=%ct'], { encoding: 'utf8' }));
+writeFileSync(join(out, 'index.json'), JSON.stringify({ format: 1, made, files }));

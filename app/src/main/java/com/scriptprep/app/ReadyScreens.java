@@ -164,6 +164,26 @@ final class ReadyScreens {
         peek = state.getBoolean("ready_peek");
     }
 
+    /** Whether the open page's text is still there: an update can take one away while the app is closed. */
+    boolean complete() {
+        Play play = play();
+        Monologue monologue = monologue();
+        return (playSlug == null || play != null && section < play.sections.size())
+            && (sceneId == null || shortScene() != null)
+            && (monologueId == null || monologue != null && part <= monologue.parts.size());
+    }
+
+    void forget() {
+        playSlug = null;
+        sceneId = null;
+        monologueId = null;
+        openAct = -1;
+        section = -1;
+        role = null;
+        part = 0;
+        parsed = null;
+    }
+
     /** What the page shows, so redrawing it keeps its place and another one starts at the top. */
     String scrollKey() {
         return kind + "|" + playSlug + "|" + sceneId + "|" + monologueId + "|" + part;
@@ -338,7 +358,9 @@ final class ReadyScreens {
         View clear = ui.iconButton(R.drawable.ic_close, string(R.string.clear_text), TEXT_SECONDARY, 0, 44,
             view -> input.setText(""));
         clear.setVisibility(query.isEmpty() ? View.GONE : View.VISIBLE);
-        // Only the list changes while someone types, so the field keeps its place and the keyboard.
+        // Only the list changes while someone types, so the field keeps its place and the keyboard. It is
+        // long, so it waits for a short pause.
+        Runnable fill = () -> fillResults(results);
         input.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence value, int start, int count, int after) {}
@@ -351,7 +373,8 @@ final class ReadyScreens {
                 if (!value.toString().equals(query)) {
                     query = value.toString();
                     clear.setVisibility(query.isEmpty() ? View.GONE : View.VISIBLE);
-                    fillResults(results);
+                    results.removeCallbacks(fill);
+                    results.postDelayed(fill, 150);
                 }
             }
         });
@@ -535,7 +558,7 @@ final class ReadyScreens {
 
     private String text() {
         Play play = play();
-        return play != null ? texts().text(activity, play) : texts().text(activity, shortScene());
+        return play != null ? texts().text(play) : texts().text(shortScene());
     }
 
     private void renderPlay() {

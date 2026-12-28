@@ -145,6 +145,7 @@ final class AppViewModel: ObservableObject {
         // Subscriptions can change outside the app, for example a cancellation in Settings.
         billing.connect()
         subscription.refreshPremium()
+        ready.checkForNewTexts()
         if screen == .rehearsal {
             DispatchQueue.main.async {
                 self.rehearsal.listenIfNeeded()
@@ -234,6 +235,7 @@ final class AppViewModel: ObservableObject {
         if target.tab != nil {
             history.removeAll()
             ensembleReturn = nil
+            ready.adoptNewTexts()
         } else if let earlier = history.firstIndex(of: target) {
             history.removeSubrange(earlier...)
         } else if remember && target != screen && screen != .home && screen != .rehearsal && screen != .premium {

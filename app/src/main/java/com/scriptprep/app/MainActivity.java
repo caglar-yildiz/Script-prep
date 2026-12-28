@@ -354,6 +354,13 @@ public final class MainActivity extends Activity {
                     history.add("ROLES".equals(name) ? Screen.SETUP : Screen.valueOf(name));
                 }
             }
+            if (!ready.complete()) {
+                // An update took the open text away while the app was closed.
+                ready.forget();
+                List<Screen> pages = List.of(Screen.READY_PLAY, Screen.READY_ROLE, Screen.READY_MONOLOGUE, Screen.MEMORIZE);
+                history.removeAll(pages);
+                screen = pages.contains(screen) ? Screen.READY : screen;
+            }
             ensembleReturn = state.getString("ensemble_return");
             ArrayList<Uri> photos = state.getParcelableArrayList("taken_photos");
             if (photos != null) {
@@ -450,6 +457,7 @@ public final class MainActivity extends Activity {
         ImportService.clearResult(this);
         // Subscriptions can change outside the app, for example a cancellation in Google Play.
         billing.connect();
+        ReadyStore.get(this).check(this);
         if (screen == Screen.REHEARSAL) {
             // Back on the rehearsal after Android recreated the app, or after the notification's
             // Stop: the service has to run again for the rehearsal to go on in the background.
@@ -1280,6 +1288,9 @@ public final class MainActivity extends Activity {
         if (tabOf(target) != null) {
             history.clear();
             ensembleReturn = null;
+            if (ReadyTexts.adoptNew(this)) {
+                ready.forget();
+            }
         } else {
             int earlier = history.indexOf(target);
             if (earlier >= 0) {

@@ -1,0 +1,855 @@
+Atto 1
+
+Scena 1: Il ritorno del Commendatore
+(Entrano il COMMENDATORE, FLORES e ORTUÑO, servitori.)
+COMMENDATORE: Il Gran Maestro sa che sono in città?
+FLORES: Lo sa già.
+ORTUÑO: Con l'età si è fatto più sostenuto.
+COMMENDATORE: E sa anche che io sono Fernán Gómez de Guzmán?
+FLORES: È un ragazzo, non stupitevi.
+COMMENDATORE: Se anche non sa il mio nome, non saprà almeno quello che mi danno, di commendatore maggiore?
+ORTUÑO: C'è chi gli consiglia di non essere troppo cortese.
+COMMENDATORE: Si guadagnerà poco amore. La cortesia è la chiave che apre i cuori; e la sciocca scortesia apre la porta all'inimicizia.
+ORTUÑO: Se uno scortese sapesse quanto lo detestano tutti, e come vorrebbero in mille modi metterselo sotto i piedi, piuttosto che esserlo si lascerebbe morire.
+FLORES: Che fatica sopportarlo! Che uomo aspro e molesto! Tra pari la scortesia si chiama stupidità; ma tra chi è in alto e chi è in basso è una specie di tirannia. Qui però non vi riguarda: un ragazzo non ha ancora imparato che cosa vuol dire essere amato.
+COMMENDATORE: L'obbligo della spada che si è cinto, il giorno stesso in cui la croce di Calatrava gli ha coperto il petto, bastava a insegnargli la cortesia.
+FLORES: Se vi hanno messo in cattiva luce con lui, presto lo vedrete.
+ORTUÑO: Tornate indietro, se avete dubbi.
+COMMENDATORE: Voglio vedere che cosa c'è in lui.
+(Entra il GRAN MAESTRO DI CALATRAVA con il seguito.)
+GRAN MAESTRO: Perdonatemi, sulla mia vita, Fernán Gómez de Guzmán: mi hanno detto solo ora che siete in città.
+COMMENDATORE: Avevo un giusto motivo di lamentarmi di voi; perché l'affetto e l'educazione che vi ho dato mi facevano sperare di più, essendo noi quello che siamo: voi Gran Maestro di Calatrava, io il vostro commendatore e vostro devotissimo servitore.
+GRAN MAESTRO: Non sapevo nulla, Fernando, del vostro felice arrivo. Lasciate che vi abbracci di nuovo.
+COMMENDATORE: Dovete onorarmi: ho messo in gioco la vita per voi in tante contese, finché il papa non ha supplito alla vostra giovane età.
+GRAN MAESTRO: È vero. E per i segni santi che ci incrociano il petto a tutti e due, vi ripago stimandovi e onorandovi come un padre.
+COMMENDATORE: Di voi sono soddisfatto.
+GRAN MAESTRO: Che notizie ci sono della guerra, laggiù?
+COMMENDATORE: State attento e saprete qual è il vostro dovere.
+GRAN MAESTRO: Parlate, sono tutto orecchi.
+COMMENDATORE: Gran Maestro don Rodrigo Téllez Girón, vi ha portato tanto in alto il valore del vostro illustre padre, che quando avevate otto anni rinunciò in vostro favore al gran magistero; e poi, per maggiore sicurezza, re e commendatori lo giurarono e confermarono, e il santo pontefice Pio II diede le sue bolle, e dopo di lui Paolo le sue, perché don Juan Pacheco, Gran Maestro di Santiago, fosse vostro coadiutore. Ora che è morto, e il governo l'hanno dato a voi solo, benché così giovane, ricordate che è vostro onore stare, in questa faccenda, dalla parte dei vostri parenti. Perché, morto Enrico IV, essi vogliono che i suoi vassalli obbediscano a re Alfonso del Portogallo, che ha ereditato la Castiglia per mezzo della moglie; e anche se la stessa cosa la pretende, per via di Isabella, don Ferdinando, il gran principe d'Aragona, i vostri parenti non trovano il suo diritto così chiaro; e del resto non credono che ci sia inganno nella successione di Giovanna, che vostro cugino tiene ora in suo potere. Perciò vengo a consigliarvi di radunare ad Almagro i cavalieri di Calatrava e di prendere Ciudad Real, che sta come un passaggio tra l'Andalusia e la Castiglia e le domina tutte e due. Basta poca gente, perché come soldati hanno soltanto i loro cittadini e qualche gentiluomo, che difendono Isabella e chiamano re Ferdinando. Sarà bene, Rodrigo, che lasciate a bocca aperta, ragazzo come siete, tutti quelli che dicono che quella croce è troppo grande per le vostre spalle gracili. Guardate i conti di Urueña, da cui discendete, che dall'alto della loro fama vi mostrano gli allori che hanno conquistato; e i marchesi di Villena, e tanti altri capitani che le ali della fama a stento riescono a portarli. Sguainate quella spada bianca, che combattendo dovete fare rossa come la croce; perché non potrò chiamarvi maestro della croce rossa che portate sul petto finché avrete la spada bianca: una sul petto e l'altra al fianco, tutte e due devono essere rosse. E voi, nobile Girón, sarete il coronamento del tempio immortale dei vostri illustri antenati.
+GRAN MAESTRO: Fernán Gómez, siate certo che in questa contesa, poiché vedo che dite il vero, mi schiero con i miei parenti. E se per il mio disegno conta Ciudad Real come passaggio, vedrete che brucerò le sue mura come un fulmine violento. Mio zio è morto, ma né i miei né gli estranei pensino, per la mia giovane età, che con lui sia morto il mio coraggio. Sguainerò la spada bianca, perché la sua luce diventi del colore della croce, bagnata di sangue rosso. E voi, dove abitate? Avete qualche soldato?
+COMMENDATORE: Pochi, ma sono i miei uomini: se vi servirete di loro, combatteranno come leoni. Sapete bene che a Fuente Ovejuna c'è gente umile, e qualcuno addestrato non nelle schiere ma nei campi e nell'aratura.
+GRAN MAESTRO: Abitate là?
+COMMENDATORE: Là, tra questi rivolgimenti, mi sono scelto una casa nella mia commenda. Fate passare in rassegna la vostra gente: non resterà un vassallo a casa.
+GRAN MAESTRO: Oggi stesso mi vedrete a cavallo, con la lancia in resta.
+(Escono. Entrano PASCUALA e LAURENCIA.)
+LAURENCIA: Magari non fosse mai tornato!
+PASCUALA: In fede mia, credevo che a dirtelo ti avrei dato un dispiacere più grande.
+LAURENCIA: Voglia il cielo che non lo veda mai a Fuente Ovejuna!
+PASCUALA: Io, Laurencia, ne ho viste di altrettanto fiere, anche di più; e avevano il cuore tenero come il burro.
+LAURENCIA: Ma c'è un leccio più secco di questo mio carattere?
+PASCUALA: Ma va'! Nessuno dica: di quest'acqua non berrò.
+LAURENCIA: Per il sole, io lo dico, e il mondo dica quello che vuole! A che mi servirebbe voler bene a Fernando? Per sposarlo?
+PASCUALA: No.
+LAURENCIA: E allora condanno il disonore. Quante ragazze, in paese, si sono fidate del Commendatore e adesso sono rovinate!
+PASCUALA: Mi parrà un miracolo se gli sfuggi dalle mani.
+LAURENCIA: E invece vedi che è tutto inutile: è un mese che mi sta dietro, e tutto invano, Pascuala. Quel Flores, il suo ruffiano, e Ortuño, quel furbo matricolato, mi hanno fatto vedere un corpetto, una collana e un fermaglio per i capelli. Mi hanno detto tante cose di Fernando, il loro signore, che mi hanno messo paura; ma non basteranno a vincere il mio cuore.
+PASCUALA: Dove ti hanno parlato?
+LAURENCIA: Laggiù al ruscello, saranno sei giorni.
+PASCUALA: E io ho paura che ti inganneranno, Laurencia.
+LAURENCIA: A me?
+PASCUALA: No, al curato!
+LAURENCIA: Sarò anche una pollastrella, ma per sua reverenza sono un osso duro. Perdiana, Pascuala, preferisco di gran lunga mettere sul fuoco all'alba una fetta di prosciutto, per mangiarmela con un bel pezzo di ciambella che impasto io, e rubare a mia madre un bicchiere dalla brocca sigillata; e preferisco a mezzogiorno vedere il manzo tra i cavoli, che fa mille giravolte nella schiuma che canta; e, se la strada mi ha stancata, sposare una melanzana con altrettanto lardo; e poi, mentre si prepara la cena, spizzicare un grappolo della mia vigna, che Dio la guardi dalla grandine; e cenare con un piatto di carne fredda, con il suo olio e il suo pepe, e andarmene a letto contenta, e dire le mie preghiere fino al «inducas tentación»: tutto questo piuttosto che le furberie di questi mascalzoni, con il loro amore e la loro insistenza. Perché tutto il loro pensiero, dopo averci fatto del male, è andare a letto contenti e svegliarsi annoiati.
+PASCUALA: Hai ragione, Laurencia: quando smettono di volerti bene diventano più ingrati del passero con il contadino. D'inverno, quando il freddo gela i campi, scendono dai tetti chiamandolo «zio, zio», finché arrivano a mangiare le briciole della tavola; ma appena il freddo finisce e vedono i campi fiorire, non scendono più a dire «zio», dimenticano il favore e, saltellando sui tetti, gli gridano: «via, via». Così sono gli uomini: quando hanno bisogno di noi, siamo la loro vita, il loro essere, la loro anima, il loro cuore; ma passato il fuoco, da zie diventiamo «via, via», e invece di chiamarci zie ci coprono di insulti.
+LAURENCIA: Non fidarsi di nessuno.
+PASCUALA: Lo dico anch'io, Laurencia.
+(Entrano MENGO, BARRILDO e FRONDOSO.)
+FRONDOSO: Su questa questione, Barrildo, sei proprio testardo.
+BARRILDO: Almeno qui c'è chi ci dirà come stanno davvero le cose.
+MENGO: Allora facciamo un patto prima di arrivare da loro: se danno ragione a me, ognuno di voi mi dà un pegno, come premio di questa disputa.
+BARRILDO: Da qui ti dico di sì. Ma se perdi, che cosa mi dai?
+MENGO: Vi darò il mio violino di bosso, che vale più di un granaio, perché ci tengo più che a tutto.
+BARRILDO: Mi sta bene.
+FRONDOSO: Allora avviciniamoci. Dio vi guardi, belle dame.
+LAURENCIA: Dame, Frondoso? Ci chiami dame?
+FRONDOSO: Vogliamo andare di moda: al baccelliere si dice laureato; al cieco, guercio; allo strabico, sguardo un po' storto; allo zoppo, acciaccato; e brav'uomo allo sciatto. All'ignorante, assennato; al cattivo cavaliere, piglio da soldato; alla bocca larga, fresca; e all'occhio piccolo, acuto. Al litigioso, diligente; spiritoso, all'impiccione; al chiacchierone, colto; e all'insopportabile, coraggioso. Al codardo, tranquillo; all'insolente, brillante; compagnone, all'ubriacone; e disinvolto, al matto. Serietà, allo scontroso; alla calvizie, autorevolezza; arguzia, alla stupidità; e al piede grosso, buone fondamenta. A chi ha il mal francese, un raffreddore; misurato, all'arrogante; all'ingegnoso, costante; al gobbo, un po' curvo. Questo imito chiamandovi dame, e non vado oltre; perché a parlare così non si finirebbe più.
+LAURENCIA: In città, Frondoso, per cortesia si parla in questo modo; ma in fede mia c'è un altro vocabolario, più duro e peggiore, sulle lingue scortesi.
+FRONDOSO: Vorrei che me lo dicessi.
+LAURENCIA: È tutto il contrario dell'altro: all'uomo serio, noioso; fortunato, allo sregolato; malinconico, a chi è composto; e a chi rimprovera, odioso. Importuno, a chi consiglia; al generoso, sciocco; al giusto, crudele; e al pietoso, smidollato. A chi è costante, villano; a chi è cortese, adulatore; ipocrita, a chi fa l'elemosina; e arrivista, al buon cristiano. Al giusto merito, fortuna; alla verità, imprudenza; codardia, alla pazienza; e colpa, a ciò che è sventura. Sciocca, alla ragazza per bene; brutta, alla bella e casta; e la donna onesta… Ma basta: questo basta come risposta.
+MENGO: Dico che sei il diavolo.
+BARRILDO: Già, già, come parla male!
+MENGO: Scommetto che il prete, al battesimo, le ha messo il sale a manciate.
+LAURENCIA: Che disputa vi ha portati qui, se non ho capito male?
+FRONDOSO: Ascolta, ti prego.
+LAURENCIA: Di'.
+FRONDOSO: Prestami orecchio, Laurencia.
+LAURENCIA: Te lo presto, anzi te lo regalo. Da questo momento il mio orecchio è vostro.
+FRONDOSO: Mi affido al tuo giudizio.
+LAURENCIA: Che cosa avete scommesso?
+FRONDOSO: Io e Barrildo contro Mengo.
+LAURENCIA: E Mengo che dice?
+BARRILDO: Nega una cosa che è certa e inevitabile.
+MENGO: La nego perché so che è vera.
+LAURENCIA: Ma che cosa dice?
+BARRILDO: Che l'amore non esiste.
+LAURENCIA: Detto così, in generale, è un'esagerazione.
+BARRILDO: È un'esagerazione e una sciocchezza. Senza amore il mondo non potrebbe nemmeno reggersi.
+MENGO: Io non so filosofare; e leggere, magari lo sapessi! Ma se gli elementi vivono in eterno disaccordo, e i nostri corpi ne ricevono il nutrimento, cioè collera e malinconia, flemma e sangue, be', è chiaro.
+BARRILDO: Il mondo di quaggiù e di lassù, Mengo, è tutto armonia. E l'armonia è puro amore, perché l'amore è accordo.
+MENGO: Io non nego, badate, la forza dell'amore naturale. L'amore c'è, e governa tutte le cose tra loro, le corrispondenze necessarie di tutto ciò che vediamo; e io non ho mai negato che ciascuno abbia un amore che corrisponde al suo umore e lo conserva nel suo stato. La mia mano difenderà la mia faccia dal colpo che arriva; il mio piede, scappando, terrà lontano il male dal corpo. Le mie ciglia si chiuderanno se qualcosa minaccia l'occhio: perché è amore naturale.
+PASCUALA: E allora, di che cosa ci vuoi disingannare?
+MENGO: Che nessuno ama altro che se stesso.
+PASCUALA: Tu menti, Mengo, perdonami. Perché, è una bugia la forza con cui un uomo ama una donna, o un animale vuole bene al suo simile?
+MENGO: Quello si chiama amor proprio, non amore. Che cos'è l'amore?
+LAURENCIA: È un desiderio di bellezza.
+MENGO: E perché l'amore cerca quella bellezza?
+LAURENCIA: Per goderla.
+MENGO: Proprio così. E quel piacere che cerca, non è per se stesso?
+LAURENCIA: È così.
+MENGO: Dunque è perché vuole bene a se stesso che cerca il bene che lo rende contento?
+LAURENCIA: È vero.
+MENGO: E allora l'amore non c'è, se non quello che dico io: lo seguo per il mio piacere e voglio accontentarmi in tutto.
+BARRILDO: Un giorno, nella predica, il curato del paese ha detto che c'era un certo Platone che ci insegnava ad amare; e che questo amava soltanto l'anima e la virtù della persona amata.
+PASCUALA: Siete entrati in una materia che forse mette a dura prova il cervello dei sapienti nelle loro accademie e scuole.
+LAURENCIA: Dice benissimo; e tu non ti affannare a sostenere i suoi torti. Ringrazia il cielo, Mengo, che ti ha fatto senza amore.
+MENGO: E tu, ami?
+LAURENCIA: Il mio onore.
+FRONDOSO: Che Dio ti castighi con la gelosia.
+BARRILDO: Chi vince?
+PASCUALA: Con questa questione potete andare dal sagrestano, perché lui o il curato vi daranno una risposta esauriente. Laurencia non vuole bene a nessuno, io ho poca esperienza: come facciamo a dare la sentenza?
+FRONDOSO: Che sentenza più grande di questo disprezzo?
+(Entra FLORES.)
+FLORES: Dio guardi la brava gente.
+PASCUALA: Questo è un servitore del Commendatore.
+LAURENCIA: Che bel falco! Da dove arrivate di bello, compare?
+FLORES: Non mi vedete, vestito da soldato?
+LAURENCIA: Viene qui don Fernando?
+FLORES: La guerra ormai è finita, anche se ci è costata un po' di sangue e qualche amico.
+FRONDOSO: Raccontateci com'è andata.
+FLORES: E chi può raccontarlo meglio di me, che l'ho visto con i miei occhi? Per l'impresa contro questa città, che ormai si chiama Ciudad Real, il valoroso Gran Maestro radunò duemila fanti ben armati, tutti suoi vassalli coraggiosi, e trecento cavalieri, laici e cavalieri frati; perché la croce rossa obbliga tutti quelli che la portano sul petto, anche se sono di ordine sacro: contro i Mori, s'intende. Il ragazzo uscì splendido, con una casacca verde ricamata di cifre d'oro, e dalle maniche si vedevano soltanto i bracciali, fermati da sei alamari. Montava un cavallo da battaglia robusto, grigio pomellato, che aveva bevuto l'acqua del Betis e brucato l'erba grassa sulle sue rive; la coda intrecciata con nastri di pelle di daino e il ciuffo riccio raccolto in fiocchi bianchi, che facevano lo stesso disegno delle macchie di neve sparse sul suo manto bianco. Al suo fianco Fernán Gómez, il vostro signore, su un forte cavallo color miele, con le estremità nere e il muso bianco. Sopra una cotta di maglia turca, pettorale e schienale lucenti, con rifiniture arancioni, guarniti d'oro e di perle. L'elmo, coronato di piume bianche, sembrava spargere fiori d'arancio sul colore arancione; al braccio una fascia rossa e bianca, e con quel braccio maneggiava come lancia un frassino intero, che lo temono fino a Granada. La città prese le armi; dicevano che non volevano staccarsi dalla corona reale, e difendevano il patrimonio del re. Il Maestro la espugnò dopo una dura resistenza, e ai ribelli e a quelli che avevano offeso il suo onore fece tagliare la testa; e quelli della plebe li fece frustare in pubblico con il bavaglio in bocca. Lì ora è tanto temuto e tanto amato che credono che chi in così pochi anni combatte, punisce e vince, diventerà da grande il fulmine della fertile Africa, e sottometterà alla sua croce rossa tante mezzelune azzurre. Al Commendatore e a tutti ha fatto tanti doni che il bottino della città sembra uscito dai suoi stessi beni. Ma ecco, suona la musica: accoglietelo con gioia, perché nel trionfo l'affetto è il miglior alloro.
+(Entrano il COMMENDATORE e ORTUÑO; MUSICI; JUAN ROJO, ed ESTEBAN e ALONSO, sindaci.)
+(Cantano.)
+MUSICI: Sia il benvenuto il Commendatore, che ha piegato le terre e ha ucciso gli uomini. Viva i Guzmán! Viva i Girón! Mite nella pace, dolce nelle parole. Vincitore dei Mori, forte come una quercia, da Ciudad Real ritorna vittorioso, e a Fuente Ovejuna riporta le sue bandiere. Lunga vita! Viva Fernán Gómez!
+COMMENDATORE: Gente del paese, vi ringrazio, come è giusto, dell'affetto che mi avete dimostrato.
+ALONSO: E il paese non ve ne ha mostrato che una piccola parte. Ma che meraviglia c'è se siete amato, quando lo meritate?
+ESTEBAN: Fuente Ovejuna e il consiglio che oggi avete onorato vi pregano, vi supplicano di accettare un piccolo regalo, che quei carri vi portano, signore, non senza un po' di vergogna: carico più di buona volontà e di alberi rigogliosi che di doni ricchi. Prima di tutto portano due ceste di terraglie lucide; poi c'è un branco intero di oche, che sporgono la testa dalle reti per cantare il vostro valore di guerriero. Dieci maiali sotto sale, pezzi magnifici, senza contare le frattaglie e la carne secca; e le loro cotenne valgono più dei guanti profumati d'ambra. Cento paia di capponi e di galline, che hanno lasciato vedovi i loro galli nei villaggi qui intorno. Qui non abbiamo armi né cavalli, né finimenti ricamati d'oro puro, a meno che non sia oro l'amore dei vassalli. E a proposito di puro, vi assicuro che arrivano dodici otri di vino: foderateci i soldati e, nudi come vermi, vi faranno la guardia alle mura anche a gennaio, meglio che con le armi d'acciaio; perché il vino sa dare un bel coraggio. Dei formaggi e delle altre cose necessarie non voglio farvi il conto: è il tributo dei cuori che vi siete guadagnati. E a voi e alla vostra casa, buon pro vi faccia.
+COMMENDATORE: Vi sono molto grato. Andate pure, consiglieri, alla buon'ora.
+ALONSO: Riposatevi ora, signore, e siate il benvenuto; questi giunchi e queste erbe che vedete sulla vostra soglia, se il paese potesse, sarebbero perle d'Oriente, e voi meritate molto di più.
+COMMENDATORE: Lo credo bene, signori. Andate con Dio.
+ESTEBAN: Su, cantori, ancora una volta la canzone.
+(Cantano.)
+MUSICI: Sia il benvenuto il Commendatore, che ha piegato le terre e ha ucciso gli uomini.
+(Escono.)
+COMMENDATORE: Voi due, aspettate.
+LAURENCIA: Che cosa comanda vossignoria?
+COMMENDATORE: L'altro giorno disprezzo, con me! Bella cosa, per Dio!
+LAURENCIA: Parla con te, Pascuala?
+PASCUALA: Con me no, alla larga.
+COMMENDATORE: Parlo con te, bella belva, e con quest'altra pastorella. Non siete mie?
+PASCUALA: Sì, signore, ma non per cose del genere.
+COMMENDATORE: Entrate, passate la soglia; ci sono uomini in casa, non abbiate paura.
+LAURENCIA: Se entrassero i sindaci (e io sono figlia di uno di loro), allora sì che si potrebbe entrare; ma se no...
+COMMENDATORE: Flores...
+FLORES: Signore...
+COMMENDATORE: Che cosa le trattiene dal fare quello che dico?
+FLORES: Entrate, su.
+LAURENCIA: Non ci mettete le mani addosso.
+FLORES: Entrate, che siete sciocche.
+PASCUALA: Arri! Così poi ci chiudete dentro col chiavistello.
+FLORES: Entrate, vuole farvi vedere quello che ha portato dalla guerra.
+COMMENDATORE: (A parte, a Ortuño.) Se entrano, Ortuño, chiudi.
+LAURENCIA: Flores, lasciateci passare.
+ORTUÑO: Venite anche voi in regalo, insieme al resto?
+PASCUALA: Questa è bella! Fatevi in là, se no vi do...
+FLORES: Basta, sono proprio impossibili.
+LAURENCIA: Al vostro signore non basta tutta la carne che gli hanno regalato?
+ORTUÑO: È la vostra quella che gli piace.
+LAURENCIA: Che crepi di un brutto male!
+(Escono.)
+FLORES: Bella ambasciata gli portiamo! Non si potrà sopportare quello che ci dirà quando ci vedrà tornare senza di loro.
+ORTUÑO: Chi serve deve mettere in conto anche questo. Se vuole fare carriera, o porta pazienza o se ne va alla svelta.
+(Escono i due. Entrano RE FERDINANDO, REGINA ISABELLA, MANRIQUE e il seguito.)
+REGINA: Dico, signore, che conviene non essere negligenti in questo, visto che Alfonso è in quella posizione e prepara il suo esercito. È meglio giocare d'anticipo, prima di vedere il danno; perché se non poniamo rimedio, è chiaro che il danno arriverà.
+RE: Da Navarra e da Aragona il soccorso è sicuro; e in Castiglia cerco di fare ordine in modo che il buon esito si veda grazie alla prudenza.
+REGINA: Allora Vostra Maestà creda che il buon esito dipenda proprio da questo.
+MANRIQUE: Due consiglieri di Ciudad Real aspettano il vostro permesso. Possono entrare?
+RE: Fateli entrare: non voglio negar loro la mia presenza.
+(Entrano due CONSIGLIERI di Ciudad Real.)
+PRIMO CONSIGLIERE: Re Cattolico Ferdinando, che il cielo ha mandato dall'Aragona alla Castiglia per il nostro bene e la nostra protezione: a nome di Ciudad Real ci presentiamo umili al vostro sommo valore, chiedendo la protezione del re. Abbiamo considerato una grande fortuna essere vostri sudditi; ma il destino avverso ha potuto strapparci questo onore. Il famoso don Rodrigo Téllez Girón, il cui coraggio è straordinario benché sia così giovane d'età, Gran Maestro di Calatrava, volendo allargare l'onore della commenda, ci ha stretti d'assedio. Ci siamo preparati con coraggio, resistendo alla sua forza, tanto che scorrevano ruscelli del sangue dei morti. Alla fine ha preso la città; ma non ci sarebbe riuscito se Fernán Gómez non gli avesse dato ordini, aiuto e consiglio. Lui ora ne è padrone, e noi saremo suoi vassalli, suoi contro la nostra volontà, se non ci ponete rimedio presto.
+RE: E dov'è ora Fernán Gómez?
+PRIMO CONSIGLIERE: Credo a Fuente Ovejuna, perché è il suo paese e ci ha casa e dimora. Lì, con più libertà di quanta possiamo dire, tiene i suoi sudditi lontani da ogni contentezza.
+RE: Avete qualche capitano?
+SECONDO CONSIGLIERE: Signore, è certo che non ne abbiamo, perché nessun nobile è scampato alla prigione, alle ferite o alla morte.
+REGINA: Questa faccenda non chiede un rimedio lento; perché sarebbe dare all'avversario audace lo stesso vantaggio che sta guadagnando; e quello del Portogallo, trovando una porta sicura, può entrare dall'Extremadura e farci molto male.
+RE: Don Manrique, partite subito, con due compagnie; mettete fine ai loro eccessi, senza dar loro tregua. Può venire con voi il conte di Cabra; è un Córdoba coraggioso, e tutto il mondo gli riconosce il nome di soldato. Questo è il modo migliore che l'occasione ci offre.
+MANRIQUE: La decisione mi pare degna di un così grande valore. Metterò un freno ai suoi eccessi, se la vita non mi abbandona.
+REGINA: Se partite voi per l'impresa, il buon esito è sicuro.
+(Escono tutti. Entrano LAURENCIA e FRONDOSO.)
+LAURENCIA: Ho lasciato i panni strizzati a metà, sfacciato di un Frondoso, e mi sono allontanata dal ruscello per non far parlare la gente; per dire alle tue sfrontatezze che tutto il paese mormora che tu mi guardi e io ti guardo, e tutti ci tengono d'occhio. E siccome tu sei uno di quei pastori che camminano impettiti, e superando tutti gli altri ti vesti in modo elegante e costoso, in tutto il paese non c'è ragazza, né ragazzo nel prato o nel bosco, che non giuri che ormai siamo fatti l'uno per l'altra; e tutti aspettano il giorno in cui il sagrestano Juan Chamorro, posati i suoi fagotti, leggerà dal coro le nostre pubblicazioni. Che possano vedere i loro granai pieni zeppi di grano biondo ad agosto, e i loro orci colmi di mosto, piuttosto che io mi arrabbi per una fantasia del genere: non mi toglie il sonno né mi affligge, e non ci perdo nemmeno un pensiero.
+FRONDOSO: Il tuo disprezzo, bella Laurencia, mi ha ridotto così: rischio la vita quando ti vedo, e la riprendo quando ti sento. Se sai che la mia intenzione è diventare tuo marito, ripaghi male la mia fedeltà.
+LAURENCIA: È che io non so ripagare in altro modo.
+FRONDOSO: Possibile che non ti faccia pena vedermi così pieno di pensieri, che a forza di pensare a te non bevo, non dormo e non mangio? Possibile tanta durezza in un viso d'angelo? Com'è vero Dio, ho la rabbia addosso!
+LAURENCIA: Allora fatti curare, Frondoso.
+FRONDOSO: È da te che voglio la cura: che tutti e due, come colombi, stiamo becco a becco, tubando forte, dopo che la Chiesa ci avrà uniti...
+LAURENCIA: Dillo a mio zio Juan Rojo; perché anche se non ti voglio bene, qualche segnale già lo sento.
+FRONDOSO: Povero me! Ecco il signore.
+LAURENCIA: Sarà a caccia di qualche capriolo. Nasconditi tra quei rami.
+FRONDOSO: E con che gelosia mi nascondo!
+(Entra il COMMENDATORE.)
+COMMENDATORE: Non è male inseguire un piccolo capriolo spaventato e trovarsi davanti una daina così bella.
+LAURENCIA: Mi riposavo un po' qui, dopo aver lavato dei panni; e adesso torno al ruscello, se vossignoria permette.
+COMMENDATORE: Questo tuo disprezzo villano, bella Laurencia, offende a tal punto le grazie che il cielo potente ti ha dato che finisci per diventare un mostro. Ma se altre volte hai potuto sfuggire alle mie preghiere d'amore, ora non lo vuole la campagna, amica segreta e solitaria; perché non puoi essere solo tu tanto superba da sottrarre il viso al signore che hai, e tenermi in così poco conto. Non si è arresa Sebastiana, la moglie di Pedro Redondo, benché fossero sposate tutte e due, e quella di Martín del Pozo, quando erano passati appena due giorni dalle nozze?
+LAURENCIA: Quelle, signore, la strada per accontentarvi l'avevano già imparata andando con altri; perché anche molti ragazzi hanno avuto i loro favori. Andate con Dio, dietro al vostro capriolo; perché se non vi vedessi con la croce, vi prenderei per un demonio, tanto mi perseguitate.
+COMMENDATORE: Che modi insopportabili! Poso la balestra a terra, ... e riduco le smorfie a una questione di mani.
+LAURENCIA: Come! Fate questo? Siete in voi?
+(Entra FRONDOSO e prende la balestra.)
+COMMENDATORE: Non difenderti.
+FRONDOSO: (A parte.) Se prendo la balestra, com'è vero Dio, non me la metto in spalla!
+COMMENDATORE: Basta, arrenditi.
+LAURENCIA: Cieli, aiutatemi adesso!
+COMMENDATORE: Siamo soli; non avere paura.
+FRONDOSO: Nobile Commendatore, lasciate la ragazza, o credetemi, il vostro petto sarà il bersaglio della mia offesa e della mia rabbia, anche se la croce mi fa paura.
+COMMENDATORE: Cane! Villano!...
+FRONDOSO: Qui non ci sono cani. Scappa, Laurencia.
+LAURENCIA: Frondoso, guarda quello che fai.
+FRONDOSO: Vattene.
+(Esce.)
+COMMENDATORE: Oh, maledetto l'uomo pazzo che si toglie la spada! Me la sono tolta per non spaventare la selvaggina.
+FRONDOSO: Perdiana, signore, se tocco il grilletto vi stendo.
+COMMENDATORE: Se n'è andata. Infame, traditore, lascia subito la balestra. Lasciala, villano.
+FRONDOSO: Come? Perché poi mi togliate la vita? E badate che l'amore è sordo, e non ascolta parole il giorno in cui siede sul suo trono.
+COMMENDATORE: Un uomo valoroso come me deve voltare le spalle a un villano? Tira, infame, tira, e guardati, perché io infrango le leggi della cavalleria.
+FRONDOSO: Questo no. Io mi accontento del mio stato; e siccome devo per forza salvarmi la vita, me ne vado con la balestra.
+COMMENDATORE: Che pericolo strano e sfacciato! Ma mi vendicherò dell'offesa e dell'ostacolo. E non gli sono saltato addosso! Com'è vero Dio, che vergogna!
+
+Atto 2
+
+Scena 1: Le nozze interrotte
+(Entrano ESTEBAN e il CONSIGLIERE.)
+ESTEBAN: Com'è vero che spero di star bene, mi pare giusto che per ora non si tiri fuori altro grano dal granaio comune. L'annata si annuncia male, il tempo peggiora, ed è meglio che le provviste restino in deposito, anche se più di tredici sono contrari.
+CONSIGLIERE: Io, alla fine, sono sempre stato di questo parere, per governare in pace questa comunità.
+ESTEBAN: Facciamone richiesta a Fernán Gómez. Non si può sopportare che questi astrologi, che delle cose future non sanno niente, vogliano convincerci con lunghi preamboli di segreti che riguardano solo Dio. Bella cosa, che si diano arie da teologi e pretendano di sapere il tempo di prima e di dopo! E se si chiede loro quello che conta adesso, vedrete il più sapiente fare la figura del più ignorante. Ce l'hanno forse in casa, le nuvole e il corso degli astri del cielo? Da dove vedono quello che succede lassù, per darci tanti dispiaceri? Ci fissano le regole per la semina: qua il grano, l'orzo e i legumi, le zucche, i cetrioli e la senape... Le vere zucche sono loro. Poi raccontano che muore un gran personaggio, e si scopre che è in Transilvania; che il vino sarà poco e la birra avanzerà dalle parti della Germania; che in Guascogna gelerà la ciliegia, e che ci saranno molte tigri in Ircania. E alla fine dei conti, che si semini o no, l'anno finisce a dicembre.
+(Entrano il laureato in legge LEONELO e BARRILDO.)
+LEONELO: In fede mia, non vincerete il premio del primo arrivato: il ritrovo delle chiacchiere è già pieno.
+BARRILDO: Come vi è andata a Salamanca?
+LEONELO: È una lunga storia.
+BARRILDO: Sarete un Bartolo, ormai.
+LEONELO: Nemmeno un barbiere. Quello che vi dico, in questa facoltà, è cosa risaputa.
+BARRILDO: Di sicuro tornate da bravo studente.
+LEONELO: Ho cercato di imparare quello che conta.
+BARRILDO: Da quando si vedono tanti libri stampati, non c'è nessuno che non si creda un sapiente.
+LEONELO: Io credo invece che per questo ne sappiano di meno, perché il sapere non si riduce più a poche cose essenziali: con l'eccesso la confusione scioglie ogni proposito in vana schiuma, e chi è più abituato a leggere si perde soltanto a guardare i titoli. Non nego che l'arte della stampa abbia tirato fuori dalla massa mille ingegni, e che sembri custodire le loro opere in un luogo sacro e metterle al riparo dal tempo; è lei che le distribuisce e le diffonde. Questa invenzione la dobbiamo a Gutenberg, un famoso tedesco di Magonza, davanti al quale la fama stessa cede. Ma molti che godevano di grande stima l'hanno perduta stampando le loro opere; e poi molti hanno stampato le loro ignoranze sotto il nome di chi sa. Altri, capaci di bassa invidia, hanno scritto le loro folli sciocchezze e le mandano stampate per il mondo con il nome di quello che odiavano.
+BARRILDO: Non sono di questo parere.
+LEONELO: È giusto che l'ignorante si vendichi del dotto.
+BARRILDO: Leonelo, la stampa è importante.
+LEONELO: Senza la stampa sono passati molti secoli, e non vediamo sorgere nel nostro un san Girolamo, un Agostino. …
+BARRILDO: Lasciate stare e sedetevi, che siete di malumore.
+(Entrano JUAN ROJO e un altro contadino.)
+JUAN ROJO: Quattro poderi non bastano per una dote, se i doni di nozze devono essere alla moda; e chi ha occhi per vedere si accorge che su questo il paese e la gente non ci capiscono più niente.
+CONTADINO: E del Commendatore che si dice? Non prendertela.
+JUAN ROJO: Come ha ridotto Laurencia, in quel campo!
+CONTADINO: Chi è mai stato barbaro e lascivo come lui? Possa vederlo impiccato a quell'ulivo.
+(Entrano il COMMENDATORE, ORTUÑO e FLORES.)
+COMMENDATORE: Dio guardi la brava gente.
+CONSIGLIERE: Oh, signore!
+COMMENDATORE: Sulla mia vita, restate comodi.
+ESTEBAN: Vossignoria si sieda dove si siede di solito, che noi in piedi stiamo benissimo.
+COMMENDATORE: Dico che dovete sedervi.
+ESTEBAN: Onorare è da gente per bene: chi l'onore non ce l'ha non lo può dare.
+COMMENDATORE: Sedetevi; parleremo un po'.
+ESTEBAN: Ha visto vossignoria il levriero?
+COMMENDATORE: Sindaco, questi miei servitori sono rimasti a bocca aperta davanti a una velocità così straordinaria.
+ESTEBAN: È un esemplare eccezionale. Perdiana, potrebbe correre al fianco di un delinquente in fuga o di un codardo in una rissa.
+COMMENDATORE: Vorrei che in questa occasione me lo metteste sulle tracce di una lepre che continua a scapparmi di mano.
+ESTEBAN: Ma certo, perdiana. Dov'è?
+COMMENDATORE: È vostra figlia.
+ESTEBAN: Mia figlia!
+COMMENDATORE: Sì.
+ESTEBAN: E vi pare roba da farsi acchiappare da voi?
+COMMENDATORE: Sgridatela, sindaco, per Dio.
+ESTEBAN: Come?
+COMMENDATORE: Si è messa in testa di farmi penare. C'è una donna, e di rango, moglie di uno che sta qui in piazza, che al primo cenno ha trovato il modo di vedermi.
+ESTEBAN: Ha fatto male; e voi, signore, non fate bene a parlare così liberamente.
+COMMENDATORE: Oh, che villano eloquente! Ah, Flores, fagli dare la Politica di Aristotele, che se la legga.
+ESTEBAN: Signore, il paese desidera vivere sotto il vostro onore. Badate che a Fuente Ovejuna c'è gente molto rispettabile.
+LEONELO: Si è mai vista una sfacciataggine simile?
+COMMENDATORE: Ho forse detto qualcosa che vi dispiaccia, consigliere?
+CONSIGLIERE: Quello che dite è ingiusto; non ditelo, perché non è giusto che ci togliate l'onore.
+COMMENDATORE: Voi avreste onore? Ma guarda un po' i cavalieri frati di Calatrava!
+CONSIGLIERE: Forse qualcuno si vanta della croce che gli mettete addosso, e non ha un sangue così pulito.
+COMMENDATORE: E io l'avrei sporcato, mescolando il mio al vostro?
+CONSIGLIERE: Sì, perché il male sporca più di quanto lavi.
+COMMENDATORE: Comunque sia, le vostre mogli ne ricevono onore.
+ESTEBAN: Queste parole disonorano; e le altre, non c'è nessuno che le creda.
+COMMENDATORE: Che villanaglia noiosa! Ah, benedette le città, dove agli uomini di qualità nessuno contrasta i piaceri: là i mariti sono fieri che qualcuno visiti le loro mogli.
+ESTEBAN: Non è vero; con questo volete solo farci abbassare la guardia. Anche nelle città c'è Dio, e chi punisce arriva più in fretta.
+COMMENDATORE: Alzatevi e andatevene.
+ESTEBAN: Volete che risponda io per tutti e due?
+COMMENDATORE: Uscite subito dalla piazza; non resti qui nessuno.
+ESTEBAN: Ce ne andiamo.
+COMMENDATORE: Non così: non tutti insieme.
+FLORES: Vi prego, calmatevi.
+COMMENDATORE: I villani vorrebbero fare capannello quando non ci sono.
+ORTUÑO: Abbiate un po' di pazienza.
+COMMENDATORE: Mi stupisco di averne tanta. Ognuno per conto suo, se ne vadano a casa.
+LEONELO: Cielo! E sopporti una cosa simile?
+ESTEBAN: Io me ne vado da questa parte.
+(Escono.)
+COMMENDATORE: Che ve ne pare di questa gente?
+ORTUÑO: Non sapete nascondere che non volete sentire il malcontento che c'è.
+COMMENDATORE: Questi si mettono alla pari con me?
+FLORES: Questo non è mettersi alla pari.
+COMMENDATORE: E il villano deve restarsene con la balestra e senza castigo?
+FLORES: Ieri sera ho creduto che fosse lui, alla porta di Laurencia, e a un altro, che gli somigliava di figura e di mantello, ho fatto un bello sfregio da un orecchio all'altro.
+COMMENDATORE: Dove sarà quel Frondoso?
+FLORES: Dicono che gira qui intorno.
+COMMENDATORE: Ha il coraggio di girare qui intorno un uomo che ha voluto uccidermi!
+FLORES: Come l'uccello sprovveduto, o come il pesce, finirà per cascare nel richiamo o nell'amo.
+COMMENDATORE: Che a un capitano la cui spada fa tremare Cordova e Granada un contadino, un ragazzotto punti una balestra al petto! Il mondo sta finendo, Flores.
+FLORES: L'amore può anche questo.
+ORTUÑO: E visto che è ancora vivo, sospetto che gli dobbiate una grande amicizia.
+COMMENDATORE: Ho fatto finta di niente, Ortuño; altrimenti in meno di due ore avrei passato a fil di spada tutto il paese; ma finché non arriva l'occasione tengo la vendetta al freno della ragione. E Pascuala?
+FLORES: Risponde che sta per sposarsi.
+COMMENDATORE: Vuole rimandarmi fino ad allora?...
+FLORES: Insomma, vi rimanda a quando vi pagheranno in contanti.
+COMMENDATORE: E Olalla?
+ORTUÑO: Una risposta spiritosa.
+COMMENDATORE: È una ragazza piena di brio. Che dice? ORTUÑO: Che in questi giorni il fidanzato le sta sempre addosso, geloso dei miei messaggi e del fatto che venivate a trovarla con i vostri servitori; ma che appena lui si distrae, entrerete per primo.
+COMMENDATORE: Bene, parola di cavaliere! Ma il villanello sta all'erta...
+ORTUÑO: Sta all'erta, e va su tutte le furie.
+COMMENDATORE: E Inés?
+FLORES: Quale?
+COMMENDATORE: Quella di Antón.
+FLORES: È pronta a offrirvi le sue grazie in qualsiasi occasione. Le ho parlato dal cortile, da dove dovete entrare, se volete.
+COMMENDATORE: Le donne facili le amo, ma le ripago male. Se sapessero, Flores, stimarsi per quello che valgono...
+FLORES: Non c'è dispiacere che valga quello di vedersi negare i loro favori. Arrendersi presto delude la speranza del piacere; ma ci sono anche donne così, perché il filosofo dice che desiderano gli uomini come la forma desidera la materia; e che sia così non c'è da stupirsi.
+COMMENDATORE: Un uomo pazzo d'amore è contento che alla sua febbre si arrendano facilmente, ma poi le tiene in poco conto; e la strada per far dimenticare anche all'uomo più obbligato è che gli sia costato poco quello che desiderava.
+(Entra CIMBRANOS, soldato.)
+CIMBRANOS: È qui il Commendatore?
+ORTUÑO: Non lo vedi davanti a te?
+CIMBRANOS: Oh, valoroso Fernán Gómez! Cambiate il berretto verde con l'elmo bianco e il mantello con armi nuove, perché il Gran Maestro di Santiago e il conte di Cabra assediano don Rodrigo Girón in Ciudad Real, per la regina di Castiglia; tanto che c'è da temere che vada perduto quello che, come sapete, è costato tanto sangue a Calatrava. Già dagli alti merli si vedono, alla luce delle fiaccole, i castelli e i leoni e le sbarre d'Aragona. E anche se il re del Portogallo volesse onorare Girón, sarà già molto se il Maestro tornerà vivo ad Almagro. Montate a cavallo, signore; basterà che vi vedano, e torneranno in Castiglia.
+COMMENDATORE: Non andare avanti; fermati, aspetta. Ortuño, fa' suonare subito una tromba in piazza. Quanti soldati ho qui?
+ORTUÑO: Credo che ne abbiate cinquanta.
+COMMENDATORE: Montino tutti a cavallo.
+CIMBRANOS: Se non vi muovete in fretta, Ciudad Real è del re.
+COMMENDATORE: Non temere che lo sia. (Escono.)
+(Entrano MENGO, LAURENCIA e PASCUALA, fuggendo.)
+PASCUALA: Non allontanarti da noi.
+MENGO: Ma di che cosa avete paura?
+LAURENCIA: Mengo, è meglio che andiamo in paese tutte insieme (visto che non c'è nessun uomo), per non incontrarlo.
+MENGO: Che questo demonio crudele ci debba perseguitare così!
+LAURENCIA: Non ci lascia né al sole né all'ombra.
+MENGO: Oh, scenda dal cielo un fulmine a fermare le sue follie!
+LAURENCIA: Chiamalo belva sanguinaria, arsenico e peste del paese.
+MENGO: Mi hanno raccontato che Frondoso, qui nel prato, per liberarti, Laurencia, gli ha puntato una freccia al petto.
+LAURENCIA: Odiavo gli uomini, Mengo; ma da quel giorno li guardo con altri occhi. Che coraggio ha avuto Frondoso! Ho paura che gli costerà la vita.
+MENGO: Dovrà per forza andarsene dal paese.
+LAURENCIA: Anche se ormai gli voglio bene, è proprio quello che gli consiglio; ma lui accoglie il mio consiglio con rabbia, furia e disprezzo; e il Commendatore giura che lo impiccherà per un piede.
+PASCUALA: Che gli venga la difterite!
+MENGO: Meglio una bella sassata. Per il sole, se gli tirassi quella che porto per la fionda, al primo schiocco gliela pianterei nel cranio! Baccalàbalo, il romano, non fu mai così vizioso.
+LAURENCIA: Eliogabalo, vorrai dire, più disumano di una belva.
+MENGO: O Galván, o chi era, che io di storia non me ne intendo; ma la sua sporca memoria è superata da questo qui. C'è un uomo al mondo come Fernán Gómez?
+PASCUALA: No; pare che gli abbiano dato la ferocia di una tigre.
+(Entra JACINTA.)
+JACINTA: Aiutatemi, per Dio, se l'amicizia vi obbliga.
+LAURENCIA: Che succede, Jacinta, amica mia?
+PASCUALA: Siamo tue amiche tutte e due.
+JACINTA: Dei servitori del Commendatore, che vanno a Ciudad Real, armati più della loro infamia naturale che di nobile acciaio, vogliono portarmi da lui.
+LAURENCIA: Allora, Jacinta, Dio ti salvi; perché se con te si prende delle libertà, con me sarà crudele. (Esce.)
+PASCUALA: Jacinta, io non sono un uomo, non posso difenderti. (Esce.)
+MENGO: Io sì che devo esserlo, perché ne ho l'essere e il nome. Vieni vicino a me, Jacinta.
+JACINTA: Hai delle armi?
+MENGO: Le prime del mondo.
+JACINTA: Oh, magari le avessi!
+MENGO: Qui ci sono dei sassi, Jacinta.
+(Entrano FLORES e ORTUÑO.)
+FLORES: Pensavi di scappartene a gambe?
+JACINTA: Mengo, sono morta!
+MENGO: Signori... A dei poveri contadini come noi!...
+ORTUÑO: E tu ti vuoi mettere in testa di difendere la donna?
+MENGO: La difendo con le preghiere; sono suo parente e voglio proteggerla, se si può.
+FLORES: Toglietegli subito la vita.
+MENGO: Per il sole, se mi arrabbio e mi slaccio la fionda, ve la farò pagare cara!
+(Entrano il COMMENDATORE e CIMBRANOS.)
+COMMENDATORE: Che cos'è questo? Per cose così vili mi fate scendere da cavallo!
+FLORES: Gente di questo paese vile (che sarebbe ora che annientaste, visto che non vi dà nessuna soddisfazione) osa sfidare le nostre armi.
+MENGO: Signore, se vi muove a pietà un fatto così ingiusto, punite questi soldati, che ora, nel vostro nome, rubano una contadina a uno sposo e a dei genitori onorati; e date a me il permesso di riportarla a casa.
+COMMENDATORE: Il permesso voglio darlo a loro... per vendicarsi di te. Lascia la fionda.
+MENGO: Signore!...
+COMMENDATORE: Flores, Ortuño, Cimbranos, legategli le mani con quella.
+MENGO: Così difendete il suo onore?
+COMMENDATORE: Che cosa pensano di me Fuente Ovejuna e i suoi villani?
+MENGO: Signore, in che cosa vi ho offeso io, o il paese, in qualunque cosa?
+FLORES: Deve morire?
+COMMENDATORE: Non sporcate le armi, che dovete onorare in un posto migliore.
+ORTUÑO: Che cosa comandate?
+COMMENDATORE: Frustatelo. Portatelo via, legatelo a quella quercia, spogliatelo, e con le redini...
+MENGO: Pietà! Pietà, voi che siete un nobile!
+COMMENDATORE: Frustatelo finché non saltano le fibbie delle cinghie.
+MENGO: Cieli! A imprese così sporche volete che manchi il castigo?
+(Escono.)
+COMMENDATORE: Tu, villana, perché scappi? È meglio un contadino di un uomo del mio valore?
+JACINTA: Bel modo di restituirmi l'onore che mi hanno tolto, portandomi da voi!
+COMMENDATORE: Perché voglio portarti con me?
+JACINTA: Sì; perché ho un padre onorato che, se non vi eguaglia per nascita, vi supera nei costumi.
+COMMENDATORE: I dispiaceri e la sfrontatezza dei villani non calmano un uomo in collera. Cammina di là.
+JACINTA: Con chi?
+COMMENDATORE: Con me.
+JACINTA: Pensateci bene.
+COMMENDATORE: Ci ho pensato, per tua sfortuna. Non più mia: finirai tra le salmerie, alla truppa.
+JACINTA: Non c'è potere al mondo che possa oltraggiarmi finché sono viva.
+COMMENDATORE: Su, villana, cammina.
+JACINTA: Pietà, signore!
+COMMENDATORE: Non c'è pietà.
+JACINTA: Mi appello dalla vostra crudeltà alla giustizia divina.
+(La portano via ed escono. Entrano LAURENCIA e FRONDOSO.)
+LAURENCIA: Come osi venire qui così, senza paura di quello che ti può succedere?
+FRONDOSO: È per darti una prova piena dell'amore che mi devi. Da quella collina ho visto uscire il Commendatore e, fidandomi del tuo coraggio, ho perso ogni paura. Che vada dove nessuno lo veda tornare!
+LAURENCIA: Smetti di maledire, perché di solito vive più a lungo chi tutti vogliono morto.
+FRONDOSO: Se è così, viva mille anni, e così andrà tutto bene: se gli auguriamo del bene, il suo male è sicuro. Laurencia, voglio sapere se il mio amore vive in te e se la mia fedeltà ha trovato il porto della ricompensa. Guarda che tutto il paese ci considera già fatti l'uno per l'altra, e si meraviglia che non sia ancora successo. Lascia questi eccessi di disprezzo e rispondi sì o no.
+LAURENCIA: Allora al paese e a te rispondo che lo saremo.
+FRONDOSO: Lascia che ti baci i piedi per la grazia che mi fai, perché è giusto confessare che grazie a lei torno a vivere.
+LAURENCIA: Taglia corto con i complimenti; e perché le cose vadano per il verso giusto, Frondoso, parla con mio padre, che è quello che conta di più; eccolo che arriva con mio zio. E fidati, Frondoso: andrà tutto bene, e diventerò tua moglie.
+FRONDOSO: Confido in Dio.
+(Si nasconde.)
+(Entrano ESTEBAN, sindaco, e il CONSIGLIERE.)
+ESTEBAN: Si è comportato in modo da mettere sottosopra la piazza: insomma, è stato sfrontato in tutto. Non c'è nessuno che non si stupisca dei suoi eccessi; e chi ci rimette per la sua prepotenza è la povera Jacinta.
+CONSIGLIERE: Presto la Spagna presterà obbedienza alle leggi dei Re Cattolici, come ormai li chiamano. Già il Gran Maestro di Santiago avanza a cavallo su Ciudad Real, come capitano generale, contro il Girón che la tiene. Mi dispiace, perché Jacinta era una ragazza per bene.
+ESTEBAN: E poi ha fatto frustare Mengo.
+CONSIGLIERE: Non c'è panno nero né inchiostro scuro come le sue carni.
+ESTEBAN: Taci, che mi sento bruciare a vedere come si comporta e il brutto nome che gli danno. E io a che cosa porto qui questo bastone, se non serve a niente?
+CONSIGLIERE: Se l'hanno fatto i suoi servitori, perché ti affliggi così?
+ESTEBAN: E vuoi sapere di più? Mi hanno raccontato che la moglie di Pedro Redondo, un giorno che l'hanno trovata in fondo a questa valle, dopo averle fatto le sue insolenze l'ha data ai suoi servitori.
+CONSIGLIERE: C'è qualcuno qui: chi è?
+FRONDOSO: Io, che aspetto il vostro permesso.
+CONSIGLIERE: Per entrare in casa mia, Frondoso, non c'è bisogno di permesso; a tuo padre devi la vita, e a me un'altra vita, fatta d'affetto. Ti ho cresciuto e ti voglio bene come a un figlio.
+FRONDOSO: Allora, signore, fidandomi di questo affetto, spero da voi una grazia. Sapete già di chi sono figlio.
+ESTEBAN: Ti ha fatto torto quel pazzo di Fernán Gómez?
+FRONDOSO: E non poco.
+ESTEBAN: Me lo diceva il cuore.
+FRONDOSO: Allora, signore, sicuro dell'affetto che mi avete mostrato, innamorato di Laurencia, chiedo di diventare suo marito. Perdonate se nel chiedere la mia lingua è andata troppo avanti; sono stato audace a dirlo io, quando di solito lo dice un altro.
+ESTEBAN: Vieni, Frondoso, proprio quando mi allunghi la vita, liberandomi dalla paura più grande che ho nel cuore. Ringrazio il cielo, figlio, che tu difenda così il mio onore, e ringrazio il tuo amore per la purezza delle tue intenzioni. Ma com'è giusto, bisogna informarne tuo padre; dico solo che io sono pronto, appena saprò che cosa ne pensa; perché mi sento fortunato se questo potrà avverarsi.
+CONSIGLIERE: Prima di accettare, senti il parere della ragazza.
+ESTEBAN: Non preoccuparti di questo, la cosa è già decisa: prima di arrivare a questo si sono messi d'accordo tra loro. E della dote, se ci pensi, se ne può parlare adesso; perché ho intenzione di darti qualche maravedì.
+FRONDOSO: Io non ho bisogno di dote; per questo non dovete preoccuparvi.
+CONSIGLIERE: Puoi ringraziarlo, visto che se la prende anche senza niente addosso.
+ESTEBAN: Sentirò il suo parere; se vi sembra, è la cosa giusta.
+FRONDOSO: È giusto; chi calpesta i desideri degli altri non fa bene.
+ESTEBAN: Figlia! Laurencia!...
+LAURENCIA: Padre...
+ESTEBAN: Vedete se ho ragione. Guardate come ha risposto in fretta! Laurencia, figlia mia, amore mio, questo qui è venuto a chiederti (vieni in disparte) se è bene dare Frondoso per marito a Gila, la tua amica, perché è un ragazzo onorato come pochi a Fuente Ovejuna...
+LAURENCIA: Gila si sposa?
+ESTEBAN: Sì, se ce n'è una che lo merita e gli sta alla pari.
+LAURENCIA: Io dico di sì, padre.
+ESTEBAN: Sì; ma io dico che è brutta, e che Frondoso, Laurencia, sarebbe molto meglio sistemato con te.
+LAURENCIA: Con l'età non ti sei ancora scordato degli scherzi?
+ESTEBAN: Gli vuoi bene?
+LAURENCIA: Gli ho voluto bene e gliene voglio ancora, ma per quello che sai...
+ESTEBAN: Vuoi che dica di sì io?
+LAURENCIA: Dillo tu per me, padre.
+ESTEBAN: Io? Visto che le chiavi le ho io, è fatta. Vieni, andiamo a cercare il mio compare in piazza.
+CONSIGLIERE: Andiamo.
+ESTEBAN: Figlio, e per la dote che cosa gli diciamo? Io posso darti benissimo quattromila maravedì.
+FRONDOSO: Signore, mi dite questo? Volete offendere il mio onore.
+ESTEBAN: Su, figlio, queste sono cose che passano in un giorno; ma se non c'è dote, in fede mia, dopo se ne sente la mancanza.
+(Escono, e restano FRONDOSO e LAURENCIA.)
+LAURENCIA: Dimmi, Frondoso, sei contento?
+FRONDOSO: Se sono contento! È poco, visto che non divento matto di gioia per la felicità che sento! Il cuore mi ride dagli occhi per l'allegria, vedendoti, Laurencia mia, così dolcemente mia. (Escono.)
+(Entrano il GRAN MAESTRO, il COMMENDATORE, FLORES e ORTUÑO.)
+COMMENDATORE: Fuggite, signore, non c'è altro rimedio.
+GRAN MAESTRO: È stata la debolezza delle mura, e il potente esercito nemico.
+COMMENDATORE: Ma gli costa sangue e vite senza numero.
+GRAN MAESTRO: E non potranno vantarsi di mettere tra le loro spoglie il nostro stendardo di Calatrava, che da solo sarebbe bastato a onorare la loro impresa e tutto il resto.
+COMMENDATORE: I vostri disegni, Girón, sono perduti.
+GRAN MAESTRO: Che cosa posso fare, se la fortuna, cieca, chi innalza oggi lo umilia domani? (Voci da dentro.) Vittoria ai sovrani di Castiglia!
+GRAN MAESTRO: Già coronano di luci i merli, e coprono le finestre delle torri più alte di stendardi vittoriosi.
+COMMENDATORE: Possono ben farlo, con il sangue che gli costa. In fede mia, è più tragedia che festa.
+GRAN MAESTRO: Io torno a Calatrava, Fernán Gómez.
+COMMENDATORE: E io a Fuente Ovejuna, mentre voi decidete se seguire questo partito dei vostri parenti o ricondurre il vostro al Re Cattolico.
+GRAN MAESTRO: Ti scriverò che cosa intendo fare.
+COMMENDATORE: Il tempo ve lo insegnerà.
+GRAN MAESTRO: Ah, pochi anni, in balia della durezza dei loro inganni!
+(Entra il corteo nuziale. MUSICI, MENGO, FRONDOSO, LAURENCIA, PASCUALA, BARRILDO, ESTEBAN e JUAN ROJO.)
+MUSICI: Lunga vita agli sposi! Lunga vita!
+MENGO: In fede mia, cantarla non vi è costato molta fatica.
+BARRILDO: Sapessi tu rimarla meglio di come è rimata.
+FRONDOSO: Ormai Mengo s'intende più di frustate che di versi.
+MENGO: C'è qualcuno nella valle, tanto perché tu non ti agiti, a cui il Commendatore...
+BARRILDO: Non dirlo, per la tua vita; questo barbaro assassino toglie l'onore a tutti.
+MENGO: Che mi abbiano frustato cento soldati, quel giorno... avevo soltanto una fionda; ... ma che abbiano fatto a un uomo un clistere pieno d'inchiostro e di sassolini, a uno che non nominerò ma che tutti sanno che è onorato, come si può sopportare?
+BARRILDO: L'avrà fatto per ridere.
+MENGO: Coi clisteri non c'è da ridere; anche se è una cosa che fa bene alla salute... io preferirei morire subito.
+FRONDOSO: Su, la strofa, ti prego, se è una strofa decente.
+MENGO: Vivano a lungo insieme gli sposi, ne prego il cielo, e né per invidia né per gelosia litighino o si tengano il muso. E li portino via morti tutti e due, stanchi a forza di vivere. Lunga vita!
+FRONDOSO: Maledica il cielo il poeta che ha sputato una strofaccia simile!
+BARRILDO: È stato molto veloce...
+MENGO: Io su questa razza di gente la penso così. Non avete mai visto un frittellaio che getta pezzi di pasta nell'olio bollente finché non si riempie il paiolo? Che alcune frittelle gli vengono gonfie, altre storte e malfatte, chi pende a sinistra e chi a destra, chi fritta e chi bruciata? Ecco, così mi immagino un poeta mentre compone, preparando la materia, che è quella che gli dà la pasta. Butta versi in fretta nel paiolo della carta, sicuro che il miele coprirà la burla e le risate. Ma quando li offre, non c'è quasi nessuno che li prenda; tanto che li mangia soltanto chi li ha fatti.
+BARRILDO: Smettila con le tue pazzie; lascia parlare gli sposi.
+LAURENCIA: Zio, dacci la mano da baciare.
+JUAN ROJO: Figlia, vuoi la mia mano? Chiedila prima a tuo padre, per te e per Frondoso.
+ESTEBAN: Rojo, prego il cielo che la dia a lei e a suo marito, con la sua lunga benedizione.
+FRONDOSO: Dateci la benedizione, voi due a noi due.
+JUAN ROJO: Su, suonate e cantate, perché sono fatti l'uno per l'altra.
+MUSICI: Nella valle di Fuente Ovejuna scende la ragazza a capo scoperto; la segue il cavaliere della Croce di Calatrava. Si nasconde tra i rami, vergognosa e turbata; fingendo di non averlo visto, si para davanti i rami. «Perché ti nascondi, bella fanciulla? I miei desideri di lince passano i muri.» Si avvicinò il cavaliere, e lei, confusa e turbata, volle farsi una grata dei rami intrecciati; ma come chi è innamorato passa senza fatica i mari e le montagne, lui le dice queste parole: «Perché ti nascondi, bella fanciulla? I miei desideri di lince passano i muri.»
+(Entrano il COMMENDATORE, FLORES, ORTUÑO e CIMBRANOS.)
+COMMENDATORE: Si fermino le nozze, e nessuno si agiti.
+JUAN ROJO: Questo non è un gioco, signore, e basta che lo comandiate voi. Volete un posto? Come mai venite con questo apparato di guerra? Avete vinto? Ma che cosa chiedo?
+FRONDOSO: Sono morto! Cieli, salvatemi!
+LAURENCIA: Scappa di qua, Frondoso.
+COMMENDATORE: Questo no; prendetelo, legatelo.
+JUAN ROJO: Arrenditi, ragazzo.
+FRONDOSO: Volete forse che mi ammazzino?
+JUAN ROJO: Perché?
+COMMENDATORE: Io non sono uno che uccide qualcuno senza colpa; se lo fossi, questi soldati che porto con me l'avrebbero già trapassato da parte a parte. Ordino di portarlo in prigione, dove sarà suo padre stesso a giudicare la colpa che ha.
+PASCUALA: Signore, guardate che si sposa.
+COMMENDATORE: E che obbligo ho io che si sposi? Non c'è altra gente in paese?
+PASCUALA: Se vi ha offeso, perdonatelo, perché siete quello che siete.
+COMMENDATORE: Non è una cosa, Pascuala, in cui io sia parte in causa. È contro il Gran Maestro Téllez Girón, che Dio lo guardi; è contro tutto il suo Ordine, è il suo onore; e per l'esempio il castigo è importante, perché un altro giorno ci sarà chi cercherà di alzare bandiera contro di lui: sapete già che un pomeriggio (che vassalli leali!) ha puntato una balestra al petto del commendatore maggiore.
+ESTEBAN: Visto che difenderlo può ormai toccare a un suocero, non c'è da meravigliarsi se in casi come questi un uomo innamorato perde la calma con voi; perché se voi pretendete di togliergli la sua stessa moglie, che meraviglia c'è se la difende?
+COMMENDATORE: Siete un imbecille, sindaco.
+ESTEBAN: Per vostra bontà, signore.
+COMMENDATORE: Non ho mai voluto togliergli la moglie, perché non lo era.
+ESTEBAN: Ma l'avete voluto... E basti questo; perché in Castiglia ci sono dei re che fanno nuovi ordini che tolgono di mezzo i disordini. E faranno male, quando si riposeranno dalle guerre, a sopportare nelle loro città e nei loro paesi uomini così potenti solo perché portano croci così grandi. Se la metta il re sul petto, perché quell'insegna è fatta per petti reali, e per nessun altro.
+COMMENDATORE: Ehi! Toglietegli il bastone.
+ESTEBAN: Prendetelo, signore, e buon pro vi faccia.
+COMMENDATORE: E con questo voglio picchiarlo, come si fa con un cavallo focoso.
+ESTEBAN: Vi sopporto perché siete il mio signore. Picchiate.
+PASCUALA: Prendete a bastonate un vecchio!
+LAURENCIA: Se lo picchiate perché è mio padre, di che cosa vi vendicate su di lui, per colpa mia?
+COMMENDATORE: Portatela via, e fate che la sorveglino dieci soldati.
+(Esce lui con i suoi.)
+ESTEBAN: Scenda la giustizia del cielo. (Esce.)
+PASCUALA: Le nozze si sono trasformate in lutto. (Esce.)
+BARRILDO: Non c'è qui un uomo che parli?
+MENGO: Io le mie frustate le ho già avute: ho ancora la schiena piena di cardinali, senza essere andato a Roma: rossi e viola. Provino altri a farlo arrabbiare.
+JUAN ROJO: Parliamo tutti.
+MENGO: Signori, qui stiano tutti zitti. Mi hanno suonato il tamburo, e me l'hanno ridotto come fette di salmone.
+
+Atto 3
+
+Scena 1: È stata Fuente Ovejuna
+(Entrano ESTEBAN, ALONSO e BARRILDO.)
+ESTEBAN: Non sono venuti alla riunione?
+BARRILDO: Non sono venuti.
+ESTEBAN: Allora il nostro male corre più in fretta.
+BARRILDO: Ormai quasi tutto il paese è avvisato.
+ESTEBAN: Frondoso in catene nella torre, e mia figlia Laurencia in un pericolo simile, se la pietà di Dio non li soccorre...
+(Entrano JUAN ROJO e il CONSIGLIERE.)
+JUAN ROJO: Perché gridi, Esteban, quando per il nostro bene il segreto conta tanto?
+ESTEBAN: Stupisce di più che io gridi così poco.
+(Entra MENGO.)
+MENGO: Vengo anch'io a partecipare a questa riunione.
+ESTEBAN: Un uomo che ha i capelli bianchi bagnati di pianto vi chiede, onesti contadini, quali esequie debba celebrare tutta questa gente per la sua patria senza onore, ormai perduta. Quali onoranze funebri... e come rendere onoranze, se tra noi non c'è uomo che questo barbaro non abbia disonorato? Rispondetemi: c'è qualcuno di voi che non sia ferito nell'onore e nella vita? Non vi lamentate gli uni con gli altri? E se l'onore ormai l'avete perduto tutti, che cosa aspettate? Che sventura è questa?
+JUAN ROJO: La più grande che si sia mai sofferta al mondo. Ma visto che ormai si dice apertamente che i re hanno messo in pace la Castiglia e preparano il loro arrivo a Cordova, vadano due consiglieri in città e, gettandosi ai loro piedi, chiedano rimedio.
+BARRILDO: Mentre Ferdinando, che umilia tanti nemici, è occupato, sarà meglio un altro mezzo: con tanta guerra in mezzo non potrà aiutarci.
+CONSIGLIERE: Se volete ascoltare il mio voto, io voto per abbandonare il paese.
+JUAN ROJO: E come si fa, in così poco tempo?
+MENGO: In fede mia, se capisco qualcosa di questo trambusto, questa riunione costerà qualche vita.
+CONSIGLIERE: Ormai l'albero maestro della pazienza è spezzato, e la nave corre alla deriva, perduta di paura. Tolgono con tanta ferocia la figlia a un uomo onorato, che governa il paese in cui vivete, e gli spezzano in testa il bastone così ingiustamente. Quale schiavo è mai stato trattato con più bassezza?
+JUAN ROJO: Che cosa vuoi che tenti il paese?
+CONSIGLIERE: Morire, o dare la morte ai tiranni, perché noi siamo molti e loro sono pochi.
+BARRILDO: Le armi in mano, contro il signore!
+ESTEBAN: Solo il re è signore, dopo il cielo, e non uomini barbari e disumani. Se Dio aiuta il nostro giusto zelo, che cosa ci può costare?
+MENGO: Badate, signori, di andarci cauti in queste cose. Visto che sono qui per i semplici contadini, che sono quelli che subiscono più offese, io rappresento con più giudizio le loro paure.
+JUAN ROJO: Se le nostre sventure sono tante, che cosa aspettiamo a giocarci la vita? Ci bruciano le case e le vigne: sono tiranni; andiamo alla vendetta.
+(Entra LAURENCIA, scarmigliata.)
+LAURENCIA: Lasciatemi entrare, che posso ben entrare nel consiglio degli uomini; perché una donna, se non può dare il voto, può almeno alzare la voce. Mi riconoscete?
+ESTEBAN: Santo cielo! Non è mia figlia?
+JUAN ROJO: Non riconosci Laurencia?
+LAURENCIA: Vengo in uno stato tale che, a vedermi così cambiata, vi chiedete chi sono.
+ESTEBAN: Figlia mia!
+LAURENCIA: Non chiamarmi tua figlia.
+ESTEBAN: Perché, luce dei miei occhi? Perché?
+LAURENCIA: Per molte ragioni, e le principali siano queste: perché lasci che mi rapiscano dei tiranni senza vendicarmi, dei traditori senza riprendermi. Non ero ancora di Frondoso, perché tu possa dire che tocca a lui vendicarmi come marito; qui tocca a te; perché finché non è arrivata la notte delle nozze, l'obbligo è del padre e non del marito; come finché non mi consegnano un gioiello, anche se l'hanno comprato, non tocca a me rispondere delle guardie né dei ladri. Fernán Gómez mi ha portata a casa sua sotto i vostri occhi: lasciate la pecora al lupo, come pastori codardi. Quanti pugnali ho visto puntati al petto! Che enormi follie, che parole, che minacce e che delitti atroci, per piegare la mia castità alle sue voglie sporche! Non lo dicono i miei capelli? Non si vedono qui i colpi, il sangue e i segni? Voi sareste uomini onorati? Voi padri e parenti? Voi, a cui non si spezzano le viscere dal dolore vedendomi in tanti dolori? Siete pecore: ve lo dice il nome stesso, Fuente Ovejuna, la Fonte delle Pecore. Date le armi a me, visto che siete pietre, siete bronzo, siete diaspro, siete tigri... No, tigri no, perché le tigri inseguono feroci chi ruba i loro piccoli, e uccidono i cacciatori prima che arrivino al mare e si gettino tra le onde. Siete nati lepri codarde; siete barbari, non spagnoli. Galline! Sopportate che altri uomini si godano le vostre mogli! Mettetevi la conocchia alla cintura. A che vi servono gli spadoni al fianco? Com'è vero Dio, farò in modo che siano soltanto le donne a riscattare l'onore da questi tiranni, il sangue da questi traditori; e che tirino sassi a voi, filatrici, smidollati, femminucce, codardi; e che domani vi adornino le nostre cuffie e le nostre gonne, le nostre ciprie e i nostri belletti! Frondoso, il Commendatore vuole già impiccarlo, senza sentenza e senza bando, al merlo di una torre; e lo stesso farà con tutti voi; e io ne sono contenta, mezzi uomini, perché così questo paese onorato resterà senza femminucce, e tornerà l'età delle amazzoni, eterno spavento del mondo.
+ESTEBAN: Io, figlia, non sono di quelli che permettono che li chiami con questi nomi vili. Andrò da solo, anche se tutto il mondo si mette contro di me.
+JUAN ROJO: E io con te, per quanto mi spaventi la potenza del nemico.
+CONSIGLIERE: Moriamo tutti.
+BARRILDO: Spiega al vento un panno su un bastone, e morte a questi mostri!
+JUAN ROJO: Che ordine pensate di tenere?
+MENGO: Andare ad ammazzarlo senza ordine. Radunate il paese in una sola voce; tutti sono d'accordo che i tiranni muoiano.
+ESTEBAN: Prendete spade, lance, balestre, picche e bastoni.
+MENGO: Viva i re nostri signori!
+TUTTI: Lunga vita!
+MENGO: Morte ai tiranni traditori!
+TUTTI: Traditori tiranni, a morte!
+(Escono tutti.)
+LAURENCIA: Andate, che il cielo vi ascolta. Ah, donne del paese! Accorrete, perché si riscatti il vostro onore, accorrete tutte!
+(Entrano PASCUALA, JACINTA e altre donne.)
+PASCUALA: Che succede? Perché gridi?
+LAURENCIA: Non vedete che tutti vanno ad ammazzare Fernán Gómez, e uomini, giovani e ragazzi corrono furiosi all'attacco? Sarà giusto che solo loro godano l'onore di questa impresa, quando le offese fatte alle donne non sono le minori?
+JACINTA: Dimmi, allora, che cosa vuoi fare?
+LAURENCIA: Che, messe tutte in ordine, ci lanciamo in un'impresa che spaventi il mondo intero. Jacinta, per la grande offesa che hai subito, sarai caporale: rispondi tu di una squadra di donne.
+JACINTA: Le tue non sono minori.
+LAURENCIA: Pascuala, tu sarai l'alfiere.
+PASCUALA: Allora lasciami issare la bandiera su un'asta: vedrai se merito il nome.
+LAURENCIA: Non c'è tempo per questo, visto che la fortuna ci aiuta: ci basta portare le nostre cuffie come stendardi.
+PASCUALA: Nominiamo un capitano.
+LAURENCIA: Questo no.
+PASCUALA: Perché?
+LAURENCIA: Perché dove c'è il mio gran coraggio non servono né Cid né Rodomonti.
+(Escono.)
+(Entra FRONDOSO, con le mani legate; FLORES, ORTUÑO, CIMBRANOS e il COMMENDATORE.)
+COMMENDATORE: Con quel pezzo di corda che gli avanza dalle mani voglio che lo impicchiate, perché la pena sia più grande.
+FRONDOSO: Che bel nome si guadagna il vostro sangue, gran signore!
+COMMENDATORE: Impiccatelo subito al primo merlo.
+FRONDOSO: Non ho mai avuto l'intenzione, quella volta, di darvi la morte.
+FLORES: Si sente un gran rumore.
+(Rumore.)
+COMMENDATORE: Rumore?
+FLORES: E tanto che interrompe la vostra giustizia, signore.
+ORTUÑO: Sfondano le porte.
+(Rumore.)
+COMMENDATORE: La porta di casa mia, che è la casa della commenda!
+FLORES: Arriva tutto il paese insieme.
+JUAN ROJO: (Da dentro.) Sfonda, abbatti, butta giù, brucia, incendia!
+ORTUÑO: Una sommossa di popolo è difficile da fermare.
+COMMENDATORE: Il paese contro di me!
+FLORES: La furia arriva a tal punto che hanno buttato a terra le porte.
+COMMENDATORE: Slegatelo. Frondoso, calma quel villano di un sindaco.
+FRONDOSO: Vado, signore; è l'amore che li ha spinti.
+(Esce.)
+MENGO: (Da dentro.) Viva Ferdinando e Isabella, e morte ai traditori!
+FLORES: Signore, vi chiedo per Dio che non vi trovino qui.
+COMMENDATORE: Se insistono, questa stanza è forte e ben difesa. Se ne andranno.
+FLORES: Quando i popoli offesi si sollevano e prendono una decisione, non tornano mai indietro senza sangue o senza vendetta.
+COMMENDATORE: Su questa porta, come dietro una saracinesca, difendiamoci con le armi dalla loro furia.
+FRONDOSO: (Da dentro.) Viva Fuente Ovejuna!
+COMMENDATORE: Che condottiero! Quasi quasi andiamo incontro alla loro furia.
+FLORES: Io mi stupisco della vostra, signore.
+ESTEBAN: Ecco il tiranno e i suoi complici. Fuente Ovejuna! Morte ai tiranni!
+(Entrano tutti.)
+COMMENDATORE: Gente, aspettate.
+TUTTI: Le offese non aspettano mai.
+COMMENDATORE: Ditele a me, e io pagherò per questi errori, parola di cavaliere.
+TUTTI: Fuente Ovejuna! Viva re Ferdinando! Morte ai cattivi cristiani e ai traditori!
+COMMENDATORE: Non volete ascoltarmi? Sto parlando io; io sono il vostro signore.
+TUTTI: I nostri signori sono i Re Cattolici.
+COMMENDATORE: Aspettate.
+TUTTI: Fuente Ovejuna! Morte a Fernán Gómez!
+(Escono, ed entrano le donne armate.)
+LAURENCIA: Fermatevi qui, in questo posto di speranza, soldati audaci, non donne.
+PASCUALA: Non è giusto aspettarsi che qui le donne, nella vendetta, bevano il suo sangue?
+JACINTA: Raccogliamo il suo corpo sulle lance.
+PASCUALA: Siamo tutte dello stesso parere.
+ESTEBAN: (Da dentro.) Muori, Commendatore traditore!
+COMMENDATORE: Muoio. Pietà, Signore, spero nella tua clemenza!
+BARRILDO: (Da dentro.) Ecco Flores.
+MENGO: Dagli addosso a quel mascalzone; è quello che mi ha dato duemila frustate.
+FRONDOSO: (Da dentro.) Non sarò vendicato finché non gli strappo l'anima.
+LAURENCIA: Non possiamo fare a meno di entrare.
+PASCUALA: Non agitarti. È meglio sorvegliare la porta.
+BARRILDO: (Da dentro.) Non mi calmo. Adesso piangete, eh, marchesini!
+LAURENCIA: Pascuala, io entro; la spada non deve restare così ferma nel fodero.
+(Esce.)
+BARRILDO: (Da dentro.) Ecco Ortuño.
+FRONDOSO: (Da dentro.) Tagliagli la faccia.
+(Entra FLORES fuggendo, e MENGO dietro di lui.)
+FLORES: Mengo, pietà, non sono io il colpevole!
+MENGO: Se non bastasse che fa il ruffiano, basterebbe che quel furfante mi abbia fatto frustare.
+PASCUALA: Dallo a noi donne, Mengo, per... Su, sbrigati, per la tua vita.
+MENGO: Eccolo, è vostro: non voglio dargli castigo più grande.
+PASCUALA: Vendicherò le tue frustate.
+MENGO: Proprio così.
+JACINTA: Su, a morte il traditore!
+FLORES: Tra le donne!
+JACINTA: Non è fin troppo onore per lui?
+PASCUALA: È per questo che piangete?
+JACINTA: Morite, ruffiano dei suoi piaceri.
+PASCUALA: Su, a morte il traditore!
+FLORES: Pietà, signore mie!
+(Entra ORTUÑO fuggendo da LAURENCIA.)
+ORTUÑO: Guarda che non sono io...
+LAURENCIA: So già chi siete. Entrate, tingete le armi vittoriose nel sangue di questi vigliacchi.
+PASCUALA: Morirò uccidendo.
+LE DONNE: Fuente Ovejuna! Viva re Ferdinando!
+(Escono. Entrano RE FERDINANDO, REGINA ISABELLA e DON MANRIQUE, Gran Maestro.)
+MANRIQUE: I preparativi sono stati tali che abbiamo ottenuto il risultato sperato con poca opposizione. C'è stata poca resistenza; e anche se ce ne fosse stata, senza alcun dubbio sarebbe stata di poco o di nessun conto. Il conte di Cabra resta lì a difendere la posizione, nel caso che il nemico audace tornasse ad attaccarla.
+RE: La decisione è stata saggia, ed è opportuno che resti lì e, riorganizzando le truppe, tenga il passo che abbiamo preso. Così siamo sicuri che non potrà farci del male Alfonso, che in Portogallo cerca di radunare le forze. Ed è bene che il conte di Cabra stia in quel posto e, diligente com'è, dia prova del suo valore; perché così ci mette al riparo dal danno che temiamo e, come una sentinella fedele, provvede al bene del regno.
+(Entra FLORES, ferito.)
+FLORES: Re Cattolico Ferdinando, a cui il cielo concede la corona di Castiglia come a un uomo eccellente: ascoltate la più grande crudeltà che si sia mai vista tra le genti, da dove nasce il sole fino a dove tramonta.
+RE: Calmati.
+FLORES: Sommo re, le mie ferite non mi permettono di dilungarmi sul triste caso, perché la mia vita è ormai breve. Vengo da Fuente Ovejuna, dove gli abitanti del paese, con cuore spietato, hanno ucciso il loro signore. Fernán Gómez è morto per mano dei suoi sudditi traditori; perché i vassalli, quando si indignano, osano tutto per un motivo da niente. Tutta la plebe gli dà il nome di tiranno, e sulla spinta di questo grido si gettano nell'impresa feroce; e sfondando la sua casa, senza badare che lui si offriva, parola di cavaliere, di pagare chi doveva, non solo non lo ascoltarono, ma con furia impaziente gli squarciano il petto segnato dalla croce con mille ferite crudeli, e lo fanno volare giù dalle alte finestre, e a terra le donne lo raccolgono su picche e spade. Lo portano morto in una casa e, a gara, chi più può gli strappa la barba e i capelli, e gli sfregiano il viso a colpi furiosi. Insomma, la furia che cresce in loro è stata tanto grande che i pezzi più grossi sono stati le orecchie. Cancellano il suo stemma a colpi di picca e gridano che vogliono metterci il vostro stemma reale, perché quello li offende. Gli hanno saccheggiato la casa, come se fosse di nemici, e tutti insieme, felici, si sono spartiti i suoi beni. Tutto questo l'ho visto stando nascosto, perché la mia sorte sventurata non ha voluto che in quel frangente perdessi la vita; e così sono rimasto tutto il giorno, finché è venuta la notte e ho potuto uscire di nascosto per venire a darvene conto. Fate, signore, voi che siete giusto, che questi barbari colpevoli abbiano la giusta pena per un fatto così crudele: guardate che il suo sangue grida e chiede che provino il vostro rigore.
+RE: Puoi essere certo che non resteranno senza castigo. Il triste fatto è tale che mi lascia sbalordito, ed è opportuno che vada subito un giudice a indagare e a punire i colpevoli, perché sia d'esempio a tutti. Vada con lui un capitano, perché sia al sicuro; perché un'audacia così grande richiede un castigo esemplare. E curate questo soldato delle ferite che ha.
+(Escono. Entrano i contadini e le contadine, con la testa di Fernán Gómez su una lancia.)
+MUSICI: Lunga vita a Isabella e Ferdinando, e morte ai tiranni!
+BARRILDO: Dica la sua strofa Frondoso.
+FRONDOSO: Ecco la mia strofa, in fede mia; se le manca qualche piede, la corregga il più bravo. «Viva la bella Isabella, e viva il suo re, perché sono fatti l'uno per l'altra, lui con lei, lei con lui! San Michele li porti in cielo tutti e due per mano. Lunga vita, e morte ai tiranni!»
+LAURENCIA: Tocca a Barrildo.
+BARRILDO: Eccola; in fede mia, ci ho pensato bene.
+PASCUALA: Se la dici con attenzione, sarà buona e strabuona.
+BARRILDO: «Lunga vita ai re famosi, perché hanno la vittoria e diventano per nostra fortuna i nostri padroni! Escano sempre vittoriosi contro giganti e contro nani, e morte ai tiranni!»
+MUSICI: Lunga vita…, ecc.
+LAURENCIA: Tocca a Mengo.
+FRONDOSO: Mengo, la tua.
+MENGO: Io sono poeta per dono.
+PASCUALA: Poeta per bastonate, vorrai dire: col rovescio della pancia tutto pesto.
+MENGO: «Una domenica mattina quello là mi fece frustare, tanto che il mio violino faceva salti da spavento; ma adesso che li condisco io, viva i re cristianìgoli, e morte ai tirannìgoli!»
+MUSICI: Lunga vita!
+ESTEBAN: Porta via quella testa.
+MENGO: Ha una faccia da impiccato.
+(JUAN ROJO tira fuori uno scudo con lo stemma reale.)
+CONSIGLIERE: Ecco, lo stemma è arrivato.
+ESTEBAN: Fate vedere lo stemma.
+JUAN ROJO: Dove lo mettiamo?
+CONSIGLIERE: Qui, sul municipio.
+ESTEBAN: Che bello scudo!
+BARRILDO: Che gioia!
+FRONDOSO: Con questo sole comincia ad albeggiare il nostro giorno.
+ESTEBAN: Viva la Castiglia e il León, e le sbarre d'Aragona, e morte alla tirannia! Ascoltate, Fuente Ovejuna, le parole di un vecchio, perché seguire il suo consiglio non ha mai fatto male a nessuno. I re vorranno indagare su questo fatto, tanto più che è così vicino alla strada del viaggio che devono fare. Mettetevi tutti d'accordo su quello che dovete dire.
+FRONDOSO: Qual è il vostro consiglio?
+ESTEBAN: Morire dicendo "Fuente Ovejuna", e che non vi strappino nessun altro nome.
+FRONDOSO: È la strada giusta. L'ha fatto Fuente Ovejuna.
+ESTEBAN: Volete rispondere così?
+TUTTI: Sì.
+ESTEBAN: Bene, allora; adesso voglio fare io il giudice inquirente, per provare meglio quello che dobbiamo fare. Sia Mengo quello messo alla tortura.
+MENGO: Non avete trovato qualcuno più gracile?
+ESTEBAN: Credevi che fosse sul serio?
+MENGO: Dite, presto.
+ESTEBAN: Chi ha ucciso il Commendatore?
+MENGO: È stata Fuente Ovejuna.
+ESTEBAN: Cane, e se ti torturo?
+MENGO: Anche se mi ammazzate, signore.
+ESTEBAN: Confessa, ladro.
+MENGO: Confesso.
+ESTEBAN: E allora, chi è stato?
+MENGO: Fuente Ovejuna.
+ESTEBAN: Dategli un altro giro.
+MENGO: Non serve a niente.
+ESTEBAN: Sterco di cavallo sul vostro processo!
+(Entra il CONSIGLIERE.)
+CONSIGLIERE: Che cosa fate qui, in questo modo?
+FRONDOSO: Che è successo, Cuadrado?
+CONSIGLIERE: È arrivato il giudice inquirente.
+ESTEBAN: Andate via tutti da quella parte.
+CONSIGLIERE: Con lui viene un capitano.
+ESTEBAN: Venga pure il diavolo: sapete già che cosa dovete rispondere.
+CONSIGLIERE: Stanno arrestando tutto il paese, senza lasciare anima viva.
+ESTEBAN: Non c'è niente da temere. Chi ha ucciso il Commendatore, Mengo?
+MENGO: Chi? Fuente Ovejuna.
+(Escono. Entrano il GRAN MAESTRO e un SOLDATO.)
+GRAN MAESTRO: Che sia successa una cosa simile! Che sorte sventurata è stata la sua. Quasi quasi ti uccido, per la notizia che mi hai portato.
+SOLDATO: Io, signore, sono un messaggero, e non intendo farvi arrabbiare.
+GRAN MAESTRO: Che un paese furioso e feroce abbia osato tanto! Andrò con cinquecento uomini e raderò al suolo il paese; degli uomini non deve restare nemmeno il ricordo.
+SOLDATO: Signore, frenate la vostra collera; perché si sono dati al re, e quello che vi conviene è non far arrabbiare il re.
+GRAN MAESTRO: Come possono darsi al re, se appartengono alla commenda?
+SOLDATO: Di questo potrete poi fargli causa.
+GRAN MAESTRO: E quando mai una causa ha restituito quello che è finito nelle sue mani? Sono signori sovrani, e io li riconosco come tali. Sapere che si sono dati al re calmerà la mia collera, e scelgo di presentarmi a lui come la cosa più giusta; perché, anche se ho colpa in cose gravi, in tutto è la mia giovane età a scusarmi. Vado pieno di vergogna; ma è l'onore che mi obbliga, ed è importante non trascurare un interesse così onorevole.
+(Escono. Entra LAURENCIA, sola.)
+LAURENCIA: Quando si ama, temere il male per chi si ama è una nuova pena d'amore; perché chi teme un male per ciò che ama aggiunge alla paura un nuovo affanno. Il pensiero fermo e insonne, se la paura lo affligge, si turba facilmente; perché per una fede salda non è una pena leggera vedere la paura portarsi via il bene rubato. Adoro mio marito; quello che vedo mi condanna a temere per lui, se non lo aiuta la buona sorte. Il mio desiderio si piega al suo bene: se è qui, è certa la mia pena; se è lontano, è certa la mia morte.
+(Entra FRONDOSO.)
+FRONDOSO: Laurencia mia!
+LAURENCIA: Sposo mio! Come osi stare qui?
+FRONDOSO: È così che ripaghi la mia premura d'innamorato?
+LAURENCIA: Amore mio, cerca di proteggerti, perché ho paura per te.
+FRONDOSO: Non voglia il cielo, Laurencia, che questo arrivi a darti dispiacere.
+LAURENCIA: Non hai paura di vedere la durezza che tocca agli altri, e la furia con cui procede questo giudice inquirente? Cerca di salvarti la vita. Scappa, non aspettare che ti succeda qualcosa.
+FRONDOSO: Come puoi volere che io cerchi una cosa così mal vista? È giusto che lasci gli altri nel pericolo e mi allontani da te? Non chiedermi di andarmene; perché non è ragionevole che, per evitare il mio male, io diventi un estraneo al mio stesso sangue in un'ora così terribile. (Voci da dentro.) Mi pare di aver sentito delle voci, e sono, se non mi sbaglio, di qualcuno che torturano. Ascolta bene.
+(Parla da dentro il GIUDICE, e gli rispondono.)
+GIUDICE: Dite la verità, buon vecchio.
+FRONDOSO: Torturano un vecchio, Laurencia mia.
+LAURENCIA: Che ostinazione!
+ESTEBAN: Lasciatemi un momento.
+GIUDICE: Vi lascio. Dite, chi ha ucciso Fernán Gómez?
+ESTEBAN: È stata Fuente Ovejuna.
+LAURENCIA: Padre, rendo eterno il tuo nome. …
+FRONDOSO: Che coraggio!
+GIUDICE: A quel ragazzo, stringi di più. Cane, io so che lo sai. Di' chi è stato. Stai zitto? Stringi, ubriacone.
+RAGAZZO: Fuente Ovejuna, signore.
+GIUDICE: Per la vita del re, villani, vi impicco con le mie mani! Chi ha ucciso il Commendatore?
+FRONDOSO: Che torturino un bambino e lui neghi in questo modo!
+LAURENCIA: Che paese coraggioso!
+FRONDOSO: Coraggioso e forte.
+GIUDICE: Mettete subito quella donna su quel cavalletto. Dalle subito la corda.
+LAURENCIA: Ormai è accecato dalla collera.
+GIUDICE: Credetemi, villani, vi ucciderò su questo cavalletto. Chi ha ucciso il Commendatore?
+PASCUALA: Fuente Ovejuna, signore.
+GIUDICE: Forza, dàlle!
+FRONDOSO: Fatica sprecata.
+LAURENCIA: Pascuala nega, Frondoso.
+FRONDOSO: Negano i bambini: di che ti stupisci?
+GIUDICE: Sembra che tu li incanti. Stringi!
+PASCUALA: Ah, cielo pietoso!
+GIUDICE: Stringi, infame! Sei sordo?
+PASCUALA: È stata Fuente Ovejuna.
+GIUDICE: Portatemi quello più grassoccio; quello nudo, quel ciccione.
+LAURENCIA: Povero Mengo! È lui di sicuro.
+FRONDOSO: Ho paura che confesserà.
+MENGO: Ahi, ahi!
+GIUDICE: Comincia a stringere.
+MENGO: Ahi!
+GIUDICE: Hai bisogno di aiuto?
+MENGO: Ahi, ahi!
+GIUDICE: Villano, chi ha ucciso il Commendatore?
+MENGO: Ahi, lo dirò, signore!
+GIUDICE: Allenta un po'.
+FRONDOSO: Confessa.
+GIUDICE: Appoggiagli la schiena al palo.
+MENGO: Piano, che lo dico.
+GIUDICE: Chi l'ha ucciso?
+MENGO: Signore, Fuente Ovejunina.
+GIUDICE: Si è mai vista una furfanteria simile? Si prendono gioco del dolore. Quello su cui contavo nega con più ostinazione di tutti. Lasciateli; sono stanco.
+FRONDOSO: Oh, Mengo, Dio ti benedica! La paura che avevo per due, tu me l'hai tolta.
+(Entrano BARRILDO e il CONSIGLIERE, con MENGO.)
+BARRILDO: Evviva Mengo!
+CONSIGLIERE: E con ragione.
+BARRILDO: Mengo, evviva!
+FRONDOSO: Lo dico anch'io.
+MENGO: Ahi, ahi!
+BARRILDO: Tieni, bevi, amico. Mangia.
+MENGO: Ahi, ahi! Che cos'è?
+BARRILDO: Cedro candito.
+MENGO: Ahi, ahi!
+FRONDOSO: Versagli da bere.
+BARRILDO: ...Eccolo.
+FRONDOSO: Lo manda giù bene. Così va bene.
+LAURENCIA: Dagli ancora da mangiare.
+MENGO: Ahi, ahi!
+BARRILDO: Questo è alla mia salute.
+LAURENCIA: Lo beve con solennità.
+FRONDOSO: Chi nega bene beve bene.
+CONSIGLIERE: Ne vuoi un altro?
+MENGO: Ahi, ahi! Sì, sì.
+FRONDOSO: Bevi, che te lo meriti.
+LAURENCIA: Un bicchiere per ogni giro di corda.
+FRONDOSO: Coprilo, che gela.
+BARRILDO: Ne vuoi ancora?
+MENGO: Sì, altre tre volte. Ahi, ahi!
+FRONDOSO: Chiede se c'è vino.
+BARRILDO: Sì che c'è: bevi quanto vuoi, perché chi nega deve bere. Che cos'ha?
+MENGO: È un po' spunto. Andiamo, che mi sto raffreddando.
+FRONDOSO: Che beva questo, che è migliore. Chi ha ucciso il Commendatore?
+MENGO: È stata Fuente Ovejunina.
+(Escono.)
+FRONDOSO: È giusto che gli rendano onore. Ma dimmi, amore mio, chi ha ucciso il Commendatore?
+LAURENCIA: Fuente Ovejuna, amore mio.
+FRONDOSO: Chi l'ha ucciso?
+LAURENCIA: Mi fai paura. Ma è stata Fuente Ovejuna.
+FRONDOSO: E io con che cosa ti ho uccisa?
+LAURENCIA: Con che cosa? Volendoti tanto bene.
+(Escono. Entrano il RE e la REGINA, e poi MANRIQUE.)
+REGINA: Non pensavo, signore, di trovarvi qui, ed è una bella fortuna.
+RE: La gioia di vedervi trasforma in nuova gloria i miei occhi. Andavo in Portogallo e passavo di qui, e fermarmi era d'obbligo.
+REGINA: Vostra Maestà devii pure il cammino, se la cosa lo richiede.
+RE: Come lasciate la Castiglia?
+REGINA: In pace, tranquilla e sottomessa.
+RE: Se siete voi a pacificarla, non me ne meraviglio.
+(Entra DON MANRIQUE.)
+MANRIQUE: Il Gran Maestro di Calatrava, che è appena arrivato, chiede il permesso di presentarsi davanti a voi.
+REGINA: Desideravo vederlo.
+MANRIQUE: Vi do la mia parola, signora: anche se è giovane d'età, è un soldato valoroso.
+(Esce, ed entra il GRAN MAESTRO.)
+GRAN MAESTRO: Rodrigo Téllez Girón, Gran Maestro di Calatrava, che non smette mai di lodarvi, vi chiede umilmente perdono. Confesso che sono stato ingannato e che ho passato il segno in cose che vi stavano a cuore, perché mal consigliato. Mi hanno ingannato il consiglio di Fernán Gómez e l'interesse, bilancia ingiusta; e così vi domando umilmente perdono. E se merito di ricevere la grazia che vi supplico, da questo momento mi impegno al vostro servizio; e in questa impresa di Granada, dove andate, vi prometto che vedrete il valore della mia spada: appena l'avrò sguainata, mettendoli in un'angoscia feroce, pianterò le mie croci rosse sui loro alti merli; e inoltre impiegherò al vostro servizio cinquecento soldati, e vi do la mia firma e la mia parola di non dispiacervi mai più in vita mia.
+RE: Alzatevi da terra, Gran Maestro; ogni volta che verrete, sarete il benvenuto.
+GRAN MAESTRO: Siete la consolazione degli afflitti.
+REGINA: Voi, con un valore fuori dal comune, sapete parlare bene e agire meglio.
+GRAN MAESTRO: Voi siete una bella Ester, e voi un divino Serse.
+(Entra MANRIQUE.)
+MANRIQUE: Signore, il giudice inquirente che è andato a Fuente Ovejuna è tornato con il suo rapporto e chiede di presentarsi davanti a voi.
+RE: Siate voi giudice di questi colpevoli.
+GRAN MAESTRO: Se non fosse per rispetto verso di voi, signore, glielo insegnerei io, a uccidere commendatori.
+RE: Questo ormai non tocca più a voi.
+REGINA: Io confesso che spero di vedere questo incarico nelle vostre mani, se Dio me lo concede.
+(Entra il GIUDICE.)
+GIUDICE: Sono andato a Fuente Ovejuna come mi avete ordinato, e ho lavorato con particolare cura e diligenza. Indagando sul delitto commesso, non si è scritto un solo foglio che servisse da prova; perché tutti d'accordo, con cuore coraggioso, quando chiedo chi è stato, rispondono: «Fuente Ovejuna». Ne ho torturati trecento con non poco rigore, e vi assicuro, signore, che non ho tirato fuori altro. Ho messo sul cavalletto perfino bambini di dieci anni, e non è stato possibile scoprirlo né con le lusinghe né con gli inganni. E visto che arrivare alla verità è così difficile, o dovete perdonarli o uccidere tutto il paese. Sono venuti tutti davanti a voi per darvene ulteriore certezza: potrete informarvi da loro.
+RE: Dite loro che entrino, visto che sono qui.
+(Entrano i due SINDACI, FRONDOSO, le donne e quanti contadini si vuole.)
+LAURENCIA: Sono questi i re?
+FRONDOSO: E potenti in Castiglia.
+LAURENCIA: In fede mia, come sono belli: li benedica sant'Antonio!
+REGINA: Sono questi i colpevoli?
+ESTEBAN: È Fuente Ovejuna, signora, che ora viene umile, pronta a servirvi. L'eccessiva tirannia e la durezza insopportabile del defunto Commendatore, che commetteva mille oltraggi, sono state la causa di tanto male. Ci rubava i beni e violentava le ragazze, estraneo a ogni pietà.
+FRONDOSO: Tanto che questa ragazza, che il cielo mi ha concesso e con cui sono così fortunato che nessuno mi eguaglia in fortuna, quando si è sposata con me, quella prima notte, se l'è portata a casa sua come se fosse sua; e se lei, che fiorisce di virtù, non avesse saputo difendersi, è chiaro che cosa sarebbe potuto succedere.
+MENGO: Non è ora che parli io? Se mi date il permesso, credo che vi stupirete sapendo come mi ha trattato. Siccome ho voluto difendere una ragazza dalla sua gente, che con modi insolenti voleva farle violenza, quel perverso Nerone mi ha trattato in modo tale che mi ha lasciato il rovescio come una fetta di salmone. Tre uomini mi hanno suonato il tamburo con tanto impegno che credo di avere ancora addosso i cardinali, rossi e viola, senza essere andato a Roma. Per conciarmi la pelle, in questo lungo malanno ho speso in polvere di mirto più di quanto valga il mio podere.
+ESTEBAN: Signore, vogliamo essere vostri. Voi siete il nostro re naturale, e con questo titolo abbiamo già messo il vostro stemma. Speriamo nella vostra clemenza, e speriamo che vediate che in questo caso vi offriamo come garanzia la nostra innocenza.
+RE: Visto che il fatto non si può accertare per iscritto, anche se il delitto è stato grave, bisogna per forza perdonarlo. E il paese è bene che resti a me, visto che a me si affida, finché non si troverà un commendatore che lo erediti.
+FRONDOSO: Sua Maestà parla, insomma, come chi ha visto giusto in tutto. E qui, saggio pubblico, finisce FUENTE OVEJUNA.

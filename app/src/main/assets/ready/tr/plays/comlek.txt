@@ -1,0 +1,467 @@
+1. Perde: Prolog
+
+1. Sahne: Ev tanrısı anlatıyor
+LAR: Kim olduğumu kimse merak etmesin diye birkaç sözle anlatayım. Ben bu evin tanrısı Lar'ım; kapısından çıktığımı gördüğünüz şu evin. Yıllardır bu evde oturuyor, onu şimdi burada yaşayan adamın babası ve dedesi için koruyup gözetiyorum. Bu adamın dedesi bir gün bana yalvararak, herkesten gizli, bir altın definesi emanet etti: onu ocağın ortasına gömdü ve kendisi için saklamamı diledi benden. Öleceği zaman, öyle açgözlü bir adamdı ki, bunu kendi oğluna bile söylemek istemedi; defineyi oğluna göstermektense onu yoksul bırakmayı yeğledi. Ona küçük bir tarla bıraktı; ancak çok emek verip sefalet içinde geçinebileceği kadar. Altını bana emanet eden adam ölünce, oğlunun bana babasından daha çok saygı gösterip göstermeyeceğini gözlemeye başladım. Ama o, beni gitgide daha az umursadı, bana gösterdiği saygıyı da gitgide azalttı. Ben de ona aynı biçimde karşılık verdim; o da babası gibi öldü gitti. Geride, şimdi burada oturan bu oğlunu bıraktı; bu da huyca tıpkı babası ve dedesi gibi. Bunun bir tek kızı var. Kız her gün bana ya tütsüyle ya şarapla ya da başka bir şeyle mutlaka dua eder, bana çelenkler sunar. Onun bu saygısı yüzünden Euclio'nun buradaki defineyi bulmasını sağladım; isterse kızını daha kolay evlendirebilsin diye. Çünkü en yüksek soydan bir delikanlı bu kızla zorla birlikte oldu. Delikanlı, zorla birlikte olduğu kızın kim olduğunu biliyor; kız ise onu tanımıyor; babası da kızının başına geleni bilmiyor. Bugün, şu yandaki komşu ihtiyarın bu kızı istemesini sağlayacağım. Bunu, kızla zorla birlikte olan delikanlı onunla daha kolay evlenebilsin diye yapacağım. Kızı isteyecek olan bu ihtiyar da, Ceres'in gece ayininde kızın namusunu kirleten o delikanlının dayısıdır. Ama işte ihtiyar, her zamanki gibi içeride bağırıp çağırıyor. Yaşlı kadını kapı dışarı ediyor, bir şeyden haberi olmasın diye. Galiba altına bakmak istiyor, çalınmış mı diye.
+
+2. Perde: 1. perde
+
+1. Sahne: Kapı dışarı edilen dadı
+EUCLİO: Çık dışarı, diyorum. Haydi, çık! Buradan dışarı çıkacaksın, yemin ederim, seni her yanı gözetleyen, gözleri dışarı fırlamış kadın!
+STAPHYLA: Zavallı beni neden dövüyorsunuz?
+EUCLİO: Zavallı olasın diye; senin gibi kötü bir kadına yakışan kötü bir ömür süresin diye.
+STAPHYLA: Peki beni şimdi ne sebeple evden kapı dışarı ettiniz?
+EUCLİO: Sana hesap mı vereceğim, seni üvendire tarlası? Kapıdan şuraya çekil. Şuraya! Bak hele, nasıl da ağır ağır yürüyor! Ama durumun ne, biliyor musun? Bugün elime bir sopa ya da üvendire alırsam, yemin ederim, o kaplumbağa adımlarını ben sana açtırırım.
+STAPHYLA: Keşke tanrılar beni ipe götürse de sizin yanınızda böyle kölelik etmesem.
+EUCLİO: Şu alçak kadına bak, kendi kendine nasıl da mırıldanıyor! Yemin ederim, o gözlerini oyacağım senin, hain, ne yaptığımı gözetleyemeyesin diye. Biraz daha çekil—biraz daha—biraz—dur! Orada dikil. Bu yerden bir parmak eni, bir tırnak boyu ayrılırsan, ya da ben söyleyene kadar arkana bakarsan, yemin ederim, seni hemen çarmıha çırak veririm. Bu kocakarıdan daha alçağını hiç görmedim, eminim. Ondan çok korkuyorum: pusu kurup ben gafilken beni aldatmasın, altının saklandığı yeri sezmesin; bu uğursuzun ensesinde bile gözü var. Şimdi gidip bakayım, altın gömdüğüm gibi duruyor mu; zavallı beni türlü türlü dertlere sokan o altın.—
+STAPHYLA: Doğrusu, efendimin başına nasıl bir bela geldiğini, onu nasıl bir deliliğin sardığını aklım almıyor. Zavallı beni işte böyle, çoğu zaman bir günde on kere evden kapı dışarı ediyor. Bu adamı ne kuruntular tuttu, bilmiyorum ki: bütün gece gözünü kırpmadan nöbet tutuyor, gündüzleri de topal bir kunduracı gibi bütün gün evde oturuyor. Efendimin kızının utancını, doğumu da yaklaşmışken, nasıl saklayacağımı bilemiyorum. Bence boynuma ilmeği geçirip kendimi upuzun bir I harfine çevirmekten daha iyi bir yolum yok.
+
+2. Sahne: Euclio'nun buyrukları
+EUCLİO: İçeride her şeyin yerli yerinde olduğunu gördüm ya, ancak şimdi gönlüm ferahlamış olarak evden çıkıyorum. Hemen içeri dön ve içeride nöbet tut.
+STAPHYLA: Neden olmasın? İçeride nöbet mi tutayım? Biri evi alıp götürmesin diye mi? Bizim evde hırsızların kazanacağı başka bir şey yok ki; ev boşlukla, örümcek ağlarıyla dolu.
+EUCLİO: Ne tuhaf, Jüpiter senin hatırın için beni Kral Filip ya da Kral Dareios yapmıyor, seni cadı! O örümcek ağlarının korunmasını istiyorum ben. Yoksulum; kabul ediyorum, katlanıyorum; tanrılar ne verirse ona razıyım. İçeri gir, kapıyı kilitle. Hemen dönerim. Sakın içeri yabancı birini sokma. Biri ateş istemeye gelir diye ateşi söndürmeni istiyorum, kimsenin seni aramasına bahane kalmasın. Çünkü ateş canlı kalırsa, seni hemen söndürürüm. Biri su isterse, su kaçtı de. Bıçak, balta, havaneli, havan, komşuların hep ödünç istediği ne kap kacak varsa: hırsızlar geldi, alıp götürdü de. Kesinlikle, ben yokken evime hiç kimsenin girmesini istemiyorum. Hatta sana şunu da söyleyeyim: İyi Talih bile gelse, içeri alma.
+STAPHYLA: Doğrusu, sanırım İyi Talih'in kendisi de içeri alınmamaya dikkat ediyor; çünkü yakında olduğu hâlde bizim eve hiç uğramıyor.
+EUCLİO: Sus da içeri gir.
+STAPHYLA: Susuyorum da giriyorum.—
+EUCLİO: Kapının iki sürgüsünü de sürgüle, haydi. Hemen dönerim. Evden ayrılmak zorunda olduğum için içim içimi yiyor. Yemin ederim, hiç istemeden gidiyorum. Ama ne yapacağımı biliyorum. Mahallemizin başkanı adam başına gümüş para dağıtacağını söyledi; bunu bırakıp almaya gitmezsem, hepsi hemen evde altınım olduğundan şüphelenir, eminim. Çünkü yoksul bir adamın küçücük bir parayı hor görüp istemeye gitmemesi akla yatkın değil. Şimdi, kimse bilmesin diye herkesten özenle sakladığım hâlde, herkes biliyor gibi; herkes beni eskisinden daha güler yüzle selamlıyor. Yanıma geliyorlar, duruyorlar, elimi sıkıyorlar; nasılsın, ne yapıyorsun, işler nasıl diye soruyorlar. Şimdi gittiğim yere gideyim; sonra elimden geldiğince çabuk eve döneyim.
+
+3. Perde: 2. perde
+
+1. Sahne: Kardeş öğüdü
+EUNOMİA: Kardeşim, sana söyleyeceğim bu sözleri, kendi bağlılığımdan ve senin iyiliğini istediğimden söylediğime inanmanı isterim; öz kız kardeşe yakışan da budur. Gerçi biz kadınların sevimsiz bulunduğunu bilmiyor değilim; hepimiz çok geveze sayılırız, hem de haklı olarak. Derler ki ne bugün ne de hiçbir çağda dilsiz bir kadın bulunmuştur. Ama kardeşim, yine de şunu bir düşün: sana en yakın kişi benim, bana en yakın kişi de sensin. Öyleyse ikimizin de iyiliğine olduğunu düşündüğümüz bir şeyde senin bana, benim de sana akıl vermemiz, öğüt vermemiz doğrudur. Bunu saklı tutmamalı, korkudan ağız içinde de mırıldanmamalı; ben seni, sen de beni eşit ortak etmeliyiz. İşte bu yüzden seni şimdi baş başa konuşalım diye buraya, dışarı çektim; seninle burada senin kendi özel bir işini konuşmak istiyorum.
+MEGADORUS: Ver elini bana, kadınların en iyisi.
+EUNOMİA: Nerede o? Kimmiş o kadınların en iyisi?
+MEGADORUS: Sen.
+EUNOMİA: Ben mi diyorsun?
+MEGADORUS: Sen hayır dersen, ben de hayır derim.
+EUNOMİA: Doğrusu, sana yakışan doğruyu söylemektir; çünkü kadınların en iyisi diye hiçbiri seçilemez. Kardeşim, her biri ötekinden daha kötüdür.
+MEGADORUS: Ben de öyle düşünüyorum; bu konuda sana hiçbir zaman karşı çıkmamaya kararlıyım, kardeşim.
+EUNOMİA: Ne olur, beni bir dinle.
+MEGADORUS: Kulağım senin; kullan, ne istersen buyur.
+EUNOMİA: Senin iyiliğin için en doğru bulduğum şeyi sana öğütlemeye geldim.
+MEGADORUS: Kardeşim, her zamanki gibi davranıyorsun.
+EUNOMİA: Öyle olsun isterim.
+MEGADORUS: Nedir o, kardeşim?
+EUNOMİA: Sana ömür boyu hayır getirecek bir şey: çocukların olsun diye, tanrılar nasip etsin, evine bir eş almanı istiyorum.
+MEGADORUS: Eyvah, öldüm!
+EUNOMİA: Neden?
+MEGADORUS: Çünkü senin sözlerin, kardeşim, zavallı kafamı dağıtıyor: taş yağdırıyorsun.
+EUNOMİA: Haydi, kardeşin ne diyorsa onu yap.
+MEGADORUS: Canım isterse yaparım.
+EUNOMİA: Senin iyiliğin için bu.
+MEGADORUS: Evet: evlenmeden önce ölüp gitmem benim iyiliğime olur. Ama şu şartla bana bir kadın vermek istersen alırım: yarın gelsin, öbür gün cenazesi kaldırılsın. Bu şartla vermek ister misin? Ver öyleyse, düğünü hazırla.
+EUNOMİA: Kardeşim, sana bulabileceğim en büyük çeyizle bir kadın verebilirim; ama biraz yaşlıca: orta yaşta bir kadın. İstersen, kardeşim, onu senin için isteyeyim.
+MEGADORUS: Sana bir şey sormama izin verir misin?
+EUNOMİA: Elbette, ne istersen sor.
+MEGADORUS: Orta yaşı geçmiş bir adam orta yaşlı bir kadını evine alır da bu ihtiyar o yaşlı kadını bir rastlantıyla gebe bırakırsa, çocuğun adının hazır olduğundan şüphen mi var? Yetim! Şimdi ben, kardeşim, sana bu zahmeti yükletmeyeyim, yükünü hafifleteyim. Tanrıların ve atalarımızın erdemi sayesinde yeterince zenginim. O büyük aile nüfuzlarını, kibirleri, bol keseden çeyizleri, bağırış çağırışları, buyrukları, fildişi süslü arabaları, uzun pelerinleri, erguvan giysileri hiç umursamam; bunlar masraflarıyla erkekleri köleliğe sürükler.
+EUNOMİA: Ne olur söyle bana, kim o evlenmek istediğin kadın?
+MEGADORUS: Söyleyeyim. Şu yandaki yoksul ihtiyar Euclio'yu tanır mısın?
+EUNOMİA: Tanırım; doğrusu, hiç de kötü bir adam değil.
+MEGADORUS: Onun kızını bana nişanlamasını istiyorum. Boşuna laf etme, kardeşim. Ne diyeceğini biliyorum: kız yoksul. İşte bu yoksul kız hoşuma gidiyor.
+EUNOMİA: Tanrılar hayırlı etsin.
+MEGADORUS: Ben de öyle umuyorum.
+EUNOMİA: Benden başka bir şey istiyor musun?
+MEGADORUS: Hoşça kal.
+EUNOMİA: Sen de, kardeşim.—
+MEGADORUS: Evdeyse Euclio'yu bulup konuşayım. Ama işte geliyor. Adam nereden dönüyor eve, bilmem.
+
+2. Sahne: Kız isteme
+EUCLİO: Evden çıkarken içime doğmuştu boşuna gittiğim; onun için gönülsüz gidiyordum. Mahalleliden kimse gelmedi, parayı dağıtacak olan mahallemizin başkanı da gelmedi. Şimdi eve koşa koşa koşuyorum; çünkü ben buradayım ama aklım evde.
+MEGADORUS: Hep esen ve talihli olun, Euclio.
+EUCLİO: Tanrılar sizi sevsin, Megadorus.
+MEGADORUS: Nasılsınız? Keyfiniz yerinde mi, her şey istediğiniz gibi mi?
+EUCLİO: Zengin yoksula tatlı dille seslendi mi, boşuna değildir. Bu adam altınım olduğunu biliyor artık; onun için beni böyle tatlı tatlı selamlıyor.
+MEGADORUS: İyi olduğunuzu mu söylüyorsunuz?
+EUCLİO: Doğrusu, para bakımından pek iyi değilim.
+MEGADORUS: Gönlünüz kanaatkârsa, iyi bir hayat sürmeye yeteriniz var.
+EUCLİO: Yemin ederim, kocakarı ona altını haber vermiş, apaçık ortada. Eve dönünce onun dilini kesip gözlerini oyacağım.
+MEGADORUS: Ne konuşuyorsunuz kendi kendinize?
+EUCLİO: Yoksulluğumdan yakınıyorum. Evlenecek yaşta bir kızım var, çeyizsiz, kimsenin almayacağı bir kız; hiç kimseye veremiyorum onu.
+MEGADORUS: Bırakın bu sözleri, gönlünüzü ferah tutun, Euclio. Çeyiz verilecek; ben size yardım edeceğim. Bir ihtiyacınız varsa söyleyin, buyurun.
+EUCLİO: Söz verirken aslında istiyor; altını yutmak için ağzını açmış bekliyor. Bir elinde taş taşır, öbüründe ekmek gösterir. Yoksula cömertçe tatlı dil döken zengine hiç güvenmem: elini dostça omzuna koyduğu yerde sırtına bir zarar yükler. Bilirim ben bu ahtapotları; neye dokunsalar yapışıp kalırlar.
+MEGADORUS: Bana biraz kulak verin. Euclio, sizinle ikimizi de ilgilendiren bir konuda kısaca konuşmak istiyorum.
+EUCLİO: Vay başıma! Altınım içeride kapılmış. Şimdi bu adam, biliyorum, o konuda benimle bir pazarlığa girişmek istiyor. Ama bir eve bakayım.
+MEGADORUS: Nereye gidiyorsunuz?
+EUCLİO: Hemen size dönerim; şimdi eve bakmam gereken bir şey var.—
+MEGADORUS: Doğrusu, kızından söz açıp onu bana nişanlamasını istediğimde benim onunla alay ettiğimi sanacak. Bugün yoksulluktan onun kadar cimrileşmiş bir başkası yoktur.
+EUCLİO: Tanrılar beni koruyor, malım yerinde. Kaybolmayan şey kurtulmuş demektir. Ne kötü korktum! İçeri girmeden önce ödüm koptu. Size dönüyorum, Megadorus; benden bir isteğiniz varsa.
+MEGADORUS: Teşekkür ederim. Ne olur, size soracağım şeyi söylemekten çekinmeyin.
+EUCLİO: Yeter ki söylemek istemeyeceğim bir şey sormayın.
+MEGADORUS: Söyleyin bana, beni nasıl bir soydan gelmiş sayarsınız?
+EUCLİO: İyi bir soydan.
+MEGADORUS: Ya namusum?
+EUCLİO: İyi.
+MEGADORUS: Ya yaptıklarım?
+EUCLİO: Ne kötü ne de alçakça.
+MEGADORUS: Yaşımı biliyor musunuz?
+EUCLİO: Büyük olduğunu biliyorum, tıpkı paranız gibi.
+MEGADORUS: Yemin ederim, ben de sizi her zaman hiçbir kötülüğü, hiçbir hilesi olmayan bir yurttaş saydım, şimdi de öyle sayıyorum.
+EUCLİO: Bu adam altının kokusunu almış. Şimdi benden ne istiyorsunuz?
+MEGADORUS: Madem siz benim, ben de sizin nasıl biri olduğunuzu biliyoruz, bu iş bana, size ve kızınıza hayırlı olsun diye, kızınızı bana eş olarak istiyorum. Bunun olacağına söz verin.
+EUCLİO: Hey, Megadorus, yaptığınız bu iş sizin öteki işlerinize yakışmıyor: yoksul ve kimseye zararı dokunmayan bir adamla siz de sizinkiler de alay ediyorsunuz. Bana bunu yapmanızı hak edecek ne bir sözüm ne bir işim oldu size karşı.
+MEGADORUS: Yemin ederim, ne sizinle alay etmeye geldim ne de alay ediyorum; bunu doğru da bulmam.
+EUCLİO: Öyleyse kızımı neden kendinize istiyorsunuz?
+MEGADORUS: Benim sayemde sizin, sizin ve sizinkilerin sayesinde de benim durumum daha iyi olsun diye.
+EUCLİO: Aklıma şu geliyor, Megadorus: siz zengin, nüfuzlu bir adamsınız, bense yoksulların en yoksuluyum. Şimdi kızımı size verirsem, aklıma şu geliyor: siz öküzsünüz, ben de eşek. Sizinle aynı boyunduruğa koşulunca yükü sizin kadar çekemezsem, ben eşek çamura yığılır kalırım; siz öküz bana dönüp bakmazsınız bile, sanki hiç doğmamışım gibi. Siz bana haksızlık edersiniz, kendi takımım da benimle alay eder. Aramız bozulursa ne orada ne burada sağlam bir ahırım kalır: eşekler beni ısırıp parçalar, öküzler boynuzlarıyla saldırır. Eşeklerden öküzlere geçmek büyük tehlikedir.
+MEGADORUS: Namuslu insanlarla ne kadar yakın akraba olursanız o kadar iyidir. Siz bu teklifi kabul edin, beni dinleyin ve kızınızı bana söz verin.
+EUCLİO: Ama verecek çeyizim yok.
+MEGADORUS: Vermeyin. Yeter ki iyi huylu gelsin, o kadarı çeyiz olarak yeter.
+EUCLİO: Bunu, define bulduğumu sanmayasınız diye söylüyorum.
+MEGADORUS: Biliyorum, anlatmanıza gerek yok. Söz verin.
+EUCLİO: Olsun. Ama aman Jüpiter, mahvoldum mu yoksa?
+MEGADORUS: Neyiniz var?
+EUCLİO: Demin demir gibi şakırdayan neydi?—
+MEGADORUS: Burada, benim evde bahçeyi kazdırıyorum. Ama adam nerede? Gitti, bana haber bile vermedi. Bana burun kıvırıyor, çünkü dostluğunu istediğimi görüyor. İnsanların huyudur bu: zengin, daha yoksul birinin gönlünü kazanmaya gitti mi, yoksul onunla bir araya gelmekten korkar, korkusundan da işini bozar. Sonra fırsat kaçınca, iş işten geçtikten sonra ister.
+EUCLİO: Yemin ederim, dilini kökünden kestirmezsem, beni kime istersen hadım etsin diye kiralayabilirsin; ben emrediyorum, ben izin veriyorum.
+MEGADORUS: Yemin ederim, Euclio, görüyorum ki beni bu ihtiyar yaşımda alay edilecek uygun bir adam sayıyorsunuz; bunu hiç hak etmedim.
+EUCLİO: Yemin ederim, Megadorus, öyle bir şey yapmıyorum; istesem de elimden gelmez.
+MEGADORUS: Ne oldu şimdi? Kızınızı bana söz veriyor musunuz?
+EUCLİO: O şartlarla; size söylediğim çeyizle.
+MEGADORUS: Söz veriyor musunuz öyleyse?
+EUCLİO: Söz veriyorum.
+MEGADORUS: Tanrılar hayırlı etsin.
+EUCLİO: Tanrılar nasip etsin. Şunu unutmayın: kızımın size hiçbir çeyiz getirmeyeceği konusunda anlaştık.
+MEGADORUS: Unutmam.
+EUCLİO: Ama sizin gibilerin işleri nasıl dolandırdığını bilirim: anlaşma anlaşma değildir, anlaşma olmayan anlaşmadır; nasıl işinize gelirse.
+MEGADORUS: Sizinle hiçbir anlaşmazlığım olmayacak. Ama düğünü bugün yapmamıza engel bir şey var mı?
+EUCLİO: Tam tersine, yemin ederim, en iyisi bu.
+MEGADORUS: Öyleyse gidip hazırlık yapayım. Benden başka bir isteğiniz var mı?
+EUCLİO: Bu kadar. Gidin, hoşça kalın.
+MEGADORUS: Hey, Pythodicus, çabuk, benimle pazara gel, hemen!—
+EUCLİO: Gitti. Ölümsüz tanrılar, yalvarırım, altının gücü neymiş! Bu adam evimde bir define olduğunu duymuş, eminim. Ona ağzı açık bakıyor; bu dünürlükte de onun için bu kadar direndi.
+
+3. Sahne: Staphyla'nın korkusu
+EUCLİO: Neredesin sen, kızıma çeyiz vereceğimi bütün komşulara yayan? Hey, Staphyla, sana sesleniyorum! Duymuyor musun? Çabuk, içerideki kap kacağı tertemiz yıka. Kızımı nişanladım: bugün onu şu Megadorus'a gelin vereceğim.
+STAPHYLA: Tanrılar hayırlı etsin. Ama doğrusu, olamaz bu; çok ani.
+EUCLİO: Sus da git. Meydandan eve döndüğümde her şey hazır olsun. Kapıyı da kilitle; hemen dönerim.—
+STAPHYLA: Şimdi ne yapacağım ben? Felaket kapımızda artık, hem benim hem de efendimin kızının. Rezaletin, doğumun ortaya çıkması an meselesi. Bugüne dek gizlenip saklanan şey artık saklanamaz. İçeri gideyim de efendim gelince buyurduğu şeyler yapılmış olsun. Çünkü doğrusu, korkarım kederle karışık bir belayı içeceğim.—
+
+4. Sahne: Aşçıların bölüşülmesi
+PYTHODİCUS: Efendim erzakı alıp meydanda bu aşçıları ve flütçü kızları kiraladıktan sonra, bana erzakı burada ikiye bölmemi buyurdu.
+ANTHRAX: Yemin ederim, açıkça söyleyeyim, beni bölemezsin. Bütünümle bir yere gitmemi istersen, elimden geleni yaparım.
+CONGRİO: Aman ne hoş, ne iffetli bir herkesin malı! Ama sonra biri istese, bölünmeye hiç de hayır demezdin.
+PYTHODİCUS: Anthrax, ben bunu başka anlamda söylemiştim, senin ima ettiğin anlamda değil. Efendim bugün düğün yapacak.
+ANTHRAX: Kimin kızını alıyor?
+PYTHODİCUS: Şu yandaki komşusu ihtiyar Euclio'nun. Erzakın yarısının ona verilmesini buyurdu, aşçılardan birinin ve flütçü kızlardan birinin de.
+ANTHRAX: Yani yarısı buraya, yarısı sizin eve, öyle mi diyorsun?
+PYTHODİCUS: Tam dediğin gibi.
+ANTHRAX: Ne? Bu ihtiyar kızının düğünü için kendi cebinden erzak alamaz mıydı?
+PYTHODİCUS: Hıh!
+ANTHRAX: Ne oldu?
+PYTHODİCUS: Ne mi oldu, diye soruyorsun? Ponza taşı bile bu ihtiyar kadar kuru değildir.
+ANTHRAX: Yok canım?
+PYTHODİCUS: Dediğim gibi işte. Kendin düşün: … malının gittiğini, kökünün kazındığını sanır. Hatta kendi kulübesinden dışarı biraz duman çıksa, durmadan tanrıları ve insanları yardıma çağırır. Dahası, uyumaya giderken ağzına bir körük bağlar.
+ANTHRAX: Neden?
+PYTHODİCUS: Uyurken soluğundan bir parça kaçırmasın diye.
+ANTHRAX: Uyurken soluğundan bir parça kaçırmasın diye alttaki boğazını da tıkıyor mu?
+PYTHODİCUS: Benim sana inanmam ne kadar doğruysa, senin de bana inanman o kadar doğru, bence.
+ANTHRAX: İnanıyorum ya zaten.
+PYTHODİCUS: Dahasını da bil: yemin ederim, yıkanırken suyu döktüğüne ağlar.
+ANTHRAX: Sence o ihtiyardan, azat olalım diye bize büyük bir talent koparılabilir mi?
+PYTHODİCUS: Yemin ederim, açlığını ödünç istesen vermez. Geçenlerde berber tırnaklarını kesmişti: kırpıntıların hepsini toplayıp götürdü.
+ANTHRAX: Doğrusu, anlattığın adam cimrinin cimrisi.
+PYTHODİCUS: Sen buna mı cimrilik, sefil yaşamak diyorsun? Geçenlerde bir çaylak onun yemeğini kapmış: adam ağlaya ağlaya yargıca gitmiş; orada ağlayıp sızlanarak çaylağı mahkemeye çağırmasına izin verilmesini istemeye başlamış. Vaktim olsa anlatacağım yüzlerce şey var. Ama söyleyin bana, hanginiz daha eli çabuk?
+ANTHRAX: Ben, hem de çok daha iyisi.
+PYTHODİCUS: Aşçı arıyorum, hırsız değil.
+ANTHRAX: Aşçı olarak söylüyorum ya.
+PYTHODİCUS: Sen ne diyorsun?
+CONGRİO: Gördüğün gibiyim.
+ANTHRAX: O pazar aşçısıdır; dokuz günde bir iş bulur.
+CONGRİO: Sen misin beni kötüleyen, altı harfli adam? Hırsız!
+ANTHRAX: Hırsız sensin, üç kat darağacı kaçkını!
+
+5. Sahne: Kuzu ve flütçü kız
+PYTHODİCUS: Sen artık sus da şu kuzulardan hangisi daha semizse onu al, içeri, bizim eve git.
+ANTHRAX: Peki.—
+PYTHODİCUS: Sen, Congrio, onun bıraktığı kuzuyu al, şuraya, içeri git; siz de onun peşinden gidin. Siz ötekiler, buraya, bizim eve gelin.
+CONGRİO: Yemin ederim, haksız böldün: daha semiz kuzu onlarda.
+PYTHODİCUS: Ama sana da daha semiz bir flütçü kız verilecek. Haydi onunla git, Phrygia. Sen de, Eleusium, buraya, içeri, bizim eve gir.
+CONGRİO: Ah, kurnaz Pythodicus, beni dünyanın en cimri ihtiyarının yanına mı ittin? Orada bir şey istesem, bir şey verilmeden önce sesim kısılıncaya kadar istemem gerekecek.
+PYTHODİCUS: Ahmaksın, iyilik bilmezsin. Sana iyilik yapmak boşa; yapılan iyilik sende kaybolup gidiyor.
+CONGRİO: Nasıl yani?
+PYTHODİCUS: Bir de soruyor musun? Bir kere o evde ayağına dolanacak bir kalabalık olmayacak; bir şey kullanmak istersen kendi evinden getir, istemekle boşuna emek harcama. Bizde ise büyük bir kalabalık, bir sürü köle var; eşya, altın, giysi, gümüş kaplar var. Orada bir şey kaybolsa, ki bilirim, önüne bir şey çıkmadıkça elini kolayca uzak tutarsın, hemen 'Aşçılar çaldı!' derler, 'yakalayın, bağlayın, dövün, kuyuya atın!' Öbür evde bunların hiçbiri başına gelmez; çünkü aşıracak bir şey yok. Beni izle, bu taraftan.
+CONGRİO: Geliyorum.
+
+6. Sahne: Aşçılar kapıda
+PYTHODİCUS: Hey, Staphyla, çık da kapıyı aç.
+STAPHYLA: Kim çağırıyor?
+PYTHODİCUS: Pythodicus.
+STAPHYLA: Ne istiyorsun?
+PYTHODİCUS: Bu aşçıları, flütçü kızı ve erzakı düğün için teslim almanı. Megadorus bunları Euclio'ya göndermemi buyurdu.
+STAPHYLA: Ceres düğünü mü yapacaklar, Pythodicus?
+PYTHODİCUS: Neden?
+STAPHYLA: Çünkü hiç şarap getirilmediğini görüyorum.
+PYTHODİCUS: Ama o kendisi meydandan dönünce hemen getirilecek.
+STAPHYLA: Bizim burada hiç odun yok.
+CONGRİO: Tavan kirişi var mı?
+STAPHYLA: Var tabii.
+CONGRİO: O hâlde odun var; dışarıda arama.
+STAPHYLA: Ne diyorsun, pis herif? Ateş tanrısı Vulcanus'a ne kadar düşkün olsan da, akşam yemeği ya da ücretin uğruna evimizi yakmamızı mı istiyorsun?
+CONGRİO: İstemiyorum.
+PYTHODİCUS: Bunları içeri götür.
+STAPHYLA: Arkamdan gelin.—
+
+7. Sahne: Kuyuda pişen yemek
+PYTHODİCUS: Siz işinize bakın. Ben gidip aşçıların ne yaptığına bakayım. Doğrusu, bugün onlara göz kulak olmak en büyük derdim. Bir tek çare var: yemeği kuyunun içinde pişirsinler; pişince sepetlerle yukarı çekeriz. Ama aşağıda, ne pişirdilerse yiyip bitirirlerse, yukarıdakiler aç kalır, aşağıdakiler tok. Ama ben burada hiç işim yokmuş gibi laf ediyorum, oysa evde o kadar Kapkaçoğulları var.
+
+8. Sahne: Pazardan eli boş dönüş
+EUCLİO: Bugün sonunda gönlümü bir hoş edeyim, kızımın düğününde bir keyif yapayım istedim. Pazara gidiyorum, balık soruyorum: pahalı diyorlar. Kuzu eti pahalı, sığır eti pahalı, dana eti, ton balığı, domuz eti: hepsi pahalı. Hele bende para olmadığından daha da pahalıydılar. Öfkeyle çıktım oradan, çünkü alacak param yok. Böylece o pis heriflerin hepsini atlattım. Sonra yol boyunca kendi kendime düşünmeye başladım: bayram günü bir şeyi saçıp savurursan, idareli davranmazsan sıradan günlerde yokluk çekersin. Bu hesabı mideme ve gönlüme anlattıktan sonra aklım da benim düşünceme katıldı: kızımı olabildiğince az masrafla evlendireyim. Şimdi şu bir tutam tütsüyü ve çiçek çelenklerini aldım; bunlar ocağımızda ev tanrımız Lar'a konacak ki kızımın düğününü kutlu etsin. Ama ne o, evimizin kapısı açık mı? İçeride de bir gürültü var. Yoksa soyuluyor muyum, vay başıma!
+CONGRİO: Mümkünse komşulardan daha büyük bir çömlek iste; bu küçük, almıyor.
+EUCLİO: Vay başıma, mahvoldum, yemin ederim! Altın kapılıyor, çömlek aranıyor. Hemen içeri koşmazsam öldüğüm gündür. Apollon, yalvarırım, yetiş bana, yardım et; daha önce de böyle bir durumda birine yardım ettiysen, define hırsızlarını oklarınla del. Ama büsbütün mahvolmadan koşacağıma ne duruyorum?
+
+9. Sahne: Anthrax'ın telaşı
+ANTHRAX: Dromo, balıkların pulunu ayıkla. Sen, Machaerio, mığrıyla mürenin kılçığını elinden geldiğince çıkar. Ben şuradan, yandaki evden, Congrio'dan bir ekmek kalıbı ödünç isteyeyim. Sen de aklın varsa şu horozu bana, tüyleri yolunmuş bir dansçıdan da tüysüz getireceksin. Ama yandaki evden yükselen bu gürültü de ne? Yemin ederim, aşçılar herhalde işlerini yapıyor. İçeri kaçayım da burada da bir kargaşa çıkmasın.
+
+4. Perde: 3. perde
+
+1. Sahne: Kaçan aşçı
+CONGRİO: Ey sevgili hemşerilerim, halkım, buranın yerlileri, komşular, yabancılar, hepiniz! Yol verin de kaçayım, bütün sokaklar ardına kadar açılsın! Bugüne dek hiç Bakkhalara, Bakkhos ayinine aşçılık etmeye gitmemiştim; bakın, zavallı beni de çıraklarımı da sopalarla nasıl fena pataklayıp ezdiler! Her yanım ağrıyor, bittim ben; o ihtiyar beni idman yeri gibi kullandı. Eyvah, mahvoldum işte, zavallı ben! Bakkhos ayinini açıyor, işte geliyor, peşimden! Ne yapacağımı biliyorum: bunu bana hocanın ta kendisi öğretti. Hiçbir yerde böyle cömert odun dağıtıldığını görmedim: hepimizi, beni de bunları da, sırtımıza odun yükleyip dışarı kovdu.
+
+2. Sahne: Bıçaklı aşçı
+EUCLİO: Geri dön! Nereye kaçıyorsun şimdi? Tutun, tutun!
+CONGRİO: Ne bağırıyorsun, ahmak?
+EUCLİO: Çünkü adını hemen yargıçlara bildireceğim.
+CONGRİO: Ne sebeple?
+EUCLİO: Çünkü bıçak taşıyorsun.
+CONGRİO: Aşçıya yakışır.
+EUCLİO: Ya beni neden tehdit ettin?
+CONGRİO: Bence işin kötüsü, böğrünü deşmemiş olmam.
+EUCLİO: Bugün yaşayan hiçbir insan senden alçak değil; bile bile, seve seve daha çok kötülük edeceğim kimse de yok.
+CONGRİO: Sussan bile ortada bu, doğrusu: işin kendisi tanık. Sopadan öyle yumuşadım ki kıvrak bir dansçıdan da yumuşak oldum. Ama bize el sürmek de neyin nesi, dilenci herif?
+EUCLİO: Ne demek? Bir de soruyor musun? Yoksa hak ettiğinden az mı vurdum?
+CONGRİO: Dur hele; ama bu kafa hâlâ bir şey hissediyorsa, yemin ederim, sana çok pahalıya patlayacak.
+EUCLİO: Sonra ne olur bilmem ama şu an kafan hissediyor, orası kesin. Peki ben yokken, ben buyurmadan, benim evimde ne işin vardı? Onu bilmek istiyorum.
+CONGRİO: Sus o zaman. Düğün için yemek pişirmeye geldik de ondan.
+EUCLİO: Sana ne, kahrolası, çiğ mi yerim pişmiş mi? Vasim misin sen benim?
+CONGRİO: Ben de bilmek istiyorum: burada yemek pişirmemize izin veriyor musun, vermiyor musun?
+EUCLİO: Ben de aynı şeyi bilmek istiyorum: evimdeki mallarım sağ salim kalacak mı?
+CONGRİO: Keşke getirdiğim kendi eşyalarımı sağ salim geri götürebilsem; bana o yeter, seninkinde gözüm yok.
+EUCLİO: Biliyorum, bana öğretme, bilirim.
+CONGRİO: Peki şimdi neden burada yemek pişirmemizi engelliyorsun? İstemediğin ne yaptık, ne dedik sana?
+EUCLİO: Bir de soruyor musun, alçak herif? Evimin, odalarımın her köşesine girip çıkıyor, her yanı yol geçen hanına çeviriyorsunuz! İşin olan yerde, ocağın başında dursaydın, kafanı odun gibi yarık götürmezdin; bunu hak ettin. Şimdi ne düşündüğümü iyi bil: ben çağırmadan şu kapıya bir adım daha yaklaşırsan, seni ölümlülerin en zavallısı yaparım. Artık ne düşündüğümü biliyorsun.—
+CONGRİO: Nereye gidiyorsun? Geri dön! Laverna beni sevsin ki, kaplarımı bana geri vermelerini buyurmazsan, şimdi burada, evinin önünde bağıra çağıra seni rezil ederim. Şimdi ne yapacağım? Doğrusu, buraya uğursuz bir saatte gelmişim. Bir gümüş paraya tutuldum; şimdi hekime vereceğim ücret ondan da fazla.
+
+3. Sahne: Çömlek kucakta
+EUCLİO: Bu, yemin ederim, nereye gidersem benimle olacak, yanımda taşıyacağım; bunca tehlikenin içinde onu orada asla bırakmam. Haydi şimdi hepiniz girin, aşçılar da flütçü kızlar da; istersen bir satılık köle sürüsünü de götür içeri; pişirin, yapın, şimdi istediğiniz kadar acele edin.
+CONGRİO: Tam vaktinde! Kafamı sopayla yarık yarık ettikten sonra.
+EUCLİO: Girin içeri; buraya emeğiniz için tutuldunuz, laf için değil.
+CONGRİO: Hey ihtiyar, yemin ederim, dayak yediğim için de senden ücret isteyeceğim. Ben demin yemek pişirmeye tutuldum, dayak yemeye değil.
+EUCLİO: Git, mahkemeye ver beni. Başımın belası olma. Ya git yemeği pişir ya da evimin önünden defol, belanı bul.
+CONGRİO: Sen defol asıl.—
+
+4. Sahne: Horozun cezası
+EUCLİO: Gitti işte. Ölümsüz tanrılar! Zengin bir adamla iş tutmaya, alışverişe girişen yoksul, gözü kara bir işe kalkışır. İşte Megadorus da zavallı beni her yoldan sınıyor: güya beni onurlandırmak için buraya aşçılar gönderdi; oysa onları, zavallı benden bunu çalsınlar diye göndermiş. Bunlara yakışır biçimde, içerideki horozum da, kocakarının kendi horozu, az kalsın beni mahvediyordu. Bunun gömülü olduğu yerde tırnaklarıyla dört bir yanı eşelemeye başladı. Uzatmaya ne gerek? Öyle bir öfkelendim ki: sopayı kaptım, horozun, o suçüstü yakalanmış hırsızın kafasını uçurdum! Doğrusu, eminim aşçılar o horoza, şunu ortaya çıkarırsa ödül sözü vermişlerdir. Ama silahı ellerinden aldım. Uzatmaya ne gerek? Horoza karşı bir savaş verildi, o kadar. Ama işte dünürüm Megadorus meydandan geliyor. Durup konuşmadan yanından geçip gitmeye artık cesaret edemem.
+
+5. Sahne: Çeyizsiz kızlara övgü
+MEGADORUS: Bu evlilik konusundaki kararımı birçok dostuma anlattım. Euclio'nun kızını övüyorlar. Akıllıca, iyi düşünülmüş bir iş, diyorlar. Bence de öteki zenginler de aynısını yapsa, yoksulların kızlarını çeyizsiz olarak eve gelin getirse, hem şehir çok daha uyumlu olur, hem bize daha az haset duyulur, hem kadınlar şimdikinden daha çok bela görmekten korkar, hem de biz şimdikinden daha az masraf ederiz. Halkın büyük çoğunluğu için en iyisi bu; itiraz edecek olan birkaç açgözlüdür. Onların açgözlü, doymak bilmez gönüllerine ne yasa sınır koyabilir ne kunduracı ölçü alabilir. Biri çıkıp şöyle diyebilir: "Yoksullara bu hak tanınırsa, çeyizli zengin kızlar kime varacak?" Kime isterlerse ona varsınlar, yeter ki çeyiz yanlarında gelmesin. Böyle olursa, çeyiz yerine yanlarında getirecekleri şimdikinden daha iyi huylar edinirler. O zaman ben de, şimdi atlardan pahalı olan katırları Galya beygirlerinden ucuza düşürürüm.
+EUCLİO: Tanrılar beni sevsin ki onu ne zevkle dinliyorum! Tutumluluk üzerine ne güzel konuştu.
+MEGADORUS: O zaman hiçbir kadın şöyle demez: "Ben sana senin servetinden çok daha büyük bir çeyiz getirdim; bana mor giysiler, altın, köle kadınlar, katırlar, katırcılar, peşimden yürüyecek köleler, selam götürüp getirecek oğlanlar, binip gezeceğim arabalar verilmesi de hakkımdır."
+EUCLİO: Kibar kadınların işlerini ne de iyi biliyor! Bu adamın kadınların ahlak bekçisi yapılmasını isterdim.
+MEGADORUS: Şimdi hangi eve gitsen, köydeki çiftliğe gittiğinde göreceğinden daha çok araba görürsün. Ama bu, alacaklılar para istemeye geldiği zamanın yanında yine iyidir. Kapıda dikilir çamaşır yıkayıcı, nakışçı, kuyumcu, yünçü; kumaş kenarı satıcıları, iç gömlekçiler, al duvak boyacıları, mor boyacılar, ceviz rengi boyacılar; kolluk dikiciler dikilir, koku satıcıları dikilir; keten tüccarları, ayakkabıcılar; oturan kunduracılar, terlikçiler; sandaletçiler başına dikilir, ebegümeci rengi boyacılar başına dikilir; çamaşır yıkayıcılar ister, yamacılar ister; göğüs bağı dikiciler dikilir, yanlarında kuşakçılar da dikilir. Bunları ödeyip kurtuldun sanırsın: çekilirler, yerlerine üç yüz kişi daha gelip ister; avluda kese tutup para toplayanlar, saçak dokuyucular, sandıkçılar dikilir. Bunlar da içeri alınır, parası verilir. Artık kurtuldun sanırsın, derken safran boyacıları çıkagelir; ya da her zaman çarmıhlık bir bela çıkar, bir şey ister.
+EUCLİO: Ona seslenirdim ama kadınların huylarını anlatmayı bırakır diye korkuyorum; şimdilik böyle bırakayım.
+MEGADORUS: Bütün o süs püs satıcılarının parası ödenince, en son asker gelir, para ister. Gidilir, sarrafla hesap görülür; asker aç karnına dikilir, parasının verileceğini sanır. Sarrafla hesap bir güzel tartışılınca, koca bu sefer kendisi sarrafa borçlu çıkar; askerin umudu başka bir güne ertelenir. Büyük çeyizlerin bunlar ve daha nice sıkıntısı, dayanılmaz masrafları var. Çünkü çeyizsiz kadın kocasının sözünden çıkmaz; çeyizli kadınlar ise kocalarını hem belaya hem zarara sokar. Ama işte dünürüm evin önünde. Nasılsınız, Euclio?
+
+6. Sahne: Sıska kuzu, bir küp şarap
+EUCLİO: Konuşmanızı büyük bir iştahla yuttum.
+MEGADORUS: Duydunuz mu yoksa?
+EUCLİO: Baştan sona her şeyi.
+MEGADORUS: Yine de bence kızınızın düğününde biraz daha temiz pak giyinseniz çok daha doğru yapardınız.
+EUCLİO: Durumuna göre parlaklığı, servetine göre gösterişi olanlar nereden geldiklerini unutmaz. Doğrusu, Megadorus, ne benim ne de başka bir yoksulun evinde işler sanıldığı kadar iyi değil.
+MEGADORUS: Hayır, yetecek kadar var; tanrılar da artırsın, artırsın, şimdi sahip olduğunuzu da korusun.
+EUCLİO: "Şimdi sahip olduğunuz" sözü hiç hoşuma gitmedi. Neyim olduğunu benim kadar o da biliyor. Kocakarı ağzından kaçırmış.
+MEGADORUS: Ne o, meclisten ayrılıp kendi başınıza mı toplantı yapıyorsunuz?
+EUCLİO: Doğrusu, sizi haklı olarak nasıl suçlayacağımı düşünüyordum.
+MEGADORUS: Ne oldu?
+EUCLİO: Ne olduğunu bir de soruyor musunuz? Zavallı benim evimin her köşesini hırsızlarla doldurdunuz; evime beş yüz aşçı soktunuz, hepsi altışar elli, Geryon soyundan! Bir zamanlar Juno'nun İo'ya bekçi koyduğu, her yanı göz olan Argus bile bunları gözetlemeye kalksa, asla beceremez. Üstelik bir de flütçü kız; şarap aksa, Korinthos'un Pirene çeşmesini tek başına içip bitirir. Sonra erzak da—
+MEGADORUS: Doğrusu, bir lejyona bile yeter. Bir de kuzu gönderdim.
+EUCLİO: O kuzudan daha dertli bir hayvan hiçbir yerde yoktur, iyi bilirim.
+MEGADORUS: Dertli kuzu da ne demek, sizden öğrenmek isterim.
+EUCLİO: Dertten bir deri bir kemik kalmış da ondan. Hatta daha canlıyken güneşe tutup bağırsaklarını görebilirsiniz; Kartaca feneri gibi ışık geçiriyor.
+MEGADORUS: Onu kesmesi için adam tuttum.
+EUCLİO: O hâlde en iyisi, cenazesini kaldırması için de adam tutun; çünkü bence çoktan ölmüş.
+MEGADORUS: Bugün sizinle içmek istiyorum, Euclio.
+EUCLİO: Ben içmem, doğrusu.
+MEGADORUS: Ama ben evimden bir küp eski şarap getirilmesini buyururum.
+EUCLİO: İstemem, yemin ederim; su içmeye karar verdim.
+MEGADORUS: Su içmeye karar vermiş sizi, yaşıyorsam eğer, bugün bir güzel sırılsıklam edeceğim.
+EUCLİO: Ne yapmaya çalıştığını biliyorum: beni şarapla yere sermek, bu yolu tutturmuş; sonra da elimdekini yeni bir yurda göç ettirmek. Bundan sakınacağım; onu dışarıda bir yere saklayacağım. Ona hem emeğini hem şarabını birlikte boşa harcatacağım.
+MEGADORUS: Benden bir isteğiniz yoksa, kurban kesmek için yıkanmaya gidiyorum.—
+EUCLİO: Doğrusu, ey çömlek, senin de, sana emanet edilen o altının da çok düşmanı var. Şimdi yapacağım en iyi şey, seni, çömlek, Fides tapınağına götürmek; orada güzelce saklarım. Güven tanrıçası Fides, sen beni bilirsin, ben de seni: bunu sana emanet edersem, sakın bana karşı adını değiştirme. Fides, sana güvenerek geliyorum.—
+
+5. Perde: 4. perde
+
+1. Sahne: Gözcü köle
+STROBİLUS: İyi bir kölenin işi budur, benim şimdi yaptığım gibi yapmak: efendisinin buyruğunu ne geciktirmeli ne de yük saymalı. Çünkü efendisine gönlünce hizmet etmek isteyen köle, efendisinin işine erkenden, kendi işine geç el atmalı. Uyuyacaksa da köle olduğunu unutmadan uyumalı. Benim yaptığım gibi âşık bir efendiye kölelik eden biri, efendisini aşkına yenik düşmüş görürse, onu kurtuluşa doğru tutmalı, düştüğü yöne itmemeli; kölenin görevi budur derim. Yüzmeyi öğrenen çocuklara hasırdan bir sal bağlanır ya, daha az yorulsunlar, daha kolay yüzsünler, kollarını oynatsınlar diye; ben de kölenin âşık efendisine öyle bir sal olması gerektiğini düşünürüm: onu taşısın, dibe batmasın diye. Efendisinin buyruğunu ezberlemeli; efendisinin alnı ne isterse kölenin gözleri bilmeli. Ne buyurursa dört atlı arabadan da hızlı koşup yerine getirmeli. Bunlara dikkat eden, öküz derisi kırbaçla hesap görmekten kurtulur, prangaları da kendi emeğiyle hiç parlatmaz. Şimdi efendim, şu yoksul Euclio'nun kızına âşık. Efendime de kızın şu Megadorus'a verileceği haber verilmiş. O da beni buraya gözcülüğe yolladı, ne olup bittiğini öğreneyim diye. Şimdi hiç kuşku uyandırmadan şu kutsal sunağın başına oturayım; buradan hem şu yana hem bu yana bakıp ne yaptıklarını kollayabilirim.
+
+2. Sahne: Fides'e emanet
+EUCLİO: Sakın ha Fides, altınımın orada olduğunu kimseye söyleme. Kimsenin bulacağından korkmuyorum, gizli yerine öyle iyi saklandı ki. Doğrusu, o altın dolu çömleği bulan güzel bir ganimete konar! Ama ne olur Fides, buna engel ol. Şimdi yıkanayım da kurbanımı sunayım; dünürümü bekletmeyeyim, gelip çağırınca kızımı hemen evine götürsün. Bak Fides, bir kez daha, bir kez daha söylüyorum: çömleği senden sağ salim geri alayım. Altınımı senin güvenine emanet ettim; senin korunda, senin tapınağında duruyor.—
+STROBİLUS: Ölümsüz tanrılar! Ne işler duydum bu adamın ağzından! Altın dolu çömleği şuraya, Fides tapınağının içine gömmüş. Ne olur Fides, ona benden daha güvenilir olma. Hem bu adam, sanırım, efendimin sevdiği kızın babası. Şimdi şuradan içeri gireyim, o meşgulken tapınağı arayıp tarayayım, altını bir yerde bulur muyum diye. Bulursam, ey Fides, sana ağzına kadar bal şarabı dolu koca bir güven testisi adarım. Adarım ya; adayınca da kendim içerim.—
+
+3. Sahne: Kuzgunun uyarısı
+EUCLİO: Boşuna değil, kuzgun şimdi solumdan öttü. Hem ayaklarıyla toprağı eşeliyordu hem de gaklıyordu. Yüreğim hemen cambazlık etmeye, göğsümde hoplamaya başladı. Ama ne duruyorum, niye koşmuyorum?
+
+4. Sahne: Üçüncü el
+EUCLİO: Çık dışarı, solucan! Az önce yerin altından sürünüp çıktın; demin hiçbir yerde görünmüyordun, şimdi göründün ama işin bitti. Yemin ederim hokkabaz, seni şimdi fena haklayacağım.
+STROBİLUS: Hangi kahrolası çarmıh sana musallat oldu? Benimle ne alışverişin var, ihtiyar? Niye beni hırpalıyorsun? Niye sürüklüyorsun? Ne diye dövüyorsun beni?
+EUCLİO: Dayağın en âlâsını hak eden herif, bir de soruyor musun? Hırsız değil, üç kat hırsız!
+STROBİLUS: Senden ne çaldım?
+EUCLİO: Ver onu buraya, hadi.
+STROBİLUS: Neyi vermemi istiyorsun?
+EUCLİO: Bir de soruyor!
+STROBİLUS: Ben senden hiçbir şey almadım.
+EUCLİO: Kendine aldığını ver bakalım. Hadi, ne yapıyorsun?
+STROBİLUS: Ne yapayım?
+EUCLİO: Onu götüremezsin.
+STROBİLUS: Ne istiyorsun benden?
+EUCLİO: Bırak!
+STROBİLUS: Doğrusu ihtiyar, bırakmaya, vermeye sen alışkınsındır sanırım.
+EUCLİO: Bırak şunu diyorum, kes şakayı! Ben şimdi oyun oynamıyorum.
+STROBİLUS: Neyi bırakayım? Ne ise adıyla söylesene. Yemin ederim, hiçbir şey almadım, hiçbir şeye dokunmadım.
+EUCLİO: Göster bakayım ellerini.
+STROBİLUS: Al işte, gösterdim, işte.
+EUCLİO: Görüyorum. Haydi üçüncüsünü de göster.
+STROBİLUS: Bu ihtiyarı cinler, kötü ruhlar, cinnet nöbetleri tutmuş. Bana haksızlık etmiyor musun?
+EUCLİO: Ediyorum, kabul; hem de en büyüğünü: hâlâ kırbaçlanmak için asılmadın. O da şimdi olacak, itiraf etmezsen.
+STROBİLUS: Neyi itiraf edeyim sana?
+EUCLİO: Buradan ne aldın?
+STROBİLUS: Tanrılar kahretsin beni, senin bir şeyini aldıysam... ya da almış olmayı istemiyorsam.
+EUCLİO: Haydi bakalım, silkele şu pelerinini.
+STROBİLUS: Nasıl istersen.
+EUCLİO: Tuniklerinin arasında saklıyor olmayasın?
+STROBİLUS: Nereden istersen yokla.
+EUCLİO: Hıh, alçak, ne de cömert! Bir şey almadığını sanayım diye. Bilirim ben bu dalavereleri. Haydi, göster yine elini buraya, sağ elini.
+STROBİLUS: İşte.
+EUCLİO: Şimdi solu göster.
+STROBİLUS: Hatta ikisini birden uzatıyorum.
+EUCLİO: Aramayı artık bırakıyorum. Ver onu buraya.
+STROBİLUS: Neyi vereyim?
+EUCLİO: Ah, oyalanıyorsun; sende olduğu kesin.
+STROBİLUS: Bende mi? Ne var bende?
+EUCLİO: Söylemem; duymak istiyorsun ya. Sendeki benim olan şey her neyse, ver onu.
+STROBİLUS: Delirmişsin. Gönlünce aradın taradın, bende senin hiçbir şeyini bulamadın.
+EUCLİO: Dur, dur! Kim o orada? İçeride seninle birlikte başka kim vardı? Yemin ederim, mahvoldum: öteki şimdi içeride ortalığı karıştırıyor; bunu bırakırsam bu da kaçar gider. Neyse, bunu aradım taradım, bunda bir şey yok. Git nereye istersen.
+STROBİLUS: Jüpiter de öteki tanrılar da kahretsin seni!
+EUCLİO: Fena teşekkür etmedi doğrusu. İçeri gireyim de senin şu suç ortağının gırtlağını şimdi sıkayım. Gözümün önünden çekilmiyor musun? Gidiyor musun, gitmiyor musun?
+STROBİLUS: Gidiyorum.
+EUCLİO: Sakın seni bir daha görmeyeyim.—
+
+5. Sahne: Strobilus pusuda
+STROBİLUS: Bugün o ihtiyara bir tuzak kurmamaktansa kötü bir ölümle ölmeyi yeğlerim. Artık altını burada gömmeye cesaret edemez; bence şimdi yanına alıp çıkaracak, yerini değiştirecek. Hop, kapı gıcırdadı. İşte ihtiyar, altını dışarı çıkarıyor. Ben de bir süre şu kapının dibine çekileyim.
+
+6. Sahne: Silvanus'un korusuna
+EUCLİO: Fides'te büyük güven var sanırdım; az kalsın yüzüme gülüp beni kandırıyordu. Kuzgun yetişmeseydi, zavallı ben mahvolmuştum. Doğrusu, bana haber veren o kuzgun bir gelse de ona güzel bir söz söylesem isterdim; yiyecek vermeye gelince, ona vermek de bir, ziyan etmek de. Şimdi bunu gömecek ıssız bir yer düşünüyorum. Silvanus'un korusu surun dışında, yoldan uzak, sık söğütlerle dolu. Orada bir yer seçeyim. Karar verdim: Fides'e değil, Silvanus'a güveneyim artık.—
+STROBİLUS: Oh, oh! Tanrılar beni sağ salim kurtarmak istiyor. Şimdi oraya önden koşayım, bir ağaca tırmanayım, ihtiyarın altını nereye gömdüğünü oradan gözleyeyim. Gerçi efendim burada beklememi buyurmuştu; olsun, karar verdim: kazançlı bir belayı yeğlerim.—
+
+7. Sahne: Doğum sancısı
+LYCONİDES: Sana anlattım anneciğim, Euclio'nun kızı konusunda sen de iş benim kadar biliyorsun. Şimdi sana yalvarıyorum, anneciğim, yine yalvarıyorum, demin de yalvardığım gibi: dayıma bu işi aç, anneciğim.
+EUNOMİA: Biliyorsun, senin istediğin her şeyin olmasını ben de isterim; kardeşimden de bunu koparacağıma güveniyorum. Hem sebep de haklı, eğer anlattığın gibiyse, yani sarhoşken o kıza zorla sahip olduysan.
+LYCONİDES: Ben sana yalan mı söyleyeceğim, anneciğim?
+PHAEDRİUM: Mahvoldum, dadıcığım! Ne olur, karnım ağrıyor! Juno Lucina, yetiş!
+LYCONİDES: İşte anneciğim, sana sözden daha sağlam kanıt: bağırıyor, doğuruyor.
+EUNOMİA: Gel oğlum, benimle içeri, kardeşime gidelim; benden istediğin şeyi ondan koparayım.—
+LYCONİDES: Sen git, hemen arkandan geliyorum anneciğim. Ama kölem Strobilus nerede, şaşıyorum; burada beklemesini buyurmuştum. Şimdi kendi kendime düşünüyorum: benim işime koşturuyorsa, ona kızmam haksızlık olur. İçeri gireyim, kellemin oylandığı meclise.—
+
+8. Sahne: Strobilus'un ganimeti
+STROBİLUS: Altın dağlarda oturan Grifonların zenginliğini tek başıma geçiyorum. Öbür kralları anmak bile istemem, dilenci kılıklı adamcıklar! Kral Filip benim artık. Ah, ne güzel gün! Demin buradan gidince ondan çok önce vardım, çok önce bir ağaca yerleştim, ihtiyarın altını nereye gömdüğünü oradan seyrettim. O gidince ağaçtan aşağı süzüldüm, altın dolu çömleği kazıp çıkardım. Sonra oradan ihtiyarın geri döndüğünü gördüm; o beni görmedi, çünkü yoldan biraz kenara sapmıştım. Eyvah, işte kendisi! Gideyim de bunu evde saklayayım.—
+
+9. Sahne: Euclio'nun feryadı
+EUCLİO: Mahvoldum, bittim, öldüm! Nereye koşayım? Nereye koşmayayım? Tutun, tutun! Kimi? Kim? Bilmiyorum, hiçbir şey görmüyorum, kör gibi gidiyorum; nereye gittiğimi, nerede olduğumu, kim olduğumu aklımla kestiremiyorum. Yalvarırım size, yardım edin, ne olur, size yakarıyorum: onu kimin aldığını bana gösterin. Ne o? Neye gülüyorsunuz? Hepinizi tanırım; burada bir sürü hırsız olduğunu bilirim, tebeşir beyazı giysilerine bürünüp gizlenen, namuslu adamlar gibi oturan hırsızlar. Sen ne diyorsun? Sana inanmaya karar verdim, yüzünden iyi biri olduğun belli. Hı, bunlardan hiçbirinde değil mi? Öldürdün beni! Söyle öyleyse, kimde? Bilmiyor musun? Vay başıma, zavallı ben! Ne kötü mahvoldum, ne fena perişan oldum, ne hâllere düştüm! Bugün bana ne çok inilti, ne çok dert, ne çok keder getirdi; açlık getirdi, yoksulluk getirdi. Yeryüzünde benden daha mahvolmuş kimse yok. Ne işime yarar artık hayat, o kadar altını kaybettikten sonra, onca özenle bekçilik ettiğim altını! Kendimi hep yoksun bıraktım, kendi gönlümden, kendi canımdan esirgedim. Şimdi benim derdimle, benim zararımla başkaları seviniyor. Dayanamıyorum buna.
+LYCONİDES: Kim bu adam, evimizin önünde böyle feryat edip ağlayarak dert yanan? Bu, sanırım, Euclio. Eyvah, büsbütün mahvoldum: iş ortaya çıktı. Kızının doğurduğunu öğrenmiş, sanırım. Şimdi ne yapacağımı bilemiyorum: gideyim mi, kalayım mı, yanına mı varayım, kaçayım mı? Ne yapacağımı doğrusu hiç bilmiyorum.
+
+10. Sahne: Yanlış itiraf
+EUCLİO: Kim konuşuyor burada?
+LYCONİDES: Ben, zavallı bir adam.
+EUCLİO: Asıl zavallı benim, hem de fena hâlde mahvolmuş; başıma bunca dert, bunca keder geldi.
+LYCONİDES: Gönlünüzü ferah tutun.
+EUCLİO: Yalvarırım, nasıl ferah tutabilirim?
+LYCONİDES: Çünkü gönlünüzü kemiren o iş var ya, onu ben yaptım, itiraf ediyorum.
+EUCLİO: Ne duyuyorum senden?
+LYCONİDES: Doğru olanı.
+EUCLİO: Ne kötülüğüm dokundu sana, delikanlı, de böyle yaptın, beni de çocuklarımı da mahvetmeye kalktın?
+LYCONİDES: Beni bir tanrı kışkırttı, o çekti beni ona doğru.
+EUCLİO: Nasıl yani?
+LYCONİDES: Suç işlediğimi itiraf ediyorum, kabahatli olduğumu da biliyorum. Zaten buraya, beni gönül hoşluğuyla bağışlamanız için yalvarmaya geldim.
+EUCLİO: Senin olmayana dokunmaya nasıl cüret ettin?
+LYCONİDES: Ne yapalım? Oldu bir kere; olan olmamış olamaz. Tanrılar istedi sanırım; istemeselerdi olmazdı, biliyorum.
+EUCLİO: Ben de tanrıların, seni evimde prangaya vurup gebertmemi istediğini sanıyorum.
+LYCONİDES: Öyle söylemeyin.
+EUCLİO: Öyleyse niye benim olana, ben istemezken dokundun?
+LYCONİDES: Şarabın ve aşkın kabahati yüzünden yaptım.
+EUCLİO: Seni küstah herif! Bu sözlerle karşıma çıkmaya nasıl cüret edersin, utanmaz! Eğer böyle bir özürle sıyrılmak hak sayılırsa, güpegündüz, herkesin gözü önünde hanımların altınlarını kapalım; sonra yakalanınca da sarhoştuk, aşk yüzünden yaptık diye özür dileriz. Sarhoşa da âşığa da canının istediğini cezasız yapmak serbestse, şarap da aşk da pek ucuzmuş.
+LYCONİDES: Ama ben ahmaklığım için size kendiliğimden yalvarmaya geliyorum.
+EUCLİO: Kötülük ettikten sonra kendini aklamaya kalkan adamlardan hoşlanmam. Senin olmadığını biliyordun; dokunmaman gerekirdi.
+LYCONİDES: Madem dokunmaya cüret ettim, hiç bahane aramıyorum: ona sahip olacak biri varsa, en başta ben olmalıyım.
+EUCLİO: Benim olana, ben istemezken sen mi sahip olacaksın?
+LYCONİDES: İstemezken değil, rızanızla istiyorum; ama onun benim olması gerektiğini düşünüyorum. Göreceksiniz Euclio, onun benim olması gerektiğini siz de anlayacaksınız.
+EUCLİO: Yemin ederim, şimdi seni yargıcın önüne sürükleyip hakkında dava açacağım, geri getirmezsen.
+LYCONİDES: Size neyi geri getireyim?
+EUCLİO: Benden çaldığını.
+LYCONİDES: Ben mi sizden çaldım? Nereden? Ne o?
+EUCLİO: Jüpiter seni ne kadar severse, sen de o kadar bilmiyorsun!
+LYCONİDES: Ne aradığınızı bana söylemezseniz bilemem.
+EUCLİO: Altın dolu çömleğimi diyorum, onu geri istiyorum; aldığını bana itiraf ettin.
+LYCONİDES: Yemin ederim, ne öyle bir şey söyledim ne de yaptım.
+EUCLİO: İnkâr mı ediyorsun?
+LYCONİDES: Hem de kesinlikle. Ne altından haberim var, ne de o çömlek her neyse, onu bilirim, tanırım.
+EUCLİO: Silvanus'un korusundan aldığın çömleği ver. Git, getir. Yarısını seninle paylaşırım, daha iyi. Hırsızım olsan da sana dert açmam. Git haydi, getir.
+LYCONİDES: Aklınız başınızda değil, bana hırsız diyorsunuz. Ben Euclio, sizin başka bir şeyi, benimle ilgili bir şeyi öğrendiğinizi sanmıştım. Büyük bir mesele bu; vaktiniz varsa sizinle bunu rahat rahat konuşmak istiyorum.
+EUCLİO: Namusun üzerine söyle: o altını sen çalmadın mı?
+LYCONİDES: Namusum üzerine.
+EUCLİO: Kimin aldığını da bilmiyor musun?
+LYCONİDES: Onu da namusum üzerine.
+EUCLİO: Peki, alanı öğrenirsen bana haber verecek misin?
+LYCONİDES: Vereceğim.
+EUCLİO: Elinde tutandan pay almayacaksın, hırsızı da saklamayacaksın?
+LYCONİDES: Öyle.
+EUCLİO: Ya beni kandırırsan?
+LYCONİDES: O zaman yüce Jüpiter bana ne isterse yapsın.
+EUCLİO: Bu kadarı yeter. Haydi şimdi, ne istiyorsan söyle.
+LYCONİDES: Beni pek tanımıyorsanız, hangi soydan geldiğimi söyleyeyim: şu Megadorus dayımdır, babam Antimachus'tu, adım Lyconides, annem Eunomia.
+EUCLİO: Soyunu bilirim. Şimdi ne istiyorsun? Onu öğrenmek istiyorum.
+LYCONİDES: Sizin bir kızınız var.
+EUCLİO: Var ya, işte evde.
+LYCONİDES: Onu, sanırım, dayıma söz verdiniz.
+EUCLİO: Her şeyi biliyorsun.
+LYCONİDES: Dayım şimdi nişanın bozulduğunu size bildirmemi buyurdu.
+EUCLİO: Her şey hazırken, düğün donanmışken nişan bozmak mı? Ölümsüz tanrılar da tanrıçalar da, ne kadar varsa hepsi kahretsin onu! Onun yüzünden bugün o kadar altın kaybettim, bahtsız, zavallı ben.
+LYCONİDES: Gönlünüzü ferah tutun, hayırlı konuşun. Şimdi, size ve kızınıza hayırlı, uğurlu olsun diye "Tanrılar nasip etsin" deyin.
+EUCLİO: Tanrılar nasip etsin.
+LYCONİDES: Bana da tanrılar nasip etsin. Şimdi dinleyin. Suç işleyen adam, utanıyorsa, kendini temize çıkarmaya uğraşmayacak kadar değersiz değildir. Şimdi size yalvarıyorum Euclio: size ya da kızınıza bilmeden bir kabahat işlediysem, beni bağışlayın ve kanunların buyurduğu gibi onu bana eş olarak verin. Kızınıza kötülük ettiğimi itiraf ediyorum: Ceres'in gece ayininde, şarabın ve gençliğin itmesiyle, zorla onunla birlikte oldum.
+EUCLİO: Vay başıma! Ne duyuyorum senden?
+LYCONİDES: Niye feryat ediyorsunuz? Kızınızın düğününde sizi dede yaptım bile. Çünkü kızınız doğurdu, onuncu ayında: say bakalım. Dayım da bu yüzden, benim hatırım için nişanı bozdu. Girin içeri, sorun, anlattığım gibi mi.
+EUCLİO: Büsbütün mahvoldum! Kötülüklerin üstüne kötülükler yapışıp duruyor bana. İçeri gireyim de bunun aslı neymiş öğreneyim.—
+LYCONİDES: Hemen arkanızdan geliyorum. İş artık neredeyse kurtuluşun sığ suyuna varmış görünüyor. Şimdi kölem Strobilus nerede, bulamıyorum. Yine de biraz burada bekleyeyim; sonra onun ardından içeri girerim. Bu arada ona, yaptığımı kızın peşinden ayrılmayan yaşlı dadısından sorup öğrenmesi için vakit tanıyayım: o işi biliyor.
+
+6. Perde: 5. perde
+
+1. Sahne: Azat pazarlığı
+STROBİLUS: Ölümsüz tanrılar! Ne büyük, ne bol sevinçler bağışladınız bana! Dört librelik, altın dolu bir çömleğim var. Benden zengini kim? Şu anda Atina'da tanrıların benden çok yüzüne güldüğü bir adam var mı?
+LYCONİDES: Az önce burada biri konuşuyordu, sesini duyduğuma eminim.
+STROBİLUS: Aa! Efendimi mi görüyorum?
+LYCONİDES: Benim kölemi mi görüyorum?
+STROBİLUS: Ta kendisi.
+LYCONİDES: Başkası değil.
+STROBİLUS: Yanına gideyim.
+LYCONİDES: Ben de ona doğru yürüyeyim. Sanırım ona söylediğim gibi o yaşlı kadına, bu kızın dadısına gitmiştir.
+STROBİLUS: En iyisi ona bu ganimeti bulduğumu söyleyeyim, anlatayım; sonra da beni azat etmesi için yalvarırım. Gidip anlatayım. Buldum—
+LYCONİDES: Ne buldun?
+STROBİLUS: Çocukların "Baklanın içinde buldum!" diye bağırdıkları şey değil.
+LYCONİDES: Yine her zamanki gibi mi? Benimle alay ediyorsun.
+STROBİLUS: Efendim, durun, hemen anlatıyorum, dinleyin.
+LYCONİDES: Haydi öyleyse, söyle.
+STROBİLUS: Bugün buldum efendim, hesapsız bir servet.
+LYCONİDES: Nerede?
+STROBİLUS: Diyorum ya, dört librelik, altın dolu bir çömlek.
+LYCONİDES: Ne duyuyorum senden? Bunu buradaki ihtiyar Euclio'dan çalmış. Nerede o altın?
+STROBİLUS: Bende, sandığımda. Şimdi beni azat etmenizi istiyorum.
+LYCONİDES: Ben mi seni azat edeceğim, seni kötülük küpü?
+STROBİLUS: Hadi canım efendim, ne çevirdiğinizi biliyorum. Doğrusu sizi güzel sınadım: daha şimdiden onu elimden kapmaya hazırlanıyordunuz. Ya gerçekten bulmuş olsaydım ne yapardınız?
+LYCONİDES: Bu saçmalıkları bana yutturamazsın. Git, altını geri ver.
+STROBİLUS: Ben mi altını geri vereyim?
+LYCONİDES: Geri ver diyorum, bu adama geri verilsin.
+STROBİLUS: Nereden?
+LYCONİDES: Az önce sandığında olduğunu itiraf ettiğin altını.
+STROBİLUS: Ben hep böyle boş boş gevezelik ederim, ya.
+(LYCONİDES: …)
+STROBİLUS: Böyle konuşurum işte.
+LYCONİDES: Ama ne olacak, biliyor musun …
+STROBİLUS: İsterseniz öldürün beni, yemin ederim, onu benden asla alıp götüremezsiniz …

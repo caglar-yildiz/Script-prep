@@ -20,8 +20,11 @@ oradaki `src/` klasöründe; bu liste `dist/` içindeki yayımlanmış sayfalard
 - Gizlilik, şartlar ve destek linkleri bu depodaki worker sayfalarına gider (`memo-studio.cayildiz01.workers.dev`); İtalyancası yok.
 
 Oyunlar, sahneler ve tiratlar artık uygulamanın **Hazır metin** sekmesinde de var (`app/src/main/assets/ready/`, Türkçe,
-İngilizce ve İtalyanca; öbür dillerde İngilizcesi görünür). iOS aynı dosyaları kullanır. Site değişince bu dosyalar kendiliğinden
-değişmez, `tools/ready-texts` ile yeniden üretilmeleri gerekir. Isınma programları uygulamada yok; içerik oradan alınabilir. Telif durumu
+İngilizce ve İtalyanca; öbür dillerde İngilizcesi görünür). iOS aynı dosyaları kullanır. Uygulamanın içindeki
+kopya `node tools/ready-texts/export.mjs ../memostage` ile üretilir. Uygulama açılınca (en çok altı saatte bir)
+`https://memostage.com/app/ready/index.json` dosyasına bakar; site daha yeniyse yalnızca değişen dosyaları indirir, hepsi tamamsa
+listeyi yeniler (`ReadyStore`). Siteden kaldırılan metin listeden de kalkar, kullanıcının kitaplığındaki kopyası kalır. İnternet ya da
+site dosyaları yoksa eldeki liste kullanılır. Isınma programları uygulamada yok; içerik oradan alınabilir. Telif durumu
 her metnin altında "Kaynak" satırında yazar; kendi çevirilerimiz henüz bir oyuncunun sesli okumasından geçmedi.
 
 ## Türkçe (`/tr/`)

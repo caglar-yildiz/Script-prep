@@ -1,8 +1,8 @@
 import Foundation
 
-/// The ready texts of memostage.com that come with the app: whole plays, scenes and monologues, in
-/// Turkish, English and Italian. The files are written by tools/ready-texts/export.mjs and are the
-/// ones the Android app ships.
+/// The ready texts of memostage.com: whole plays, scenes and monologues, in Turkish, English and
+/// Italian. The files are written by tools/ready-texts/export.mjs and are the ones the Android app
+/// ships; ReadyStore keeps them up to date.
 public final class ReadyTexts: @unchecked Sendable {
     /// The languages that have ready texts, in the order they are offered.
     public static let languages: [ScriptLanguage] = [.turkish, .english, .italian]
@@ -29,18 +29,17 @@ public final class ReadyTexts: @unchecked Sendable {
     public let plays: [Play]
     public let scenes: [ShortScene]
     public let monologues: [Monologue]
-    private let folder: URL
+    private let file: (String) throws -> Data
 
-    /// Reads the texts of one language from the folder that holds a folder for each language.
-    public init(language: ScriptLanguage, root: URL) throws {
+    /// Reads the texts of one language; `file` gives the content of a path like "tr/catalog.json".
+    public init(language: ScriptLanguage, file: @escaping (String) throws -> Data) throws {
         self.language = language
-        folder = root.appendingPathComponent(language.code)
+        self.file = file
         let decoder = JSONDecoder()
-        let catalog = try decoder.decode(Catalog.self, from: Data(contentsOf: folder.appendingPathComponent("catalog.json")))
+        let catalog = try decoder.decode(Catalog.self, from: file(language.code + "/catalog.json"))
         plays = catalog.plays
         scenes = catalog.scenes
-        monologues = try decoder.decode([Monologue].self,
-                                        from: Data(contentsOf: folder.appendingPathComponent("speeches.json")))
+        monologues = try decoder.decode([Monologue].self, from: file(language.code + "/speeches.json"))
     }
 
     private struct Catalog: Decodable {
@@ -55,12 +54,32 @@ public final class ReadyTexts: @unchecked Sendable {
 
     /// The whole text of a play, the way the app reads it: headings, ROLE: line, (directions).
     public func text(of play: Play) throws -> String {
-        try String(contentsOf: folder.appendingPathComponent("plays/\(play.slug).txt"), encoding: .utf8)
+        String(decoding: try file("\(language.code)/plays/\(play.slug).txt"), as: UTF8.self)
     }
 
     /// The text of a scene that is not part of a play here.
     public func text(of scene: ShortScene) throws -> String {
-        try String(contentsOf: folder.appendingPathComponent("scenes/\(scene.id).txt"), encoding: .utf8)
+        String(decoding: try file("\(language.code)/scenes/\(scene.id).txt"), as: UTF8.self)
+    }
+
+    /// Whether everything in the lists leads somewhere, so that a broken update is never shown.
+    func isComplete(_ paths: Set<String>) -> Bool {
+        let goodPlays = plays.allSatisfy { play in
+            !play.sections.isEmpty && paths.contains("\(language.code)/plays/\(play.slug).txt")
+                && play.picks.allSatisfy { pick in
+                    pick.monologue == nil ? play.sections.indices.contains(pick.section) : monologue(pick.monologue) != nil
+                }
+        }
+        let goodScenes = scenes.allSatisfy { scene in
+            guard let slug = scene.play else {
+                return paths.contains("\(language.code)/scenes/\(scene.id).txt")
+            }
+            return play(slug)?.sections.indices.contains(scene.section) == true
+        }
+        let goodMonologues = monologues.allSatisfy { monologue in
+            !monologue.parts.isEmpty && (monologue.how + monologue.words).allSatisfy { $0.count == 2 }
+        }
+        return !plays.isEmpty && !monologues.isEmpty && goodPlays && goodScenes && goodMonologues
     }
 
     public func play(_ slug: String?) -> Play? {

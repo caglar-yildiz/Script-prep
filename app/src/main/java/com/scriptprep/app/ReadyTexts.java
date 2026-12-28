@@ -6,19 +6,17 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Set;
 
 /**
- * The ready texts of memostage.com that come with the app: whole plays, scenes and monologues, in
- * Turkish, English and Italian. The files are written by tools/ready-texts/export.mjs.
+ * The ready texts of memostage.com: whole plays, scenes and monologues, in Turkish, English and
+ * Italian. The files are written by tools/ready-texts/export.mjs; ReadyStore keeps them up to date.
  */
 final class ReadyTexts {
     /** The languages that have ready texts, in the order they are offered. */
@@ -47,6 +45,7 @@ final class ReadyTexts {
     final List<Play> plays;
     final List<ShortScene> scenes;
     final List<Monologue> monologues;
+    private ReadyStore.Texts files;
 
     private ReadyTexts(ScriptLanguage language, List<Play> plays, List<ShortScene> scenes, List<Monologue> monologues) {
         this.language = language;
@@ -63,15 +62,59 @@ final class ReadyTexts {
     static synchronized ReadyTexts load(Context context, ScriptLanguage language) {
         ReadyTexts texts = LOADED.get(language);
         if (texts == null) {
-            String folder = "ready/" + language.code + "/";
             try {
-                texts = parse(language, read(context, folder + "catalog.json"), read(context, folder + "speeches.json"));
+                texts = read(language, ReadyStore.get(context).texts());
             } catch (IOException | JSONException error) {
-                throw new IllegalStateException("The ready texts of this build are broken: " + folder, error);
+                throw new IllegalStateException("The ready texts cannot be read: " + language.code, error);
             }
             LOADED.put(language, texts);
         }
         return texts;
+    }
+
+    /** Shows texts that were downloaded meanwhile; only while no page of a ready text is open. */
+    static synchronized boolean adoptNew(Context context) {
+        boolean adopted = ReadyStore.get(context).adopt();
+        if (adopted) {
+            LOADED.clear();
+        }
+        return adopted;
+    }
+
+    static ReadyTexts read(ScriptLanguage language, ReadyStore.Texts files) throws IOException, JSONException {
+        ReadyTexts texts = parse(language, files.read(language.code + "/catalog.json"),
+            files.read(language.code + "/speeches.json"));
+        texts.files = files;
+        return texts;
+    }
+
+    /** Fails when something in the lists leads nowhere, so that a broken update is never shown. */
+    void check(Set<String> paths) throws JSONException {
+        if (plays.isEmpty() || monologues.isEmpty()) {
+            throw new JSONException("No texts: " + language.code);
+        }
+        for (Play play : plays) {
+            boolean good = !play.sections.isEmpty() && paths.contains(language.code + "/plays/" + play.slug + ".txt");
+            for (Pick pick : play.picks) {
+                good &= pick.monologue == null ? pick.section >= 0 && pick.section < play.sections.size()
+                    : monologue(pick.monologue) != null;
+            }
+            if (!good) {
+                throw new JSONException("Not complete: " + play.slug);
+            }
+        }
+        for (ShortScene scene : scenes) {
+            Play play = scene.play == null ? null : play(scene.play);
+            if (scene.play == null ? !paths.contains(language.code + "/scenes/" + scene.id + ".txt")
+                : play == null || scene.section < 0 || scene.section >= play.sections.size()) {
+                throw new JSONException("Not complete: " + scene.id);
+            }
+        }
+        for (Monologue monologue : monologues) {
+            if (monologue.parts.isEmpty()) {
+                throw new JSONException("Not complete: " + monologue.id);
+            }
+        }
     }
 
     static ReadyTexts parse(ScriptLanguage language, String catalog, String speeches) throws JSONException {
@@ -92,20 +135,20 @@ final class ReadyTexts {
     }
 
     /** The whole text of a play, the way the app reads it: headings, ROLE: line, (directions). */
-    String text(Context context, Play play) {
-        return file(context, "plays/" + play.slug);
+    String text(Play play) {
+        return file("plays/" + play.slug);
     }
 
     /** The text of a scene that is not part of a play here. */
-    String text(Context context, ShortScene scene) {
-        return file(context, "scenes/" + scene.id);
+    String text(ShortScene scene) {
+        return file("scenes/" + scene.id);
     }
 
-    private String file(Context context, String name) {
+    private String file(String name) {
         try {
-            return read(context, "ready/" + language.code + "/" + name + ".txt");
+            return files.read(language.code + "/" + name + ".txt");
         } catch (IOException error) {
-            throw new IllegalStateException("The ready texts of this build are broken: " + name, error);
+            throw new IllegalStateException("The ready text cannot be read: " + name, error);
         }
     }
 
@@ -189,17 +232,6 @@ final class ReadyTexts {
     private static String fold(String value) {
         return Normalizer.normalize(value.replace('ı', 'i').toLowerCase(Locale.ROOT), Normalizer.Form.NFD)
             .replaceAll("\\p{M}+", "").replace('’', '\'');
-    }
-
-    private static String read(Context context, String path) throws IOException {
-        try (InputStream input = context.getAssets().open(path)) {
-            ByteArrayOutputStream output = new ByteArrayOutputStream();
-            byte[] buffer = new byte[1 << 14];
-            for (int count; (count = input.read(buffer)) > 0;) {
-                output.write(buffer, 0, count);
-            }
-            return new String(output.toByteArray(), StandardCharsets.UTF_8);
-        }
     }
 
     private static List<JSONObject> objects(JSONArray array) throws JSONException {
