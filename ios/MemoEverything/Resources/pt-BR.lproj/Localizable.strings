@@ -478,6 +478,7 @@
 "ready_clear" = "Limpar as escolhas";
 "ready_comedy" = "Comédia";
 "ready_drama" = "Drama";
+"ready_failed" = "Não foi possível carregar os textos. Confira sua internet e tente de novo.";
 "ready_few_actors" = "Poucos atores";
 "ready_for_man" = "Homem";
 "ready_for_woman" = "Mulher";
@@ -485,6 +486,7 @@
 "ready_how" = "Como interpretar";
 "ready_language" = "Idioma dos textos prontos";
 "ready_learn" = "Como decorar";
+"ready_loading" = "Carregando os textos…";
 "ready_men" = "Dois homens";
 "ready_mixed" = "Mulher e homem";
 "ready_monologues" = "Monólogos";

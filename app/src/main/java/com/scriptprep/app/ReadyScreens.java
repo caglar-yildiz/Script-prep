@@ -12,6 +12,7 @@ import static com.scriptprep.app.Ui.VIOLET;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.SharedPreferences;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.InputType;
@@ -22,6 +23,7 @@ import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import com.scriptprep.app.ReadyTexts.Filter;
@@ -82,6 +84,14 @@ final class ReadyScreens {
 
         void render();
 
+        /** Draws again what was waiting for a download, if it is still on the screen. */
+        void loaded();
+
+        /** Whether the page of a play or its roles is on the screen. */
+        boolean onPlay();
+
+        void notify(int message);
+
         void open(Page page);
 
         void back();
@@ -112,6 +122,17 @@ final class ReadyScreens {
     private int part;
     private Visibility visibility = Visibility.FULL;
     private boolean peek;
+
+    /** The lists are being downloaded, or that did not work. */
+    private boolean loading;
+    private boolean failed;
+    /** The same for the text of the open play or scene. */
+    private boolean textLoading;
+    private boolean textFailed;
+    /** What someone tapped before the text was there. */
+    private Runnable afterText;
+    /** Something on the screen is drawn without the texts it needs. */
+    private boolean waiting;
 
     private String parsedKey;
     private Scene parsed;
@@ -182,6 +203,7 @@ final class ReadyScreens {
         role = null;
         part = 0;
         parsed = null;
+        afterText = null;
     }
 
     /** What the page shows, so redrawing it keeps its place and another one starts at the top. */
@@ -202,8 +224,128 @@ final class ReadyScreens {
             activity.getResources().getConfiguration().getLocales().get(0).getLanguage()));
     }
 
+    /** The lists, or null while they are not on the phone yet. */
     ReadyTexts texts() {
-        return ReadyTexts.load(activity, language());
+        return store().texts(language());
+    }
+
+    private ReadyStore store() {
+        return ReadyStore.get(activity);
+    }
+
+    // ---------------------------------------------------------------- Downloads
+
+    /** Gets the newest lists from the site: when the app opens, and when a list is missing. */
+    void refresh() {
+        if (loading || texts() != null && store().recent()) {
+            return;
+        }
+        loading = true;
+        failed = false;
+        ScriptLanguage wanted = language();
+        store().update(wanted, worked -> {
+            loading = false;
+            if (activity.isDestroyed()) {
+                return;
+            }
+            if (texts() == null) {
+                store().adopt();
+            }
+            failed = !worked && wanted == language();
+            loaded();
+        });
+    }
+
+    private void loaded() {
+        if (waiting) {
+            waiting = false;
+            host.loaded();
+        }
+    }
+
+    /** Shows lists that were downloaded meanwhile; only while no page of a ready text is open. */
+    void adoptNew() {
+        if (store().adopt()) {
+            forget();
+        }
+        // Opening a list without texts tries again by itself.
+        failed = false;
+    }
+
+    private String textPath() {
+        Play play = play();
+        ShortScene scene = play == null ? shortScene() : null;
+        return play != null ? texts().path(play) : scene != null ? texts().path(scene) : null;
+    }
+
+    private boolean hasText() {
+        String path = textPath();
+        return path != null && store().has(path);
+    }
+
+    private void loadText() {
+        String path = textPath();
+        if (textLoading || path == null) {
+            return;
+        }
+        textLoading = true;
+        textFailed = false;
+        store().fetch(language(), path, worked -> {
+            textLoading = false;
+            if (activity.isDestroyed()) {
+                return;
+            }
+            if (!path.equals(textPath()) && host.onPlay() && !hasText()) {
+                // Another text was opened meanwhile, and its page waits for its own.
+                loadText();
+                return;
+            }
+            if (!hasText() && host.onPlay() && store().adopt()) {
+                // The site changed since the lists were read.
+                parsed = null;
+                if (!complete()) {
+                    forget();
+                    host.open(Page.LIST);
+                    return;
+                }
+            }
+            textFailed = !hasText();
+            Runnable then = afterText;
+            afterText = null;
+            if (then != null && host.onPlay()) {
+                if (textFailed) {
+                    host.notify(R.string.ready_failed);
+                } else {
+                    then.run();
+                }
+            }
+            loaded();
+        });
+    }
+
+    /** In place of what is still being downloaded: a turning circle, or why it did not work and a way to try again. */
+    private void addWaiting(LinearLayout content, boolean broken, Runnable retry) {
+        waiting = true;
+        LinearLayout box = new LinearLayout(activity);
+        box.setOrientation(LinearLayout.VERTICAL);
+        box.setGravity(Gravity.CENTER_HORIZONTAL);
+        if (!broken) {
+            ProgressBar circle = new ProgressBar(activity);
+            circle.setIndeterminateTintList(ColorStateList.valueOf(ACCENT));
+            box.addView(circle, new LinearLayout.LayoutParams(ui.dp(40), ui.dp(40)));
+        }
+        TextView message = ui.text(string(broken ? R.string.ready_failed : R.string.ready_loading), Type.BODY_LARGE,
+            TEXT_SECONDARY);
+        message.setGravity(Gravity.CENTER);
+        message.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        box.addView(message, ui.spaced(16));
+        if (broken) {
+            box.addView(ui.button(string(R.string.billing_retry), R.drawable.ic_replay, Kind.TONAL, view -> {
+                retry.run();
+                host.render();
+            }), ui.wrapSpaced(16));
+        }
+        content.addView(box, ui.spaced(48));
     }
 
     /** Opens the list on one kind, with nothing searched or filtered. */
@@ -246,7 +388,9 @@ final class ReadyScreens {
     LinearLayout kindTiles(int background, int color) {
         LinearLayout row = new LinearLayout(activity);
         ReadyTexts.Kind[] kinds = ReadyTexts.Kind.values();
-        int[] counts = counts(texts());
+        ReadyTexts texts = texts();
+        int[] counts = texts == null ? null : counts(texts);
+        waiting |= texts == null;
         for (int i = 0; i < kinds.length; i++) {
             ReadyTexts.Kind value = kinds[i];
             LinearLayout tile = new LinearLayout(activity);
@@ -255,11 +399,13 @@ final class ReadyScreens {
             tile.setMinimumHeight(ui.dp(64));
             tile.setPadding(ui.dp(4), ui.dp(8), ui.dp(4), ui.dp(8));
             tile.setBackground(ui.ripple(ui.shape(background, 18), 0x22000000));
-            TextView count = ui.text(String.valueOf(counts[i]), Type.TITLE, color);
-            count.setTextSize(20);
-            count.setTypeface(Ui.BOLD);
-            count.setGravity(Gravity.CENTER);
-            tile.addView(count);
+            if (counts != null) {
+                TextView count = ui.text(String.valueOf(counts[i]), Type.TITLE, color);
+                count.setTextSize(20);
+                count.setTypeface(Ui.BOLD);
+                count.setGravity(Gravity.CENTER);
+                tile.addView(count);
+            }
             TextView name = ui.text(string(kindName(value)), Type.CAPTION, color);
             name.setTypeface(Ui.MEDIUM);
             name.setSingleLine(true);
@@ -268,7 +414,7 @@ final class ReadyScreens {
             tile.addView(name);
             tile.setClickable(true);
             tile.setFocusable(true);
-            tile.setContentDescription(string(kindName(value)) + ", " + counts[i]);
+            tile.setContentDescription(string(kindName(value)) + (counts == null ? "" : ", " + counts[i]));
             tile.setOnClickListener(view -> openList(value));
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -2, 1);
             params.leftMargin = i == 0 ? 0 : ui.dp(8);
@@ -297,6 +443,13 @@ final class ReadyScreens {
         languageChip.setOnClickListener(view -> chooseLanguage());
         heading.addView(languageChip);
         top.addView(heading, Ui.matchWidth());
+        if (texts == null) {
+            if (!failed) {
+                refresh();
+            }
+            addWaiting(host.content(), failed, this::refresh);
+            return;
+        }
 
         ReadyTexts.Kind[] kinds = ReadyTexts.Kind.values();
         String[] names = new String[kinds.length];
@@ -386,6 +539,9 @@ final class ReadyScreens {
     private void fillResults(LinearLayout results) {
         results.removeAllViews();
         ReadyTexts texts = texts();
+        if (texts == null) {
+            return;
+        }
         Filter filter = filters.get(kind);
         List<View> rows = new ArrayList<>();
         int plural = 0;
@@ -503,6 +659,7 @@ final class ReadyScreens {
                 preferences.edit().putString(LANGUAGE_PREFERENCE, ReadyTexts.LANGUAGES.get(index).code).apply();
                 query = "";
                 filters.clear();
+                failed = false;
                 host.render();
             })
             .setNegativeButton(android.R.string.cancel, null).show();
@@ -516,11 +673,15 @@ final class ReadyScreens {
         role = null;
         section = -1;
         openAct = -1;
+        textFailed = false;
+        afterText = null;
         host.open(Page.PLAY);
     }
 
     private void openScene(ShortScene scene) {
         role = null;
+        textFailed = false;
+        afterText = null;
         if (scene.play != null) {
             playSlug = scene.play;
             sceneId = null;
@@ -534,13 +695,17 @@ final class ReadyScreens {
     }
 
     private Play play() {
-        return playSlug == null ? null : texts().play(playSlug);
+        ReadyTexts texts = playSlug == null ? null : texts();
+        return texts == null ? null : texts.play(playSlug);
     }
 
     private ShortScene shortScene() {
-        for (ShortScene scene : texts().scenes) {
-            if (scene.id.equals(sceneId)) {
-                return scene;
+        ReadyTexts texts = sceneId == null ? null : texts();
+        if (texts != null) {
+            for (ShortScene scene : texts.scenes) {
+                if (scene.id.equals(sceneId)) {
+                    return scene;
+                }
             }
         }
         return null;
@@ -556,9 +721,10 @@ final class ReadyScreens {
         return parsed;
     }
 
+    /** The text of the open play or scene; only called once it is on the phone. */
     private String text() {
-        Play play = play();
-        return play != null ? texts().text(play) : texts().text(shortScene());
+        String text = store().text(textPath());
+        return text == null ? "" : text;
     }
 
     private void renderPlay() {
@@ -566,6 +732,10 @@ final class ReadyScreens {
         Play play = play();
         if (play == null) {
             return;
+        }
+        if (!hasText() && !textFailed) {
+            // Most people go on to a role, so its text is on the way while they read about the play.
+            loadText();
         }
         LinearLayout content = host.content();
         LinearLayout head = new LinearLayout(activity);
@@ -626,7 +796,14 @@ final class ReadyScreens {
 
         LinearLayout actions = host.footerBar();
         LinearLayout row = new LinearLayout(activity);
-        LinearLayout add = ui.button(string(R.string.ready_add), 0, Kind.TONAL, view -> choose(Action.ADD, (String) null));
+        LinearLayout add = ui.button(string(R.string.ready_add), 0, Kind.TONAL, view -> {
+            if (hasText()) {
+                choose(Action.ADD, (String) null);
+            } else {
+                afterText = () -> choose(Action.ADD, (String) null);
+                loadText();
+            }
+        });
         add.setMinimumHeight(ui.dp(56));
         row.addView(add, new LinearLayout.LayoutParams(0, -1, 0.75f));
         LinearLayout pick = ui.button(string(R.string.ready_pick_role), R.drawable.ic_person, Kind.PRIMARY,
@@ -767,6 +944,13 @@ final class ReadyScreens {
         content.addView(from, ui.spaced(6));
         content.addView(ui.text(string(R.string.role_question_detail), Type.BODY_LARGE, TEXT_SECONDARY), ui.spaced(4));
 
+        if (!hasText()) {
+            if (!textFailed) {
+                loadText();
+            }
+            addWaiting(content, textFailed, this::loadText);
+            return;
+        }
         Scene whole = parsed();
         Scene target = whole.forSection(section);
         if (play != null && play.sections.size() > 1) {
@@ -841,7 +1025,8 @@ final class ReadyScreens {
     }
 
     private Monologue monologue() {
-        return monologueId == null ? null : texts().monologue(monologueId);
+        ReadyTexts texts = monologueId == null ? null : texts();
+        return texts == null ? null : texts.monologue(monologueId);
     }
 
     private void renderMonologue() {

@@ -1,8 +1,7 @@
 import Foundation
 
 /// The ready texts of memostage.com: whole plays, scenes and monologues, in Turkish, English and
-/// Italian. The files are written by tools/ready-texts/export.mjs and are the ones the Android app
-/// ships; ReadyStore keeps them up to date.
+/// Italian. The site makes the files; ReadyStore downloads them.
 public final class ReadyTexts: @unchecked Sendable {
     /// The languages that have ready texts, in the order they are offered.
     public static let languages: [ScriptLanguage] = [.turkish, .english, .italian]
@@ -29,12 +28,10 @@ public final class ReadyTexts: @unchecked Sendable {
     public let plays: [Play]
     public let scenes: [ShortScene]
     public let monologues: [Monologue]
-    private let file: (String) throws -> Data
 
     /// Reads the texts of one language; `file` gives the content of a path like "tr/catalog.json".
-    public init(language: ScriptLanguage, file: @escaping (String) throws -> Data) throws {
+    public init(language: ScriptLanguage, file: (String) throws -> Data) throws {
         self.language = language
-        self.file = file
         let decoder = JSONDecoder()
         let catalog = try decoder.decode(Catalog.self, from: file(language.code + "/catalog.json"))
         plays = catalog.plays
@@ -52,27 +49,27 @@ public final class ReadyTexts: @unchecked Sendable {
         languages.contains(wanted) ? wanted : .english
     }
 
-    /// The whole text of a play, the way the app reads it: headings, ROLE: line, (directions).
-    public func text(of play: Play) throws -> String {
-        String(decoding: try file("\(language.code)/plays/\(play.slug).txt"), as: UTF8.self)
+    /// Where the whole text of a play is, the way the app reads it: headings, ROLE: line, (directions).
+    public func path(of play: Play) -> String {
+        "\(language.code)/plays/\(play.slug).txt"
     }
 
-    /// The text of a scene that is not part of a play here.
-    public func text(of scene: ShortScene) throws -> String {
-        String(decoding: try file("\(language.code)/scenes/\(scene.id).txt"), as: UTF8.self)
+    /// Where the text of a scene is that is not part of a play here.
+    public func path(of scene: ShortScene) -> String {
+        "\(language.code)/scenes/\(scene.id).txt"
     }
 
     /// Whether everything in the lists leads somewhere, so that a broken update is never shown.
     func isComplete(_ paths: Set<String>) -> Bool {
         let goodPlays = plays.allSatisfy { play in
-            !play.sections.isEmpty && paths.contains("\(language.code)/plays/\(play.slug).txt")
+            !play.sections.isEmpty && paths.contains(path(of: play))
                 && play.picks.allSatisfy { pick in
                     pick.monologue == nil ? play.sections.indices.contains(pick.section) : monologue(pick.monologue) != nil
                 }
         }
         let goodScenes = scenes.allSatisfy { scene in
             guard let slug = scene.play else {
-                return paths.contains("\(language.code)/scenes/\(scene.id).txt")
+                return paths.contains(path(of: scene))
             }
             return play(slug)?.sections.indices.contains(scene.section) == true
         }

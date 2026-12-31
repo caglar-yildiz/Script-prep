@@ -8,12 +8,21 @@ struct ReadyListScreen: View {
     var body: some View {
         let ready = model.ready
         TabScreen(tab: .ready, header: { header }) {
-            FlowLayout(spacing: 8) {
-                ForEach(ReadyTexts.Filter.of(ready.kind), id: \.self) { filter in
-                    ChoiceChip(label: L(Self.name(filter)), on: ready.filters[ready.kind] == filter) { ready.toggle(filter) }
+            if ready.texts == nil {
+                ReadyWaiting(failed: ready.failed, retry: ready.refresh)
+            } else {
+                FlowLayout(spacing: 8) {
+                    ForEach(ReadyTexts.Filter.of(ready.kind), id: \.self) { filter in
+                        ChoiceChip(label: L(Self.name(filter)), on: ready.filters[ready.kind] == filter) { ready.toggle(filter) }
+                    }
                 }
+                results.padding(.top, 14)
             }
-            results.padding(.top, 14)
+        }
+        .onAppear {
+            if ready.texts == nil {
+                ready.refresh()
+            }
         }
     }
 
@@ -35,12 +44,14 @@ struct ReadyListScreen: View {
                 .buttonStyle(PressStyle(shape: ErasedShape(Capsule())))
                 .accessibilityLabel(L("ready_language") + ": " + L(ready.language.labelKey))
             }
-            Segments(labels: ReadyTexts.Kind.allCases.map(ReadyViewModel.kindName), counts: ready.counts,
-                     selected: ReadyTexts.Kind.allCases.firstIndex(of: ready.kind) ?? 0) {
-                ready.pick(ReadyTexts.Kind.allCases[$0])
+            if let counts = ready.counts {
+                Segments(labels: ReadyTexts.Kind.allCases.map(ReadyViewModel.kindName), counts: counts,
+                         selected: ReadyTexts.Kind.allCases.firstIndex(of: ready.kind) ?? 0) {
+                    ready.pick(ReadyTexts.Kind.allCases[$0])
+                }
+                .padding(.top, 14)
+                search.padding(.top, 12)
             }
-            .padding(.top, 14)
-            search.padding(.top, 12)
         }
         .padding(EdgeInsets(top: 14, leading: 20, bottom: 8, trailing: 20))
     }
@@ -124,6 +135,27 @@ struct ReadyListScreen: View {
     }
 }
 
+/// In place of what is still being downloaded: a turning circle, or why it did not work and a way to try again.
+struct ReadyWaiting: View {
+    let failed: Bool
+    let retry: () -> Void
+
+    var body: some View {
+        VStack(spacing: 16) {
+            if !failed {
+                ProgressView().tint(Palette.accent).scaleEffect(1.4)
+            }
+            Styled(L(failed ? "ready_failed" : "ready_loading"), .bodyLarge, Palette.textSecondary)
+                .multilineTextAlignment(.center)
+            if failed {
+                MemoButton(L("billing_retry"), icon: "ic_replay", kind: .tonal, action: retry)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.top, 48)
+    }
+}
+
 struct ReadyRow: View {
     let play: ReadyTexts.Play?
     let title: String
@@ -198,7 +230,7 @@ struct ReadyPlayScreen: View {
             if let play = model.ready.play {
                 FooterBar {
                     HStack(spacing: 10) {
-                        MemoButton(L("ready_add"), kind: .tonal, height: 56) { model.ready.start(.add, role: nil) }
+                        MemoButton(L("ready_add"), kind: .tonal, height: 56, action: model.ready.add)
                         MemoButton(L("ready_pick_role"), icon: "ic_person", kind: .primary, fill: true, height: 56) {
                             model.ready.pickRole(in: play.firstSection)
                         }
@@ -206,6 +238,8 @@ struct ReadyPlayScreen: View {
                 }
             }
         })
+        // Most people go on to a role, so its text is on the way while they read about the play.
+        .onAppear(perform: model.ready.loadText)
     }
 
     @ViewBuilder private func page(_ play: ReadyTexts.Play) -> some View {
@@ -291,20 +325,27 @@ struct ReadyRoleScreen: View {
             } else if let detail = ready.scene?.detail, !detail.isEmpty {
                 Styled(detail, .body, Palette.textSecondary).padding(.top, 12)
             }
-            VStack(spacing: 8) {
-                ForEach(roles, id: \.name) { entry in
-                    PickCard(name: ready.properName(entry.name), detail: P("line_count", entry.lines), on: entry.name == chosen,
-                             beside: true) { ready.role = entry.name }
+            if ready.hasText {
+                VStack(spacing: 8) {
+                    ForEach(roles, id: \.name) { entry in
+                        PickCard(name: ready.properName(entry.name), detail: P("line_count", entry.lines),
+                                 on: entry.name == chosen, beside: true) { ready.role = entry.name }
+                    }
                 }
+                .padding(.top, 18)
+            } else {
+                ReadyWaiting(failed: ready.textFailed, retry: ready.loadText)
             }
-            .padding(.top, 18)
         }, footer: {
-            FooterBar {
-                MemoButton(L("practice_start"), icon: "ic_play", kind: .primary, fill: true, height: 56) {
-                    ready.start(.practise, role: chosen)
+            if ready.hasText {
+                FooterBar {
+                    MemoButton(L("practice_start"), icon: "ic_play", kind: .primary, fill: true, height: 56) {
+                        ready.start(.practise, role: chosen)
+                    }
                 }
             }
         })
+        .onAppear(perform: ready.loadText)
     }
 }
 

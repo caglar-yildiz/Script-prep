@@ -145,7 +145,7 @@ final class AppViewModel: ObservableObject {
         // Subscriptions can change outside the app, for example a cancellation in Settings.
         billing.connect()
         subscription.refreshPremium()
-        ready.checkForNewTexts()
+        ready.refresh()
         if screen == .rehearsal {
             DispatchQueue.main.async {
                 self.rehearsal.listenIfNeeded()

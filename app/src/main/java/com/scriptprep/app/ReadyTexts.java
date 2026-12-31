@@ -6,7 +6,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import java.io.IOException;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -16,7 +15,7 @@ import java.util.Set;
 
 /**
  * The ready texts of memostage.com: whole plays, scenes and monologues, in Turkish, English and
- * Italian. The files are written by tools/ready-texts/export.mjs; ReadyStore keeps them up to date.
+ * Italian. The site makes the files; ReadyStore downloads them.
  */
 final class ReadyTexts {
     /** The languages that have ready texts, in the order they are offered. */
@@ -39,13 +38,10 @@ final class ReadyTexts {
         }
     }
 
-    private static final java.util.Map<ScriptLanguage, ReadyTexts> LOADED = new java.util.HashMap<>();
-
     final ScriptLanguage language;
     final List<Play> plays;
     final List<ShortScene> scenes;
     final List<Monologue> monologues;
-    private ReadyStore.Texts files;
 
     private ReadyTexts(ScriptLanguage language, List<Play> plays, List<ShortScene> scenes, List<Monologue> monologues) {
         this.language = language;
@@ -59,42 +55,13 @@ final class ReadyTexts {
         return LANGUAGES.contains(wanted) ? wanted : ScriptLanguage.ENGLISH;
     }
 
-    static synchronized ReadyTexts load(Context context, ScriptLanguage language) {
-        ReadyTexts texts = LOADED.get(language);
-        if (texts == null) {
-            try {
-                texts = read(language, ReadyStore.get(context).texts());
-            } catch (IOException | JSONException error) {
-                throw new IllegalStateException("The ready texts cannot be read: " + language.code, error);
-            }
-            LOADED.put(language, texts);
-        }
-        return texts;
-    }
-
-    /** Shows texts that were downloaded meanwhile; only while no page of a ready text is open. */
-    static synchronized boolean adoptNew(Context context) {
-        boolean adopted = ReadyStore.get(context).adopt();
-        if (adopted) {
-            LOADED.clear();
-        }
-        return adopted;
-    }
-
-    static ReadyTexts read(ScriptLanguage language, ReadyStore.Texts files) throws IOException, JSONException {
-        ReadyTexts texts = parse(language, files.read(language.code + "/catalog.json"),
-            files.read(language.code + "/speeches.json"));
-        texts.files = files;
-        return texts;
-    }
-
     /** Fails when something in the lists leads nowhere, so that a broken update is never shown. */
     void check(Set<String> paths) throws JSONException {
         if (plays.isEmpty() || monologues.isEmpty()) {
             throw new JSONException("No texts: " + language.code);
         }
         for (Play play : plays) {
-            boolean good = !play.sections.isEmpty() && paths.contains(language.code + "/plays/" + play.slug + ".txt");
+            boolean good = !play.sections.isEmpty() && paths.contains(path(play));
             for (Pick pick : play.picks) {
                 good &= pick.monologue == null ? pick.section >= 0 && pick.section < play.sections.size()
                     : monologue(pick.monologue) != null;
@@ -105,7 +72,7 @@ final class ReadyTexts {
         }
         for (ShortScene scene : scenes) {
             Play play = scene.play == null ? null : play(scene.play);
-            if (scene.play == null ? !paths.contains(language.code + "/scenes/" + scene.id + ".txt")
+            if (scene.play == null ? !paths.contains(path(scene))
                 : play == null || scene.section < 0 || scene.section >= play.sections.size()) {
                 throw new JSONException("Not complete: " + scene.id);
             }
@@ -134,22 +101,14 @@ final class ReadyTexts {
         return new ReadyTexts(language, plays, scenes, monologues);
     }
 
-    /** The whole text of a play, the way the app reads it: headings, ROLE: line, (directions). */
-    String text(Play play) {
-        return file("plays/" + play.slug);
+    /** Where the whole text of a play is, the way the app reads it: headings, ROLE: line, (directions). */
+    String path(Play play) {
+        return language.code + "/plays/" + play.slug + ".txt";
     }
 
-    /** The text of a scene that is not part of a play here. */
-    String text(ShortScene scene) {
-        return file("scenes/" + scene.id);
-    }
-
-    private String file(String name) {
-        try {
-            return files.read(language.code + "/" + name + ".txt");
-        } catch (IOException error) {
-            throw new IllegalStateException("The ready text cannot be read: " + name, error);
-        }
+    /** Where the text of a scene is that is not part of a play here. */
+    String path(ShortScene scene) {
+        return language.code + "/scenes/" + scene.id + ".txt";
     }
 
     Play play(String slug) {
@@ -174,7 +133,10 @@ final class ReadyTexts {
         return ID_PREFIX + language.code + "-" + textId;
     }
 
-    /** The play whose copy in the library has this id, for its cover on the list; null for other texts. */
+    /**
+     * The play whose copy in the library has this id, for its author on the list; null for other texts
+     * and while the lists are not on the phone.
+     */
     static Play playOf(Context context, String libraryId) {
         if (libraryId == null || !libraryId.startsWith(ID_PREFIX)) {
             return null;
@@ -182,7 +144,8 @@ final class ReadyTexts {
         for (ScriptLanguage language : LANGUAGES) {
             String prefix = ID_PREFIX + language.code + "-";
             if (libraryId.startsWith(prefix)) {
-                return load(context, language).play(libraryId.substring(prefix.length()));
+                ReadyTexts texts = ReadyStore.get(context).texts(language);
+                return texts == null ? null : texts.play(libraryId.substring(prefix.length()));
             }
         }
         return null;

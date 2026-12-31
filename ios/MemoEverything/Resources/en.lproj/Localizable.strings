@@ -478,6 +478,7 @@
 "ready_clear" = "Clear the choices";
 "ready_comedy" = "Comedy";
 "ready_drama" = "Drama";
+"ready_failed" = "Couldn’t load the texts. Check your internet and try again.";
 "ready_few_actors" = "Few actors";
 "ready_for_man" = "Man";
 "ready_for_woman" = "Woman";
@@ -485,6 +486,7 @@
 "ready_how" = "How to play it";
 "ready_language" = "Language of the ready texts";
 "ready_learn" = "How to learn it";
+"ready_loading" = "Loading the texts…";
 "ready_men" = "Two men";
 "ready_mixed" = "Woman and man";
 "ready_monologues" = "Monologues";
