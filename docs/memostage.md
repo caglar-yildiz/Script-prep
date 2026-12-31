@@ -19,12 +19,14 @@ oradaki `src/` klasöründe; bu liste `dist/` içindeki yayımlanmış sayfalard
   okur ve bekler. Ses dosyaları sitenin `static/audio/{en,tr,it}/` klasöründe (her dilde bir sahne, Ece ile Mert ve karşılıkları).
 - Gizlilik, şartlar ve destek linkleri bu depodaki worker sayfalarına gider (`memo-studio.cayildiz01.workers.dev`); İtalyancası yok.
 
-Oyunlar, sahneler ve tiratlar artık uygulamanın **Hazır metin** sekmesinde de var (`app/src/main/assets/ready/`, Türkçe,
-İngilizce ve İtalyanca; öbür dillerde İngilizcesi görünür). iOS aynı dosyaları kullanır. Uygulamanın içindeki
-kopya `node tools/ready-texts/export.mjs ../memostage` ile üretilir. Uygulama açılınca (en çok altı saatte bir)
-`https://memostage.com/app/ready/index.json` dosyasına bakar; site daha yeniyse yalnızca değişen dosyaları indirir, hepsi tamamsa
-listeyi yeniler (`ReadyStore`). Siteden kaldırılan metin listeden de kalkar, kullanıcının kitaplığındaki kopyası kalır. İnternet ya da
-site dosyaları yoksa eldeki liste kullanılır. Isınma programları uygulamada yok; içerik oradan alınabilir. Telif durumu
+Oyunlar, sahneler ve tiratlar artık uygulamanın **Hazır metin** sekmesinde de var (Türkçe, İngilizce ve İtalyanca; öbür
+dillerde İngilizcesi görünür). Metinler uygulamanın içinde gelmez, siteden çekilir (`ReadyStore`): uygulama açılınca
+`https://memostage.com/app/ready/index.json` dosyasına ve o dilin listesine bakar, bir oyunun ya da sahnenin metnini de
+açılınca indirir. İnen dosyalar telefonda kalır; bir kez açılan metin internetsiz de çalışır. İlk açılışta internet yoksa liste
+yerine "Yeniden dene" düğmesi çıkar. Yalnızca değişen dosyalar yeniden iner ve her dosya özetiyle (SHA-256) denetlenir. Siteden
+kaldırılan metin listeden de kalkar, kullanıcının kitaplığındaki kopyası kalır. Site bu dosyaları vermezse uygulamada hazır metin
+olmaz; sitede `/app/ready/` adresini değiştirme. Testlerin okuduğu kopya (`app/src/test/resources/ready/`)
+`node tools/ready-texts/export.mjs ../memostage` ile yenilenir. Isınma programları uygulamada yok; içerik oradan alınabilir. Telif durumu
 her metnin altında "Kaynak" satırında yazar; kendi çevirilerimiz henüz bir oyuncunun sesli okumasından geçmedi.
 
 ## Türkçe (`/tr/`)

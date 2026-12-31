@@ -478,6 +478,7 @@
 "ready_clear" = "Seçimleri temizle";
 "ready_comedy" = "Komedi";
 "ready_drama" = "Dram";
+"ready_failed" = "Metinler yüklenemedi. İnternetini kontrol edip tekrar dene.";
 "ready_few_actors" = "Az kişi";
 "ready_for_man" = "Erkek";
 "ready_for_woman" = "Kadın";
@@ -485,6 +486,7 @@
 "ready_how" = "Nasıl oynanır";
 "ready_language" = "Hazır metinlerin dili";
 "ready_learn" = "Nasıl ezberlenir";
+"ready_loading" = "Metinler yükleniyor…";
 "ready_men" = "İki erkek";
 "ready_mixed" = "Kadın ve erkek";
 "ready_monologues" = "Tiratlar";

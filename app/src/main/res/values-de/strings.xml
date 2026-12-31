@@ -832,4 +832,6 @@
         <item quantity="one">%d Mitglied</item>
         <item quantity="other">%d Mitglieder</item>
     </plurals>
+    <string name="ready_loading">Texte werden geladen…</string>
+    <string name="ready_failed">Die Texte konnten nicht geladen werden. Prüfe deine Internetverbindung und versuch es noch einmal.</string>
 </resources>

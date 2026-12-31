@@ -840,4 +840,6 @@
         <item quantity="one">%d member</item>
         <item quantity="other">%d members</item>
     </plurals>
+    <string name="ready_loading">Loading the texts…</string>
+    <string name="ready_failed">Couldn’t load the texts. Check your internet and try again.</string>
 </resources>

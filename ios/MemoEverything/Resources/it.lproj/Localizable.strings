@@ -478,6 +478,7 @@
 "ready_clear" = "Cancella le scelte";
 "ready_comedy" = "Comico";
 "ready_drama" = "Drammatico";
+"ready_failed" = "Impossibile caricare i testi. Controlla la connessione e riprova.";
 "ready_few_actors" = "Pochi attori";
 "ready_for_man" = "Uomo";
 "ready_for_woman" = "Donna";
@@ -485,6 +486,7 @@
 "ready_how" = "Come recitarlo";
 "ready_language" = "Lingua dei testi pronti";
 "ready_learn" = "Come impararlo";
+"ready_loading" = "Caricamento dei testi…";
 "ready_men" = "Due uomini";
 "ready_mixed" = "Donna e uomo";
 "ready_monologues" = "Monologhi";

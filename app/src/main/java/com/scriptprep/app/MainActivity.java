@@ -457,7 +457,7 @@ public final class MainActivity extends Activity {
         ImportService.clearResult(this);
         // Subscriptions can change outside the app, for example a cancellation in Google Play.
         billing.connect();
-        ReadyStore.get(this).check(this);
+        ready.refresh();
         if (screen == Screen.REHEARSAL) {
             // Back on the rehearsal after Android recreated the app, or after the notification's
             // Stop: the service has to run again for the rehearsal to go on in the background.
@@ -1288,9 +1288,7 @@ public final class MainActivity extends Activity {
         if (tabOf(target) != null) {
             history.clear();
             ensembleReturn = null;
-            if (ReadyTexts.adoptNew(this)) {
-                ready.forget();
-            }
+            ready.adoptNew();
         } else {
             int earlier = history.indexOf(target);
             if (earlier >= 0) {
@@ -1454,6 +1452,23 @@ public final class MainActivity extends Activity {
             @Override
             public void render() {
                 MainActivity.this.render();
+            }
+
+            @Override
+            public void loaded() {
+                if (screen == Screen.HOME || screen == Screen.READY || screen == Screen.READY_ROLE) {
+                    MainActivity.this.render();
+                }
+            }
+
+            @Override
+            public boolean onPlay() {
+                return screen == Screen.READY_PLAY || screen == Screen.READY_ROLE;
+            }
+
+            @Override
+            public void notify(int message) {
+                notifyUser(message);
             }
 
             @Override

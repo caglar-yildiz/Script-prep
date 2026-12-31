@@ -478,6 +478,7 @@
 "ready_clear" = "Effacer les choix";
 "ready_comedy" = "Comédie";
 "ready_drama" = "Drame";
+"ready_failed" = "Impossible de charger les textes. Vérifie ta connexion et réessaie.";
 "ready_few_actors" = "Peu d’acteurs";
 "ready_for_man" = "Homme";
 "ready_for_woman" = "Femme";
@@ -485,6 +486,7 @@
 "ready_how" = "Comment le jouer";
 "ready_language" = "Langue des textes prêts";
 "ready_learn" = "Comment l’apprendre";
+"ready_loading" = "Chargement des textes…";
 "ready_men" = "Deux hommes";
 "ready_mixed" = "Femme et homme";
 "ready_monologues" = "Monologues";

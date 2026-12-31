@@ -35,15 +35,18 @@ final class ReadyViewModel: ObservableObject, AppFeature {
     @Published var peek = false
 
     private var loaded: [ScriptLanguage: ReadyTexts] = [:]
-    private static let checkedKey = "ready_checked"
-    private var checking = false
-    private lazy var store: ReadyStore? = {
-        guard let app = Bundle.main.url(forResource: "ready", withExtension: nil) else {
-            return nil
-        }
-        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return try? ReadyStore(app: app, folder: support.appendingPathComponent("ready"))
-    }()
+    /// The lists are being downloaded, or that did not work.
+    @Published private(set) var loading = false
+    @Published private(set) var failed = false
+    /// The same for the text of the open play or scene.
+    @Published private var textLoading = false
+    @Published private(set) var textFailed = false
+    /// What someone tapped before the text was there.
+    private var afterText: (() -> Void)?
+    /// Coming back to the app looks again after 15 minutes; a new start always looks.
+    private var checked: Date?
+    private let store = ReadyStore(folder: FileManager.default
+        .urls(for: .applicationSupportDirectory, in: .userDomainMask)[0].appendingPathComponent("ready"))
     private var parsed: (key: String, scene: ScriptScene)?
 
     // MARK: - The texts
@@ -57,7 +60,7 @@ final class ReadyViewModel: ObservableObject, AppFeature {
         return ReadyTexts.language(for: Strings.interfaceLanguage)
     }
 
-    /// The texts in the language they are shown in; nil only when the app's own files cannot be read.
+    /// The lists in the language they are shown in; nil while they are not on the phone yet.
     var texts: ReadyTexts? {
         load(language)
     }
@@ -66,26 +69,97 @@ final class ReadyViewModel: ObservableObject, AppFeature {
         if let texts = loaded[language] {
             return texts
         }
-        guard let texts = try? store?.texts(language) else {
+        guard let texts = store.texts(language) else {
             return nil
         }
         loaded[language] = texts
         return texts
     }
 
-    /// Looks for newer texts on memostage.com in the background, a few times a day at most.
-    func checkForNewTexts() {
-        let since = Date().timeIntervalSince1970 - defaults.double(forKey: Self.checkedKey)
-        guard let store, !checking, since < 0 || since > 6 * 60 * 60 else {
+    /// Gets the newest lists from memostage.com: when the app opens, and when a list is missing.
+    func refresh() {
+        let recent = checked.map { abs($0.timeIntervalSinceNow) < 15 * 60 } ?? false
+        guard !loading, texts == nil || !recent else {
             return
         }
-        checking = true
+        loading = true
+        failed = false
+        let wanted = language
         Task { @MainActor in
-            // Without a connection the texts stay as they are, and the next start looks again.
-            if (try? await store.refresh(Self.download)) != nil {
-                self.defaults.set(Date().timeIntervalSince1970, forKey: Self.checkedKey)
+            let worked = (try? await self.store.refresh(wanted, Self.download)) != nil
+            if worked {
+                self.checked = Date()
             }
-            self.checking = false
+            if self.texts == nil, self.store.adopt() {
+                self.loaded.removeAll()
+            }
+            self.loading = false
+            self.failed = !worked && wanted == self.language
+            if wanted != self.language, self.texts == nil {
+                self.refresh()
+            }
+        }
+    }
+
+    private var textPath: String? {
+        guard let texts else {
+            return nil
+        }
+        return play.map(texts.path(of:)) ?? scene.map(texts.path(of:))
+    }
+
+    /// Whether the text of the open play or scene is on the phone.
+    var hasText: Bool {
+        textPath.map(store.has) ?? false
+    }
+
+    func loadText() {
+        guard !textLoading, !hasText, let path = textPath else {
+            return
+        }
+        textLoading = true
+        textFailed = false
+        let wanted = language
+        Task { @MainActor in
+            try? await self.store.fetch(path, wanted, Self.download)
+            self.textLoading = false
+            let onPlay = self.screen == .readyPlay || self.screen == .readyRole
+            if path != self.textPath, onPlay, !self.hasText {
+                // Another text was opened meanwhile, and its page waits for its own.
+                self.loadText()
+                return
+            }
+            if !self.hasText, onPlay, self.store.adopt() {
+                // The site changed since the lists were read.
+                self.loaded.removeAll()
+                self.parsed = nil
+                self.play = self.texts?.play(self.play?.slug)
+                self.scene = self.texts?.scenes.first { $0.id == self.scene?.id }
+                if self.play == nil && self.scene == nil || self.section >= self.play?.sections.count ?? 1 {
+                    self.show(.ready)
+                    return
+                }
+            }
+            self.textFailed = !self.hasText
+            let then = self.afterText
+            self.afterText = nil
+            if onPlay, let then {
+                if self.textFailed {
+                    self.notifyKey("ready_failed")
+                } else {
+                    then()
+                }
+            }
+        }
+    }
+
+    /// Puts the open play in the library, once its text is there.
+    func add() {
+        if hasText {
+            start(.add, role: nil)
+        } else {
+            afterText = { self.start(.add, role: nil) }
+            loadText()
         }
     }
 
@@ -103,7 +177,9 @@ final class ReadyViewModel: ObservableObject, AppFeature {
 
     /// Shows texts that were downloaded meanwhile; only while no page of a ready text is open.
     func adoptNewTexts() {
-        guard store?.adopt() == true else {
+        // Opening a list without texts tries again by itself.
+        failed = false
+        guard store.adopt() else {
             return
         }
         loaded.removeAll()
@@ -142,8 +218,9 @@ final class ReadyViewModel: ObservableObject, AppFeature {
         }
     }
 
-    var counts: [Int] {
-        [texts?.plays.count ?? 0, texts?.scenes.count ?? 0, texts?.monologues.count ?? 0]
+    /// How many there are of each kind; nil while the lists are not on the phone.
+    var counts: [Int]? {
+        texts.map { [$0.plays.count, $0.scenes.count, $0.monologues.count] }
     }
 
     /// Opens the list on one kind, with nothing searched or filtered.
@@ -173,6 +250,8 @@ final class ReadyViewModel: ObservableObject, AppFeature {
             self.defaults.set(options[index].code, forKey: Self.languageKey)
             self.query = ""
             self.filters.removeAll()
+            self.failed = false
+            self.refresh()
             self.objectWillChange.send()
         }
     }
@@ -185,11 +264,15 @@ final class ReadyViewModel: ObservableObject, AppFeature {
         role = nil
         section = -1
         openAct = -1
+        textFailed = false
+        afterText = nil
         show(.readyPlay)
     }
 
     func open(_ value: ReadyTexts.ShortScene) {
         role = nil
+        textFailed = false
+        afterText = nil
         if let slug = value.play, let whole = texts?.play(slug) {
             play = whole
             scene = nil
@@ -246,17 +329,14 @@ final class ReadyViewModel: ObservableObject, AppFeature {
     // MARK: - Picking a role
 
     private var openText: String {
-        guard let texts else {
-            return ""
-        }
-        if let play {
-            return (try? texts.text(of: play)) ?? ""
-        }
-        return scene.flatMap { try? texts.text(of: $0) } ?? ""
+        textPath.flatMap(store.text) ?? ""
     }
 
     /// The part of the open play or scene that will be rehearsed, as the rehearsal reads it.
     var target: ScriptScene {
+        guard hasText else {
+            return .empty
+        }
         let key = language.code + "/" + (play?.slug ?? "") + "/" + (scene?.id ?? "")
         if parsed?.key != key {
             parsed = (key, ScriptScene.parse(openText))
@@ -355,7 +435,7 @@ final class ReadyViewModel: ObservableObject, AppFeature {
         let category: TextCategory
         let language: ScriptLanguage
         let section: Int
-        /// How many scenes the text has as it comes with the app.
+        /// How many scenes the text has on the site.
         let sections: Int
         let role: String?
     }

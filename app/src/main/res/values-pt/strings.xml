@@ -847,4 +847,6 @@
         <item quantity="many">%d membros</item>
         <item quantity="other">%d membros</item>
     </plurals>
+    <string name="ready_loading">Carregando os textos…</string>
+    <string name="ready_failed">Não foi possível carregar os textos. Confira sua internet e tente de novo.</string>
 </resources>

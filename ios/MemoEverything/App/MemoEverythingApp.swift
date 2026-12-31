@@ -30,7 +30,14 @@ private func openDemoScreen() {
         return
     }
     let model = AppViewModel.shared
-    switch arguments[index + 1] {
+    let screen = arguments[index + 1]
+    if ["play", "role", "monologue", "memorize"].contains(screen), model.ready.texts == nil {
+        // These show a ready text, which comes from the site first.
+        model.show(.ready)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5, execute: openDemoScreen)
+        return
+    }
+    switch screen {
     case "library":
         model.library.put(id: "demo", title: L("sample_title"), text: L("sample_script"), category: .roleRehearsal,
                           language: Strings.interfaceLanguage)

@@ -15,9 +15,9 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-/** The ready texts in the assets, read the way the app reads them. */
+/** A copy of the site's ready texts, read the way the app reads them. */
 public class ReadyTextsTest {
-    private static final Path ROOT = Paths.get("src/main/assets/ready");
+    private static final Path ROOT = Paths.get("src/test/resources/ready");
 
     private static String read(String path) throws Exception {
         return new String(Files.readAllBytes(ROOT.resolve(path)), StandardCharsets.UTF_8);

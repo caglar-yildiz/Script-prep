@@ -832,4 +832,6 @@
         <item quantity="one">%d üye</item>
         <item quantity="other">%d üye</item>
     </plurals>
+    <string name="ready_loading">Metinler yükleniyor…</string>
+    <string name="ready_failed">Metinler yüklenemedi. İnternetini kontrol edip tekrar dene.</string>
 </resources>

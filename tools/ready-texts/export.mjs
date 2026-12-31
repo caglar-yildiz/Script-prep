@@ -1,9 +1,9 @@
-// Renews the copy of the memostage.com texts inside the apps (the iPhone app takes the same folder, see ios/project.yml):
+// Renews the copy of the memostage.com texts that the tests of both apps read. The apps themselves download the texts from the site:
 //   node tools/ready-texts/export.mjs ../memostage
-// The site's own tool writes them, the same one that makes the files the installed apps download (ReadyStore).
+// The site's own tool writes them, the same one that makes the files the apps download (ReadyStore).
 import { execFileSync } from 'node:child_process';
 import { join, resolve } from 'node:path';
 
 const site = resolve(process.argv[2] ?? join(import.meta.dirname, '../../../memostage'));
-const out = resolve(import.meta.dirname, '../../app/src/main/assets/ready');
+const out = resolve(import.meta.dirname, '../../app/src/test/resources/ready');
 execFileSync(process.execPath, [join(site, 'tools/app-texts/export.mjs'), site, out], { stdio: 'inherit' });

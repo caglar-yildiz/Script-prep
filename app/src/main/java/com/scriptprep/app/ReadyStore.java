@@ -1,6 +1,9 @@
 package com.scriptprep.app;
 
 import android.content.Context;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 
 import org.json.JSONException;
@@ -17,58 +20,32 @@ import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.function.Consumer;
 import java.util.regex.Pattern;
 
 /**
- * Where the ready texts are read from: the files that come with the app, and on top of them what
- * memostage.com has changed since. index.json names every file with its SHA-256, so only changed
- * files are downloaded, and nothing is used before all of them are there and can be read. Without a
- * connection, or when anything is wrong, the texts stay as they are.
+ * The ready texts of memostage.com. None of them come with the app: the lists of a language are
+ * downloaded when the app opens, and the text of a play or a scene when someone opens it. All of it
+ * stays on the phone, so what was opened once also works without a connection. index.json names
+ * every file with its SHA-256: a file is only downloaded when it changed, and only used when it is
+ * the one of the index.
  */
 final class ReadyStore {
-    /** The files that come with the app. */
-    interface Files {
-        InputStream open(String path) throws IOException;
-    }
-
     /** Gets a file of the site; fails when it is longer than the limit. */
     interface Site {
         byte[] get(String path, int limit) throws IOException;
     }
 
-    /** One complete set of texts. It stays readable until the app starts again, also after an update. */
-    static final class Texts {
-        private final Files app;
-        private final File folder;
-        private final Index own;
-        private final Index index;
-
-        private Texts(Files app, File folder, Index own, Index index) {
-            this.app = app;
-            this.folder = folder;
-            this.own = own;
-            this.index = index;
-        }
-
-        String read(String path) throws IOException {
-            String hash = index.files.get(path);
-            if (hash == null) {
-                throw new IOException("No such ready text: " + path);
-            }
-            boolean ours = hash.equals(own.files.get(path));
-            try (InputStream input = ours ? app.open(path) : new FileInputStream(new File(folder, hash))) {
-                return new String(bytes(input, LARGEST_FILE), StandardCharsets.UTF_8);
-            }
-        }
-    }
-
-    private static final class Index {
+    /** What the site has: the hash of every file by its path. */
+    static final class Index {
         final long made;
         final Map<String, String> files = new HashMap<>();
 
@@ -96,148 +73,228 @@ final class ReadyStore {
     private static final Pattern PATH = Pattern.compile("[a-z]{2}/(catalog\\.json|speeches\\.json|(plays|scenes)/[a-z0-9-]+\\.txt)");
     private static final Pattern HASH = Pattern.compile("[0-9a-f]{64}");
     private static final int LARGEST_FILE = 8 << 20;
-    private static final long CHECK_EVERY = 6 * 60 * 60 * 1000L;
-    private static final String CHECKED_PREFERENCE = "ready_checked";
+    /** Coming back to the app looks again after this long; a new start always looks. */
+    private static final long CHECK_EVERY = 15 * 60 * 1000L;
     private static ReadyStore instance;
 
-    private final Files app;
     private final File folder;
-    private final Index own;
-    private final AtomicBoolean checking = new AtomicBoolean();
-    private Texts current;
-    private Texts next;
+    /** One thing at a time, so two downloads never work on the same files. */
+    private final ExecutorService worker = Executors.newSingleThreadExecutor(task -> new Thread(task, "ready-texts"));
+    private final Map<ScriptLanguage, ReadyTexts> loaded = new EnumMap<>(ScriptLanguage.class);
+    /** Null until the first download. */
+    private Index current;
+    private Index next;
+    private long checked = -CHECK_EVERY;
 
     static synchronized ReadyStore get(Context context) {
         if (instance == null) {
-            Context application = context.getApplicationContext();
-            instance = new ReadyStore(path -> application.getAssets().open("ready/" + path),
-                new File(application.getNoBackupFilesDir(), "ready"));
+            instance = new ReadyStore(new File(context.getApplicationContext().getNoBackupFilesDir(), "ready"));
         }
         return instance;
     }
 
-    ReadyStore(Files app, File folder) {
-        this.app = app;
+    ReadyStore(File folder) {
         this.folder = folder;
-        try (InputStream input = app.open(INDEX)) {
-            own = new Index(bytes(input, LARGEST_FILE));
+        try (InputStream input = new FileInputStream(new File(folder, INDEX))) {
+            current = new Index(bytes(input, LARGEST_FILE));
         } catch (IOException | JSONException error) {
-            throw new IllegalStateException("The ready texts of this build are broken", error);
+            current = null;
         }
-        Index saved = saved();
-        current = new Texts(app, folder, own, saved == null ? own : saved);
-        clean(saved);
+        clean();
     }
 
-    /** What was downloaded earlier, when it is newer than what came with the app and still complete. */
-    private Index saved() {
-        File file = new File(folder, INDEX);
-        if (!file.exists()) {
-            return null;
-        }
-        try (InputStream input = new FileInputStream(file)) {
-            Index index = new Index(bytes(input, LARGEST_FILE));
-            return index.made > own.made && missing(index).isEmpty() ? index : null;
-        } catch (IOException | JSONException error) {
-            return null;
-        }
-    }
-
-    /** The files of an index that are neither in the app nor downloaded: path to hash. */
-    private Map<String, String> missing(Index index) {
-        Map<String, String> missing = new HashMap<>();
-        for (Map.Entry<String, String> file : index.files.entrySet()) {
-            if (!file.getValue().equals(own.files.get(file.getKey())) && !new File(folder, file.getValue()).exists()) {
-                missing.put(file.getKey(), file.getValue());
-            }
-        }
-        return missing;
-    }
-
-    /** Deletes what the texts in use do not need; files of an unfinished download only cost a new download. */
-    private void clean(Index index) {
+    /** Deletes what the texts in use do not have any more. */
+    private void clean() {
         File[] files = folder.listFiles();
         if (files == null) {
             return;
         }
         Set<String> used = new HashSet<>();
-        if (index != null) {
-            used.addAll(index.files.values());
+        if (current != null) {
+            used.addAll(current.files.values());
             used.add(INDEX);
         }
         for (File file : files) {
-            // A complete file may belong to a download that goes on now, so it stays while that is recent.
-            boolean recent = System.currentTimeMillis() - file.lastModified() < 7 * 24 * 60 * 60 * 1000L;
-            if (!used.contains(file.getName()) && !(recent && HASH.matcher(file.getName()).matches())) {
+            if (!used.contains(file.getName())) {
                 file.delete();
             }
         }
     }
 
-    synchronized Texts texts() {
-        return current;
+    /** The lists of a language, or null while they are not on the phone. */
+    synchronized ReadyTexts texts(ScriptLanguage language) {
+        ReadyTexts texts = loaded.get(language);
+        if (texts == null && current != null && has(current, catalog(language)) && has(current, speeches(language))) {
+            try {
+                texts = read(language, current);
+                loaded.put(language, texts);
+            } catch (IOException | JSONException error) {
+                // A damaged file: without it the lists are downloaded again.
+                file(current, catalog(language)).delete();
+                file(current, speeches(language)).delete();
+            }
+        }
+        return texts;
     }
 
-    /** Starts using texts that were downloaded meanwhile. True when there were any. */
+    private ReadyTexts read(ScriptLanguage language, Index index) throws IOException, JSONException {
+        return ReadyTexts.parse(language, read(index, catalog(language)), read(index, speeches(language)));
+    }
+
+    /** Whether the text of a play or a scene is on the phone. */
+    synchronized boolean has(String path) {
+        return current != null && has(current, path);
+    }
+
+    /** The text of a play or a scene, or null while it is not on the phone. */
+    synchronized String text(String path) {
+        try {
+            return has(path) ? read(current, path) : null;
+        } catch (IOException error) {
+            return null;
+        }
+    }
+
+    /** Starts using lists that were downloaded meanwhile. True when there were any. */
     synchronized boolean adopt() {
         if (next == null) {
             return false;
         }
         current = next;
         next = null;
+        loaded.clear();
         return true;
     }
 
-    /** Looks for newer texts on the site in the background, a few times a day at most. */
-    void check(Context context) {
-        android.content.SharedPreferences preferences = context.getSharedPreferences("script_prep", Context.MODE_PRIVATE);
-        long now = System.currentTimeMillis();
-        long since = now - preferences.getLong(CHECKED_PREFERENCE, 0);
-        if (since >= 0 && since < CHECK_EVERY || !checking.compareAndSet(false, true)) {
-            return;
-        }
-        new Thread(() -> {
-            try {
-                refresh(ReadyStore::download);
-                preferences.edit().putLong(CHECKED_PREFERENCE, now).apply();
-            } catch (IOException | JSONException | RuntimeException error) {
-                Log.i("ReadyStore", "The ready texts stay as they are", error);
-            } finally {
-                checking.set(false);
-            }
-        }, "ready-texts").start();
+    /** Whether the site was looked at only a moment ago. */
+    synchronized boolean recent() {
+        return SystemClock.elapsedRealtime() - checked < CHECK_EVERY;
     }
 
-    /** Downloads what is new. The texts in use only change with the next {@link #adopt}. */
-    boolean refresh(Site site) throws IOException, JSONException {
+    /** Downloads the newest lists in the background; {@code done} hears on the main thread whether that worked. */
+    void update(ScriptLanguage language, Consumer<Boolean> done) {
+        run(() -> {
+            refresh(ReadyStore::download, language);
+            synchronized (this) {
+                checked = SystemClock.elapsedRealtime();
+            }
+        }, done);
+    }
+
+    /** Downloads the text of a play or a scene in the background. */
+    void fetch(ScriptLanguage language, String path, Consumer<Boolean> done) {
+        run(() -> fetch(ReadyStore::download, language, path), done);
+    }
+
+    private interface Task {
+        void run() throws IOException, JSONException;
+    }
+
+    private void run(Task task, Consumer<Boolean> done) {
+        worker.execute(() -> {
+            boolean worked = false;
+            try {
+                task.run();
+                worked = true;
+            } catch (IOException | JSONException | RuntimeException error) {
+                Log.i("ReadyStore", "The ready texts could not be downloaded", error);
+            }
+            boolean result = worked;
+            new Handler(Looper.getMainLooper()).post(() -> done.accept(result));
+        });
+    }
+
+    /**
+     * Downloads what is new in the lists of a language, and of the others that are on the phone. Lists
+     * in use only change with the next {@link #adopt}. True when there is something to adopt.
+     */
+    boolean refresh(Site site, ScriptLanguage language) throws IOException, JSONException {
         byte[] data = site.get(INDEX, LARGEST_FILE);
         Index index = new Index(data);
-        long made;
+        Index known;
+        Set<ScriptLanguage> languages = new HashSet<>(Set.of(language));
         synchronized (this) {
-            made = (next == null ? current : next).index.made;
-        }
-        if (index.made <= made) {
-            return false;
+            known = next == null ? current : next;
+            for (ScriptLanguage other : ReadyTexts.LANGUAGES) {
+                if (known != null && has(known, catalog(other)) && has(known, speeches(other))) {
+                    languages.add(other);
+                }
+            }
         }
         if (!folder.isDirectory() && !folder.mkdirs()) {
             throw new IOException("No folder for the ready texts");
         }
-        for (Map.Entry<String, String> file : missing(index).entrySet()) {
-            byte[] content = site.get(file.getKey(), LARGEST_FILE);
-            if (!hash(content).equals(file.getValue())) {
-                throw new IOException("Not the file of the index: " + file.getKey());
-            }
-            save(content, file.getValue());
+        for (ScriptLanguage wanted : languages) {
+            get(site, index, catalog(wanted));
+            get(site, index, speeches(wanted));
+            read(wanted, index).check(index.files.keySet());
         }
-        Texts texts = new Texts(app, folder, own, index);
-        for (ScriptLanguage language : ReadyTexts.LANGUAGES) {
-            ReadyTexts.read(language, texts).check(index.files.keySet());
+        // The site is always right, also when it went back to an earlier version.
+        if (known != null && known.files.equals(index.files)) {
+            return false;
         }
         save(data, INDEX);
         synchronized (this) {
-            next = texts;
+            next = index;
         }
         return true;
+    }
+
+    /** Downloads one text. When the site changed since the lists were read, the new lists come along to adopt. */
+    void fetch(Site site, ScriptLanguage language, String path) throws IOException, JSONException {
+        Index index;
+        synchronized (this) {
+            index = current;
+        }
+        try {
+            if (index == null) {
+                throw new IOException("No lists yet");
+            }
+            get(site, index, path);
+        } catch (IOException error) {
+            refresh(site, language);
+            synchronized (this) {
+                index = next == null ? current : next;
+            }
+            get(site, index, path);
+        }
+    }
+
+    private void get(Site site, Index index, String path) throws IOException {
+        String hash = index.files.get(path);
+        if (hash == null) {
+            throw new IOException("No such ready text: " + path);
+        }
+        if (has(index, path)) {
+            return;
+        }
+        byte[] content = site.get(path, LARGEST_FILE);
+        if (!hash(content).equals(hash)) {
+            throw new IOException("Not the file of the index: " + path);
+        }
+        save(content, hash);
+    }
+
+    private static String catalog(ScriptLanguage language) {
+        return language.code + "/catalog.json";
+    }
+
+    private static String speeches(ScriptLanguage language) {
+        return language.code + "/speeches.json";
+    }
+
+    private File file(Index index, String path) {
+        return new File(folder, String.valueOf(index.files.get(path)));
+    }
+
+    private boolean has(Index index, String path) {
+        return file(index, path).isFile();
+    }
+
+    private String read(Index index, String path) throws IOException {
+        try (InputStream input = new FileInputStream(file(index, path))) {
+            return new String(bytes(input, LARGEST_FILE), StandardCharsets.UTF_8);
+        }
     }
 
     private void save(byte[] content, String name) throws IOException {

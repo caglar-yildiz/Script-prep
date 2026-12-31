@@ -2,7 +2,7 @@ import Foundation
 import XCTest
 @testable import MemoCore
 
-/// The texts that come with the app, and newer ones from the site on top of them.
+/// The ready texts are downloaded from the site, kept on the phone and renewed when the site changes.
 final class ReadyStoreTests: XCTestCase {
     private var root: URL!
     private var downloaded: [String] = []
@@ -10,11 +10,6 @@ final class ReadyStoreTests: XCTestCase {
     override func setUpWithError() throws {
         root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
         downloaded = []
-        for (path, data) in try files(100, "Old words.") {
-            let file = root.appendingPathComponent("app/" + path)
-            try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
-            try data.write(to: file)
-        }
     }
 
     override func tearDown() {
@@ -34,12 +29,12 @@ final class ReadyStoreTests: XCTestCase {
         let other = made == 100 ? "gone" : "new"
         for language in ["tr", "en", "it"] {
             let section: [String: Any] = ["act": 1, "number": 1, "lines": 1, "cast": ["ANNA"]]
-            let plays = ["play", other].map { ["slug": $0, "title": $0, "sections": [section]] as [String: Any] }
+            let plays = ["play", other].map { ["slug": $0, "title": $0 + language, "sections": [section]] as [String: Any] }
             for slug in ["play", other] {
                 files["\(language)/plays/\(slug).txt"] = Data("ANNA: \(slug == "play" ? words : slug)".utf8)
             }
             files["\(language)/catalog.json"] = try json(["plays": plays, "scenes": [Any]()] as [String: Any])
-            files["\(language)/speeches.json"] = try json([["id": "speech", "title": "Speech", "parts": [["lines": ["Line"]]]] as [String: Any]])
+            files["\(language)/speeches.json"] = try json([["id": "speech", "title": "Speech " + language, "parts": [["lines": ["Line"]]]] as [String: Any]])
         }
         return try indexed(files, made)
     }
@@ -55,12 +50,13 @@ final class ReadyStoreTests: XCTestCase {
         try JSONSerialization.data(withJSONObject: value, options: .sortedKeys)
     }
 
-    private func start() throws -> ReadyStore {
-        try ReadyStore(app: root.appendingPathComponent("app"), folder: root.appendingPathComponent("new"), hash: Self.hash)
+    /// The app as it starts, with what it downloaded before.
+    private func start() -> ReadyStore {
+        ReadyStore(folder: root, hash: Self.hash)
     }
 
-    private func refresh(_ store: ReadyStore, _ files: [String: Data]) async throws -> Bool {
-        try await store.refresh { path in
+    private func site(_ files: [String: Data]) -> ReadyStore.Site {
+        { path in
             self.downloaded.append(path)
             guard let data = files[path] else {
                 throw URLError(.fileDoesNotExist)
@@ -69,89 +65,148 @@ final class ReadyStoreTests: XCTestCase {
         }
     }
 
-    private func words(_ store: ReadyStore) throws -> String {
-        let texts = try store.texts(.turkish)
-        return try texts.text(of: try XCTUnwrap(texts.play("play")))
+    private static let play = "tr/plays/play.txt"
+    private static let gone = "tr/plays/gone.txt"
+
+    /// A phone that has the old lists and one old play.
+    private func used() async throws -> ReadyStore {
+        let store = start()
+        let old = try files(100, "Old words.")
+        try await store.refresh(.turkish, site(old))
+        XCTAssertTrue(store.adopt())
+        try await store.fetch(Self.play, .turkish, site(old))
+        downloaded = []
+        return store
     }
 
-    func testNewerTextsAreUsedAfterAdoptingAndAfterTheNextStart() async throws {
-        let store = try start()
-        let open = try store.texts(.turkish)
-        let changed = try await refresh(store, try files(200, "New words."))
+    func testTheFirstStartGetsOnlyTheListsOfTheLanguage() async throws {
+        let store = start()
+        let old = try files(100, "Old words.")
+        XCTAssertNil(store.texts(.turkish))
+        let first = try await store.refresh(.turkish, site(old))
+        XCTAssertTrue(first)
+        XCTAssertEqual(downloaded, ["index.json", "tr/catalog.json", "tr/speeches.json"])
+        XCTAssertTrue(store.adopt())
+        XCTAssertEqual(store.texts(.turkish)?.plays.count, 2)
+        XCTAssertNil(store.texts(.english))
+        // Another language is picked: nothing new on the site, but its lists come along.
+        let second = try await store.refresh(.english, site(old))
+        XCTAssertFalse(second)
+        XCTAssertEqual(store.texts(.english)?.plays.count, 2)
+    }
+
+    func testATextIsDownloadedOnceAndStaysWithoutAConnection() async throws {
+        let store = try await used()
+        XCTAssertEqual(store.text(Self.play), "ANNA: Old words.")
+        XCTAssertNil(store.text(Self.gone))
+        try await store.fetch(Self.play, .turkish, site(try files(100, "Old words.")))
+        XCTAssertEqual(downloaded, [])
+
+        let offline = start()
+        await assertRefused { try await offline.refresh(.turkish, self.site([:])) }
+        XCTAssertEqual(offline.texts(.turkish)?.plays.count, 2)
+        XCTAssertEqual(offline.text(Self.play), "ANNA: Old words.")
+        await assertRefused { try await offline.fetch(Self.gone, .turkish, self.site([:])) }
+        XCTAssertNil(offline.text(Self.gone))
+    }
+
+    func testNewerListsAreUsedAfterAdoptingAndAfterTheNextStart() async throws {
+        let store = try await used()
+        let changed = try await store.refresh(.turkish, site(try files(200, "New words.")))
         XCTAssertTrue(changed)
-        XCTAssertEqual(try words(store), "ANNA: Old words.")
+        XCTAssertNil(store.texts(.turkish)?.play("new"))
+        XCTAssertEqual(store.text(Self.play), "ANNA: Old words.")
         XCTAssertTrue(store.adopt())
         XCTAssertFalse(store.adopt())
-        XCTAssertEqual(try words(store), "ANNA: New words.")
-        // A list that was open before still reads its own texts.
-        XCTAssertEqual(try open.text(of: try XCTUnwrap(open.play("gone"))), "ANNA: gone")
-
-        let again = try start()
-        XCTAssertEqual(try words(again), "ANNA: New words.")
-        XCTAssertNil(try again.texts(.turkish).play("gone"))
+        for now in [store, start()] {
+            XCTAssertNil(now.texts(.turkish)?.play("gone"))
+            XCTAssertNotNil(now.texts(.turkish)?.play("new"))
+            // The changed text is not the one on the phone any more.
+            XCTAssertFalse(now.has(Self.play))
+        }
     }
 
-    func testOnlyChangedFilesAreDownloaded() async throws {
-        let store = try start()
-        _ = try await refresh(store, try files(200, "Old words."))
-        XCTAssertFalse(downloaded.contains("tr/plays/play.txt"))
-        XCTAssertFalse(downloaded.contains("tr/speeches.json"))
-        XCTAssertTrue(downloaded.contains("tr/plays/new.txt"))
+    func testOnlyWhatChangedIsDownloadedAgain() async throws {
+        let store = try await used()
+        try await store.refresh(.turkish, site(try files(200, "Old words.")))
+        XCTAssertEqual(downloaded, ["index.json", "tr/catalog.json"])
+        XCTAssertTrue(store.adopt())
+        XCTAssertEqual(store.text(Self.play), "ANNA: Old words.")
         downloaded = []
-        let changed = try await refresh(store, try files(200, "Old words."))
-        XCTAssertFalse(changed)
+        let again = try await store.refresh(.turkish, site(try files(200, "Old words.")))
+        XCTAssertFalse(again)
         XCTAssertEqual(downloaded, ["index.json"])
     }
 
-    func testAnUnfinishedDownloadChangesNothing() async throws {
-        let store = try start()
-        var partly = try files(200, "New words.")
-        partly["it/plays/new.txt"] = nil
-        await assertRefused(store, partly)
-        XCTAssertEqual(try words(try start()), "ANNA: Old words.")
-        let later = try start()
-        let changed = try await refresh(later, try files(200, "New words."))
-        XCTAssertTrue(changed)
-        XCTAssertTrue(later.adopt())
-        XCTAssertEqual(try words(later), "ANNA: New words.")
+    func testTheListsOfEveryLanguageInUseAreRenewed() async throws {
+        let store = try await used()
+        try await store.refresh(.italian, site(try files(100, "Old words.")))
+        try await store.refresh(.turkish, site(try files(200, "New words.")))
+        XCTAssertTrue(store.adopt())
+        XCTAssertNotNil(store.texts(.italian)?.play("new"))
+        XCTAssertNil(store.texts(.english))
+    }
+
+    func testATextThatChangedSinceTheListsWereReadBringsTheNewLists() async throws {
+        let store = try await used()
+        var changed = try files(200, "New words.")
+        changed[Self.gone] = Data("ANNA: changed".utf8)
+        changed["tr/catalog.json"] = try files(100, "Old words.")["tr/catalog.json"]
+        try await store.fetch(Self.gone, .turkish, site(try indexed(changed, 200)))
+        XCTAssertNil(store.text(Self.gone))
+        XCTAssertTrue(store.adopt())
+        XCTAssertEqual(store.text(Self.gone), "ANNA: changed")
     }
 
     func testBrokenTextsAreNeverUsed() async throws {
+        _ = try await used()
         let good = try files(200, "New words.")
         var wrongFile = good
-        wrongFile["tr/plays/play.txt"] = Data("<html>".utf8)
+        wrongFile["tr/catalog.json"] = Data("<html>".utf8)
         var withoutPlay = good
         withoutPlay["tr/plays/new.txt"] = nil
         var outside = good
         outside["../outside.txt"] = Data("x".utf8)
         for bad in [wrongFile, try indexed(good, 200, format: 2), try indexed(withoutPlay, 200), try indexed(outside, 200),
                     ["index.json": Data("<html>".utf8)]] {
-            await assertRefused(try start(), bad)
+            let store = start()
+            await assertRefused { try await store.refresh(.turkish, self.site(bad)) }
+            XCTAssertFalse(store.adopt())
+            XCTAssertEqual(store.text(Self.play), "ANNA: Old words.")
         }
+        var wrongText = try files(100, "Old words.")
+        wrongText[Self.gone] = Data("<html>".utf8)
+        let store = start()
+        let bad = wrongText
+        await assertRefused { try await store.fetch(Self.gone, .turkish, self.site(bad)) }
+        XCTAssertNil(store.text(Self.gone))
     }
 
-    private func assertRefused(_ store: ReadyStore, _ files: [String: Data], line: UInt = #line) async {
+    private func assertRefused(line: UInt = #line, _ download: () async throws -> Any) async {
         do {
-            _ = try await refresh(store, files)
+            _ = try await download()
             XCTFail("Used broken texts", line: line)
-        } catch {
-            XCTAssertFalse(store.adopt(), line: line)
-        }
+        } catch {}
     }
 
-    func testAnUpdateOfTheAppReplacesOlderDownloads() async throws {
-        _ = try await refresh(try start(), try files(200, "New words."))
-        for (path, data) in try files(300, "Newest words.") {
-            try data.write(to: root.appendingPathComponent("app/" + path))
-        }
-        XCTAssertEqual(try words(try start()), "ANNA: Newest words.")
-        XCTAssertFalse(FileManager.default.fileExists(atPath: root.appendingPathComponent("new/index.json").path))
+    func testDamagedListsAreDownloadedAgain() async throws {
+        _ = try await used()
+        let old = try files(100, "Old words.")
+        let catalog = root.appendingPathComponent(Self.hash(try XCTUnwrap(old["tr/catalog.json"])))
+        try Data("{".utf8).write(to: catalog)
+        let store = start()
+        XCTAssertNil(store.texts(.turkish))
+        try await store.refresh(.turkish, site(old))
+        XCTAssertEqual(store.texts(.turkish)?.plays.count, 2)
     }
 
-    func testALostDownloadFallsBackToTheApp() async throws {
-        _ = try await refresh(try start(), try files(200, "New words."))
-        try FileManager.default.removeItem(at: root.appendingPathComponent("new/" + Self.hash(Data("ANNA: New words.".utf8))))
-        XCTAssertEqual(try words(try start()), "ANNA: Old words.")
+    func testTextsTheSiteNoLongerHasAreDeletedAtTheNextStart() async throws {
+        let store = try await used()
+        let play = root.appendingPathComponent(Self.hash(Data("ANNA: Old words.".utf8)))
+        XCTAssertTrue(FileManager.default.fileExists(atPath: play.path))
+        try await store.refresh(.turkish, site(try files(200, "New words.")))
+        _ = start()
+        XCTAssertFalse(FileManager.default.fileExists(atPath: play.path))
     }
 
     #if canImport(CryptoKit)

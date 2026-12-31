@@ -175,7 +175,9 @@ struct KindTiles: View {
                 let shape = RoundedRectangle(cornerRadius: 18, style: .continuous)
                 Button(action: { model.ready.openList(kind) }) {
                     VStack(spacing: 0) {
-                        Text(String(counts[index])).font(.app(20, .bold))
+                        if let counts {
+                            Text(String(counts[index])).font(.app(20, .bold))
+                        }
                         Text(ReadyViewModel.kindName(kind)).font(.app(14, .medium)).lineLimit(1).minimumScaleFactor(0.8)
                     }
                     .foregroundColor(color)
@@ -186,7 +188,7 @@ struct KindTiles: View {
                     .contentShape(shape)
                 }
                 .buttonStyle(PressStyle(shape: ErasedShape(shape), tint: Color.black.opacity(0.13)))
-                .accessibilityLabel(ReadyViewModel.kindName(kind) + ", \(counts[index])")
+                .accessibilityLabel(ReadyViewModel.kindName(kind) + (counts.map { ", \($0[index])" } ?? ""))
             }
         }
     }

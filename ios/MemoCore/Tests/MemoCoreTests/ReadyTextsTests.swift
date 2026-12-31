@@ -2,11 +2,15 @@ import Foundation
 import XCTest
 @testable import MemoCore
 
-/// The ready texts both apps ship, read the way the iPhone app reads them.
+/// A copy of the site's ready texts, read the way the iPhone app reads them.
 final class ReadyTextsTests: XCTestCase {
     private static let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
         .deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
-        .appendingPathComponent("app/src/main/assets/ready")
+        .appendingPathComponent("app/src/test/resources/ready")
+
+    private func text(_ path: String) throws -> String {
+        String(decoding: try Data(contentsOf: Self.root.appendingPathComponent(path)), as: UTF8.self)
+    }
 
     private func load(_ language: ScriptLanguage) throws -> ReadyTexts {
         try ReadyTexts(language: language) { try Data(contentsOf: Self.root.appendingPathComponent($0)) }
@@ -17,7 +21,7 @@ final class ReadyTextsTests: XCTestCase {
             let texts = try load(language)
             XCTAssertFalse(texts.plays.isEmpty)
             for play in texts.plays {
-                let scene = ScriptScene.parse(try texts.text(of: play))
+                let scene = ScriptScene.parse(try text(texts.path(of: play)))
                 XCTAssertEqual(scene.sections.count, play.sections.count, play.slug)
                 guard scene.sections.count == play.sections.count else {
                     continue
@@ -38,7 +42,7 @@ final class ReadyTextsTests: XCTestCase {
                 if let slug = scene.play {
                     XCTAssertEqual(texts.play(slug)?.sections[scene.section].lines, scene.lines, scene.id)
                 } else {
-                    let parsed = ScriptScene.parse(try texts.text(of: scene))
+                    let parsed = ScriptScene.parse(try text(texts.path(of: scene)))
                     XCTAssertEqual(parsed.lines.count, scene.lines, scene.id)
                     XCTAssertEqual(parsed.roles, scene.cast, scene.id)
                 }

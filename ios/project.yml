@@ -36,10 +36,7 @@ targets:
       # The privacy manifest must be copied into the app; listed on its own so it always is.
       - path: MemoEverything/PrivacyInfo.xcprivacy
         buildPhase: resources
-      # The ready plays, scenes and monologues and the typefaces are shared with the Android app.
-      - path: ../app/src/main/assets/ready
-        type: folder
-        buildPhase: resources
+      # The typefaces are shared with the Android app.
       - path: ../app/src/main/assets/fonts
         type: folder
         buildPhase: resources

@@ -13,7 +13,6 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TemporaryFolder;
 
-import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -22,17 +21,15 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
-/** The texts that come with the app, and newer ones from the site on top of them. */
+/** The ready texts are downloaded from the site, kept on the phone and renewed when the site changes. */
 public class ReadyStoreTest {
     @Rule
     public final TemporaryFolder folder = new TemporaryFolder();
 
-    private final Map<String, byte[]> app = files(100, "Old words.");
+    private final Map<String, byte[]> old = files(100, "Old words.");
     private final List<String> downloaded = new ArrayList<>();
 
     public ReadyStoreTest() throws JSONException {}
@@ -44,12 +41,12 @@ public class ReadyStoreTest {
         for (String language : List.of("tr", "en", "it")) {
             JSONArray plays = new JSONArray();
             for (String slug : List.of("play", other)) {
-                plays.put(new JSONObject().put("slug", slug).put("title", slug).put("sections", new JSONArray()
+                plays.put(new JSONObject().put("slug", slug).put("title", slug + " " + language).put("sections", new JSONArray()
                     .put(new JSONObject().put("act", 1).put("number", 1).put("lines", 1).put("cast", new JSONArray().put("ANNA")))));
                 files.put(language + "/plays/" + slug + ".txt", bytes("ANNA: " + (slug.equals("play") ? words : slug)));
             }
             files.put(language + "/catalog.json", bytes(new JSONObject().put("plays", plays).put("scenes", new JSONArray()).toString()));
-            files.put(language + "/speeches.json", bytes(new JSONArray().put(new JSONObject().put("id", "speech").put("title", "Speech")
+            files.put(language + "/speeches.json", bytes(new JSONArray().put(new JSONObject().put("id", "speech").put("title", "Speech " + language)
                 .put("parts", new JSONArray().put(new JSONObject().put("lines", new JSONArray().put("Line"))))).toString()));
         }
         index(files, made, 1);
@@ -69,8 +66,9 @@ public class ReadyStoreTest {
         return text.getBytes(StandardCharsets.UTF_8);
     }
 
-    private ReadyStore start(Map<String, byte[]> own) {
-        return new ReadyStore(path -> new ByteArrayInputStream(own.get(path)), new File(folder.getRoot(), "ready"));
+    /** The app as it starts, with what it downloaded before. */
+    private ReadyStore start() {
+        return new ReadyStore(new File(folder.getRoot(), "ready"));
     }
 
     private ReadyStore.Site site(Map<String, byte[]> files) {
@@ -83,61 +81,103 @@ public class ReadyStoreTest {
         };
     }
 
-    private static String words(ReadyStore store) throws Exception {
-        ReadyTexts texts = ReadyTexts.read(ScriptLanguage.TURKISH, store.texts());
-        return texts.text(texts.play("play"));
+    private static final String PLAY = "tr/plays/play.txt";
+
+    /** A phone that has the old lists and one old play. */
+    private ReadyStore used() throws Exception {
+        ReadyStore store = start();
+        store.refresh(site(old), ScriptLanguage.TURKISH);
+        store.adopt();
+        store.fetch(site(old), ScriptLanguage.TURKISH, PLAY);
+        downloaded.clear();
+        return store;
     }
 
     @Test
-    public void newerTextsAreUsedAfterAdoptingAndAfterTheNextStart() throws Exception {
-        ReadyStore store = start(app);
-        ReadyTexts open = ReadyTexts.read(ScriptLanguage.TURKISH, store.texts());
-        assertTrue(store.refresh(site(files(200, "New words."))));
-        assertEquals("ANNA: Old words.", words(store));
+    public void theFirstStartGetsOnlyTheListsOfTheLanguage() throws Exception {
+        ReadyStore store = start();
+        assertNull(store.texts(ScriptLanguage.TURKISH));
+        assertTrue(store.refresh(site(old), ScriptLanguage.TURKISH));
+        assertEquals(List.of("index.json", "tr/catalog.json", "tr/speeches.json"), downloaded);
+        assertTrue(store.adopt());
+        assertEquals(2, store.texts(ScriptLanguage.TURKISH).plays.size());
+        assertNull(store.texts(ScriptLanguage.ENGLISH));
+        // Another language is picked: nothing new on the site, but its lists come along.
+        assertFalse(store.refresh(site(old), ScriptLanguage.ENGLISH));
+        assertEquals(2, store.texts(ScriptLanguage.ENGLISH).plays.size());
+    }
+
+    @Test
+    public void aTextIsDownloadedOnceAndStaysWithoutAConnection() throws Exception {
+        ReadyStore store = used();
+        assertEquals("ANNA: Old words.", store.text(PLAY));
+        assertNull(store.text("tr/plays/gone.txt"));
+        store.fetch(site(old), ScriptLanguage.TURKISH, PLAY);
+        assertTrue(downloaded.isEmpty());
+
+        ReadyStore offline = start();
+        assertThrows(IOException.class, () -> offline.refresh(site(Map.of()), ScriptLanguage.TURKISH));
+        assertEquals(2, offline.texts(ScriptLanguage.TURKISH).plays.size());
+        assertEquals("ANNA: Old words.", offline.text(PLAY));
+        assertThrows(IOException.class, () -> offline.fetch(site(Map.of()), ScriptLanguage.TURKISH, "tr/plays/gone.txt"));
+        assertNull(offline.text("tr/plays/gone.txt"));
+    }
+
+    @Test
+    public void newerListsAreUsedAfterAdoptingAndAfterTheNextStart() throws Exception {
+        ReadyStore store = used();
+        assertTrue(store.refresh(site(files(200, "New words.")), ScriptLanguage.TURKISH));
+        assertNull(store.texts(ScriptLanguage.TURKISH).play("new"));
+        assertEquals("ANNA: Old words.", store.text(PLAY));
         assertTrue(store.adopt());
         assertFalse(store.adopt());
-        assertEquals("ANNA: New words.", words(store));
-        // A list that was open before still reads its own texts.
-        assertEquals("ANNA: gone", open.text(open.play("gone")));
-
-        ReadyTexts again = ReadyTexts.read(ScriptLanguage.TURKISH, start(app).texts());
-        assertEquals("ANNA: New words.", again.text(again.play("play")));
-        assertEquals("ANNA: new", again.text(again.play("new")));
-        assertNull(again.play("gone"));
+        for (ReadyStore now : List.of(store, start())) {
+            assertNull(now.texts(ScriptLanguage.TURKISH).play("gone"));
+            assertTrue(now.texts(ScriptLanguage.TURKISH).play("new") != null);
+            // The changed text is not the one on the phone any more.
+            assertFalse(now.has(PLAY));
+        }
     }
 
     @Test
-    public void onlyChangedFilesAreDownloaded() throws Exception {
-        ReadyStore store = start(app);
-        store.refresh(site(files(200, "Old words.")));
-        assertFalse(downloaded.contains("tr/plays/play.txt"));
-        assertFalse(downloaded.contains("tr/speeches.json"));
-        assertTrue(downloaded.contains("tr/plays/new.txt"));
+    public void onlyWhatChangedIsDownloadedAgain() throws Exception {
+        ReadyStore store = used();
+        assertTrue(store.refresh(site(files(200, "Old words.")), ScriptLanguage.TURKISH));
+        assertEquals(List.of("index.json", "tr/catalog.json"), downloaded);
+        store.adopt();
+        assertEquals("ANNA: Old words.", store.text(PLAY));
         downloaded.clear();
-        assertFalse(store.refresh(site(files(200, "Old words."))));
+        assertFalse(store.refresh(site(files(200, "Old words.")), ScriptLanguage.TURKISH));
         assertEquals(List.of("index.json"), downloaded);
     }
 
     @Test
-    public void anUnfinishedDownloadChangesNothingAndGoesOnLater() throws Exception {
-        ReadyStore store = start(app);
-        Map<String, byte[]> partly = files(200, "New words.");
-        partly.remove("it/plays/new.txt");
-        assertThrows(IOException.class, () -> store.refresh(site(partly)));
-        assertFalse(store.adopt());
-        assertEquals("ANNA: Old words.", words(start(app)));
-        int before = downloaded.size();
-        ReadyStore later = start(app);
-        assertTrue(later.refresh(site(files(200, "New words."))));
-        assertTrue(downloaded.size() - before < files(200, "New words.").size() - 3);
-        assertTrue(later.adopt());
-        assertEquals("ANNA: New words.", words(later));
+    public void theListsOfEveryLanguageInUseAreRenewed() throws Exception {
+        ReadyStore store = used();
+        store.refresh(site(old), ScriptLanguage.ITALIAN);
+        store.refresh(site(files(200, "New words.")), ScriptLanguage.TURKISH);
+        store.adopt();
+        assertTrue(store.texts(ScriptLanguage.ITALIAN).play("new") != null);
+        assertNull(store.texts(ScriptLanguage.ENGLISH));
+    }
+
+    @Test
+    public void aTextThatChangedSinceTheListsWereReadBringsTheNewLists() throws Exception {
+        ReadyStore store = used();
+        Map<String, byte[]> changed = files(200, "New words.");
+        changed.put("tr/plays/gone.txt", bytes("ANNA: changed"));
+        changed.put("tr/catalog.json", old.get("tr/catalog.json"));
+        index(changed, 200, 1);
+        store.fetch(site(changed), ScriptLanguage.TURKISH, "tr/plays/gone.txt");
+        assertNull(store.text("tr/plays/gone.txt"));
+        assertTrue(store.adopt());
+        assertEquals("ANNA: changed", store.text("tr/plays/gone.txt"));
     }
 
     @Test
     public void brokenTextsAreNeverUsed() throws Exception {
         Map<String, byte[]> wrongFile = files(200, "New words.");
-        wrongFile.put("tr/plays/play.txt", bytes("<html>"));
+        wrongFile.put("tr/catalog.json", bytes("<html>"));
         Map<String, byte[]> otherFormat = files(200, "New words.");
         index(otherFormat, 200, 2);
         Map<String, byte[]> withoutPlay = files(200, "New words.");
@@ -147,40 +187,54 @@ public class ReadyStoreTest {
         outside.put("../outside.txt", bytes("x"));
         index(outside, 200, 1);
         Map<String, byte[]> page = new HashMap<>(Map.of("index.json", bytes("<html>")));
+        used();
         for (Map<String, byte[]> bad : List.of(wrongFile, otherFormat, withoutPlay, outside, page)) {
-            ReadyStore store = start(app);
-            assertThrows(Exception.class, () -> store.refresh(site(bad)));
+            ReadyStore store = start();
+            assertThrows(Exception.class, () -> store.refresh(site(bad), ScriptLanguage.TURKISH));
             assertFalse(store.adopt());
+            assertEquals("ANNA: Old words.", store.text(PLAY));
         }
+        Map<String, byte[]> wrongText = new HashMap<>(old);
+        wrongText.put("tr/plays/gone.txt", bytes("<html>"));
+        ReadyStore store = start();
+        assertThrows(IOException.class, () -> store.fetch(site(wrongText), ScriptLanguage.TURKISH, "tr/plays/gone.txt"));
+        assertNull(store.text("tr/plays/gone.txt"));
     }
 
     @Test
-    public void anUpdateOfTheAppReplacesOlderDownloads() throws Exception {
-        start(app).refresh(site(files(200, "New words.")));
-        assertEquals("ANNA: Newest words.", words(start(files(300, "Newest words."))));
-        assertFalse(new File(folder.getRoot(), "ready/index.json").exists());
+    public void damagedListsAreDownloadedAgain() throws Exception {
+        used();
+        File catalog = new File(folder.getRoot(), "ready/" + ReadyStore.hash(old.get("tr/catalog.json")));
+        Files.write(catalog.toPath(), bytes("{"));
+        ReadyStore store = start();
+        assertNull(store.texts(ScriptLanguage.TURKISH));
+        store.refresh(site(old), ScriptLanguage.TURKISH);
+        assertEquals(2, store.texts(ScriptLanguage.TURKISH).plays.size());
     }
 
     @Test
-    public void aLostDownloadFallsBackToTheApp() throws Exception {
-        start(app).refresh(site(files(200, "New words.")));
-        assertTrue(new File(folder.getRoot(), "ready/" + ReadyStore.hash(bytes("ANNA: New words."))).delete());
-        assertEquals("ANNA: Old words.", words(start(app)));
+    public void textsTheSiteNoLongerHasAreDeletedAtTheNextStart() throws Exception {
+        used().refresh(site(files(200, "New words.")), ScriptLanguage.TURKISH);
+        start();
+        assertFalse(new File(folder.getRoot(), "ready/" + ReadyStore.hash(bytes("ANNA: Old words."))).exists());
     }
 
+    /** The copy of the site's own files, all of them. */
     @Test
-    public void theIndexOfTheAppMatchesItsFiles() throws Exception {
-        Path root = Paths.get("src/main/assets/ready");
-        JSONObject files = new JSONObject(new String(Files.readAllBytes(root.resolve("index.json")), StandardCharsets.UTF_8))
-            .getJSONObject("files");
-        Set<String> paths = new HashSet<>();
-        files.keys().forEachRemaining(paths::add);
-        for (String path : paths) {
-            assertEquals(path, files.getString(path), ReadyStore.hash(Files.readAllBytes(root.resolve(path))));
-        }
-        ReadyStore store = new ReadyStore(path -> Files.newInputStream(root.resolve(path)), folder.getRoot());
+    public void theFilesOfTheSiteAreComplete() throws Exception {
+        Path root = Paths.get("src/test/resources/ready");
+        ReadyStore.Site site = (path, limit) -> Files.readAllBytes(root.resolve(path));
+        ReadyStore store = start();
         for (ScriptLanguage language : ReadyTexts.LANGUAGES) {
-            ReadyTexts.read(language, store.texts()).check(paths);
+            store.refresh(site, language);
+        }
+        store.adopt();
+        for (ScriptLanguage language : ReadyTexts.LANGUAGES) {
+            ReadyTexts texts = store.texts(language);
+            for (ReadyTexts.Play play : texts.plays) {
+                store.fetch(site, language, texts.path(play));
+                assertTrue(play.slug, store.has(texts.path(play)));
+            }
         }
     }
 }
