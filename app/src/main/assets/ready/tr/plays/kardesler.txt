@@ -1,0 +1,737 @@
+1. Perde: Prolog
+
+1. Sahne: Şairin savunması
+PROLOG OYUNCUSU: Şairimiz, yazdıklarının kötü niyetli kişilerce gözetlendiğini, rakiplerinin de birazdan oynayacağımız oyunu kötüye yorduğunu görünce, kendi hakkında tanıklığı kendisi yapacak. Yargıç sizsiniz: yaptığı iş övgüye mi değer, ayıp mı sayılır, siz karar vereceksiniz. Synapothnescontes, Diphilus'un bir komedyasıdır. Plautus onu Commorientes adıyla oyunlaştırdı. Yunanca oyunda, daha oyunun başında bir kadın tüccarının elinden bir hayat kadınını kapan bir genç vardır. Plautus bu bölüme hiç dokunmadan bıraktı; şairimiz de bu bölümü Kardeşler'e aldı, sözcüğü sözcüğüne aktardı. Biz bu yeni oyunu oynayacağız. İyice bakın da karar verin: bu bir hırsızlık mı, yoksa başkasının dikkatsizlikle atladığı bir bölümü geri almak mı? Gelelim o kötü dillilerin söylediğine: soylu kişilerin ona yardım ettiği, durmadan onunla birlikte yazdığı. Onlar bunu ağır bir hakaret sanıyor; şairimiz ise en büyük övgü sayıyor. Çünkü hepinizin ve bütün halkın sevdiği insanların sevgisini kazanmış oluyor; savaşta da, barışta da, iş güçte de her biriniz gerektiği zaman onların yardımını görmüşsünüzdür, hem de hiç büyüklenmeden verilmiş bir yardım. Bundan sonra oyunun konusunu benden beklemeyin. İlk gelecek yaşlılar bir kısmını açacak, gerisini oynarken gösterecekler. Siz de iyi niyetinizle şairin yazma şevkini artırın.
+
+2. Perde: 1. perde
+
+1. Sahne: Micio'nun kaygısı
+(MİCİO.)
+MİCİO: Storax! … Aeschinus dün akşamki yemekten dönmedi; onu karşılamaya giden kölelerden de hiçbiri dönmedi. Doğru söylerler: bir yere gidip kalsan ya da bir yerde oyalansan, sevgi dolu ana babanın düşündükleri yerine, karının sana söyledikleri ve öfkeyle aklından geçirdikleri başına gelse daha iyidir. Geciktin mi, karın ya âşık olduğunu düşünür ya da birinin sana âşık olduğunu, ya içip durduğunu ya da keyfine baktığını; o kendini kötü hissederken senin tek başına keyif sürdüğünü. Ben ise oğlum dönmedi diye neler düşünüyorum, neler için kaygılanıyorum! Üşümüş olmasın, bir yerde düşmüş olmasın, bir yerini kırmış olmasın. Vay, insan nasıl olur da gönlüne birini yerleştirir, kendinden daha değerli birini edinir? Oysa o benden doğmadı, kardeşimden doğdu. Kardeşim de daha gençliğinden beri bambaşka bir yoldan gider. Ben bu yumuşak kent hayatını, bu rahatlığı seçtim; onların büyük talih saydığı gibi, hiç evlenmedim. O ise bunların tam tersini: kırda yaşadı, hep tutumlu ve sert yaşadı; evlendi, iki oğlu oldu. Ben de büyüğünü evlat edindim. Küçücükken aldım, büyüttüm, kendi oğlum gibi baktım, sevdim. Onunla mutluyum; benim için değerli olan yalnız o. Onun da bana aynı biçimde bağlanması için elimden geleni yapıyorum: veriyorum, göz yumuyorum; her şeyde hakkımı sonuna kadar kullanmayı gerekli görmüyorum. Kısacası, başka gençlerin babalarından gizli yaptıklarını, gençliğin getirdiği ne varsa, oğlumu benden saklamamaya alıştırdım. Çünkü babasına yalan söylemeye ya da onu kandırmaya alışan, buna cesaret eden, başkalarına hepten cesaret eder. Bence çocukları utanma duygusuyla ve asillikle tutmak, korkuyla tutmaktan iyidir. Kardeşim bu konularda benimle anlaşmıyor, bunlar hoşuna gitmiyor. Sık sık bağıra çağıra gelir: "Ne yapıyorsun, Micio? Bu çocuğu neden mahvediyorsun? Neden âşık oluyor? Neden içiyor? Neden bunlara para yetiştiriyorsun? Giyimine kuşamına fazla para döküyorsun; sen de pek akılsızca davranıyorsun." Asıl kendisi fazla sert, hakkın ve iyiliğin ötesinde sert. Bence zorla kurulan otoritenin dostlukla kazanılandan daha ağır, daha sağlam olduğunu sanan, büyük bir yanılgı içindedir. Benim hesabım şu, kendimi de buna inandırdım: Ceza korkusuyla görevini yapan, ancak duyulacağını düşündüğü sürece dikkat eder; gizli kalacağını umdu mu, yine huyuna döner. İyilikle kendine bağladığın kişi ise gönülden yapar; iyiliğe iyilikle karşılık vermeye çalışır; yanındayken de uzaktayken de aynıdır. Babalık budur: oğlunu, başkasından korktuğu için değil, kendi isteğiyle doğru davranmaya alıştırmak. Babayla efendi arasındaki fark da budur. Bunu yapamayan, çocuklarını yönetmeyi bilmediğini kabul etsin. Ama şu gelen, sözünü ettiğim adamın ta kendisi değil mi? Odur ya. Bir şeye canı sıkkın görünüyor; her zamanki gibi kavga edecek herhalde. Hoş geldin, Demea, seni sağ salim gördüğümüze sevindik.
+
+2. Sahne: İki kardeş, iki baba
+(DEMEA. MİCİO.)
+DEMEA: Hah, tam zamanında: ben de seni arıyordum.
+MİCİO: Neden canın sıkkın?
+DEMEA: Başımızda Aeschinus gibi biri varken bir de neden canım sıkkın diye mi soruyorsun?
+MİCİO: Ben demedim mi böyle olacağını? Ne yaptı?
+DEMEA: Ne mi yaptı? Hiçbir şeyden utanmayan, kimseden korkmayan, hiçbir yasayı kendini bağlar saymayan o çocuk! Daha önce yaptıklarını hiç saymıyorum; daha şimdi neler etti, bir bilsen!
+MİCİO: Neymiş o?
+DEMEA: Kapıyı kırmış, başkasının evine dalmış; evin sahibini de bütün ev halkını da öldüresiye dövmüş; sevdiği kadını zorla alıp götürmüş. Herkes bunun utanç verici bir iş olduğunu bağırıyor. Ben gelirken bunu bana kaç kişi anlattı, Micio! Bütün halkın ağzında. Kısacası, örnek alacaksa, kardeşini görmüyor mu: işine bakıyor, kırda tutumlu, ölçülü yaşıyor. Onun böyle bir şey yaptığı hiç görülmedi. Bunları ona söylerken, Micio, sana söylüyorum: onun bozulmasına sen göz yumuyorsun.
+MİCİO: Bilgisiz bir adamdan daha haksız bir şey olamaz: kendi yaptığından başka hiçbir şeyi doğru saymaz.
+DEMEA: Ne demek istiyorsun?
+MİCİO: Şunu: sen bu işleri yanlış yargılıyorsun, Demea. İnan bana, bir gencin kadınlara gitmesi, içki içmesi rezalet değildir; değildir; kapı kırması da öyle. Bunları ne sen yaptın ne ben; çünkü yoksulluk izin vermedi. Şimdi sen o zaman yoksulluktan yaptığını kendine övünç mü sayıyorsun? Bu haksızlık; çünkü imkânımız olsaydı biz de yapardık. Sen de adam olsaydın, kendi oğlunu şimdi, yaşı elverirken yapmaya bırakırdın; yoksa uzun uzun ölmeni bekleyip cenazeni evden çıkardıktan sonra, yaşına artık hiç yakışmadığı bir çağda yine de yapacak.
+DEMEA: Aman Jüpiter! Sen beni delirteceksin. Bir gencin bunları yapması rezalet değil mi?
+MİCİO: Ah, dinle: bu konuda başımı ağrıtıp durma artık. Oğlunu bana evlat edinmem için verdin; o benim oldu. Bir kabahat işliyorsa, Demea, bana karşı işliyor; bunun en büyük payını ben üstlenirim. Yiyip içiyor, kokular sürünüyor: benim cebimden. Âşık oluyor: işime geldiği sürece benden para çıkar; gelmediği gün belki kapıda kalır. Kapı mı kırmış: yaptırılır. Elbise mi yırtmış: dikilir. Tanrılara şükür, bunları karşılayacak imkânım var, şimdilik de bana yük olmuyorlar. Sonuç olarak ya bu işi bırak ya da istediğin hakemi getir: bu işte asıl senin daha çok yanıldığını göstereyim.
+DEMEA: Vay başıma gelenler! Babalığı gerçekten bilenlerden öğren.
+MİCİO: Sen onun doğuştan babasısın, ben öğütle.
+DEMEA: Sen mi? Senin öğüdün mü olur?
+MİCİO: Ah, devam edersen giderim.
+DEMEA: Böyle mi yapacaksın?
+MİCİO: Aynı şeyi kaç kez dinleyeceğim?
+DEMEA: Onun için kaygılanıyorum.
+MİCİO: Ben de kaygılanıyorum. Ama Demea, ikimiz eşit pay alalım: sen birinin kaygısını çek, ben de ötekinin. Çünkü ikisinin birden kaygısını çekmen, verdiğin oğlu geri istemek gibi bir şey.
+DEMEA: Ah, Micio.
+MİCİO: Ben böyle görüyorum.
+DEMEA: Ne diyeyim? Böyle istiyorsan, savursun, harcasın, mahvolsun: beni ilgilendirmez. Bundan sonra tek bir söz daha…
+MİCİO: Yine mi kızıyorsun, Demea?
+DEMEA: İnanmıyor musun? Verdiğimi geri mi istiyorum? Canım sıkılıyor; yabancı değilim ya. Engel oluyorsam, hah, bırakıyorum. Birinin kaygısını çekmemi istiyorsun; çekiyorum. Tanrılara şükür, o da tam istediğim gibi. Seninki de sonra kendisi anlar… Ona daha ağır bir şey söylemek istemiyorum.
+MİCİO: Söyledikleri ne büsbütün boş ne de büsbütün doğru; yine de bunlar beni biraz rahatsız ediyor. Ama canımın sıkıldığını ona göstermek istemedim. Çünkü adam böyledir: onu yatıştırmak istediğimde bile ona ısrarla karşı çıkar, caydırmaya çalışırım; yine de zar zor insanca katlanır. Bir de öfkesini artırsam ya da öfkesine ortak olsam, onunla birlikte ben de delirirdim. Gerçi Aeschinus bu işte bize biraz haksızlık ediyor. Hangi hayat kadınını sevmedi ki? Hangisine bir şey vermedi ki? Sonunda, geçenlerde (herhalde hepsinden bıkmıştı) evlenmek istediğini söyledi. Gençlik ateşinin artık söndüğünü umuyordum; seviniyordum. Ama işte, her şey yeniden başladı. Neyse, ne olduysa öğrenmek istiyorum; çarşıdaysa adamı bulayım.
+
+3. Perde: 2. perde
+
+1. Sahne: Kadın tüccarı dayak yiyor
+(SANNİO. AESCHİNUS. PARMENO.)
+SANNİO: Ne olur, ey ahali, zavallı, suçsuz bir adama yardım edin! Çaresiz kalana yetişin!
+AESCHİNUS: Şimdi şurada rahatça dur. Ne bakınıyorsun arkana? Hiçbir tehlike yok: ben buradayken sana asla dokunamaz.
+SANNİO: Ben o kızı, herkes istemese de...
+AESCHİNUS: Alçağın teki ama bugün bir kez daha dayak yemeyi göze almaz.
+SANNİO: Aeschinus, dinleyin: sonra benim huyumu bilmiyordum demeyin. Ben kadın tüccarıyım.
+AESCHİNUS: Biliyorum.
+SANNİO: Ama sözüne benim kadar sadık bir adam da hiçbir yerde görülmemiştir. Sonra kendinizi temize çıkarmak için bu haksızlığın bana yapılmasını istemediğinizi söyleseniz, ben buna beş para vermem; inanın bana. Ben hakkımın peşine düşeceğim. Bana elinizle yaptığınız kötülüğü dilinizle asla ödeyemezsiniz. Ben sizin bu sözlerinizi bilirim: "Keşke olmasaydı." Sonra yemin edersiniz, böyle bir haksızlığın size hiç yakışmadığını söylersiniz; oysa hak etmediğim muameleyi gören benim.
+AESCHİNUS: Çabuk önden git, kapıyı aç.
+SANNİO: Ama dediklerimin hiçbirini umursamıyorsunuz.
+AESCHİNUS: Hadi gir artık içeri.
+SANNİO: Ama bırakmam.
+AESCHİNUS: Şuraya gel, Parmeno. Oraya fazla uzaklaştın; burada, bunun yanında dur. Hah, işte böyle istiyorum. Şimdi sakın gözlerini benim gözlerimden bir an bile ayırma: işaret edersem hiç beklemeden yumruğun çenesine insin.
+SANNİO: Ben de tam bunu denemek istiyorum.
+AESCHİNUS: Hah, dikkat et! Bırak kadını!
+SANNİO: Ne alçakça iş!
+AESCHİNUS: Dikkat etmezsen ikincisi de gelir.
+SANNİO: Vay başıma gelenler!
+AESCHİNUS: Ben işaret etmemiştim; ama olsun, hata yapacaksan o yönde yap. Hadi gir artık.
+SANNİO: Bu da ne! Burada krallık sizin elinizde mi, Aeschinus?
+AESCHİNUS: Elimde olsaydı, erdemlerine yaraşan ödülü çoktan alırdın.
+SANNİO: Benimle ne alıp veremediğiniz var?
+AESCHİNUS: Hiçbir şey.
+SANNİO: Ne? Kim olduğumu biliyor musunuz?
+AESCHİNUS: Bilmek de istemem.
+SANNİO: Sizin bir şeyinize dokundum mu?
+AESCHİNUS: Dokunsaydın başın belaya girerdi.
+SANNİO: Parasını ben ödedim; benim olan kızı elinizde tutmaya sizin benden fazla ne hakkınız var? Cevap verin.
+AESCHİNUS: Kapının önünde bu kadar bağırıp çağırmasan iyi edersin. Çünkü baş belası olmayı sürdürürsen hemen içeri sürüklenirsin, orada ölesiye kayışla dövülürsün.
+SANNİO: Özgür bir adam kayışla dövülür mü?
+AESCHİNUS: Dövülecek.
+SANNİO: Ah, namussuz adam! Hani burada özgürlük herkes için eşitti?
+AESCHİNUS: Kudurman bittiyse, kadın tüccarı, şimdi istersen dinle.
+SANNİO: Kuduran ben miyim, yoksa bana kuduran siz misiniz?
+AESCHİNUS: Bırak bunları, asıl konuya dön.
+SANNİO: Hangi konu? Nereye döneyim?
+AESCHİNUS: Seni ilgilendiren şeyi şimdi söylememi istiyor musun?
+SANNİO: İstiyorum; yeter ki biraz hakça bir şey olsun.
+AESCHİNUS: Vay! Kadın tüccarı benden haksız söz duymak istemiyormuş!
+SANNİO: Kadın tüccarıyım, kabul ediyorum: gençlerin ortak belası, yalancı, baş belası. Ama size benden hiçbir haksızlık gelmedi.
+AESCHİNUS: Doğrusu, bir o eksikti.
+SANNİO: Ne olur, başladığınız yere dönün, Aeschinus.
+AESCHİNUS: O kızı yirmi minaya satın aldın; hayrını görme! Sana o kadar para verilecek.
+SANNİO: Peki, ben onu size satmak istemezsem? Beni zorlayacak mısınız?
+AESCHİNUS: Hiç de değil.
+SANNİO: Ben de tam bundan korkuyordum!
+AESCHİNUS: Satılması gerektiğini de düşünmüyorum, çünkü o özgür bir kız: onun özgür doğduğunu mahkemede savunacağım. Şimdi bak bakalım hangisini istiyorsun: parayı almayı mı, yoksa davana hazırlanmayı mı? Ben dönene kadar bunu bir düşün, kadın tüccarı.
+SANNİO: Aman yüce Jüpiter! Haksızlığa uğrayıp aklını kaçırmaya başlayanlara hiç şaşmıyorum. Beni evimden çekip çıkardı, dövdü, benim olan kızı zorla götürdü; zavallı başıma beş yüzden fazla tokat indirdi. Bütün bu kötülüklerine karşılık, kızı aldığım fiyata ona devretmemi istiyor. Neyse, madem bunu bu kadar hak etti, olsun: hakkını istiyor! Peki, kabul ediyorum, yeter ki parayı ödesin. Ama ben olacakları şimdiden görüyorum: "O fiyata veriyorum" dediğim anda hemen tanık gösterip onu sattığımı ileri sürecek; paraya gelince, rüya: "Birazdan." "Yarın gel." Onu da çekerim, yeter ki ödesin, haksızlık olsa da. Ama işin gerçeğini de biliyorum: bu mesleğe girdin mi, gençlerin haksızlıklarını yutup sesini çıkarmayacaksın. Ama kimse bir şey ödemeyecek; bu hesapları kendi kendime boşuna yapıyorum.
+
+2. Sahne: Syrus pazarlıkta
+(SYRUS. SANNİO.)
+SYRUS: Siz hiç konuşmayın, ben kendisiyle şimdi görüşürüm: teklifi can atarak kabul etmesini sağlarım, hatta iyi bir iş yaptığını bile söyler. Ne oluyor, Sannio? Efendimle bir şey yüzünden çekiştiğini duyuyorum.
+SANNİO: Bugün aramızdaki kadar eşitsiz bir çekişme hiç görmedim: ben dayak yemekten, o dövmekten, ikimiz de bitap düştük.
+SYRUS: Senin suçun.
+SANNİO: Ne yapacaktım?
+SYRUS: Delikanlının gönlünü yapman gerekirdi.
+SANNİO: Bütün gün yüzümü yumruklarına uzattım; daha nasıl gönlünü yapacaktım?
+SYRUS: Bak, ne demek istediğimi anlıyor musun? Yerinde paradan vazgeçmek bazen en büyük kazançtır.
+SANNİO: Hı!
+SYRUS: Korktun, değil mi? Şimdi hakkından birazcık vazgeçip delikanlının gönlünü yapsan, bu sana faiziyle geri dönmeyecek mi sandın, ey insanların en ahmağı?
+SANNİO: Ben umuda para vermem.
+SYRUS: Sen hiç köşeyi dönemezsin. Hadi oradan! İnsanları yemle oltaya çekmeyi bilmiyorsun, Sannio.
+SANNİO: Öyle daha iyidir herhalde; ama ben hiçbir zaman o kadar kurnaz olmadım. Ne alabileceksem hemen o an almayı yeğlerim.
+SYRUS: Hadi canım, ben seni bilmez miyim? Sanki yirmi mina senin gözünde bir şeymiş gibi, yeter ki onun gönlünü yapsan! Üstelik Kıbrıs'a gideceğini söylüyorlar.
+SANNİO: Hı!
+SYRUS: Oraya götürmek için buradan bir sürü mal aldığını, bir gemi kiraladığını. Biliyorum, aklın orada. Ama umarım oradan dönünce bu işi yine halledersin.
+SANNİO: Hiçbir yere adım atmam. Mahvoldum! Demek bu işe bu umutla girişmişler.
+SYRUS: Korkuyor. Adamın içine bir kurt düşürdüm.
+SANNİO: Ah, alçaklar! Bakın, tam can alıcı anda nasıl yakaladı beni. Satın aldığım birkaç kadın var; buradan Kıbrıs'a götüreceğim başka mallar da. Oradaki panayıra yetişmezsem zararım çok büyük. Şimdi bu işi bırakırsam, döndüğümde olmuş bitmiş işin peşine düşerim: hiçbir şey kalmaz, iş soğumuş olur. "Şimdi mi geldin? Neden ses çıkarmadın? Neredeydin?" Öyle ki, ya şimdi burada bu kadar beklemek ya da sonra peşine düşmek yerine, parayı kaybetmek daha iyi.
+SYRUS: Eline geçeceğini sandığın kazancın hesabını bitirdin mi?
+SANNİO: Bu ona yakışır mı? Aeschinus böyle bir işe girişir mi? Kızı zorbalıkla elimden almaya kalksın, öyle mi?
+SYRUS: Gevşiyor. Tek bir önerim var, bak bakalım işine gelir mi: tehlikeye düşmektense, Sannio, hepsini kurtarmayı ya da hepsini kaybetmeyi göze alacağına yarı yarıya bölüş. O bir yerden on mina bulup buluşturur.
+SANNİO: Vay başıma gelenler! Zavallı ben, şimdi anaparam da mı tehlikeye girdi? Hiç utanmıyor: bütün dişlerimi oynattı, üstelik tokatlardan başım baştan aşağı şişlik oldu. Bir de üstüne beni dolandıracak mı? Hiçbir yere gitmiyorum.
+SYRUS: Nasıl istersen. Gitmeden önce başka bir isteğin var mı?
+SANNİO: Var, doğrusu bir ricam var, Syrus: bu iş nasıl olduysa oldu, mahkemelerle uğraşmaktansa benim olan bana geri verilsin; hiç değilse aldığım fiyat, Syrus. Biliyorum, şimdiye dek benim dostluğumu görmedin; ama iyiliği unutmayan, minnet bilen bir adam olduğumu söyleyeceksin.
+SYRUS: Elimden geleni yaparım. Ama bak, Ctesipho geliyor; sevgilisine kavuştuğu için neşeli.
+SANNİO: Rica ettiğim şey ne olacak?
+SYRUS: Biraz bekle.
+
+3. Sahne: Ctesipho'nun sevinci
+(CTESİPHO. SYRUS.)
+CTESİPHO: İhtiyacın olduğunda kimden iyilik görsen sevinirsin; ama asıl insanın içini açan, iyilik etmesi gereken kişinin iyilik etmesidir. Ah kardeşim, kardeşim, seni şimdi nasıl öveyim? Çok iyi biliyorum: ne kadar görkemli sözler söylesem, senin erdemin hepsini aşar. Bu yüzden başkalarında olmayan bir şeye sahip olduğumu düşünüyorum: hiç kimsenin, en güzel erdemlerde benimkinden daha önde gelen bir kardeşi yok.
+SYRUS: Ctesipho!
+CTESİPHO: Syrus! Aeschinus nerede?
+SYRUS: İşte orada, evde seni bekliyor.
+CTESİPHO: Hah!
+SYRUS: Ne var?
+CTESİPHO: Ne mi var? Onun sayesinde yaşıyorum, Syrus. Ne cana yakın adam! Benim iyiliğim için her şeyi ikinci plana attı: kötü sözleri, dedikoduyu, benim aşkımı, benim suçumu kendi üstüne aldı. Bundan ötesi olamaz. Kapı mı gıcırdadı?
+SYRUS: Dur, dur: kendisi dışarı çıkıyor.
+
+4. Sahne: Borç ödenecek
+(AESCHİNUS. SANNİO. CTESİPHO. SYRUS.)
+AESCHİNUS: Nerede o alçak?
+SANNİO: Beni mi arıyor? Bir şey mi getiriyor? Mahvoldum! Elinde hiçbir şey göremiyorum.
+AESCHİNUS: Hah, tam zamanında: ben de seni arıyordum. Ne haber, Ctesipho? Her şey yolunda; artık o üzüntüyü bırak.
+CTESİPHO: Bırakıyorum, yemin ederim, senin gibi bir kardeşim varken. Ah Aeschinus, ah kardeşim benim! Ah, yüzüne karşı seni daha fazla övmeye çekiniyorum; minnet duyduğumdan değil de dalkavukluktan yaptığımı sanmayasın diye.
+AESCHİNUS: Hadi, saçmalama; sanki birbirimizi bugün tanıyormuşuz gibi, Ctesipho. Benim üzüldüğüm, işi neredeyse geç öğrenmiş olmamız; iş neredeyse öyle bir noktaya gelmişti ki, herkes istese bile sana yardım edemeyecekti.
+CTESİPHO: Utanıyordum.
+AESCHİNUS: Ah, bu ahmaklık, utanma duygusu değil. Böyle ufacık bir şey yüzünden neredeyse yurdundan... Söylemesi bile ayıp. Tanrılardan dilerim, böyle bir şeye izin vermesinler.
+CTESİPHO: Hata ettim.
+AESCHİNUS: Peki, Sannio en sonunda bize ne diyor?
+SYRUS: Artık yumuşadı.
+AESCHİNUS: Ben çarşıya gidip bunun hesabını kapatacağım; sen içeri, kızın yanına git, Ctesipho.
+SANNİO: Syrus, üstüne düş!
+SYRUS: Gidelim; çünkü bu adam Kıbrıs'a yetişmek için acele ediyor.
+SANNİO: O kadar da değil; istersen burada boş boş da beklerim.
+SYRUS: Paran ödenecek, korkma.
+SANNİO: Ama hepsini ödesin.
+SYRUS: Hepsini öder; sen yalnızca sus ve bu taraftan gel.
+SANNİO: Geliyorum.
+CTESİPHO: Hey, hey, Syrus!
+SYRUS: Hı, ne var?
+CTESİPHO: Ne olur, o namussuzun hesabını bir an önce kapatın. Daha fazla kızarsa bu iş bir yolunu bulup babamın kulağına gider, o zaman ben sonsuza dek mahvolurum.
+SYRUS: Öyle bir şey olmaz, için rahat olsun. Sen bu arada içeride onunla keyfine bak; bizim için sedirlerin serilmesini, gerisinin de hazırlanmasını söyle. Ben işi bitirir bitirmez yemek alışverişini de yapıp eve dönerim.
+CTESİPHO: Öyle olsun, ne olur. Madem bu iş iyi bitti, bugünü neşeyle geçirelim.
+
+4. Perde: 3. perde
+
+1. Sahne: Sancılar başlıyor
+(SOSTRATA. CANTHARA.)
+SOSTRATA: Ne olur dadıcığım, şimdi ne olacak?
+CANTHARA: Ne olacağını mı soruyorsunuz? Doğrusu, her şeyin yolunda gideceğini umuyorum.
+SOSTRATA: Sancılar daha yeni başlıyor, dadıcığım.
+CANTHARA: Şimdiden korkuyorsunuz, sanki hiç doğumda bulunmamışsınız, hiç kendiniz doğurmamışsınız gibi.
+SOSTRATA: Vah zavallı ben, kimsem yok; yalnızız. Geta da burada değil. Ebeye gönderecek kimse yok, Aeschinus'u çağıracak kimse yok.
+CANTHARA: O da birazdan burada olur doğrusu; çünkü bir gün bile gelmeden geçirmiyor.
+SOSTRATA: Dertlerimin tek çaresi o.
+CANTHARA: Başa gelen göz önüne alınınca bundan iyisi olamazdı, hanımım: madem kızın kızlığı bozuldu, iyi ki bunu yapan o oldu; öyle iyi bir soydan, öyle iyi yürekli, öyle büyük bir aileden gelen bir genç.
+SOSTRATA: Dediğin gibi doğrusu. Tanrılara yalvarırım, onu bize sağ salim bağışlasınlar.
+
+2. Sahne: Geta'nın kötü haberi
+(GETA. SOSTRATA. CANTHARA.)
+GETA: İşte şimdi öyle bir iş var ki herkes bütün aklını bir araya getirip bu belaya çare arasa hiçbir yardımı olmaz; benim, hanımımın ve hanımımın kızının başına gelen bu. Vay başıma gelenler! Birdenbire o kadar şey sardı ki çevremizi, kurtuluş yok: zorbalık, yoksulluk, haksızlık, kimsesizlik, kepazelik. Bu ne biçim zaman? Ah alçaklık! Ah kutsal şeye el uzatan alçaklar! Ah dinsiz adam!
+SOSTRATA: Vah zavallı ben! Geta neden böyle korku içinde, koşarak geliyor?
+GETA: Ne verdiği söz, ne ettiği yemin, ne de acıma duygusu onu durdurabildi, yolundan döndürebildi; hiç hak etmediği halde zorla kızlığını bozduğu o zavallı kızın doğumunun yaklaşması bile.
+SOSTRATA: Ne dediğini pek anlayamıyorum.
+CANTHARA: Biraz yaklaşalım, ne olur, hanımım.
+GETA: Ah, vay başıma gelenler! Aklım başımda değil, öfkeden yanıyorum. O ailenin hepsini karşıma çıkarsalar, başka hiçbir şey istemem; bu acı tazeyken bütün öfkemi üstlerine kusarım. Yeter ki onlardan öcümü alayım, bana o kadarı yeter. Önce o alçağı yetiştiren ihtiyarın canını alırdım. Sonra da kışkırtıcı Syrus'u, vay, onu ne türlü parçalardım! Belinden kavrayıp havaya kaldırır, başaşağı yere çakardım, beyni yola saçılsın. Delikanlının gözlerini oyar, sonra onu başaşağı atardım. Ötekileri devirir, kovalar, sürükler, döver, yere sererdim. Ama hanımıma bu felaketi haber vermekte neden oyalanıyorum?
+SOSTRATA: Geri çağıralım. Geta!
+GETA: Hı! Kim olursan ol, bırak beni.
+SOSTRATA: Benim, Sostrata.
+GETA: Nerede o? Ben de sizi arıyordum, sizi bekliyordum. Tam zamanında karşıma çıktınız, hanımım.
+SOSTRATA: Ne oldu? Neden titriyorsun?
+GETA: Vay başıma gelenler!
+SOSTRATA: Neden bu telaş, Geta'cığım? Bir nefes al.
+GETA: Büsbütün...
+SOSTRATA: Ne büsbütün?
+GETA: Mahvolduk! İş bitti.
+SOSTRATA: Söylesene, yalvarırım, ne oldu?
+GETA: Artık...
+SOSTRATA: Artık ne, Geta?
+GETA: Aeschinus...
+SOSTRATA: Ne olmuş ona?
+GETA: ...artık bizim aileye yabancı.
+SOSTRATA: Aa! Mahvoldum! Neden?
+GETA: Başka birini sevmeye başlamış.
+SOSTRATA: Vay başıma gelenler!
+GETA: Üstelik bunu gizli de yapmıyor: kızı kadın tüccarının elinden kendisi, herkesin gözü önünde kaçırdı.
+SOSTRATA: Bundan emin misin?
+GETA: Eminim. Bu gözlerimle kendim gördüm, hanımım.
+SOSTRATA: Ah, vah zavallı ben! Artık neye inanılır? Kime inanılır? Bizim Aeschinus mu? Hepimizin canı, bütün umudumuzun, bütün dayanağımızın bağlı olduğu o genç mi? Kızım olmadan bir gün bile yaşamayacağına yemin eden? Bebeği babasının kucağına koyacağını, onunla evlenmesine izin vermesi için ona yalvaracağını söyleyen o mu?
+GETA: Hanımım, gözyaşını bırakın da bu iş için bundan sonra ne gerekiyorsa onu düşünün. Sineye mi çekelim, yoksa birine mi anlatalım?
+CANTHARA: Aa, adamım, aklın başında mı? Bu iş bir yerde ortaya dökülecek şey mi sence?
+GETA: Ben de doğru bulmuyorum. Bir kere, onun bize gönlünün soğuduğunu işin kendisi gösteriyor. Şimdi bunu ortaya dökersek inkâr eder, biliyorum. Sizin adınız da kızınızın hayatı da tehlikeye girer. Sonra, diyelim ki kabul etti; başkasını sevdiğine göre kızı ona vermek doğru olmaz. Bu yüzden ne yapıp edip susmak gerek.
+SOSTRATA: Ah, asla! Yapmam bunu.
+GETA: Ne yapacaksınız?
+SOSTRATA: Ortaya dökeceğim.
+GETA: Hı! Hanımım, ne yaptığınıza dikkat edin.
+SOSTRATA: İş şimdi bulunduğu yerden daha kötü bir yere düşemez. Bir kere kızın çeyizi yok; üstelik onun ikinci çeyizi sayılan şey de gitti: artık bakire diye evlendirilemez. Geriye bir şey kalıyor: inkâr ederse, düşürdüğü yüzük benim tanığım. Son olarak, bu kabahatin benden uzak olduğunu, araya ne paranın ne de kızıma ya da bana yakışmayan herhangi bir şeyin girdiğini bildiğime göre, Geta, şansımı deneyeceğim.
+GETA: Ne diyeyim? Peki, sizinki daha doğru.
+SOSTRATA: Sen elinden geldiğince çabuk git, kızın akrabası Hegio'ya her şeyi sırasıyla anlat. O bizim Simulus'un en yakın dostuydu, bizi de hep çok gözetti.
+GETA: Yemin ederim, başka kimse yüzümüze bakmıyor zaten.
+SOSTRATA: Sen de acele et, Canthara'cığım, koş, ebeyi çağır; gerektiğinde bizi bekletmesin.
+
+3. Sahne: Syrus'un balık dersi
+(DEMEA. SYRUS.)
+DEMEA: Mahvoldum! Oğlum Ctesipho'nun da Aeschinus'la birlikte kızı kaçırmaya katıldığını duydum. Zavallı başıma bir bu eksikti: işe yarayan oğlumu da kötü yola sürükleyebilirse! Nerede arayayım onu? Bir meyhaneye götürülmüştür sanırım; o namussuz kandırdı onu, biliyorum. Ama işte Syrus geliyor; nerede olduğunu şimdi ondan öğrenirim. Yalnız bu da o sürüden, yemin ederim: onu aradığımı sezerse o darağacı kaçkını asla söylemez. İstediğimi belli etmeyeceğim.
+SYRUS: Az önce ihtiyara bütün olup biteni sırasıyla anlattık. Hiç bu kadar sevinen birini görmedim.
+DEMEA: Aman Jüpiter, şu adamın ahmaklığına bak!
+SYRUS: Oğlunu göklere çıkardı; o öğüdü verdim diye bana da teşekkür etti.
+DEMEA: Çatlayacağım.
+SYRUS: Parayı hemen saydı; üstüne masraf için yarım mina daha verdi. O da tam gönlümce harcandı.
+DEMEA: Hah! Bir işin iyi görülmesini istiyorsan buna ısmarla!
+SYRUS: Aa, Demea, sizi görmemiştim. Ne var ne yok?
+DEMEA: Ne var ne yok mu? Sizin bu tutumunuza ne kadar şaşsam az.
+SYRUS: Saçma bir tutum doğrusu, açık konuşayım, akıl dışı. Dromo, öteki balıkları temizle; şu kocaman mığrıyı biraz suda oynamaya bırak. Ben gelince kılçıklarını ayıklarız; daha önce olmaz.
+DEMEA: Bu ne rezalet!
+SYRUS: Ben de beğenmiyorum doğrusu; sık sık bağırıp çağırıyorum. Stephanio, şu tuzlu balıkları güzelce suda beklet.
+DEMEA: Tanrılar aşkına! Bunu bile bile mi yapıyor, yoksa oğlunu mahvederse övgü kazanacağını mı sanıyor? Vay başıma gelenler! O günü şimdiden görür gibiyim: beş parasız kalıp buradan bir yere askerliğe kaçacak.
+SYRUS: Ah Demea, işte bilgelik budur: yalnız ayağının ucundakini görmek değil, ileride olacakları da önceden kestirmek.
+DEMEA: Ne? O çalgıcı kız artık sizde mi?
+SYRUS: İşte içeride.
+DEMEA: Hey! Onu evde mi tutacak?
+SYRUS: Sanırım; o kadar aklını kaçırmış ki.
+DEMEA: Bunlar olacak şey mi!
+SYRUS: Babanın yersiz yumuşaklığı, kötü uysallığı.
+DEMEA: Kardeşim yüzünden utanıyorum, içim sızlıyor.
+SYRUS: Sizin aranızda çok fark var, Demea; burada olduğunuz için söylemiyorum, pek çok fark var. Siz baştan aşağı bilgeliksiniz, o ise bir rüya. Siz kendi oğlunuzun bunları yapmasına izin verir miydiniz?
+DEMEA: İzin mi verirdim? O daha bir şeye başlamadan tam altı ay önce kokusunu almaz mıydım?
+SYRUS: Uyanıklığınızı bana mı anlatıyorsunuz?
+DEMEA: Yeter ki şimdi olduğu gibi kalsın.
+SYRUS: Herkes oğlunu nasıl olsun isterse, oğlu öyle olur.
+DEMEA: Ne o, onu bugün gördün mü?
+SYRUS: Oğlunuzu mu? Bunu kıra yollayayım. Çoktan kırda bir işe girişmiştir sanırım.
+DEMEA: Orada olduğundan emin misin?
+SYRUS: Aa, kendim yolcu ettim.
+DEMEA: Çok iyi. Burada takılıp kalır diye korkmuştum.
+SYRUS: Hem de çok öfkeliydi.
+DEMEA: Neden ki?
+SYRUS: Çarşıda o çalgıcı kız yüzünden kardeşine çıkıştı.
+DEMEA: Sahi mi?
+SYRUS: Vay, hiçbir şeyi saklamadı. Para sayılırken adam birden çıkageldi, bağırmaya başladı: "Aeschinus! Bu rezaletleri sen mi yapıyorsun? Soyumuza yakışmayan bu işlere sen mi girişiyorsun?"
+DEMEA: Ah! Sevinçten ağlıyorum.
+SYRUS: "Sen bu parayı değil, hayatını harcıyorsun."
+DEMEA: Umarım sağ salim kalır; atalarına çekmiş.
+SYRUS: Vay!
+DEMEA: Syrus, o bu öğütlerle doludur.
+SYRUS: Püh! Evde öğreneceği yer vardı.
+DEMEA: Elimden geleni yapıyorum. Hiçbir şeyi atlamıyorum, alıştırıyorum; sonunda herkesin hayatına aynaya bakar gibi bakmasını, başkalarından kendine örnek almasını söylüyorum. "Şunu yap."
+SYRUS: Çok doğru.
+DEMEA: "Bundan kaçın."
+SYRUS: Akıllıca.
+DEMEA: "Bu övgüye değer."
+SYRUS: İşte asıl mesele bu.
+DEMEA: "Bu ayıp sayılır."
+SYRUS: Pek güzel.
+DEMEA: Sonra da...
+SYRUS: Yemin ederim, şimdi sizi dinleyecek vaktim yok. Tam istediğim gibi balık buldum; bozulmamalarına dikkat etmem gerek. Çünkü bizim için bu, sizin için demin söylediklerinizi yapmamak kadar rezalettir, Demea. Ben de elimden geldiğince öteki kölelere aynı biçimde öğüt veriyorum: "Bu tuzlu olmuş; bu yanmış; bu iyi yıkanmamış; şu tam olmuş; bir dahakine böyle yapmayı unutma." Bilgeliğimin yettiğince özenle öğüt veriyorum. Sonunda, Demea, tencerelere aynaya bakar gibi bakmalarını söylüyor, ne yapmak gerektiğini öğretiyorum. Yaptığımız işlerin saçma olduğunu biliyorum; ama ne yaparsınız? İnsan nasılsa ona göre davranmak gerek. Başka bir arzunuz var mı?
+DEMEA: Size biraz akıl verilmesi.
+SYRUS: Buradan kıra mı dönüyorsunuz?
+DEMEA: Dosdoğru.
+SYRUS: Haklısınız, burada ne yapacaksınız? İyi bir öğüt verseniz de kimse dinlemiyor.
+DEMEA: Gidiyorum tabii, madem buraya kimin için geldiysem o kıra gitmiş. Ben yalnız onunla ilgilenirim; o benim işim. Kardeşim böyle istediğine göre ötekinin derdini kendisi görsün. Ama uzakta gördüğüm şu kim? Hemşerimiz Hegio değil mi? Gözlerim iyi görüyorsa odur, yemin ederim. Vay, çocukluğumuzdan beri dostumuzdur. İyi tanrılar! Böyle yurttaşlardan bugün büyük kıtlık çekiyoruz: eski erdemi, eski sadakati taşıyan bir adam. Ondan halka kolay kolay kötülük gelmez. Bu soydan kalanların hâlâ yaşadığını görünce ne kadar seviniyorum! Ah, insanın hâlâ yaşayası geliyor. Selam verip konuşmak için onu burada bekleyeyim.
+
+4. Sahne: Hegio her şeyi anlatıyor
+(HEGİO. GETA. DEMEA. PAMPHİLA.)
+HEGİO: Ölümsüz tanrılar! Ne yakışıksız bir iş, Geta! Ne diyorsun?
+GETA: Öyle oldu.
+HEGİO: O aileden böyle asilliğe yakışmayan bir iş mi çıktı? Ah Aeschinus, bu yaptığın babana hiç yakışmadı doğrusu.
+DEMEA: Belli ki şu çalgıcı kızı duymuş: el olduğu halde buna üzülüyor; babası ise hiç umursamıyor. Vay başıma gelenler! Keşke o da buralarda bir yerde olsa da bunları duysa.
+HEGİO: Kendilerine düşeni yapmazlarsa paçayı böyle kurtaramazlar.
+GETA: Bütün umudumuz sizde, Hegio efendim. Tek dayanağımız sizsiniz: koruyucumuz siz, babamız siz. O ihtiyar ölürken bizi size emanet etti. Siz de bırakırsanız mahvolduk.
+HEGİO: Sakın öyle söyleme. Bırakmam; bırakmayı vicdanıma da sığdıramam.
+DEMEA: Yanına gideyim. Hegio, sana bin selam.
+HEGİO: Ben de tam seni arıyordum. Merhaba, Demea.
+DEMEA: Ne var?
+HEGİO: Büyük oğlun Aeschinus, kardeşine evlatlık verdiğin, ne iyi ne de asil bir adama yakışanı yaptı.
+DEMEA: Ne demek bu?
+HEGİO: Dostumuz, yaşıtımız Simulus'u tanırdın, değil mi?
+DEMEA: Tanımaz olur muyum?
+HEGİO: Onun bakire kızının kızlığını bozmuş.
+DEMEA: Ne!
+HEGİO: Dur, en ağırını daha duymadın, Demea.
+DEMEA: Bundan da beteri mi var?
+HEGİO: Var elbet. Çünkü bu bir yere kadar katlanılacak bir şey: gece, aşk, şarap, gençlik kandırdı onu; insanlık hâli. Ne yaptığını anlayınca kendiliğinden kızın annesine geldi; ağlayarak, yalvararak, yakararak söz verdi, kızı evine gelin götüreceğine yemin etti. Bağışlandı, susuldu, sözüne inanıldı. Kız o zorla birleşmeden gebe kaldı; şimdi onuncu ay. Şimdi o iyi adam, buyurun bakalım, kendine birlikte yaşayacağı bir çalgıcı kız edinmiş de kızı yüzüstü bırakıyor.
+DEMEA: Bunları kesin bilerek mi söylüyorsun?
+HEGİO: Kızın annesi ortada, kızın kendisi ortada, iş ortada. Üstelik şu Geta, bir köleden beklenecek ölçüde ne kötüdür ne tembel; onlara o bakıyor, evin bütün yükünü tek başına taşıyor. Al bunu, bağlat, sorguya çek.
+GETA: Hatta işkenceyle söyletin, yemin ederim, eğer öyle olmadıysa, Demea efendim. Sonunda o da inkâr etmeyecek; getirin onu karşıma.
+DEMEA: Utanıyorum. Ne yapacağımı, buna ne cevap vereceğimi bilmiyorum.
+PAMPHİLA: Vah zavallı ben, sancılar beni paramparça ediyor! Juno Lucina, yardım et! Kurtar beni, yalvarırım.
+HEGİO: Hı! Yoksa doğuruyor mu?
+GETA: Elbette, Hegio efendim.
+HEGİO: Hı! İşte o şimdi sizin insafınıza sığınıyor, Demea: zorun size yaptıracağını gönlünüzden alsın. Tanrılardan dilerim, her şey önce size yakıştığı gibi olsun. Ama niyetiniz başkaysa, Demea, bu kızı da o ölüyü de bütün gücümle savunurum. Benim akrabamdı; küçücük çocukluktan beri birlikte büyüdük; savaşta da evde de hep birlikteydik; ağır yoksulluğa birlikte katlandık. Bu yüzden çabalayacağım, ne gerekirse yapacağım, her yolu deneyeceğim; onları bırakmaktansa canımı bırakırım. Ne cevap veriyorsun bana?
+DEMEA: Kardeşimle görüşeyim, Hegio. Bu konuda bana ne öğüt verirse ona uyarım.
+HEGİO: Ama Demea, şunu aklında tut: sizler ne kadar rahat yaşıyorsanız, ne kadar güçlü, zengin, talihli, soylu iseniz, iyi insan sayılmak istiyorsanız hakkı o kadar adil bir gönülle tanımanız gerekir.
+DEMEA: Sen yine gel; doğru olan ne varsa hepsi yapılacak.
+HEGİO: Sana yakışan da bu. Geta, beni içeri, Sostrata Hanım'a götür.
+DEMEA: Bunlar olurken ben uyarmadım değil ya! Keşke iş burada bitse; ama bu aşırı başıboşluk eninde sonunda büyük bir felakete varacak. Gidip kardeşimi bulayım da bunları onun yüzüne kusayım.
+
+5. Sahne: Hegio Micio'yu aramaya gidiyor
+(HEGİO.)
+HEGİO: İçinizi ferah tutun, Sostrata Hanım; kızı da elinizden geldiğince teselli edin. Ben Micio çarşıdaysa onu bulayım, olanları sırasıyla anlatayım. Görevini yapacaksa yapsın; bu konuda düşüncesi başkaysa bana söylesin ki ne yapacağımı bir an önce bileyim.
+
+5. Perde: 4. perde
+
+1. Sahne: Babadan saklanmak
+(CTESİPHO. SYRUS.)
+CTESİPHO: Babam buradan çiftliğe gitti mi diyorsun?
+SYRUS: Çoktan.
+CTESİPHO: Lütfen doğruyu söyle.
+SYRUS: Çiftlikte. Sanırım şu anda tam da bir işe girişmiştir.
+CTESİPHO: Keşke! Sağlığına zarar gelmeden, öyle bir yorulsun isterdim ki üç gün boyunca yataktan hiç kalkamasın.
+SYRUS: Öyle olsun; mümkünse daha da iyisi.
+CTESİPHO: Öyle; çünkü bu günü, başladığım gibi baştan sona neşe içinde geçirmeyi deli gibi istiyorum. O çiftlikten de tek bir nedenle bu kadar nefret ediyorum: fazla yakın. Daha uzakta olsaydı, buraya dönemeden gece bastırırdı. Şimdi beni orada göremeyince hemen buraya koşar, iyi biliyorum. Nerede olduğumu sorup duracak; bugün bütün gün onun yüzünü görmedim. Ne diyeceğim?
+SYRUS: Aklına hiçbir şey gelmiyor mu?
+CTESİPHO: Hiçbir şey.
+SYRUS: Daha da kötü ya. Himayenizde biri, bir dostunuz, bir konuk dostunuz, hiç kimse yok mu?
+CTESİPHO: Var; ne olmuş?
+SYRUS: Onlardan birine yardım ettiğini söylersin.
+CTESİPHO: Etmediğim yardımı mı? Olmaz öyle şey.
+SYRUS: Olur.
+CTESİPHO: Gündüz için olur; ama geceyi burada geçirirsem ne bahane bulacağım, Syrus?
+SYRUS: Vay, keşke dostlara gece de yardım etmek âdet olsaydı! Ama sen hiç merak etme: ben onun huyunu suyunu çok iyi bilirim. En çok köpürdüğü anda bile onu kuzu gibi yumuşatırım.
+CTESİPHO: Nasıl?
+SYRUS: Seni övdüklerini dinlemeye bayılır: onun yanında seni tanrı yerine koyarım; erdemlerini anlatırım.
+CTESİPHO: Benim mi?
+SYRUS: Seninkileri: adamın gözlerinden hemen yaşlar boşanır, sevinçten çocuk gibi. Hah, al işte!
+CTESİPHO: Ne oldu?
+SYRUS: İti an, çomağı hazırla.
+CTESİPHO: Babam mı?
+SYRUS: Ta kendisi.
+CTESİPHO: Syrus, ne yapacağız?
+SYRUS: Sen hemen içeri kaç; gerisini ben hallederim.
+CTESİPHO: Bir şey sorarsa, beni hiçbir yerde görmedin, duydun mu?
+SYRUS: Kesmez misin artık?
+
+2. Sahne: Syrus'un yol tarifi
+(DEMEA. CTESİPHO. SYRUS.)
+DEMEA: Ben ne bahtsız adamım! Önce kardeşimi dünyanın hiçbir yerinde bulamıyorum; sonra onu ararken çiftlikten bir ırgat gördüm: oğlumun çiftlikte olmadığını söylüyor. Ne yapacağımı bilmiyorum.
+CTESİPHO: Syrus.
+SYRUS: Ne var?
+CTESİPHO: Beni mi arıyor?
+SYRUS: Evet.
+CTESİPHO: Mahvoldum!
+SYRUS: Hadi, sen gönlünü ferah tut.
+DEMEA: Bu ne kahrolası bahtsızlık? Bir türlü aklım ermiyor; galiba ben bunun için, dert çekmek için doğmuşum. Başımıza gelen kötülükleri ilk ben sezerim; her şeyi ilk ben öğrenirim; sonra haberini de ilk ben veririm; bir şey olunca acısını tek başıma çekerim.
+SYRUS: Güldürüyor beni: her şeyi ilk kendisinin bildiğini söylüyor; oysa hiçbir şeyden haberi olmayan bir tek o.
+DEMEA: Şimdi döneyim; belki kardeşim dönmüştür, bir bakayım.
+CTESİPHO: Syrus, ne olur, dikkat et de buraya dalıvermesin.
+SYRUS: Susmayacak mısın? Ben gözümü dört açarım.
+CTESİPHO: Yemin ederim, bugün bu işi sana asla bırakmam; çünkü şimdi onunla birlikte kendimi bir kilere kapatacağım: en güvenlisi bu.
+SYRUS: Hadi bakalım; ben yine de bunu buradan uzaklaştıracağım.
+DEMEA: İşte o alçak Syrus da orada.
+SYRUS: Yemin ederim, bu böyle giderse burada kimse dayanamaz. Doğrusu kaç efendim olduğunu bilmek istiyorum: bu ne çile?
+DEMEA: Ne homurdanıp duruyor? Ne istiyor? Ne diyorsun, iyi adam? Kardeşim evde mi?
+SYRUS: Ne 'iyi adam'ı? Ben mahvoldum.
+DEMEA: Neyin var?
+SYRUS: Bir de soruyor musunuz? Ctesipho beni zavallıyı da, o çalgıcı kızı da yumruklarıyla neredeyse öldürdü.
+DEMEA: Hı! Ne diyorsun?
+SYRUS: Hı! Bakın, dudağımı nasıl yardı.
+DEMEA: Neden?
+SYRUS: Kızın benim kışkırtmamla satın alındığını söylüyor.
+DEMEA: Sen az önce onu buradan çiftliğe uğurladım demiyor muydun?
+SYRUS: Uğurladım; ama sonra deli gibi geri geldi: hiç acımadı. Benim gibi yaşlı bir adamı dövmekten utanmadı mı? Daha dün böyle ufacık bir çocukken onu kucağımda taşıyordum.
+DEMEA: Aferin, Ctesipho; babana çekmişsin. Hadi, artık seni adamdan sayıyorum.
+SYRUS: Aferin mi diyorsunuz? Aklı varsa bundan sonra ellerini tutar.
+DEMEA: Yiğitçe!
+SYRUS: Hem de nasıl! Zavallı bir kadını ve karşılık vermeye cesaret edemeyen bir köleciği yendi: vay, ne yiğitlik!
+DEMEA: Daha iyisini yapamazdı: o da benim gibi bu işin başının sen olduğunu anlamış. Peki kardeşim içeride mi?
+SYRUS: Değil.
+DEMEA: Onu nerede arasam diye düşünüyorum.
+SYRUS: Nerede olduğunu biliyorum; ama bugün asla göstermem.
+DEMEA: Hı! Ne diyorsun?
+SYRUS: Öyle.
+DEMEA: Şimdi kafanı patlatırım senin.
+SYRUS: Ama adamın adını bilmiyorum; yalnız nerede olduğunu biliyorum.
+DEMEA: Söyle o halde yeri.
+SYRUS: Şu aşağıdaki, pazar yerinin yanındaki revakı biliyor musunuz?
+DEMEA: Bilmez miyim?
+SYRUS: Onun önünden geçip bu caddeden dosdoğru yukarı çıkın; oraya varınca bir yokuş aşağı iner: kendinizi oradan aşağı salın. Sonra şu yanda küçük bir tapınak var; hemen yanında da bir dar sokak.
+DEMEA: Hangisi?
+SYRUS: Hani orada büyük bir yaban inciri ağacı da var: biliyor musunuz?
+DEMEA: Biliyorum.
+SYRUS: Oradan devam edin.
+DEMEA: O dar sokak çıkmaz sokak ama.
+SYRUS: Doğru, yemin ederim. Vay, aklım nerede benim? Yanıldım. Revaka geri dönün: bu yoldan çok daha kısa gidersiniz, yolu şaşırma ihtimali de az. Şu zengin Cratinus'un evini biliyor musunuz?
+DEMEA: Biliyorum.
+SYRUS: Onun önünden geçince, dosdoğru caddeden sola dönün; Diana tapınağına varınca sağa gidin. Şehir kapısına varmadan, tam havuzun yanında küçük bir değirmen, karşısında da bir marangoz atölyesi var: işte orada.
+DEMEA: Orada ne yapıyor?
+SYRUS: Güneşte uzanmak için meşe ayaklı sedirler ısmarlamış.
+DEMEA: Siz içip yayılasınız diye! Ne âlâ. Ama ne duruyorum da yanına gitmiyorum?
+SYRUS: Gidin tabii. Bugün sizi hak ettiğiniz gibi bir koşturayım, mezar kaçkını! Aeschinus da ne sinir bozucu biçimde gecikiyor: öğle yemeği bozuluyor. Ctesipho ise baştan aşağı aşka gömülmüş. Ben de artık kendi başımın çaresine bakayım: şimdi gidip ne varsa en güzelinden birer parça koparayım, kadehleri yudumlaya yudumlaya bu günü ağır ağır uzatayım.
+
+3. Sahne: Micio ile Hegio
+(MİCİO. HEGİO.)
+MİCİO: Bu işte beni bu kadar övmenizi gerektiren hiçbir şey göremiyorum, Hegio. Görevimi yapıyorum; bizden çıkan bir hatayı düzeltiyorum. Yoksa beni şu insanlardan biri mi sandınız: kendileri birine haksızlık edip de hesabını sorduğunuzda, asıl kendilerine haksızlık yapıldığını düşünen, üstelik bir de sizi suçlayanlardan? Ben öyle yapmadım diye mi bana teşekkür ediyorsunuz?
+HEGİO: Ah, hiç de değil: sizi hiçbir zaman olduğunuzdan başka türlü düşünmedim. Ama rica ederim, Micio, benimle birlikte kızın annesine gelin, bana söylediklerinizi kadına kendiniz söyleyin: bu şüphenin Aeschinus'un kardeşi ve o çalgıcı kız yüzünden doğduğunu.
+MİCİO: Doğru buluyorsanız ya da böyle yapmak gerekiyorsa, gidelim.
+HEGİO: İyi edersiniz; çünkü hem acıdan, dertten eriyip giden o kadının içini rahatlatırsınız, hem de görevinizi yerine getirmiş olursunuz. Ama başka türlü düşünüyorsanız, bana söylediklerinizi ben kendim anlatırım.
+MİCİO: Yok, ben giderim.
+HEGİO: İyi edersiniz. İşleri pek yolunda gitmeyen insanlar nedense daha şüpheci olur; her şeyi daha çok hakaret sayarlar; güçsüz oldukları için hep hor görüldüklerini sanırlar. Bu yüzden kendinizi onların yüzüne karşı temize çıkarmanız onları daha kolay yatıştırır.
+MİCİO: Hem haklısınız hem doğru söylüyorsunuz.
+HEGİO: O halde beni izleyin, buradan içeri.
+MİCİO: Memnuniyetle.
+
+4. Sahne: Aeschinus'un çaresizliği
+(AESCHİNUS.)
+AESCHİNUS: İçim içimi yiyor! Böyle ansızın başıma bu kadar büyük bir bela gelsin de ne yapacağımı, kendimi ne edeceğimi bilemeyeyim! Kollarım bacaklarım korkudan çözülüyor; aklım dehşetten donup kaldı: göğsümde tek bir düşünce bile tutunamıyor. Vay! Bu kargaşadan kendimi nasıl kurtaracağım? Şimdi üstüme öyle bir şüphe düştü ki! Hem de haksız değil: Sostrata bu çalgıcı kızı kendim için satın aldığımı sanıyor. Bunu bana yaşlı kadın açıkladı. Kadın buradan ebeye gönderilmişti; rastlantı bu ya, onu görür görmez hemen yanına gidiyorum, soruyorum: Pamphila nasıl, doğum yaklaştı mı, ebeyi onun için mi çağırmaya gidiyor? Kadın bağırıyor: "Git, git artık, Aeschinus! Yeterince kandırdın bizi; verdiğin sözler bizi yeterince oyaladı." "Hı, ne demek bu, ne olur söyle?" diyorum. "Hoşça kal; beğendiğin kız senin olsun." Hemen anladım ki bunu sanıyorlar; ama yine de kendimi tuttum, o geveze kadına kardeşim hakkında bir şey söyleyip de iş duyulmasın diye. Şimdi ne yapayım? Kızın kardeşimin olduğunu mu söyleyeyim? Bunun hiçbir yere yayılmaması gerek. Neyse, onu geç: dışarı sızmamasını sağlamak mümkün. Asıl korktuğum, inanmamaları; o kadar çok inandırıcı şey üst üste geliyor ki. Kızı ben kaçırdım; parasını ben kendim ödedim; benim evime götürüldü. Bunların benim suçum yüzünden olduğunu itiraf ediyorum. Bu işi, nasıl olduysa öyle, babama anlatmam gerekmez miydi? Yalvarır, onunla evlenmek için izin koparırdım. Bugüne dek hep oyalandın; artık uyan, Aeschinus! Şimdi ilk iş şu: onlara gidip kendimi temize çıkaracağım; kapıya yaklaşayım. Mahvoldum! Bu kapıyı çalmaya başladığım her seferinde, zavallı ben, tüylerim ürperiyor. Hey, hey! Ben Aeschinus'um: biriniz hemen kapıyı açsın! Biri çıkıyor; şuraya çekileyim.
+
+5. Sahne: Micio'nun şakası
+(MİCİO. AESCHİNUS.)
+MİCİO: Dediğim gibi yapın, Sostrata Hanım: ben Aeschinus'u bulup bu işlerin nasıl olup bittiğini anlatacağım. Ama bu kapıyı kim çaldı?
+AESCHİNUS: Babam bu, yemin ederim! Mahvoldum!
+MİCİO: Aeschinus!
+AESCHİNUS: Onun burada ne işi var?
+MİCİO: Bu kapıyı sen mi çaldın? Susuyor. Neden biraz onunla şakalaşmayayım? Daha iyi olur, madem bunu bana hiç kendisi açmak istemedi. Bana hiç cevap vermiyor musun?
+AESCHİNUS: Bildiğim kadarıyla o kapıyı ben çalmadım.
+MİCİO: Öyle mi? Ben de burada ne işin var diye şaşırıyordum. Kızardı: iş yolunda.
+AESCHİNUS: Söylesene, babacığım, senin orada ne işin var?
+MİCİO: Benim mi? Hiçbir işim yok. Bir dostum az önce beni çarşıdan alıp buraya getirdi, kendisine arka çıkayım diye.
+AESCHİNUS: Ne?
+MİCİO: Anlatayım: burada yoksul birkaç kadın oturuyor, sanırım; onları tanımadığından eminim; çünkü buraya taşınalı çok olmadı.
+AESCHİNUS: Eee, sonra?
+MİCİO: Bir kız var, annesiyle.
+AESCHİNUS: Devam et.
+MİCİO: Bu kızın babası ölmüş. Benim bu dostum onun en yakın akrabası: yasalar kızı ona vermeyi şart koşuyor.
+AESCHİNUS: Mahvoldum!
+MİCİO: Ne oldu?
+AESCHİNUS: Hiç: iyi, iyi; devam et.
+MİCİO: Kızı yanında götürmeye geldi; çünkü Milet'te oturuyor.
+AESCHİNUS: Hı! Kızı yanında götürmeye mi?
+MİCİO: Öyle.
+AESCHİNUS: Ne olur, ta Milet'e kadar mı?
+MİCİO: Evet.
+AESCHİNUS: Fenalık geliyor bana. Peki kadınlar? Onlar ne diyor?
+MİCİO: Ne diyecekler sanıyorsun? Hiçbir şey. Anne bir masal uydurdu: kızdan başka bir adamdan, kim olduğunu bilmediğim birinden bir çocuk doğmuşmuş; adamın adını da vermiyor; önceliğin o adamda olduğunu, kızın buna verilmemesi gerektiğini söylüyor.
+AESCHİNUS: Hey! Bunlar sence haklı şeyler değil mi?
+MİCİO: Hayır.
+AESCHİNUS: Ne olur, hayır mı? Yani kızı buradan götürecek mi, baba?
+MİCİO: Neden götürmesin?
+AESCHİNUS: Sert davrandınız, acımasızca davrandınız; hatta, daha açık söylemek gerekirse, baba, asilliğe yakışmayacak biçimde davrandınız.
+MİCİO: Neden?
+AESCHİNUS: Bunu bana mı soruyorsun? Kızla daha önce birlikte olmuş o zavallının yüreği ne hale gelir sanıyorsun? O bahtsız, belki de şimdi onu deli gibi seviyordur; kızın kendi gözü önünde elinden koparıldığını, gözlerinden uzağa götürüldüğünü görünce ne olur? Bu yakışıksız bir iş, baba.
+MİCİO: Ne hesapla? Kızı kim nişanladı? Kim verdi? Kime, ne zaman evlendi? Bu işlere kim onay verdi? O adam neden başkasına ait bir kızı aldı?
+AESCHİNUS: Yani o yaşta koca bir kızın evde oturup, bir akraba bir gün oradan buraya gelecek diye beklemesi mi gerekirdi? Babacığım, bunu söylemek, bunu savunmak sana düşerdi.
+MİCİO: Gülünç! Kendisine arka çıkmaya geldiğim adama karşı mı dava savunacaktım? Ama bütün bunlardan bize ne, Aeschinus? Bizim onlarla ne işimiz var? Gidelim. Ne oldu? Neden ağlıyorsun?
+AESCHİNUS: Babacığım, ne olur dinle.
+MİCİO: Aeschinus, hepsini duydum ve biliyorum; çünkü seni seviyorum; bu yüzden yaptıkların beni daha çok ilgilendiriyor.
+AESCHİNUS: Babacığım, ömrün boyunca sevgini hak etmeyi ne kadar istiyorsam, bu kabahati işlediğime de o kadar derinden üzülüyorum; senden de utanıyorum.
+MİCİO: İnanıyorum, yemin ederim; çünkü senin asil yaradılışını bilirim. Ama korkarım fazla dikkatsizsin. Sen hangi şehirde yaşadığını sanıyorsun? Dokunmaya hakkın olmayan bir kızın kızlığını bozdun. Bu ilk hata: büyük bir hata; büyük, ama yine de insanca. Başka iyi insanlar da sık sık aynı şeyi yaptı. Ama bu olduktan sonra, söyle bakalım, hiç etrafına bakındın mı? Ne olacak, nasıl olacak diye hiç kendin için önlem düşündün mü? Bana söylemeye utanıyorsan, ben bunu nereden öğrenecektim? Sen böyle kararsız dururken on ay geçti gitti. Elinden geldiği kadar, hem kendini, hem o zavallı kızı, hem de oğlunu yüzüstü bıraktın. Ne yani? Sen uyurken tanrıların bu işleri senin için halledeceğini, kızın da sen parmağını kıpırdatmadan evine, gelin odasına getirileceğini mi sanıyordun? Başka işlerde de böyle uyuşuk olmanı istemem. Gönlünü ferah tut: bu kızla evleneceksin.
+AESCHİNUS: Hı?
+MİCİO: Gönlünü ferah tut, diyorum.
+AESCHİNUS: Babacığım, ne olur, şimdi benimle şaka yapmıyorsun, değil mi?
+MİCİO: Ben mi seninle? Neden?
+AESCHİNUS: Bilmiyorum; ama bunun doğru olmasını öyle çok istiyorum ki o yüzden daha çok korkuyorum.
+MİCİO: Eve git, tanrılara dua et de gelinini getir: hadi git.
+AESCHİNUS: Ne? Hemen gelin mi?
+MİCİO: Hemen.
+AESCHİNUS: Hemen mi?
+MİCİO: Hemen, olabildiğince çabuk.
+AESCHİNUS: Babacığım, seni şimdi gözlerimden daha çok sevmiyorsam bütün tanrılar benden nefret etsin.
+MİCİO: Ne? Ondan da mı çok?
+AESCHİNUS: Onun kadar.
+MİCİO: Çok cömertsin!
+AESCHİNUS: Peki o Miletli adam nerede?
+MİCİO: Gitti; yok oldu; gemiye bindi. Ama ne duruyorsun?
+AESCHİNUS: Asıl sen git, babacığım; tanrılara sen dua et; çünkü benden çok daha iyi bir adam olduğun için, eminim, seni daha çok dinlerler.
+MİCİO: Ben içeri giriyorum, gerekenler hazırlansın diye; sen de aklın varsa dediğimi yap.
+AESCHİNUS: Bu ne iş! Babalık bu mu? Oğulluk bu mu? Kardeşim ya da arkadaşım olsa, gönlümü bundan fazla nasıl yapardı? Bu adam sevilmez mi? Bağra basılmaz mı? Hah! İşte bu iyiliğiyle içime büyük bir kaygı düşürdü: farkında olmadan istemediği bir şeyi yapmayayım; bile bile bundan sakınacağım. Ama ne duruyorum da içeri girmiyorum? Kendi düğünümü kendim geciktirmeyeyim.
+
+6. Sahne: Demea yorgun düşüyor
+(DEMEA.)
+DEMEA: Yürümekten bittim. Seni de o yol tarifinle birlikte, Syrus, yüce Jüpiter kahretsin! Bütün şehri sürüne sürüne dolaştım: şehir kapısına, havuza; nereye gitmedim ki? Ne orada bir marangoz atölyesi vardı, ne de kardeşimi gördüğünü söyleyen tek bir kişi. Şimdi artık kararım kesin: o dönene kadar evinde oturup bekleyeceğim.
+
+7. Sahne: Bir çalgıcı kızla bir gelin
+(MİCİO. DEMEA.)
+MİCİO: Gideyim de onlara bizim tarafımızdan hiçbir gecikme olmayacağını söyleyeyim.
+DEMEA: İşte kendisi: seni çoktandır arıyorum, Micio.
+MİCİO: Ne var?
+DEMEA: Sana o iyi delikanlının başka büyük rezaletlerini getiriyorum.
+MİCİO: İşte yine!
+DEMEA: Yeni rezaletler; idamlık işler.
+MİCİO: Yeter be, yeter.
+DEMEA: Onun nasıl bir adam olduğunu bilmiyorsun.
+MİCİO: Biliyorum.
+DEMEA: Ah ahmak, sen benim çalgıcı kızdan söz ettiğimi sanıyorsun: bu suç bir yurttaş kızına karşı işlendi.
+MİCİO: Biliyorum.
+DEMEA: Oho! Biliyorsun da katlanıyor musun?
+MİCİO: Neden katlanmayayım?
+DEMEA: Söyle bana, bağırıp çağırmıyor musun? Çıldırmıyor musun?
+MİCİO: Hayır. Gerçi isterdim ki...
+DEMEA: Bir oğlan doğdu.
+MİCİO: Tanrılar hayırlı etsin!
+DEMEA: Kızın hiçbir şeyi yok.
+MİCİO: Duydum.
+DEMEA: Bir de çeyizsiz mi alınacak?
+MİCİO: Elbette.
+DEMEA: Şimdi ne olacak?
+MİCİO: Durumun gerektirdiği ne ise o: kız oradan buraya taşınacak.
+DEMEA: Aman Jüpiter! Böyle mi olması gerekir?
+MİCİO: Daha ne yapayım?
+DEMEA: Ne mi yapasın? İçinden gerçekten üzülmüyorsan bile, hiç değilse üzülür gibi yapmak insanlığın gereğidir.
+MİCİO: Ama ben kızı nişanladım bile; iş yoluna girdi; düğün yapılıyor; bütün korkularını giderdim: insanlığın gereği asıl bunlar.
+DEMEA: Peki ama bu olan sana hoş mu geliyor, Micio?
+MİCİO: Değiştirebilseydim hayır; ama değiştiremediğime göre, gönül rahatlığıyla katlanıyorum. İnsan hayatı zar oyununa benzer: en çok istediğin sayı atışta gelmezse, gelen sayıyı ustalıkla düzeltmelisin.
+DEMEA: Düzeltici! Senin o ustalığınla çalgıcı kıza verilen yirmi mina boşa gitti. O kızdan da bir an önce bir yolunu bulup kurtulmak gerek: para karşılığı olmazsa bedavaya.
+MİCİO: Ne ondan kurtulmak gerek, ne de onu satmaya hiç niyetim var.
+DEMEA: Ne yapacaksın o halde?
+MİCİO: Evde kalacak.
+DEMEA: Tanrılar aşkına! Bir hayat kadınıyla bir ev hanımı aynı evde mi?
+MİCİO: Neden olmasın?
+DEMEA: Aklının yerinde olduğunu mu sanıyorsun?
+MİCİO: Bence öyle.
+DEMEA: Tanrılar şahidim olsun, senin bu saçmalığını gördükçe, sanırım onu birlikte şarkı söyleyeceğin biri olsun diye tutacaksın.
+MİCİO: Neden olmasın?
+DEMEA: Yeni gelin de bunları mı öğrenecek?
+MİCİO: Elbette.
+DEMEA: Sen de ikisinin arasında dansın başını çekip oynayacaksın.
+MİCİO: Pek güzel.
+DEMEA: Pek güzel mi?
+MİCİO: Sen de bizimle birlikte, gerekirse.
+DEMEA: Vay başıma gelenler! Bunlardan utanmıyor musun?
+MİCİO: Artık bırak şu öfkeni, Demea; oğlunun düğününde yakıştığı gibi neşeli ve gönlü hoş ol. Ben bunlarla görüşeyim, sonra buraya dönerim.
+DEMEA: Aman Jüpiter! Bu ne hayat? Bu ne huy? Bu ne delilik? Gelin çeyizsiz gelecek; içeride bir çalgıcı kız var; ev savurgan; delikanlı sefahatle mahvolmuş; ihtiyar bunamış. Kurtuluş tanrıçası kendisi istese bile bu aileyi artık kurtaramaz.
+
+6. Perde: 5. perde
+
+1. Sahne: Sarhoş Syrus
+(SYRUS. DEMEA.)
+SYRUS: Doğrusu, Syrus'çuğum, kendine pek güzel baktın, görevini de şahane yerine getirdin. Haydi bakalım. İçeride her şeye doyduktan sonra şöyle buralarda bir gezinmek hoşuma gitti.
+DEMEA: Şuna bak hele: terbiyenin örneği!
+SYRUS: Aa, işte bizim ihtiyar da burada. Ne var ne yok? Neden suratınız asık?
+DEMEA: Ah, alçak!
+SYRUS: Hoppala, bilgelik burada nutuk mu atıyor?
+DEMEA: Sen benim kölem olsaydın...
+SYRUS: ...zengin olurdunuz, Demea, malınızı mülkünüzü de sağlama alırdınız.
+DEMEA: ...herkese ibret olmanı sağlardım.
+SYRUS: Neden? Ne yaptım ki?
+DEMEA: Bir de soruyor musun? Bu kargaşanın tam ortasında, daha zar zor yatışmış koca bir suçun içindeyken içki içtin, alçak, sanki iyi bir iş başarmışsın gibi.
+SYRUS: Keşke hiç dışarı çıkmasaydım.
+
+2. Sahne: Dromo'nun gafı
+(DROMO. SYRUS. DEMEA.)
+DROMO: Hey, Syrus! Ctesipho geri dönmeni istiyor.
+SYRUS: Yürü git!
+DEMEA: Bu ne diyor Ctesipho için?
+SYRUS: Hiçbir şey.
+DEMEA: Hey, darağacı kaçkını, Ctesipho içeride mi?
+SYRUS: Değil.
+DEMEA: Öyleyse neden adını anıyor?
+SYRUS: Başka biri var, ufak bir beleşçi. Tanır mısınız?
+DEMEA: Şimdi öğrenirim.
+SYRUS: Ne yapıyorsunuz? Nereye gidiyorsunuz?
+DEMEA: Bırak beni.
+SYRUS: Gitmeyin diyorum.
+DEMEA: Çekmeyecek misin elini, kırbaç yiyesi? Yoksa beynini burada dağıtmamı mı istersin?
+SYRUS: Gitti. Doğrusu hiç de hoş karşılanmayacak bir eğlence bozan davetsiz misafir, hele Ctesipho için. Ben şimdi ne yapayım? Bu gürültüler yatışana kadar bir köşeye çekilip içtiğim şu azıcık şarabı uyuyarak üstümden atmaktan başka ne yapabilirim? Öyle yapayım.
+
+3. Sahne: Dostların her şeyi ortaktır
+(MİCİO. DEMEA.)
+MİCİO: Dediğim gibi, Sostrata Hanım, bizim tarafta her şey hazır; ne zaman isterseniz. Kim bu kadar sert çarptı bizim evin kapısını?
+DEMEA: Vay başıma gelenler! Ne yapayım? Ne edeyim? Nasıl bağırayım, kime yakınayım? Ey gök, ey yer, ey Neptün'ün denizleri!
+MİCİO: Al işte! Her şeyi öğrenmiş; şimdi bağırıp çağırması bundan elbette. Kavga hazır; yetişmek lazım.
+DEMEA: İşte geldi, çocuklarımızın ortak baştan çıkarıcısı.
+MİCİO: Artık şu öfkeni bastır da kendine gel.
+DEMEA: Bastırdım, kendime geldim; bütün sövgüleri bir yana bırakıyorum. İşin kendisine bakalım. Aramızda şu söz kesilmemiş miydi, hem de senin ağzından çıkmıştı: sen benimkine karışmayacaktın, ben de seninkine? Cevap ver.
+MİCİO: Öyle oldu; inkâr etmiyorum.
+DEMEA: Peki şimdi benimki neden senin evinde içki içiyor? Neden onu yanına alıyorsun? Neden sevgili satın alıyorsun, Micio? Sana karşı benim hakkım, bana karşı seninki kadar değil mi? Ben seninkine karışmadığıma göre sen de benimkine karışma.
+MİCİO: Haklı konuşmuyorsun, hayır. Çünkü eski bir söz vardır: Dostların her şeyi ortaktır.
+DEMEA: Ne zarif! Bu laf da şimdi doğdu demek.
+MİCİO: Sıkılmazsan bir iki sözüme kulak ver, Demea. Önce şu: seni kemiren oğulların yaptığı masrafsa, lütfen şunu bir düşün. Sen vaktiyle ikisini de kendi varlığına göre yetiştiriyordun, çünkü malının ikisine de yeteceğini sanıyordun; o zamanlar benim de evleneceğimi düşünüyordun elbette. O eski hesabını sürdür: koru, kazan, tutumlu ol; onlara elinden geldiğince çok şey bırak; o şan şeref senin olsun. Benim hiç ummadığım hâlde elime geçen malımı da bırak, onlar kullansın. Senin ana malından hiçbir şey eksilmeyecek; buradan ne gelirse hepsini kâr say. Bunları gerçekten aklından geçirmek istersen, Demea, hem beni, hem kendini, hem de onları sıkıntıdan kurtarırsın.
+DEMEA: Parayı bırakıyorum; ya onların alışkanlıkları?
+MİCİO: Dur, biliyorum; ben de oraya geliyordum. İnsanda, Demea, kolayca tahmin yürütmeye yarayan birçok işaret vardır. İki kişi aynı şeyi yaptığında çoğu zaman şunu diyebilirsin: bunun bunu yapması cezasız kalabilir, ötekinin kalamaz. İş farklı olduğu için değil, yapan farklı olduğu için. Ben o işaretleri onlarda görüyorum ve istediğimiz gibi olacaklarından eminim. Akıllı olduklarını, anlayışlı olduklarını, yeri gelince saygı gösterdiklerini, birbirlerini sevdiklerini görüyorum; asil bir yaradılışları, asil bir yürekleri olduğunu anlarsın. Onları istediğin gün doğru yola döndürebilirsin. Ama yine de paraya karşı biraz fazla kayıtsız olmalarından korkabilirsin. Ah, sevgili Demea, başka her konuda yaşlandıkça daha doğru akıl erdiririz; yalnız, yaşlılık insana tek bir kusur getirir: hepimiz paraya gerektiğinden fazla düşkün oluruz. O konuda da yaş onları yeterince bileyecektir.
+DEMEA: Yeter ki senin o güzel hesapların, Micio, o hoşgörülü yüreğin bizi büsbütün batırmasın.
+MİCİO: Sus, batırmayacak. Bırak artık bunları. Bugün kendini bana bırak; kaşlarını çöz.
+DEMEA: Elbette, zaman bunu gerektiriyor; yapmak lazım. Ama yarın gün ağarır ağarmaz oğlumla buradan giderim, çiftliğe.
+MİCİO: Hatta bence gece yola çık; yeter ki bugün neşeli ol.
+DEMEA: Şu çalgıcı kızı da buradan benimle oraya sürükleyip götüreceğim.
+MİCİO: Savaşı kazanmış olursun. Böylece oğlunu oraya iyice bağlarsın. Yalnız kızı orada tutmayı başar.
+DEMEA: Onu ben bilirim. Yemek pişirmekten, un öğütmekten külle, dumanla, una bulanmış olacak, göreceksin. Üstelik tam öğle sıcağında ona saman topluyor da yaptıracağım. Onu kömür gibi kavrulmuş, kapkara hâle getirip öyle teslim edeceğim.
+MİCİO: Hoşuma gitti. İşte şimdi akıllıca konuşuyorsun. O zaman ben de oğlunu, istemese bile, onunla aynı yatakta yatmaya zorlarım.
+DEMEA: Alay mı ediyorsun? Ne mutlu sana, böyle bir yüreğin varsa. Ben görüyorum ki...
+MİCİO: Ah, yine mi başlıyorsun?
+DEMEA: Tamam, tamam, bırakıyorum.
+MİCİO: Haydi öyleyse içeri; bu günü neye ayrılmışsa ona ayıralım.
+
+4. Sahne: Demea'nın kararı
+(DEMEA.)
+DEMEA: Hiç kimse hayatının hesabını o kadar iyi yapamamıştır ki olaylar, yaş, tecrübe ona her zaman yeni bir şey getirmesin, yeni bir şey öğretmesin. Öyle ki bildiğini sandığın şeyleri bilmediğini anlarsın, en başa koyduğun şeyleri de deneyince bir kenara atarsın. Şimdi bana olan da bu. Şimdiye kadar yaşadığım o sert hayatı, yolun sonuna gelmişken bırakıyorum. Neden mi? İşin kendisinden öğrendim ki insan için uysallıktan ve yumuşaklıktan daha iyi bir şey yokmuş. Bunun doğru olduğunu herkes benden ve kardeşimden kolayca anlayabilir. O, hayatını hep rahat içinde, sofralarda geçirdi; yumuşak, sakin, kimsenin yüzüne kötü söz söylemeyen, herkese gülümseyen biri. Kendisi için yaşadı, kendisi için harcadı; herkes onu över, herkes sever. Bense o köylü, o hırçın, o asık suratlı, o tutumlu, o sert, o eli sıkı adam, evlendim: neler çektim orada! Oğullar doğdu: bir dert daha. Sonra onlara elimden geldiğince çok şey bırakmaya uğraşırken hayatımı da ömrümü de kazanç peşinde tükettim. Şimdi ömrüm bitmişken emeğimin karşılığında onlardan aldığım meyve şu: nefret. Öteki ise hiç emek vermeden babalığın bütün tadını çıkarıyor. Onu seviyorlar, benden kaçıyorlar; bütün sırlarını ona açıyorlar, ona bağlılar, ikisi de onun yanında; ben terk edildim. Onun yaşamasını diliyorlar, benimse ölümümü bekliyorlar. Demek ki benim büyük emeğimle yetiştirdiğim çocukları bu adam azıcık masrafla kendine bağladı: bütün sıkıntıyı ben çekiyorum, bütün sevinçleri o tadıyor. Haydi, haydi, şimdi bir de tersini deneyelim: tatlı söz söylemeyi, iyilik etmeyi ben ne kadar becerebilirim, görelim, madem beni buna o kışkırtıyor. Ben de kendi çocuklarımca sevilmek, değer görmek istiyorum. Bu, vermekle, gönül hoş etmekle oluyorsa, ben de geri kalmam. Para suyunu çeker. Bu beni hiç ilgilendirmez; en yaşlı benim nasılsa.
+
+5. Sahne: Demea tatlı dil deniyor
+(SYRUS. DEMEA.)
+SYRUS: Hey, Demea efendim, kardeşiniz çok uzağa gitmemenizi rica ediyor.
+DEMEA: Kim o? Ah, Syrus'çuğum, merhaba! Ne var ne yok? Nasıl gidiyor?
+SYRUS: İyi.
+DEMEA: Çok güzel. Şimdiden yaradılışıma aykırı şu üç şeyi ekledim: "Syrus'çuğum! Ne var ne yok? Nasıl gidiyor?" Asilliğe yakışmayan bir köle değilsin hiç; sana seve seve iyilik ederim.
+SYRUS: Teşekkür ederim.
+DEMEA: Ama Syrus, bu gerçek; yakında kendin de göreceksin.
+
+6. Sahne: Demea Geta'yı kazanıyor
+(GETA. DEMEA.)
+GETA: Hanımım, ben şunlara bir bakayım, kızı ne zaman almaya gelecekler. Ama işte Demea. Selam size, efendim.
+DEMEA: Ah, adın neydi senin?
+GETA: Geta.
+DEMEA: Geta, bugün senin çok değerli bir adam olduğuna içimden karar verdim. Çünkü efendisini gözeten köle, bence gerçekten sınanmış bir köledir; senin de öyle olduğunu gördüm, Geta. Bu yüzden bir gün işin düşerse, sana seve seve iyilik ederim. Tatlı dilli olmaya çalışıyorum; iyi de gidiyor.
+GETA: Böyle düşündüğünüze göre iyi bir insansınız.
+DEMEA: Yavaş yavaş, önce halkı kendi tarafıma çekiyorum.
+
+7. Sahne: Duvarı yıkın
+(AESCHİNUS. DEMEA. SYRUS. GETA.)
+AESCHİNUS: Düğünü fazla kutsal, fazla törenli yapacağız diye beni öldürüyorlar; bütün günü hazırlıkla harcıyorlar.
+DEMEA: Ne var ne yok, Aeschinus?
+AESCHİNUS: Aa, babacığım, siz burada mıydınız?
+DEMEA: Evet, yemin ederim, hem gönülden hem doğuştan senin babanım; seni gözlerimden çok seven baban. Ama neden karını eve getirmiyorsun?
+AESCHİNUS: İstiyorum; ama beni şu oyalıyor: flütçü kız, bir de düğün şarkısını söyleyecek olanlar.
+DEMEA: Hey, bu ihtiyara kulak vermek ister misin?
+AESCHİNUS: Nedir?
+DEMEA: Bırak bunları: düğün şarkısını, kalabalığı, meşaleleri, flütçü kızları. Bahçedeki şu duvarı da hemen, ne kadar çabuk olursa yıktır; onları buradan geçir, iki evi tek ev yap. Anneyi de bütün ev halkını da bize getir.
+AESCHİNUS: Çok iyi, ne tatlı babasınız!
+DEMEA: Oh, ne güzel! Şimdi bana "tatlı" diyorlar. Kardeşimin evi her yandan açık olacak; kalabalığı eve dolduracak, masraf yapacak, daha neler. Bana ne? Ben tatlı adam, gönül kazanıyorum. Şimdi söyle de o Babil zengini yirmi minayı adama saysın. Syrus, ne duruyorsun, gidip yapsana?
+SYRUS: Ne yapayım?
+DEMEA: Yık. Sen de git, onları getir.
+GETA: Tanrılar sizden iyiliği esirgemesin, Demea efendim; ev halkımızın iyiliğini böyle yürekten istediğinizi görüyorum.
+DEMEA: Bence buna layıksınız. Ya sen ne diyorsun?
+AESCHİNUS: Ben de öyle düşünüyorum.
+DEMEA: Lohusa kızı şimdi hasta hâliyle sokaktan buraya getirmekten çok daha doğru.
+AESCHİNUS: Bundan iyisini görmedim, babacığım.
+DEMEA: Ben hep böyleyimdir. Ama işte Micio dışarı çıkıyor.
+
+8. Sahne: Micio evleniyor
+(MİCİO. DEMEA. AESCHİNUS.)
+MİCİO: Kardeşim mi emrediyor? Nerede o? Bunu sen mi emrediyorsun, Demea?
+DEMEA: Evet, ben emrediyorum; hem bu işte hem başka her işte, bu aileyle elden geldiğince tek bir aile olalım; onu gözetelim, ona yardım edelim, kendimize bağlayalım.
+AESCHİNUS: Lütfen öyle olsun, baba.
+MİCİO: Ben de başka türlü düşünmüyorum.
+DEMEA: Hatta yemin ederim, bize yakışan budur. Önce şu: bunun karısının bir annesi var.
+MİCİO: Eee, sonra?
+DEMEA: Namuslu, ağırbaşlı bir kadın.
+MİCİO: Öyle diyorlar.
+DEMEA: Yaşı da epey ilerlemiş.
+MİCİO: Biliyorum.
+DEMEA: Yıllardır yaşı gereği çocuk doğuramıyor; onunla ilgilenecek kimsesi de yok, yapayalnız.
+MİCİO: Bu neyin peşinde?
+DEMEA: Onunla senin evlenmen doğru olur; sen de, oğlum, bunun olması için uğraş.
+MİCİO: Ben mi evleneceğim?
+DEMEA: Sen.
+MİCİO: Ben mi?
+DEMEA: Sen diyorum.
+MİCİO: Saçmalıyorsun.
+DEMEA: Sen adam gibi adam olsan, o bunu yapardı.
+AESCHİNUS: Babacığım.
+MİCİO: Ne? Sen de mi buna kulak veriyorsun, eşek?
+DEMEA: Boşuna uğraşıyorsun; başka türlü olamaz.
+MİCİO: Bunamışsın.
+AESCHİNUS: Bırak da sana yalvarayım, babacığım.
+MİCİO: Delirmişsin; kes şunu.
+DEMEA: Haydi, oğlunun hatırını kırma.
+MİCİO: Aklın başında mı senin? Ben altmış beş yaşımda yeni damat mı olacağım, yaşlı, bitkin bir kadınla mı evleneceğim? Bana bunu mu öğütlüyorsunuz?
+AESCHİNUS: Yap; ben onlara söz verdim.
+MİCİO: Söz mü verdin? Kendi cebinden cömert ol, oğlum.
+DEMEA: Haydi; ya senden daha büyük bir şey isteseydi?
+MİCİO: Sanki en büyüğü bu değilmiş gibi.
+DEMEA: Hatırını kırma.
+AESCHİNUS: Nazlanma.
+DEMEA: Haydi, söz ver.
+MİCİO: Bırakmayacak mısın?
+AESCHİNUS: Hayır, seni razı edene kadar bırakmam.
+MİCİO: Bu düpedüz zorbalık.
+DEMEA: Haydi, gönlü bol ol, Micio.
+MİCİO: Bu bana çarpık, saçma, akıl dışı ve hayatıma büsbütün yabancı görünse de, madem bu kadar istiyorsunuz, olsun.
+AESCHİNUS: Çok iyi ediyorsun.
+DEMEA: Seni sevmekte haklıymışım. Ama...
+MİCİO: Ne?
+DEMEA: Söyleyeceğim, madem istediğim oluyor.
+MİCİO: Şimdi geriye ne kaldı? Hegio bunların en yakın akrabası, bizim de dünürümüz, yoksul bir adam; ona bir iyilik yapmamız yakışır.
+MİCİO: Ne yapmamız?
+DEMEA: Şehrin hemen dışında küçük bir tarlan var, kiraya verdiğin; onu ona verelim de gelirini yesin.
+MİCİO: Küçük mü dedin?
+DEMEA: Büyükse de yapmak gerek. Kıza baba yerinde; iyi adam, bizden biri; doğru bir bağış olur. Hem sonra, Micio, senin az önce iyi ve akıllıca söylediğin o sözü şimdi ben kendi sözüm yapıyorum: "Hepimizin ortak kusuru şu: yaşlanınca paraya fazla düşkün oluruz." Bu lekeden kaçmak bize yakışır. Söz doğru söylendi, Micio; onu işte de yerine getirmek gerek.
+MİCİO: Ne diyeyim? Verilecek, madem bu da istiyor.
+AESCHİNUS: Babacığım.
+DEMEA: Şimdi sen benim hem bedence hem ruhça öz kardeşimsin.
+MİCİO: Sevindim.
+DEMEA: Onu kendi kılıcıyla vuruyorum.
+
+9. Sahne: Syrus özgür
+(SYRUS. DEMEA. MİCİO. AESCHİNUS.)
+SYRUS: Emrettiğiniz yapıldı, Demea efendim.
+DEMEA: İşe yarar adamsın. Doğrusu, bence Syrus'un bugün özgür olması doğru olur.
+MİCİO: Bu mu özgür olacak? Hangi işi yüzünden?
+DEMEA: Birçok işi.
+SYRUS: Demea efendimiz, yemin ederim iyi bir adamsınız. Ben şu ikisini çocukluklarından beri sizin için titizlikle büyüttüm; elimden gelen her şeyi öğrettim, öğüt verdim, hep iyi yol gösterdim.
+DEMEA: Ortada. Üstelik şunlar da var: pazar alışverişini dürüstçe yapmak, kadın getirmek, güpegündüz ziyafet hazırlamak. Bunlar sıradan bir adamın işi değil.
+SYRUS: Ne tatlı adam!
+DEMEA: Hem sonra bugün şu çalgıcı kızın satın alınmasında yardım eden bu oldu, işi bu yürüttü; ona iyilik etmek doğru olur, ötekiler de daha iyi olur. Kısacası, bu delikanlı da bunun olmasını istiyor.
+MİCİO: Sen bunun olmasını istiyor musun?
+AESCHİNUS: Çok istiyorum.
+MİCİO: Madem sen istiyorsun... Syrus, hey, buraya, yanıma gel: Özgürsün.
+SYRUS: Çok iyi ediyorsunuz. Hepinize teşekkür ederim, size de ayrıca, Demea efendim.
+DEMEA: Sevindim.
+AESCHİNUS: Ben de.
+SYRUS: İnanıyorum. Keşke bu sevinç tam olsa da karım Phrygia'yı da benimle birlikte özgür görsem.
+DEMEA: Çok iyi bir kadındır doğrusu.
+SYRUS: Üstelik sizin torununuza, bunun oğluna, bugün ilk sütü o verdi.
+DEMEA: Yemin ederim, ciddi söylüyorum, madem ilk sütü o verdi, azat edilmesi gerektiğine hiç şüphe yok.
+MİCİO: Bu yüzden mi?
+DEMEA: Bu yüzden. Kısacası, fiyatı neyse parasını benden al.
+SYRUS: Bütün tanrılar, Demea efendim, dilediğiniz her şeyi her zaman size versin.
+MİCİO: Syrus, bugün işlerin pek güzel yürüdü.
+DEMEA: Hele bir de, Micio, sen de üstüne düşeni yapar, buna geçinsin diye eline azıcık bir şey verirsen, sana hemen geri öder.
+MİCİO: Şuncacık bile vermem.
+AESCHİNUS: İşe yarar adamdır.
+SYRUS: Yemin ederim geri öderim; siz yeter ki verin.
+AESCHİNUS: Haydi baba.
+MİCİO: Sonra düşünürüm.
+DEMEA: Verecek.
+SYRUS: Ah, ne iyi adamsınız!
+AESCHİNUS: Ah, ne cana yakın babasınız!
+MİCİO: Bu da ne? Senin huyunu bu kadar birden ne değiştirdi? Bu ne heves? Bu ani cömertlik de nereden çıktı?
+DEMEA: Söyleyeyim sana: şunu göstermek için. Bunların seni uysal ve cana yakın sanmaları gerçekten doğru yaşamandan, hakça ve iyi davranmandan gelmiyor; dalkavukluktan, şımartmaktan, para dağıtmaktan geliyor, Micio. Şimdi, Aeschinus, benim hayatımdan haklı haksız demeden her şeyde size boyun eğmediğim için nefret ediyorsanız, bırakıyorum: savurun, satın alın, ne isterseniz yapın. Ama gençliğiniz yüzünden pek göremediğiniz, fazla can attığınız, az düşündüğünüz şeylerde sizi azarlamamı, düzeltmemi, yeri gelince de size uymamı tercih ederseniz: işte ben buradayım, bunu sizin için yapacak adam.
+AESCHİNUS: Babacığım, her şeyi size bırakıyoruz; neyin yapılması gerektiğini siz daha iyi bilirsiniz. Ama kardeşim ne olacak?
+DEMEA: İzin veriyorum; kız onun olsun. Ama bu sonuncusu olsun.
+MİCİO: Doğru bu.
+HEPSİ: Alkışlayın!

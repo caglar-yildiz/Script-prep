@@ -35,6 +35,15 @@ final class ReadyViewModel: ObservableObject, AppFeature {
     @Published var peek = false
 
     private var loaded: [ScriptLanguage: ReadyTexts] = [:]
+    private static let checkedKey = "ready_checked"
+    private var checking = false
+    private lazy var store: ReadyStore? = {
+        guard let app = Bundle.main.url(forResource: "ready", withExtension: nil) else {
+            return nil
+        }
+        let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+        return try? ReadyStore(app: app, folder: support.appendingPathComponent("ready"))
+    }()
     private var parsed: (key: String, scene: ScriptScene)?
 
     // MARK: - The texts
@@ -57,12 +66,51 @@ final class ReadyViewModel: ObservableObject, AppFeature {
         if let texts = loaded[language] {
             return texts
         }
-        guard let root = Bundle.main.url(forResource: "ready", withExtension: nil),
-              let texts = try? ReadyTexts(language: language, root: root) else {
+        guard let texts = try? store?.texts(language) else {
             return nil
         }
         loaded[language] = texts
         return texts
+    }
+
+    /// Looks for newer texts on memostage.com in the background, a few times a day at most.
+    func checkForNewTexts() {
+        let since = Date().timeIntervalSince1970 - defaults.double(forKey: Self.checkedKey)
+        guard let store, !checking, since < 0 || since > 6 * 60 * 60 else {
+            return
+        }
+        checking = true
+        Task { @MainActor in
+            // Without a connection the texts stay as they are, and the next start looks again.
+            if (try? await store.refresh(Self.download)) != nil {
+                self.defaults.set(Date().timeIntervalSince1970, forKey: Self.checkedKey)
+            }
+            self.checking = false
+        }
+    }
+
+    private static func download(_ path: String) async throws -> Data {
+        guard let url = URL(string: "https://memostage.com/app/ready/" + path) else {
+            throw URLError(.badURL)
+        }
+        let request = URLRequest(url: url, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 30)
+        let (data, response) = try await URLSession.shared.data(for: request)
+        guard (response as? HTTPURLResponse)?.statusCode == 200 else {
+            throw URLError(.badServerResponse)
+        }
+        return data
+    }
+
+    /// Shows texts that were downloaded meanwhile; only while no page of a ready text is open.
+    func adoptNewTexts() {
+        guard store?.adopt() == true else {
+            return
+        }
+        loaded.removeAll()
+        parsed = nil
+        play = nil
+        scene = nil
+        monologue = nil
     }
 
     /// The ready play a text in the library was made from.

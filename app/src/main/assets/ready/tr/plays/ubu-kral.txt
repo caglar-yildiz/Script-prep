@@ -60,7 +60,7 @@ BORDURE: Hey! Übü Ana! Bugün bize ne güzellikler yediriyorsunuz?
 ÜBÜ ANA: Sen yemeğini ye, Übü Baba. Al sana Leh çorbası.
 ÜBÜ BABA: Hay herif, ne berbat şey!
 BORDURE: Gerçekten de iyi değil.
-ÜBÜ ANA: Sizi açgözlüler sürüsü, daha ne istiyorsunuz?
+ÜBÜ ANA: Sizi Arap sürüsü, daha ne istiyorsunuz?
 ÜBÜ BABA: (Alnına vurarak) Oo! Aklıma bir fikir geldi. Birazdan dönerim. (Çıkar.)
 ÜBÜ ANA: Beyler, şimdi danayı tadalım.
 BORDURE: Çok güzel, bitirdim.
@@ -706,8 +706,8 @@ COTİCE: Gidelim öyleyse. (Giderler.)
 2. Sahne: Mağara baskını
 BOUGRELAS: İleri, dostlarım! Yaşasın Polonya!
 ÜBÜ BABA: Oh! Oh! Biraz bekle, Mösyö Lehcağız. Madam yarımla işimi bitireyim, öyle gel!
-BOUGRELAS: (Ona vurarak) Al sana, ödlek, sefil, haydut, dinsiz, imansız!
-ÜBÜ BABA: (Karşılık vererek) Al sana! Lehcağız, ayarsız, soysuz, atsız, kalpaksız, işsiz, yüzsüz, namussuz, pabuçsuz, kanunsuz!
+BOUGRELAS: (Ona vurarak) Al sana, ödlek, sefil, haydut, dinsiz, Müslüman!
+ÜBÜ BABA: (Karşılık vererek) Al sana! Lehcağız, ayyaş, piç, süvari, Tatar, kaytarıcı, ikiyüzlü, ispiyoncu, Savoyalı, Komüncü!
 ÜBÜ ANA: (O da onu döverek) Al sana, korkak, kokak, alçak, şaklabanak, kaçak, pasak, yastık! (Askerler Üblerin üstüne atılır; Übler ellerinden geldiğince kendilerini savunur.)
 ÜBÜ BABA: Tanrılar! Ne darbeler!
 ÜBÜ ANA: Bizim de ayaklarımız var, Leh beyler!

@@ -220,7 +220,7 @@ BOTTOM: —kokulu kokularla tatlı: senin nefesin de öyledir, en sevgili Tisbe'
 PUCK: Burada oynanmış en tuhaf Piramus bu. (Çıkar.)
 FLUTE: Şimdi ben mi konuşacağım?
 QUİNCE: Evet, elbette sen; çünkü şunu anlamalısın: o yalnızca duyduğu bir gürültüyü görmeye gidiyor, geri gelecek.
-FLUTE: Ey en parlak Piramus, zambak beyazı tenli, zafer kazanmış yaban gülü dalındaki kırmızı gül renkli, ey en çevik delikanlı, en sevimli de deli kanlı, en sadık at kadar sadık, öyle ki hiç yorulmaz: Ninni'nin mezarında buluşacağım seninle, Piramus.
+FLUTE: Ey en parlak Piramus, zambak beyazı tenli, zafer kazanmış yaban gülü dalındaki kırmızı gül renkli, ey en çevik delikanlı, en sevimli de Yahudi, en sadık at kadar sadık, öyle ki hiç yorulmaz: Ninni'nin mezarında buluşacağım seninle, Piramus.
 QUİNCE: 'Ninus'un mezarı', be adam! Hem bunu daha söylememelisin; onu Piramus'a cevap olarak söyleyeceksin: sen bütün rolünü bir solukta, ipuçlarıyla birlikte söylüyorsun. Piramus, gir: ipucun geçti; 'hiç yorulmaz' idi.
 FLUTE: Ah— En sadık at kadar sadık, öyle ki hiç yorulmaz.
 (Puck ile eşek kafalı Bottom yeniden girer.)
@@ -326,11 +326,11 @@ DEMETRİUS: Ben de diyorum ki seni ondan daha çok seviyorum.
 LİSANDER: Öyle diyorsan, gel kenara, kanıtla da.
 DEMETRİUS: Çabuk, gel!
 HERMİA: Lisander, bütün bunlar nereye varıyor?
-LİSANDER: Çekil, seni kara kuru!
+LİSANDER: Çekil, seni Habeş!
 DEMETRİUS: Yok, yok; o kurtulmaya çalışıyormuş gibi yapacak, peşimden gelecekmiş gibi çırpınacak, ama gelmeyecek. Sen uysal bir adamsın, hadi git!
 LİSANDER: Bırak beni, seni kedi, seni pıtrak! İğrenç şey, bırak, yoksa seni yılan gibi silkip atarım üstümden!
 HERMİA: Neden bu kadar kabalaştın? Bu ne değişiklik, tatlı aşkım—
-LİSANDER: Senin aşkın mı! Defol, esmer cadı, defol! Defol, iğrenç ilaç! Nefret ettiğim iksir, çekil!
+LİSANDER: Senin aşkın mı! Defol, esmer Tatar, defol! Defol, iğrenç ilaç! Nefret ettiğim iksir, çekil!
 HERMİA: Şaka yapmıyor musun?
 HELENA: Yapıyor tabii; sen de yapıyorsun.
 LİSANDER: Demetrius, sana verdiğim sözü tutacağım.
@@ -445,7 +445,7 @@ HERMİA: Evet; babam da.
 HELENA: Hipolita da.
 LİSANDER: Bir de bize tapınağa kadar peşinden gelmemizi söyledi.
 DEMETRİUS: Öyleyse uyanığız: haydi, peşinden gidelim; yolda da birbirimize rüyalarımızı anlatalım. (Çıkarlar.)
-BOTTOM: (Uyanarak.) Sıram gelince çağırın, cevap veririm: benim sıradaki sözüm “Ey en güzel Piramus.” Hey hey! Peter Quince! Körükçü Flute! Kalaycı Snout! Starveling! Allah Allah, sıvışmışlar, beni de burada uyur bırakmışlar! Pek nadide bir hayal gördüm. Öyle bir rüya gördüm ki ne rüyası olduğunu söylemeye insan aklı yetmez: bu rüyayı yorumlamaya kalkan adam düpedüz eşektir. Bana öyle geldi ki ben... kimse söyleyemez ne olduğumu. Bana öyle geldi ki ben... hem bana öyle geldi ki bende de bir... ama bende ne olduğunu söylemeye yeltenen adam yamalı bir soytarıdan başka bir şey değildir. Benim rüyamın ne olduğunu insan gözü duymamıştır, insan kulağı görmemiştir; insan eli tadamaz, dili kavrayamaz, yüreği anlatamaz. Peter Quince'e bu rüya üstüne bir türkü yazdıracağım: adı Bottom'un Rüyası olacak, çünkü dibi yok; ben de onu oyunun sonlarına doğru, Dük'ün huzurunda söyleyeceğim. Belki daha da hoş olsun diye Tisbe'nin ölümünde söylerim. (Çıkar.)
+BOTTOM: (Uyanır.) Sıram gelince çağırın, cevap veririm. Benim sözüm şundan sonra: “Ey güzeller güzeli Piramus.” Haah! Peter Quince! Körükçü Flute! Kalaycı Snout! Starveling! Tanrım! Kaçıp gitmişler, beni uykuda bırakmışlar! Çok ender bir düş gördüm. Öyle bir rüya gördüm ki, nasıl bir rüya olduğunu söylemeye insan aklı yetmez. Bu rüyayı yorumlamaya kalkan eşektir. Bana öyle geldi ki ben... Ne olduğumu kimse söyleyemez. Bana öyle geldi ki ben, bana öyle geldi ki bende... Ama bende ne olduğunu söylemeye kalkan, soytarının tekidir. İnsanın gözü işitmemiş, kulağı görmemiştir; eli tadamaz, dili akıl edemez, yüreği anlatamaz benim rüyamın ne olduğunu. Peter Quince'e bu rüyanın türküsünü yazdıracağım. Adı “Bottom'un Rüyası” olacak, çünkü dibi yok. Oyunun sonunda Dük'ün önünde söylerim. Hatta daha da dokunaklı olsun, kızın ölümünde söylerim. (Çıkar.)
 
 2. Sahne: Bottom geri dönüyor
 (Atina. Quince'in evi.)

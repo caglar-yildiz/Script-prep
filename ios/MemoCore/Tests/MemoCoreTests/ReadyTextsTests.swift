@@ -9,7 +9,7 @@ final class ReadyTextsTests: XCTestCase {
         .appendingPathComponent("app/src/main/assets/ready")
 
     private func load(_ language: ScriptLanguage) throws -> ReadyTexts {
-        try ReadyTexts(language: language, root: Self.root)
+        try ReadyTexts(language: language) { try Data(contentsOf: Self.root.appendingPathComponent($0)) }
     }
 
     func testEveryPlayParsesIntoItsScenesLinesAndRoles() throws {

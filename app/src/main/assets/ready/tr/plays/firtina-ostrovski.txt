@@ -698,8 +698,8 @@ BİRİNCİ KASABALI: Öyle mi, kardeşim benim!
 İKİNCİ KASABALI: Oraya her sınıftan insan gidiyor.
 BİRİNCİ KASABALI: Hah, tamam, şimdi anladım.
 İKİNCİ KASABALI: Her rütbeden de.
-BİRİNCİ KASABALI: Afrikalılar da mı?
-İKİNCİ KASABALI: Afrikalılar da.
+BİRİNCİ KASABALI: Zenciler de mi?
+İKİNCİ KASABALI: Zenciler de.
 BİRİNCİ KASABALI: Peki bu ne, kardeşim benim?
 İKİNCİ KASABALI: Bu da Litvanya yağması. Savaş! Görüyor musun? Bizimkilerin Litvanya'yla nasıl savaştığı.
 BİRİNCİ KASABALI: Litvanya ne ki?
@@ -735,7 +735,7 @@ DİKOY: (Gitgide daha çok kızarak.) Direkler olduğunu duydum, seni yılan sen
 KULİGİN: Başka bir şey yok.
 DİKOY: Peki sence fırtına nedir, ha? Hadi söyle!
 KULİGİN: Elektrik.
-DİKOY: (Ayağını yere vurarak.) Ne elestiriği bu! Sen haydut değilsin de nesin! Fırtına bize ceza olarak gönderilir, aklımız başımıza gelsin diye; sen ise, Tanrı affetsin, direklerle, bilmem ne şişlerle korunmak istiyorsun. Ne o, dinsiz misin nesin? Dinsiz misin sen? Ha? Söyle! Dinsiz mi?
+DİKOY: (Ayağını yere vurarak.) Ne elestiriği bu! Sen haydut değilsin de nesin! Fırtına bize ceza olarak gönderilir, aklımız başımıza gelsin diye; sen ise, Tanrı affetsin, direklerle, bilmem ne şişlerle korunmak istiyorsun. Ne o, Tatar mısın nesin? Tatar mısın sen? Ha? Söyle! Tatar mı?
 KULİGİN: Savel Prokofyeviç, sayın efendim, Derjavin şöyle demiş: Bedenim toprakta çürür gider, Aklım yıldırımlara hükmeder.
 DİKOY: Bu sözlerin için seni belediye başkanına göndermeli, o sana gösterir gününü! Hey, muhteremler! Dinleyin bakın, neler söylüyor!
 KULİGİN: Yapacak bir şey yok, boyun eğmek gerek! Ama bir gün bir milyonum olunca, o zaman konuşurum. (Elini sallayıp çıkar.)

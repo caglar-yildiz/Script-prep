@@ -120,7 +120,7 @@ LEYDİ MACBETH: Ne haber getirdin?
 ULAK: Kral bu gece buraya geliyor.
 LEYDİ MACBETH: Bunu söylediğine göre delisin! Efendin onunla değil mi? Öyle olsaydı, hazırlık yapılsın diye haber verirdi.
 ULAK: Bağışlayın, hanımefendi, doğru: beyimiz geliyor. Arkadaşlarımdan biri onu geride bırakıp geldi; soluktan ölecek gibiydi, haberini söyleyecek kadar ancak nefesi kalmıştı.
-LEYDİ MACBETH: Ona iyi bakın; büyük haber getirdi. (Ulak çıkar.) Duncan'ın burçlarımın altına uğursuz gelişini gaklayarak haber veren kuzgunun bile sesi kısılmış. Gelin, ey ölümcül düşüncelere hizmet eden ruhlar, beni burada kadınlıktan soyun; tepemden tırnağıma kadar beni en korkunç zalimlikle ağzına kadar doldurun! Kanımı koyulaştırın; pişmanlığa giden yolu, geçidi tıkayın ki doğanın vicdan yoklamaları amansız amacımı sarsmasın, amacımla sonucu arasına barış sokmasın! Gelin kadın göğüslerime, sütümü alıp öd yapın, ey cinayet hizmetkârları, görünmez bedenlerinizle doğanın kötülüğüne nerede hizmet ediyorsanız! Gel, koyu gece, cehennemin en kara dumanına bürün ki keskin bıçağım açtığı yarayı görmesin, gökler de karanlığın örtüsünden bakıp “Dur, dur!” diye bağırmasın!
+LEYDİ MACBETH: Ona iyi bakın; büyük haber getirdi. (Ulak çıkar.) Kuzgunun bile sesi kısıldı Duncan'ın surlarımın altına, ölümüne girişini bildirirken. Gelin, siz ruhlar, öldürücü düşüncelere eşlik edenler, alın benden bu kadınlığı! Tepeden tırnağa doldurun beni en korkunç acımasızlıkla, ağzıma kadar. Kanımı koyulaştırın, acımaya giden bütün yolları tıkayın; yüreğimden kopan hiçbir sızı amacımı sarsmasın, araya girip elimi tutmasın! Gelin, kadın göğüslerime sokulun, sütümü alın, yerine zehir verin, ey cinayetin yardımcıları, görünmez bedenlerinizle nerede bekliyorsanız kötülüğün vaktini! Gel, koyu gece, cehennemin en kara dumanına sarın da gel; keskin bıçağım açtığı yarayı görmesin, gök, karanlığın örtüsünü aralayıp “Dur, dur!” diye bağıramasın.
 (Macbeth girer.)
 LEYDİ MACBETH: Büyük Glamis! Değerli Cawdor! O gelecekteki ‘selam olsun’ sayesinde ikisinden de büyük! Mektupların beni bu cahil şimdinin ötesine taşıdı; şu anda geleceği hissediyorum.
 MACBETH: Sevgilim, Duncan bu gece buraya geliyor.
@@ -183,7 +183,7 @@ MACBETH: Vakti gelince benim yanımda durursan, bu sana onur getirecek.
 BANQUO: Onu artırmaya çalışırken onurumdan hiçbir şey yitirmeyeceksem, yüreğimi temiz, bağlılığımı lekesiz tutabileceksem, öğüdüne kulak veririm.
 MACBETH: O zamana dek rahat uyu!
 BANQUO: Sağ ol, dostum; sana da! (Banquo ile Fleance çıkarlar.)
-MACBETH: Git, hanımına söyle, içkim hazır olunca çanı çalsın. Sen de yat. (Uşak çıkar.) Önümde gördüğüm şu, bir hançer mi, sapı elime dönük? Gel, seni kavrayayım. Tutamıyorum seni, ama hâlâ görüyorum. Ey uğursuz görüntü, gözle görüldüğün gibi elle tutulmaz mısın? Yoksa yalnızca aklın hançeri misin, ateşler içindeki beynin yarattığı sahte bir şey mi? Hâlâ görüyorum seni, şimdi çektiğim şu hançer kadar elle tutulur biçimde. Bana gideceğim yolu gösteriyorsun; kullanacağım alet de tam böyle bir şeydi. Ya gözlerim öbür duyularımın maskarası oldu, ya da hepsinden değerli. Hâlâ görüyorum seni; namlunda, sapında kan damlaları var, az önce yoktu. Böyle bir şey yok. Gözlerime bunu gösteren, bu kanlı iş. Şimdi dünyanın yarısında doğa ölü gibi; kötü düşler perdeli uykuyu kandırıyor; büyücülük solgun Hekate'ye adaklar sunuyor. Ve kurumuş cinayet, nöbetçisi kurdun nöbet çağrısı gibi ulumasıyla uyanmış, işte böyle sinsi adımlarla, Tarquinius'un ırza geçmeye giden adımlarıyla, amacına doğru bir hayalet gibi süzülüyor. Ey sağlam, sarsılmaz toprak, adımlarımı duyma, nereye gittiklerini duyma; yoksa taşların bile nerede olduğumu gevezelik eder de şu ana yakışan dehşeti zamanın elinden alır. Ben burada tehdit savurdukça o yaşıyor; sözler, işin ateşini soğuk nefesiyle söndürüyor. (Bir çan çalar.) Gidiyorum, iş bitti sayılır; çan beni çağırıyor. Duyma onu, Duncan; çünkü bu, seni cennete ya da cehenneme çağıran bir ölüm çanı. (Çıkar.)
+MACBETH: Git, hanımına söyle, içkim hazır olunca çanı çalsın. Sen de yat. (Uşak çıkar.) Bu önümde gördüğüm bir hançer mi, sapı elime doğru? Gel, tutayım seni. Elimde değilsin, ama hâlâ görüyorum. Uğursuz görüntü, göze görünürsün de ele gelmez misin? Yoksa yalnızca zihnin hançeri misin, ateşler içindeki bir beynin uydurduğu yalan? Hâlâ görüyorum seni, şimdi çektiğim şu hançer kadar elle tutulur. Zaten gittiğim yolu gösteriyorsun bana, kullanacağım alet de tam senin gibiydi. Ya gözlerim öteki duyularımın maskarası oldu ya da hepsine bedel. Hâlâ görüyorum seni; ağzında, kabzanda kan damlaları var, demin yoktu. Hayır, böyle bir şey yok. Gözüme böyle görünen, şu kanlı iş. Şimdi dünyanın yarısında doğa ölmüş gibi, kötü düşler perdeli uykuyu aldatıyor. Cadılar solgun Hekate'ye adaklarını sunuyor. Kurumuş yüzüyle cinayet, bekçisi kurdun ulumasıyla uyanıp sinsi adımlarla, ırza geçmeye giden Tarquinius gibi, bir hayalet gibi avına yürüyor. Sen, sağlam, kımıldamaz toprak, adımlarımı duyma, nereye gittiklerini de; yoksa taşların bile yerimi fısıldar ve bu ana yakışan dehşeti bozar. Ben tehdit savururken o yaşıyor. Söz, eylemin ateşine soğuk üfler. (Bir çan çalar.) Gidiyorum; oldu bil. Çan beni çağırıyor. Duyma onu Duncan, bu senin ölüm çanın; seni ya cennete çağırıyor ya cehenneme. (Çıkar.)
 
 2. Sahne: Uykuyu öldüren eller
 (Aynı yer.)
@@ -681,22 +681,22 @@ HEKİM: Bakın, gözleri açık.
 NEDİME: Evet, ama görmüyorlar.
 HEKİM: Şimdi ne yapıyor? Bakın, ellerini nasıl ovuşturuyor.
 NEDİME: Bu onun alışkanlığıdır, ellerini yıkıyormuş gibi yapar. Çeyrek saat boyunca bunu sürdürdüğünü gördüm.
-LEYDİ MACBETH: Burada hâlâ bir leke var.
+LEYDİ MACBETH: Hâlâ bir leke var burada.
 HEKİM: Dinleyin! Konuşuyor. Ağzından çıkanları yazacağım, aklımda daha sağlam kalsın.
-LEYDİ MACBETH: Çık, lanet leke! Çık, diyorum!—Bir: iki: hah, öyleyse yapmanın vakti geldi.—Cehennem karanlık!—Ayıp, lordum, ayıp! Hem askersin hem korkuyorsun, öyle mi? Kim bilirse bilsin, neden korkalım, kimse gücümüzden hesap soramazken?—Ama o yaşlı adamın içinde bu kadar kan olacağını kim düşünürdü?
+LEYDİ MACBETH: Çık, lanet leke! Çık diyorum! Bir. İki. Eh, demek vakti geldi. Cehennem ne karanlık! Ayıp lordum, ayıp! Hem asker hem korkak, öyle mi? Kim bilirse bilsin, bizden hesap soracak kimse yokken neden korkalım? Ama kim bilebilirdi, ihtiyarın içinde bu kadar kan olduğunu?
 HEKİM: Bunu duydunuz mu?
-LEYDİ MACBETH: Fife beyinin bir karısı vardı: şimdi nerede?—Ne, bu eller hiç temizlenmeyecek mi?—Yeter artık, lordum, yeter: bu irkilmelerinle her şeyi berbat ediyorsun.
+LEYDİ MACBETH: Fife beyinin bir karısı vardı. Şimdi nerede? Ne, bu eller hiç temizlenmeyecek mi? Bırak artık lordum, bırak şunu; böyle irkile irkile her şeyi berbat ediyorsun.
 HEKİM: Vah, vah; bilmemeniz gereken şeyler öğrendiniz.
 NEDİME: Söylememesi gereken şeyleri o söyledi, ondan eminim. Neler bildiğini Tanrı bilir.
-LEYDİ MACBETH: Kan kokusu hâlâ burada. Arabistan'ın bütün kokuları bu küçük eli güzel koklatamaz. Ah, ah, ah!
+LEYDİ MACBETH: Kan kokusu hâlâ burada. Arabistan'ın bütün kokuları şu küçücük eli güzelleştiremez. Ah, ah, ah!
 HEKİM: Ne iç çekiş bu! Yüreği ağır bir yük altında.
 NEDİME: Bütün bir bedenin onuru uğruna bile böyle bir yüreği göğsümde taşımak istemezdim.
 HEKİM: İyi, iyi, iyi—
 NEDİME: Tanrı vere de iyi olsun, efendim.
 HEKİM: Bu hastalık benim hekimliğimi aşar. Yine de uykusunda yürüyüp yatağında dindarca ölen insanlar bilirim.
-LEYDİ MACBETH: Ellerini yıka, geceliğini giy; öyle solgun bakma.—Sana bir daha söylüyorum: Banquo gömüldü; mezarından çıkamaz.
+LEYDİ MACBETH: Ellerini yıka, geceliğini giy, öyle solgun bakma. Sana yine söylüyorum: Banquo gömüldü, mezarından çıkamaz.
 HEKİM: Demek öyle?
-LEYDİ MACBETH: Yatağa, yatağa! Kapı çalınıyor. Gel, gel, gel, gel, elini ver bana. Olan oldu, geri alınmaz.—Yatağa, yatağa, yatağa! (Çıkar.)
+LEYDİ MACBETH: Yatağa, yatağa. Kapı çalınıyor. Gel, gel, gel, gel, ver elini. Olan oldu, geri alınmaz. Yatağa, yatağa, yatağa. (Çıkar.)
 HEKİM: Şimdi yatağa mı gidecek?
 NEDİME: Hemen.
 HEKİM: Dışarıda çirkin fısıltılar dolaşıyor. Doğaya aykırı işler doğaya aykırı dertler doğurur; hasta zihinler sırlarını sağır yastıklarına döker. Ona hekimden çok bir din adamı gerek. Tanrım, Tanrım, hepimizi bağışla! Ona göz kulak olun; kendine zarar verebileceği her şeyi yanından uzaklaştırın ve gözünüzü üstünden ayırmayın. Hadi, iyi geceler. Aklımı allak bullak etti, gözlerimi şaşkına çevirdi. Düşünüyorum, ama söylemeye cesaret edemiyorum.
@@ -766,7 +766,7 @@ MACBETH: Korkunun tadını neredeyse unuttum. Bir zaman vardı, gece duyulan bir
 (Seyton yeniden girer.)
 MACBETH: Neydi o çığlık?
 SEYTON: Kraliçe öldü, lordum.
-MACBETH: Daha sonra ölmeliydi; böyle bir söz için elbet bir zaman gelirdi. Yarın, yarın ve yarın; günden güne bu küçük adımlarla sürünür gider, yazılı zamanın son hecesine kadar. Bütün dünlerimiz budalalara tozlu ölümün yolunu aydınlattı. Sön, sön, kısa mum! Hayat yürüyen bir gölgeden başka bir şey değil; zavallı bir oyuncu, sahnedeki saatinde çalım satar, kendini yer bitirir, sonra sesi bir daha duyulmaz. Hayat, bir budalanın anlattığı bir masal: gürültü ve öfke dolu, hiçbir anlamı olmayan.
+MACBETH: Daha sonra ölmeliydi. Bu sözün de bir zamanı olurdu. Yarın, sonra yarın, sonra yine yarın, küçük adımlarla sürünür günden güne zamanın yazılı son hecesine kadar; ve bütün dünlerimiz, tozlu ölüme giden yolu aydınlatmıştır budalalara. Sön, sön, kısacık mum! Hayat dediğin yürüyen bir gölge; sahnedeki bir saatini kasıla çırpına geçiren, sonra sesi bir daha duyulmayan zavallı bir oyuncu. Bir budalanın gürültüyle, öfkeyle anlattığı bir masal; hiçbir anlamı yok.
 (Bir ulak girer.)
 MACBETH: Dilini kullanmaya geldin; anlat çabuk.
 ULAK: Lütufkâr lordum, gördüm dediğim şeyi bildirmem gerek, ama nasıl söyleyeceğimi bilmiyorum.

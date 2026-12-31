@@ -1,0 +1,487 @@
+Scena 1: I supplici e l'oracolo
+EDIPO: Figli, nuova stirpe dell'antico Cadmo, perché sedete qui davanti a me, coronati dei rami dei supplici? La città è piena di fumo d'incenso, piena di peani e di lamenti. E io, figli, non ho voluto saperlo da altri, da messaggeri: sono venuto di persona, io, Edipo, che tutti chiamano famoso. Su, vecchio, parla tu, che sei il più adatto a farlo per tutti loro: perché siete qui? Per paura, o per chiedere qualcosa? Sappi che voglio aiutarvi in tutto. Sarei duro di cuore se non avessi pietà di una supplica come questa.
+SACERDOTE: Edipo, sovrano della mia terra, tu vedi di che età siamo noi che sediamo ai tuoi altari: alcuni ancora troppo deboli per volare lontano, altri appesantiti dalla vecchiaia. Siamo sacerdoti, io di Zeus, e questi sono i migliori fra i giovani. Il resto del popolo siede coronato nelle piazze, davanti ai due templi di Pallade e presso la cenere profetica dell'Ismeno. Perché la città, come vedi tu stesso, è squassata dalla tempesta, e non riesce più a sollevare la testa dai gorghi di quest'onda di sangue. Muore nei germogli dei frutti della terra, muore nelle mandrie al pascolo e nei parti senza figli delle donne. E il dio portatore di fuoco, la peste più odiosa, si è abbattuto sulla città e la incalza; per lui si svuota la città di Cadmo, e il nero Ade si arricchisce di gemiti e di pianti. Non ti consideriamo uguale agli dèi, io e questi ragazzi, quando sediamo al tuo focolare; ma ti giudichiamo il primo degli uomini, nei casi della vita e nei rapporti con gli dèi. Sei stato tu, arrivando nella città di Cadmo, a liberarci dal tributo che pagavamo alla crudele cantatrice; e senza sapere da noi niente di più, senza che nessuno ti istruisse. Con l'aiuto di un dio, così si dice e si crede, ci hai rimesso in piedi la vita. E ora, Edipo, il più potente agli occhi di tutti, noi tutti qui, supplici, ti preghiamo: trova un aiuto per noi, che tu l'abbia udito dalla voce di un dio o che tu lo sappia da un uomo. Perché vedo che i consigli di chi ha esperienza sono quelli che portano agli esiti più vivi. Avanti, tu, il migliore dei mortali, rimetti in piedi la città! Avanti, sta' attento! Oggi questa terra ti chiama salvatore per lo zelo di allora: che del tuo regno non si debba ricordare che ci hai rialzati per poi lasciarci cadere. Rimetti in piedi questa città, e saldamente. Con un buon presagio ci hai dato la fortuna di allora: sii uguale anche adesso. Se vuoi regnare su questa terra, come già la governi, è più bello governarla piena di uomini che vuota. Perché non è niente una torre, non è niente una nave, se è deserta, se dentro non c'è nessuno che ci viva.
+EDIPO: Figli miei, poveri figli, so bene, non lo ignoro, che cosa siete venuti a chiedere. So bene che siete tutti malati; ma per quanto malati, nessuno di voi è malato quanto me. Il vostro dolore tocca ciascuno per sé, lui solo e nessun altro; il mio cuore invece piange insieme per la città, per me e per te. Non mi svegliate da un sonno: sappiate che ho pianto molte lacrime, che ho percorso molte strade nei vagabondaggi del pensiero. E l'unico rimedio che ho trovato, riflettendo bene, l'ho messo in atto: ho mandato Creonte, figlio di Meneceo, mio cognato, a Pito, alla casa di Febo, perché sapesse che cosa devo fare o dire per salvare questa città. E ormai, se conto i giorni, sono in ansia: che cosa starà facendo? È via oltre il previsto, più del tempo che serviva. Ma quando arriverà, sarei un malvagio se non facessi tutto quello che il dio rivela.
+SACERDOTE: Hai parlato al momento giusto: proprio ora questi mi fanno segno che Creonte si avvicina.
+EDIPO: Apollo sovrano, se solo venisse con una fortuna che ci salvi, luminosa come il suo sguardo!
+SACERDOTE: A quanto pare porta buone notizie: altrimenti non verrebbe col capo coronato di alloro carico di bacche.
+EDIPO: Lo sapremo subito: ormai è abbastanza vicino da sentirci. Mio signore, cognato mio, figlio di Meneceo, quale responso del dio ci porti?
+CREONTE: Un buon responso. Perché, ti dico, anche le cose più dure da sopportare, se vanno a finire per il verso giusto, possono diventare tutte una fortuna.
+EDIPO: Ma qual è il responso? Da quello che dici non sono né fiducioso né spaventato.
+CREONTE: Se vuoi sentirlo davanti a tutti costoro, sono pronto a parlare; oppure entriamo in casa.
+EDIPO: Parla davanti a tutti. Il dolore che porto è più per loro che per la mia stessa vita.
+CREONTE: Ti dirò quello che ho sentito dal dio. Febo sovrano ci ordina chiaramente di cacciare la contaminazione di questa terra, che è cresciuta qui, in questa terra, e di non nutrirla fino a renderla incurabile.
+EDIPO: Con quale purificazione? Di che sventura si tratta?
+CREONTE: Bandendo un uomo, o ripagando sangue con sangue: perché è questo sangue che squassa la città.
+EDIPO: Di quale uomo rivela questa sorte?
+CREONTE: Mio re, un tempo regnava su questa terra Laio, prima che tu governassi questa città.
+EDIPO: Lo so, l'ho sentito dire; ma non l'ho mai visto.
+CREONTE: È morto, e ora il dio ordina chiaramente di punire quelli che l'hanno ucciso con le loro mani, chiunque siano.
+EDIPO: E dove sono, in quale terra? Dove si troverà la traccia, difficile da seguire, di una colpa così antica?
+CREONTE: In questa terra, ha detto. Ciò che si cerca si trova; sfugge ciò che si trascura.
+EDIPO: E Laio dove fu assassinato? In casa, nei campi, o in un'altra terra?
+CREONTE: Era partito per consultare l'oracolo, così disse, e non è più tornato a casa da quel viaggio.
+EDIPO: E nessun messaggero, nessun compagno di viaggio ha visto niente? Qualcuno da cui sapere qualcosa che servisse?
+CREONTE: Sono morti tutti, tranne uno, che è fuggito per la paura, e di quello che ha visto ha saputo dire con certezza una cosa sola.
+EDIPO: Quale? Una cosa sola può farne scoprire molte, se riusciamo a cogliere un piccolo inizio di speranza.
+CREONTE: Disse che li avevano incontrati dei briganti e l'avevano ucciso, non con la forza di uno solo, ma con molte mani.
+EDIPO: E come avrebbe potuto un brigante arrivare a tanta audacia, se qualcuno di qui non l'avesse pagato?
+CREONTE: Così si pensò. Ma morto Laio, in mezzo a quei mali, nessuno si levò a vendicarlo.
+EDIPO: E quale male vi impediva di scoprirlo, quando il trono era caduto in quel modo?
+CREONTE: La Sfinge, la cantatrice di enigmi, ci costringeva a guardare quello che avevamo ai piedi, e a lasciar perdere quello che restava oscuro.
+EDIPO: E io ricomincerò da capo e lo porterò alla luce. Giustamente Febo, e giustamente tu, vi siete presi questa cura per il morto; e giustamente vedrete anche me al vostro fianco, a vendicare questa terra e insieme il dio. Non per amici lontani, ma per me stesso scaccerò questa contaminazione. Chiunque abbia ucciso quell'uomo, potrebbe voler colpire anche me con la stessa mano. Aiutando lui, aiuto me stesso. Presto, figli miei, alzatevi dai gradini, raccogliete questi rami dei supplici; e qualcun altro raduni qui il popolo di Cadmo: farò di tutto. Con l'aiuto del dio, o ci mostreremo fortunati, o saremo perduti.
+SACERDOTE: Figli, alziamoci. Siamo venuti qui proprio per quello che lui ora promette. E Febo, che ha mandato questi oracoli, venga a salvarci e a far cessare la malattia.
+
+Scena 2: Preghiera agli dèi
+CORO: O dolce voce di Zeus, che cosa porti dalla dorata Pito alla splendida Tebe? Ho l'animo teso, tremo di paura, iè, Peàn di Delo! e ti temo: quale debito mi imporrai, nuovo, o tornato col giro delle stagioni? Dimmelo, figlia dell'aurea Speranza, Voce immortale.
+CORO: Per prima invoco te, figlia di Zeus, Atena immortale, e tua sorella che protegge questa terra, Artemide, che siede sul glorioso trono rotondo della piazza, e Febo che colpisce da lontano: o voi tre, voi che allontanate la morte, apparitemi! Se mai un tempo, quando la rovina si abbatteva sulla città, avete cacciato lontano la fiamma del dolore, venite anche ora.
+CORO: O dèi! Porto dolori senza numero. Tutto il mio popolo è malato, e il pensiero non trova un'arma per difendersi. I frutti della terra gloriosa non crescono, e le donne non reggono ai travagli e alle grida del parto. Uno dopo l'altro li vedresti, come uccelli dalle ali veloci, più rapidi del fuoco indomabile, slanciarsi verso la riva del dio del tramonto.
+CORO: Senza numero muoiono, e la città muore con loro. I suoi figli giacciono a terra, senza che nessuno ne abbia pietà, e portano morte, e nessuno li piange. Le spose, e con loro le madri canute, da ogni parte, sui gradini degli altari, supplici, gemono per le loro pene amare. Splende il peana, e insieme risuona la voce del lamento: per questo, o aurea figlia di Zeus, mandaci un aiuto dal volto luminoso.
+CORO: E Ares il furioso, che ora senza bronzo di scudi mi brucia tra le grida, lo supplico: volti le spalle e fugga lontano dalla patria, col vento in poppa, verso il grande talamo di Anfitrite o verso l'onda tracia che non dà approdo agli stranieri. Perché se la notte lascia qualcosa, il giorno arriva a compierlo. Lui, o tu che reggi la potenza dei fulmini portatori di fuoco, Zeus padre, distruggilo col tuo fulmine!
+CORO: Liceo sovrano, vorrei che le tue frecce invincibili, dalla corda d'oro intrecciata, volassero in nostro aiuto, schierate davanti a noi, e con loro le fiaccole ardenti di Artemide, con cui corre per i monti della Licia. E invoco il dio dalla mitra d'oro, che porta il nome di questa terra, Bacco dal volto di vino, dal grido di festa, compagno delle Menadi: venga, ardendo con la splendente … torcia, contro il dio che non ha onore fra gli dèi.
+
+Scena 3: La maledizione e l'indovino
+EDIPO: Tu preghi. E quello che chiedi, se vuoi ascoltare e accogliere le mie parole e fare ciò che la malattia richiede, potrai ottenerlo: aiuto e sollievo dai mali. Ecco che cosa dirò, io che sono straniero a questa storia, straniero al fatto: da solo non potrei seguire a lungo le tracce, senza avere un indizio. Ma poiché solo dopo sono diventato cittadino fra i cittadini, a tutti voi, popolo di Cadmo, proclamo questo. Chiunque di voi sappia per mano di chi è morto Laio, figlio di Labdaco, a costui ordino di rivelarmi tutto. E se ha paura, tolga da sé l'accusa, denunciandosi da solo: non gli accadrà niente di spiacevole, se ne andrà da questa terra sano e salvo. Se invece qualcuno sa che l'assassino, chi l'ha fatto di sua mano, è un altro, venuto da un'altra terra, non taccia: la ricompensa gliela darò io, e avrà anche la mia gratitudine. Ma se tacerete, e qualcuno, per paura, cercherà di allontanare questa parola da un amico o da sé stesso, ascoltate che cosa farò. Proibisco che quest'uomo, chiunque sia, in questa terra di cui io ho il potere e il trono, venga accolto da qualcuno, che qualcuno gli rivolga la parola, lo faccia partecipe delle preghiere e dei sacrifici agli dèi, gli dia l'acqua lustrale. Tutti lo caccino dalle loro case: è lui la nostra contaminazione, come mi ha appena rivelato l'oracolo del dio di Pito. Così io mi faccio alleato del dio e del morto. E maledico chi l'ha fatto, che si nasconda da solo o insieme ad altri: malvagio, consumi malamente la sua vita infelice. E invoco su me stesso, se lui dovesse vivere sotto il mio tetto, al mio focolare, e io lo sapessi, di subire le maledizioni che ho appena lanciato su costoro. A voi ordino di compiere tutto questo, per me, per il dio e per questa terra, che si consuma così, senza frutti e abbandonata dagli dèi.
+EDIPO: Anche se la cosa non fosse stata mandata da un dio, non era giusto lasciarla così, impura, quando era morto un uomo eccellente, un re: bisognava indagare. E ora che mi trovo ad avere il potere che lui aveva prima, ad avere il suo letto e una moglie seminata da entrambi; e se la sua stirpe non fosse stata sventurata, avremmo in comune figli nati dalla stessa madre; e invece la fortuna si è abbattuta sulla sua testa: per tutto questo io combatterò per lui come se fosse mio padre, e andrò fino in fondo, per prendere l'assassino, chi l'ha fatto di sua mano, per il figlio di Labdaco, nipote di Polidoro, del primo Cadmo e dell'antico Agenore. E a quelli che non lo faranno, prego gli dèi che la terra non dia raccolto né le donne figli, ma che muoiano della sorte di ora, o di una ancora peggiore. Ma a voi, popolo di Cadmo, a quanti approvano queste parole, la Giustizia vi sia alleata, e tutti gli dèi vi stiano sempre vicini.
+CORO: Poiché mi hai legato con la maledizione, mio re, ti risponderò così. Io non l'ho ucciso, e non so indicare chi l'ha ucciso. Quanto alla ricerca, toccava a Febo, che l'ha ordinata, dire chi l'ha fatto.
+EDIPO: Hai detto bene. Ma costringere gli dèi a ciò che non vogliono, nessun uomo potrebbe.
+CORO: Allora ti direi quella che mi sembra la seconda cosa da fare.
+EDIPO: E se c'è anche una terza, non tralasciare di dirla.
+CORO: So che Tiresia, un signore, vede più di ogni altro le stesse cose che vede Febo sovrano: da lui, mio re, chi indaga potrebbe saperlo con la massima chiarezza.
+EDIPO: Neanche questo ho trascurato. Su consiglio di Creonte ho mandato due messi a chiamarlo; e da un pezzo mi stupisco che non sia qui.
+CORO: E poi ci sono altre voci, vaghe e antiche.
+EDIPO: Quali? Voglio esaminare ogni parola.
+CORO: Si disse che era stato ucciso da certi viandanti.
+EDIPO: L'ho sentito anch'io. Ma chi ha visto, nessuno lo vede.
+CORO: Ma se ha un briciolo di paura, sentendo le tue maledizioni non resterà fermo.
+EDIPO: Chi non ha paura di agire non teme le parole.
+CORO: Ma c'è chi lo smaschererà: ecco, stanno conducendo qui il divino indovino, l'unico tra gli uomini in cui la verità sia nata.
+EDIPO: Tiresia, tu che indaghi ogni cosa, ciò che si può insegnare e ciò che non si può dire, le cose del cielo e quelle che camminano sulla terra: anche se non vedi, sai di quale malattia soffre la città. E noi troviamo in te, signore, il suo unico protettore e salvatore. Febo, se non l'hai sentito dai messaggeri, ha risposto a chi l'aveva consultato che l'unica liberazione da questa malattia verrà se, scoperti bene gli assassini di Laio, li uccideremo o li cacceremo in esilio da questa terra. Non negarci dunque né la voce degli uccelli né un'altra via della tua arte: salva te stesso e la città, salva me, salvaci da tutta la contaminazione del morto. Siamo nelle tue mani. Aiutare gli altri con quello che si ha e che si può è la più bella delle fatiche.
+TIRESIA: Ah, ah, com'è terribile sapere, quando il sapere non porta vantaggio a chi sa! Lo sapevo bene, e l'ho lasciato perdere: altrimenti non sarei venuto.
+EDIPO: Che cosa c'è? Con che animo abbattuto sei arrivato!
+TIRESIA: Lasciami tornare a casa. Sarà più facile per te portare il tuo peso, e per me il mio, se mi dai retta.
+EDIPO: Le tue parole non sono giuste, né amiche di questa città che ti ha nutrito, se le neghi questo responso.
+TIRESIA: Vedo che le tue parole non vanno al momento giusto neanche per te. E perché non mi capiti lo stesso…
+EDIPO: No, per gli dèi, se sai, non voltarci le spalle: ti supplichiamo tutti, noi qui, in ginocchio.
+TIRESIA: Perché tutti voi non sapete. Ma io non rivelerò mai i miei mali, per non dire i tuoi.
+EDIPO: Che dici? Sai e non parli? Hai in mente di tradirci e di far morire la città?
+TIRESIA: Non voglio fare del male né a me né a te. Perché insisti inutilmente? Da me non saprai niente.
+EDIPO: Ah, no? Tu, il peggiore dei malvagi, che faresti infuriare anche una pietra: non parlerai mai? Ti mostrerai così, inflessibile, e non la finirai più?
+TIRESIA: Tu biasimi la mia collera, e non vedi la tua, che vive con te; e accusi me.
+EDIPO: E chi non si adirerebbe, a sentire parole come queste, con cui tu ora disonori la città?
+TIRESIA: Verrà da sé, anche se io lo copro col silenzio.
+EDIPO: Allora quello che verrà devi dirmelo tu.
+TIRESIA: Non dirò di più. Davanti a questo, se vuoi, infuriati con la collera più selvaggia.
+EDIPO: E va bene: tanta è la mia collera che non taccerò niente di quello che capisco. Sappi che secondo me sei stato tu a tramare il delitto e a compierlo, tranne che ucciderlo con le tue mani. E se tu ci vedessi, direi che anche il delitto è opera tua soltanto.
+TIRESIA: Davvero? Allora io ti dico: attieniti al bando che hai proclamato, e da oggi non rivolgere la parola né a costoro né a me, perché sei tu, empio, chi contamina questa terra.
+EDIPO: Con tanta sfrontatezza hai lanciato questa parola? E dove credi di sfuggire?
+TIRESIA: Sono già sfuggito. La verità che porto in me è forte.
+EDIPO: Chi te l'ha insegnata? Non certo la tua arte.
+TIRESIA: Tu. Sei tu che mi hai spinto a parlare contro voglia.
+EDIPO: Quale parola? Ripetila, perché io la capisca meglio.
+TIRESIA: Non hai capito prima? O mi metti alla prova?
+EDIPO: Non tanto da dire di averla capita. Ripetila.
+TIRESIA: Dico che l'assassino che cerchi sei tu.
+EDIPO: Non ti rallegrerai di aver detto due volte un'offesa simile.
+TIRESIA: Devo dirti anche altro, perché tu ti adiri di più?
+EDIPO: Quanto ti pare: saranno parole al vento.
+TIRESIA: Dico che senza saperlo vivi nell'unione più vergognosa con chi ti è più caro, e non vedi in che male sei.
+EDIPO: E credi di poter continuare a dire queste cose, e di godertela?
+TIRESIA: Sì, se la verità ha qualche forza.
+EDIPO: Ce l'ha, ma non per te. Per te no, perché sei cieco nelle orecchie, nella mente e negli occhi.
+TIRESIA: E tu sei un disgraziato, a rinfacciarmi cose che presto tutti costoro rinfacceranno a te.
+EDIPO: Tu vivi in una notte sola, senza fine: non puoi far del male né a me né a nessun altro che veda la luce.
+TIRESIA: Non è destino che tu cada per mano mia: basta Apollo, che ha cura di compiere tutto questo.
+EDIPO: Sono invenzioni di Creonte, o tue?
+TIRESIA: Creonte non ti fa nessun male: sei tu il male di te stesso.
+EDIPO: O ricchezza, o trono, o arte che superi ogni arte in una vita tanto invidiata, quanta invidia custodite! Per questo potere, che la città mi ha messo in mano come un dono, senza che io lo chiedessi, per questo Creonte, il fidato, l'amico di sempre, vuole strisciarmi alle spalle e cacciarmi, e mi mette contro questo mago che trama inganni, questo ciarlatano imbroglione, che ci vede solo quando c'è da guadagnare, e nella sua arte è nato cieco! Dimmi un po': quando mai sei stato un indovino sicuro? Perché, quando qui c'era la cagna cantatrice, non hai detto a questi cittadini una parola per liberarli? Eppure l'enigma non era cosa da sciogliere per il primo venuto: ci voleva un indovino. E tu non hai mostrato di averne l'arte, né dagli uccelli né da qualche dio. Sono arrivato io, io, Edipo, che non sapevo niente, e l'ho fermata, trovando la risposta con l'intelligenza, non imparandola dagli uccelli. E ora tu cerchi di cacciarmi, sperando di stare accanto al trono di Creonte. Mi sa che ve ne pentirete, tu e chi ha messo insieme tutto questo, di voler cacciare la contaminazione. E se non mi sembrassi vecchio, avresti già imparato, soffrendo, che cosa vuol dire pensare così.
+CORO: A noi pare, Edipo, che le sue parole e le tue siano state dette con collera. Ma non serve questo: bisogna pensare a come sciogliere nel modo migliore gli oracoli del dio.
+TIRESIA: Anche se sei re, devo avere almeno il diritto di risponderti alla pari: su questo ho potere anch'io. Non vivo come tuo servo, ma di Lossia; non mi farò iscrivere come protetto di Creonte. E dico, poiché mi hai rinfacciato di essere cieco: tu ci vedi, e non vedi in che male sei, né dove abiti, né con chi vivi. Sai da chi sei nato? Senza saperlo sei nemico dei tuoi, di quelli sottoterra e di quelli quassù; e la maledizione di tua madre e di tuo padre, che ti colpisce da due parti, dal passo terribile, un giorno ti caccerà da questa terra: ora vedi bene, poi vedrai solo tenebra. E quale porto non sarà pieno del tuo grido, quale Citerone non ti farà eco, quando capirai quali nozze ti hanno portato a vele spiegate, dopo una navigazione felice, in questa casa dove non c'era approdo? E non ti accorgi della folla di altri mali che faranno di te uguale a te stesso e ai tuoi figli. Davanti a questo, infanga pure Creonte e la mia bocca: perché non c'è mortale che sarà mai stritolato peggio di te.
+EDIPO: E dovrei sopportare di sentire questo da costui? Va' in malora! Subito! Gira le spalle e vattene da questa casa!
+TIRESIA: Io non sarei neppure venuto, se tu non mi avessi chiamato.
+EDIPO: Non sapevo che avresti detto sciocchezze; altrimenti ci avrei pensato due volte prima di farti venire in casa mia.
+TIRESIA: Io sono fatto così: per te sono sciocco, ma per i genitori che ti hanno generato ero saggio.
+EDIPO: Quali genitori? Aspetta! Chi tra i mortali mi ha generato?
+TIRESIA: Questo giorno ti farà nascere e ti distruggerà.
+EDIPO: Come dici tutto in modo oscuro, per enigmi!
+TIRESIA: E non sei tu il più bravo a risolverli?
+EDIPO: Rinfacciami pure quello in cui mi troverai grande.
+TIRESIA: Eppure è proprio questa fortuna che ti ha perduto.
+EDIPO: Ma se ho salvato questa città, non m'importa.
+TIRESIA: Allora me ne vado. Ragazzo, accompagnami.
+EDIPO: Che ti accompagni, sì. Qui sei solo d'intralcio e dai fastidio; una volta andato, non mi darai più pena.
+TIRESIA: Me ne vado, ma dopo aver detto ciò per cui sono venuto, senza paura della tua faccia: non c'è modo che tu possa distruggermi. E ti dico: l'uomo che cerchi da tanto, con minacce e bandi per l'assassinio di Laio, quell'uomo è qui. Lo dicono straniero, venuto a vivere tra noi; ma si scoprirà che è nato a Tebe, e non gioirà di questa sorte. Cieco, lui che vedeva, mendicante lui che era ricco, se ne andrà in terra straniera tastando la strada col bastone. E si scoprirà che lui, che vive con loro, è ai propri figli fratello e padre insieme, alla donna che lo partorì figlio e marito, del padre compagno di semina e assassino. Entra e rifletti su questo; e se mi trovi bugiardo, allora di' pure che nell'arte dell'indovino non capisco niente.
+
+Scena 4: Il canto dell'uomo braccato
+CORO: Chi è l'uomo che la roccia di Delfi, voce del dio, ha detto colpevole del più indicibile dei delitti, con mani di sangue? È tempo che fugga, con piede più forte dei cavalli rapidi come il vento. Perché gli balza addosso, armato di fuoco e di fulmini, il figlio di Zeus, e lo seguono, tremende, le dee della morte che non sbagliano mai.
+CORO: Ha brillato, appena apparsa dal nevoso Parnaso, la voce: che tutti cerchino le tracce dell'uomo nascosto. Lui vaga nella foresta selvaggia, per gli antri e le rocce, come un toro, misero, col suo misero piede, solo, e cerca di sfuggire agli oracoli che vengono dal centro della terra; ma quelli, sempre vivi, gli volano intorno.
+CORO: Tremende cose, tremende, mi turba il sapiente indovino degli uccelli: non posso credergli né smentirlo; non so che cosa dire. Volo tra le speranze, e non vedo né il presente né il passato. Quale contesa ci fosse tra la stirpe di Labdaco e il figlio di Polibo, né prima né ora l'ho mai saputo: una prova con cui, messo alla prova, io possa levarmi contro la fama di Edipo nel popolo, e vendicare per la stirpe di Labdaco una morte oscura.
+CORO: Zeus e Apollo sono sapienti e conoscono le cose dei mortali; ma che fra gli uomini un indovino valga più di me, non c'è giudizio vero. Un uomo può superare sapienza con sapienza. Ma io, finché non vedrò confermata la parola, non darò mai ragione a chi lo accusa. Perché un giorno, davanti a tutti, gli venne contro la vergine alata, e si vide che era sapiente, e alla prova fu caro alla città. Per questo, nel mio cuore, non sarà mai condannato per una colpa.
+
+Scena 5: Edipo contro Creonte
+CREONTE: Cittadini, ho saputo che il re Edipo mi accusa di cose terribili, e vengo qui, perché non lo sopporto. Se in queste sventure crede di aver subito da me qualcosa, a parole o a fatti, che gli rechi danno, non ho nessun desiderio di vivere a lungo con questa fama addosso. Il danno di un'accusa simile per me non è da poco: è il più grande, se in città sarò chiamato malvagio, e malvagio da te e dagli amici.
+CORO: Ma forse quell'offesa è venuta più dalla forza della collera che da un giudizio meditato.
+CREONTE: E si è detto che l'indovino, persuaso da me, ha detto il falso?
+CORO: Si è detto, sì; ma non so con quale intenzione.
+CREONTE: E con occhi fermi e mente lucida mi ha lanciato contro quest'accusa?
+CORO: Non lo so. Quello che fanno i potenti, io non lo vedo. Ma eccolo che esce dalla reggia.
+EDIPO: Tu! Proprio tu, come osi venire qui? Hai una faccia così sfrontata da presentarti a casa mia, tu, l'assassino di quest'uomo, è chiaro, e il brigante che mi ruba il trono, è evidente? Avanti, dimmi, per gli dèi: hai visto in me viltà o stoltezza, per decidere di fare questo? Pensavi che non mi sarei accorto della trama che strisciava di nascosto, o che, scoperta, non mi sarei difeso? Non è stolto il tuo tentativo, dare la caccia al trono senza seguito e senza amici? Il trono si conquista col seguito e col denaro.
+CREONTE: Sai che cosa devi fare? Alle tue parole lascia che risponda alla pari, e poi giudica tu stesso, quando saprai.
+EDIPO: Tu sei bravo a parlare, ma io sono cattivo a imparare da te: ho scoperto che mi sei ostile e pericoloso.
+CREONTE: Proprio su questo, prima ascolta quello che ho da dirti.
+EDIPO: Proprio questo non dirmelo: che non sei un malvagio.
+CREONTE: Se pensi che l'ostinazione senza giudizio sia un bene, non ragioni bene.
+EDIPO: Se pensi di poter fare del male a un parente senza pagarne il prezzo, non ragioni bene.
+CREONTE: Sono d'accordo, questo è giusto. Ma quale torto dici di aver subito? Spiegamelo.
+EDIPO: Mi hai convinto o no che dovevo mandare a chiamare quel venerabile indovino?
+CREONTE: E ancora adesso sono dello stesso parere.
+EDIPO: E da quanto tempo ormai Laio…
+CREONTE: …ha fatto che cosa? Non capisco.
+EDIPO: …è scomparso, abbattuto da una mano assassina?
+CREONTE: Si conterebbero anni e anni, ormai lontani.
+EDIPO: E allora questo indovino esercitava già la sua arte?
+CREONTE: Sapiente come ora, e onorato allo stesso modo.
+EDIPO: E a quel tempo fece mai il mio nome?
+CREONTE: No, almeno mai quando io ero vicino.
+EDIPO: Ma non avete fatto un'indagine su chi l'aveva ucciso?
+CREONTE: Certo che l'abbiamo fatta. E non abbiamo saputo niente.
+EDIPO: E allora perché quel sapiente non disse queste cose?
+CREONTE: Non lo so. Su ciò che non capisco preferisco tacere.
+EDIPO: Ma questo lo sai, e lo diresti, se avessi giudizio.
+CREONTE: Che cosa? Se lo so, non lo negherò.
+EDIPO: Che se non si fosse messo d'accordo con te, non avrebbe mai detto che l'uccisione di Laio era opera mia.
+CREONTE: Se dice questo, lo sai tu. Ma io ho il diritto di chiederti quello che tu ora chiedi a me.
+EDIPO: Chiedi pure: non sarò certo scoperto assassino.
+CREONTE: Dimmi: hai sposato mia sorella?
+EDIPO: Non posso negare quello che chiedi.
+CREONTE: E regni con lei, dividendo con lei il potere su questa terra?
+EDIPO: Tutto quello che desidera lo ottiene da me.
+CREONTE: E io non sono pari a voi due, come terzo?
+EDIPO: Proprio per questo ti mostri un cattivo amico.
+CREONTE: No, se ragionassi come ragiono io. Considera prima questo: pensi che qualcuno preferirebbe regnare in mezzo alle paure piuttosto che dormire tranquillo, se avesse lo stesso potere? Io non sono nato col desiderio di essere re, piuttosto che fare quello che fa un re; e non lo ha nessuno che sappia essere saggio. Ora da te ottengo tutto senza paura; se regnassi io, dovrei fare molte cose contro voglia. Come potrebbe essermi più dolce il trono di un potere e di un'autorità senza pena? Non sono ancora così stolto da volere altri onori che quelli che portano anche un guadagno. Ora tutti mi salutano, ora tutti mi abbracciano, ora chi ha bisogno di te viene a cercare me: perché è da me che dipende se otterranno qualcosa. Come potrei lasciare questo per prendere quello? Una mente che ragiona bene non diventa malvagia. No, non sono innamorato di un'idea simile, e non la sopporterei mai neppure se fosse un altro a metterla in atto. E come prova, va' a Pito e chiedi se ti ho riferito fedelmente l'oracolo. E poi, se mi scopri d'accordo con l'indovino in qualche trama, non uccidermi con un voto solo, ma con due, il mio e il tuo. Ma non accusarmi da solo, per un sospetto oscuro. Non è giusto credere a caso buoni i malvagi, né malvagi i buoni. Respingere un amico leale è come gettare via la propria vita, che si ama più di tutto. Col tempo lo saprai con certezza, perché solo il tempo mostra l'uomo giusto; il malvagio, invece, puoi conoscerlo in un giorno solo.
+CORO: Ha parlato bene, mio re, per chi sta attento a non cadere: chi decide in fretta non decide sicuro.
+EDIPO: Quando chi trama di nascosto si muove in fretta, anch'io devo decidere in fretta. Se resto fermo ad aspettare, i suoi piani andranno in porto e i miei falliranno.
+CREONTE: E allora che cosa vuoi? Cacciarmi da questa terra?
+EDIPO: Niente affatto: voglio che tu muoia, non che tu vada in esilio. Così mostrerai che cosa vuol dire l'invidia.
+CREONTE: Parli come chi non vuole cedere né credere?
+(EDIPO: …)
+CREONTE: Perché vedo che non ragioni bene.
+EDIPO: Per me, sì.
+CREONTE: Ma anche per me, allo stesso modo.
+EDIPO: Ma tu sei un malvagio.
+CREONTE: E se non capisci niente?
+EDIPO: Si deve comandare lo stesso.
+CREONTE: Non se chi comanda comanda male.
+EDIPO: Città! Città mia!
+CREONTE: La città è anche mia, non solo tua.
+CORO: Smettetela, signori. Vedo arrivare dalla reggia, al momento giusto, Giocasta: con lei dovete comporre la lite di adesso.
+GIOCASTA: Sciagurati, perché avete sollevato questa sconsiderata guerra di parole? Non vi vergognate, con la terra così malata, di rimestare mali privati? Tu, entra in casa; e tu, Creonte, va' a casa tua. Non fate di un dolore da niente un dolore grande.
+CREONTE: Sorella, Edipo, tuo marito, pretende di farmi una cosa terribile, scegliendo tra due mali: cacciarmi dalla mia patria, o prendermi e uccidermi.
+EDIPO: È così. Perché, moglie mia, l'ho sorpreso a tramare un male contro la mia persona, con arte malvagia.
+CREONTE: Che io non abbia più bene, che io muoia maledetto, se ti ho fatto qualcosa di ciò di cui mi accusi.
+GIOCASTA: Per gli dèi, Edipo, credigli: soprattutto per rispetto di questo giuramento agli dèi, e poi per me e per questi che sono qui con te.
+
+Scena 6: La supplica del coro
+CORO: Lasciati convincere, con buona volontà e giudizio, mio re, ti prego.
+EDIPO: In che cosa vuoi che io ceda?
+CORO: Rispetta lui, che prima non è mai stato uno stolto, e ora è grande per il suo giuramento.
+EDIPO: Sai che cosa chiedi?
+CORO: Lo so.
+EDIPO: Di' allora che cosa intendi.
+CORO: Un amico che si è legato a un giuramento, non gettarlo mai nel disonore, accusandolo con una parola oscura.
+EDIPO: Allora sappi bene che, quando chiedi questo, chiedi la mia rovina, o il mio esilio da questa terra.
+CORO: No, per il Sole, il primo fra tutti gli dèi! Che io muoia senza dèi, senza amici, della morte peggiore, se ho in mente questo. Ma a me, infelice, la terra che si consuma logora il cuore, se ai mali di prima si aggiungeranno anche i mali che vengono da voi due.
+EDIPO: E allora se ne vada, anche se dovessi morire del tutto, o essere cacciato con la forza da questa terra, senza onore. È la tua voce che mi fa pietà, non la sua. Lui, dovunque sia, sarà odiato.
+CREONTE: Si vede che cedi di malanimo, e pesante quando ti spingi oltre nella collera. Nature come la tua sono, giustamente, le più dolorose da sopportare per sé stesse.
+EDIPO: Non mi lasci in pace? Non te ne vai?
+CREONTE: Me ne vado. Tu non mi hai capito, ma per costoro sono lo stesso di prima.
+CORO: Signora, perché tardi a portarlo dentro casa?
+GIOCASTA: Prima voglio sapere che cosa è successo.
+CORO: È nato un sospetto da parole senza fondamento; ma anche ciò che non è giusto ferisce.
+GIOCASTA: Da tutti e due?
+CORO: Sì.
+GIOCASTA: E che cosa si è detto?
+CORO: Basta, per me, basta così, con la terra già tanto provata: mi sembra meglio lasciare le cose dove si sono fermate.
+EDIPO: Vedi dove sei arrivato, tu, un uomo di buon giudizio, trascurando la mia causa e smussando il mio cuore?
+CORO: Mio re, te l'ho detto non una volta sola: sappi che mi mostrerei folle, incapace di buon senso, se ti abbandonassi, tu che la mia cara terra, sbandata nelle sue pene, hai guidato sulla rotta giusta; e anche adesso, se puoi, sii la nostra buona guida.
+GIOCASTA: Per gli dèi, mio re, spiega anche a me per quale ragione ti sei messo in una collera così grande.
+
+Scena 7: Dove tre strade si incontrano
+EDIPO: Te lo dirò: perché ti rispetto, moglie mia, più di costoro. È per Creonte, per quello che ha tramato contro di me.
+GIOCASTA: Parla, se puoi dire chiaramente di che cosa lo accusi.
+EDIPO: Dice che l'assassino di Laio sono io.
+GIOCASTA: Lo sa da sé, o l'ha saputo da un altro?
+EDIPO: Ha mandato avanti un indovino malfattore; quanto a sé, si tiene la bocca del tutto pulita.
+GIOCASTA: Allora lascia perdere ciò di cui parli, ascoltami e impara che nessun mortale possiede l'arte dell'indovino. Te ne darò una prova in breve. Un oracolo arrivò una volta a Laio, non dirò da Febo in persona, ma dai suoi servitori: diceva che sarebbe stato suo destino morire per mano di un figlio che sarebbe nato da me e da lui. E invece lui, come dice la voce pubblica, lo uccisero un giorno briganti stranieri, dove tre strade si incontrano. E il bambino: non erano passati tre giorni dalla nascita, che Laio gli legò insieme le caviglie e lo fece gettare da altre mani su un monte deserto. E così Apollo non fece diventare quello l'assassino del padre, né fece subire a Laio ciò che tanto temeva, morire per mano del figlio. Ecco che cosa avevano stabilito le voci degli indovini. Tu non darci peso: ciò che il dio vuole cercare, lo rivela facilmente da sé.
+EDIPO: Moglie mia, che smarrimento dell'anima, che turbamento della mente mi ha preso a sentirti, poco fa!
+GIOCASTA: Quale pensiero ti fa voltare così? Che cosa dici?
+EDIPO: Mi è sembrato di sentirti dire questo: che Laio fu ucciso dove tre strade si incontrano.
+GIOCASTA: Così si disse, e se ne parla ancora.
+EDIPO: E dov'è il luogo dove accadde?
+GIOCASTA: La terra si chiama Focide; e lì, dove tre strade si incontrano, si uniscono la strada che viene da Delfi e quella che viene da Daulide.
+EDIPO: E quanto tempo è passato da allora?
+GIOCASTA: Fu annunciato alla città poco prima che tu comparissi, col potere su questa terra.
+EDIPO: O Zeus, che cosa hai deciso di fare di me?
+GIOCASTA: Che cos'è, Edipo, che ti pesa nel cuore?
+EDIPO: Non chiedermelo ancora. Dimmi piuttosto di Laio: com'era il suo aspetto? Quanti anni aveva?
+GIOCASTA: Era alto, i capelli cominciavano appena a imbiancargli; e di figura non era molto diverso da te.
+EDIPO: Ahimè, infelice! Mi sembra di essermi gettato da solo, poco fa, in maledizioni terribili, senza saperlo.
+GIOCASTA: Che dici? Ho paura a guardarti, mio re.
+EDIPO: Ho una paura terribile che l'indovino ci veda. Ma me lo mostrerai meglio, se mi dici ancora una cosa.
+GIOCASTA: Ho paura; ma quello che mi chiedi, se lo so, te lo dirò.
+EDIPO: Viaggiava con un piccolo seguito, o con molti uomini armati, come si conviene a un capo?
+GIOCASTA: Erano cinque in tutto, e fra loro c'era un araldo. Laio era su un solo carro.
+EDIPO: Ahi! Ormai è tutto chiaro. Chi vi ha raccontato queste cose, moglie mia?
+GIOCASTA: Un servo, l'unico che tornò salvo.
+EDIPO: Ed è qui in casa, adesso?
+GIOCASTA: No. Quando tornò di là e vide te al potere e Laio morto, mi supplicò, toccandomi la mano, di mandarlo nei campi, ai pascoli delle greggi, per stare il più lontano possibile dalla vista di questa città. E io lo mandai: era degno, per essere uno schiavo, di un favore anche più grande.
+EDIPO: Potrebbe tornare qui da noi, in fretta?
+GIOCASTA: Si può. Ma perché lo desideri?
+EDIPO: Ho paura di me stesso, moglie mia: ho paura di aver detto troppo. Per questo voglio vederlo.
+GIOCASTA: Verrà. Ma anch'io, credo, merito di sapere che cosa ti pesa così, mio re.
+EDIPO: E non ti sarà negato, ora che sono arrivato a tanto nei miei timori. A chi, più importante di te, potrei parlare, mentre attraverso una sorte come questa? Mio padre era Polibo, di Corinto, mia madre Merope, una dorica. Lì ero considerato il più grande dei cittadini, finché mi capitò un caso degno di stupore, ma non dell'ansia che ci misi. A un banchetto un uomo, ubriaco fradicio, mi disse fra il vino che non ero il vero figlio di mio padre. E io, offeso, quel giorno a fatica mi trattenni; il giorno dopo andai da mia madre e da mio padre e li interrogai. Loro presero male l'insulto, e se la presero con chi aveva lasciato andare quella parola. Io fui contento di loro; ma la cosa mi rodeva sempre, perché si insinuava a fondo. Di nascosto da mia madre e da mio padre vado a Pito. E Febo mi rimandò via senza rispondere a ciò per cui ero venuto; ma mi predisse altre cose, misere, terribili, sventurate: che avrei dovuto unirmi alla madre, che avrei mostrato agli uomini una stirpe insopportabile a vedersi, e che avrei ucciso il padre che mi aveva generato. E io, sentito questo, fuggivo dalla terra di Corinto, misurandola ormai solo con le stelle, verso un luogo dove non avrei mai visto compiersi l'infamia dei miei oracoli funesti. E camminando arrivo nei luoghi dove tu dici che è morto quel re.
+EDIPO: E a te, moglie mia, dirò la verità. Quando, in cammino, ero vicino a quel punto dove tre strade si incontrano, lì mi vennero incontro un araldo e un uomo su un carro tirato da puledri, proprio come dici tu. E la guida e il vecchio stesso cercavano di cacciarmi dalla strada con la forza. Io, colmo d'ira, colpisco quello che mi spingeva fuori strada, il cocchiere. E il vecchio, quando mi vede passare accanto al carro, aspetta il momento e mi colpisce in mezzo alla testa con il pungolo a due punte. Ma la pagò più cara: in un attimo, colpito dal bastone in questa mano, rotola giù dal carro, all'indietro. E li uccido tutti. Se questo straniero ha qualche legame di sangue con Laio, chi è più infelice di quest'uomo che vedi? Quale uomo potrebbe essere più odiato dagli dèi? Nessuno, straniero o cittadino, può accoglierlo in casa, nessuno può rivolgergli la parola: tutti devono cacciarlo dalle loro case. E queste maledizioni non me le ha lanciate nessun altro: sono stato io, contro me stesso. E il letto del morto lo macchio con queste mie mani, le mani con cui è morto. Sono nato malvagio? Non sono tutto impuro? Se devo andare in esilio, e in esilio non posso vedere i miei né mettere piede nella mia patria, o altrimenti devo unirmi in nozze alla madre e uccidere il padre, Polibo, che mi ha generato e allevato… Non avrebbe ragione chi giudicasse che tutto questo viene su quest'uomo da un dio crudele? No, no, sacra maestà degli dèi, che io non veda mai quel giorno! Che io sparisca dal mondo dei mortali, prima di vedere su di me il marchio di una contaminazione come questa!
+CORO: Anche a noi, mio re, queste cose fanno paura. Ma finché non lo saprai da chi era presente, abbi speranza.
+EDIPO: Sì, questo è tutto quello che mi resta della speranza: aspettare quell'uomo, il pastore.
+GIOCASTA: E quando sarà arrivato, che cosa vuoi?
+EDIPO: Te lo spiego: se si scoprirà che dice le stesse cose che hai detto tu, io sarò sfuggito alla sventura.
+GIOCASTA: E che cosa mi hai sentito dire di così importante?
+EDIPO: Dicevi che lui raccontava di briganti, che l'avevano ucciso dei briganti. Se dirà ancora lo stesso numero, non sono stato io a ucciderlo: perché uno solo non può essere uguale a molti. Ma se dirà un uomo solo, che viaggiava da solo, allora è chiaro: il delitto ricade su di me.
+GIOCASTA: Ma sappi che la cosa è stata detta proprio così, e lui non può ritirarla: l'ha sentita la città, non io sola. E anche se si scostasse in qualcosa dal racconto di prima, mio re, non potrà mai mostrare che l'assassinio di Laio sia andato davvero secondo l'oracolo: Lossia aveva detto che doveva morire per mano di mio figlio. Eppure quel povero bambino non l'ha mai ucciso: è morto lui, prima. E così, quanto agli oracoli, d'ora in poi non guarderei né da una parte né dall'altra.
+EDIPO: Pensi bene. Ma lo stesso, manda qualcuno a chiamare quel bracciante, e non trascurarlo.
+GIOCASTA: Lo manderò subito. Ma entriamo in casa: non farei niente che a te non piaccia.
+
+Scena 8: La tracotanza genera il tiranno
+CORO: Mi accompagni il destino, e che io custodisca la santa purezza in ogni parola e in ogni azione, secondo le leggi che stanno in alto, nate nel cielo, nell'etere celeste: il loro unico padre è l'Olimpo, non le ha generate la natura mortale degli uomini, e mai l'oblio le addormenterà. Grande è il dio che vive in loro, e non invecchia.
+CORO: La tracotanza genera il tiranno. La tracotanza, quando si è riempita invano di troppe cose, né opportune né utili, sale fino alla cima più alta e precipita nell'abisso della necessità, dove il piede non le serve più. Ma la lotta che fa bene alla città, prego il dio che non la sciolga mai. Il dio, non smetterò mai di tenerlo come protettore.
+CORO: Ma se qualcuno cammina superbo, nelle opere o nelle parole, senza temere la giustizia, senza venerare le sedi degli dèi, lo prenda un destino maligno, per la sua sciagurata arroganza, se non guadagna con giustizia i suoi guadagni, se non si tiene lontano dall'empietà, o se tocca, folle, ciò che non si deve toccare. Quale uomo, in mezzo a tutto questo, potrà ancora vantarsi di tenere lontane dalla sua anima le frecce degli dèi? Se azioni come queste sono onorate, perché dovrei ancora danzare?
+CORO: Non andrò più a venerare l'intoccabile ombelico della terra, né il tempio di Abe, né Olimpia, se questi oracoli non si avverano così che tutti i mortali li possano indicare a dito. Ma tu che regni, se a ragione ti chiamano così, Zeus, signore di tutto, che questo non sfugga a te e al tuo potere immortale ed eterno. Perché gli antichi oracoli su Laio si spengono, e già li cancellano, e Apollo non è più onorato in nessun luogo: il divino va in rovina.
+
+Scena 9: Notizie da Corinto
+GIOCASTA: Signori di questa terra, mi è venuto in mente di andare ai templi degli dèi, con queste corone e quest'incenso nelle mani. Perché Edipo si lascia sollevare troppo il cuore da ogni sorta di pena; e non giudica le cose nuove dalle antiche, come farebbe un uomo assennato, ma è in balia di chi parla, se parla di paure. E poiché i miei consigli non servono a niente, vengo da te, Apollo Liceo, che sei il più vicino, supplice, con queste offerte, perché tu ci dia una liberazione pura. Ora abbiamo tutti paura, a vederlo così sconvolto, lui che è il timoniere della nave.
+MESSAGGERO DA CORINTO: Stranieri, potreste dirmi dove si trova la reggia del re Edipo? O meglio ancora, ditemi dov'è lui, se lo sapete.
+CORO: Questa è la sua casa, straniero, e lui è dentro. E questa è sua moglie, e madre dei suoi figli.
+MESSAGGERO DA CORINTO: Che tu sia felice, e sempre circondata da gente felice, tu che sei sua moglie in tutto e per tutto.
+GIOCASTA: Anche tu, straniero: lo meriti, per le tue belle parole. Ma dimmi che cosa cerchi e che notizia vuoi darci.
+MESSAGGERO DA CORINTO: Buone notizie per la casa e per tuo marito, signora.
+GIOCASTA: Quali? E da chi vieni?
+MESSAGGERO DA CORINTO: Da Corinto. La notizia che sto per darti ti farà piacere, come no; ma forse ti darà anche dolore.
+GIOCASTA: Che cos'è? Come può avere questa doppia forza?
+MESSAGGERO DA CORINTO: Gli abitanti della terra dell'Istmo lo faranno loro re: così si diceva là.
+GIOCASTA: Come? Non regna più il vecchio Polibo?
+MESSAGGERO DA CORINTO: No: la morte lo tiene nella tomba.
+GIOCASTA: Che dici? Polibo è morto, vecchio?
+MESSAGGERO DA CORINTO: Se non dico la verità, merito di morire.
+GIOCASTA: Tu, ancella, corri subito a dirlo al padrone! Oracoli degli dèi, dove siete? Edipo fuggiva da tanto tempo quest'uomo, per paura di ucciderlo; e ora è morto per opera della fortuna, non per mano sua.
+EDIPO: Giocasta, moglie mia carissima, perché mi hai fatto uscire di casa?
+GIOCASTA: Ascolta quest'uomo, e mentre lo ascolti guarda dove sono finiti i venerabili oracoli del dio.
+EDIPO: E chi è costui? Che cosa ha da dirmi?
+GIOCASTA: Viene da Corinto, ad annunciare che tuo padre Polibo non c'è più: è morto.
+EDIPO: Che dici, straniero? Dimmelo tu stesso.
+MESSAGGERO DA CORINTO: Se devo prima di tutto annunciarti questo chiaramente, sappi bene che è morto.
+EDIPO: Per un tradimento, o per una malattia?
+MESSAGGERO DA CORINTO: Basta poco a mettere a dormire un corpo vecchio.
+EDIPO: Il poveretto è morto di malattia, a quanto pare.
+MESSAGGERO DA CORINTO: E dei molti anni che aveva.
+EDIPO: Ah, ah! Perché mai, moglie mia, si dovrebbe guardare al focolare dell'indovina di Pito, o agli uccelli che stridono in alto? Secondo loro io dovevo uccidere mio padre; e lui è morto, è sepolto sotto terra, e io sono qui, senza aver toccato un'arma. A meno che non sia morto per il desiderio di me: così sì, sarebbe morto per causa mia. Ma gli oracoli di adesso Polibo li ha presi con sé, e giace con loro nell'Ade: non valgono più niente.
+GIOCASTA: Non te lo dicevo da tanto?
+EDIPO: Lo dicevi; ma io mi lasciavo trascinare dalla paura.
+GIOCASTA: Ora non darti più pensiero di niente di tutto questo.
+EDIPO: E come posso non temere il letto di mia madre?
+GIOCASTA: Perché dovrebbe avere paura un uomo, se a governarlo è la fortuna e non c'è nessuna previsione sicura? È meglio vivere a caso, come si può. E tu non temere le nozze con tua madre: molti mortali, anche in sogno, si sono già uniti alla madre. Ma chi non dà peso a queste cose vive la vita più facilmente.
+EDIPO: Tutto questo sarebbe detto bene, se non fosse ancora viva colei che mi ha partorito. Ma poiché è viva, anche se parli bene, devo per forza avere paura.
+GIOCASTA: Eppure la tomba di tuo padre è un grande sollievo.
+EDIPO: Grande, lo capisco. Ma ho paura di lei, che è viva.
+MESSAGGERO DA CORINTO: E chi è la donna di cui avete tanta paura?
+EDIPO: Merope, vecchio, la donna che viveva con Polibo.
+MESSAGGERO DA CORINTO: E che cosa c'è in lei che vi fa paura?
+EDIPO: Un oracolo terribile, mandato dagli dèi, straniero.
+MESSAGGERO DA CORINTO: Si può dire? O non è lecito che altri lo sappia?
+EDIPO: Si può, certo. Lossia mi disse un giorno che avrei dovuto unirmi alla madre e uccidere il padre con le mie mani. Per questo da tanto tempo vivo lontano da Corinto. Con fortuna, è vero; ma vedere gli occhi dei propri genitori è la cosa più dolce.
+MESSAGGERO DA CORINTO: Era per questa paura che vivevi lontano da là?
+EDIPO: E perché non volevo essere l'assassino di mio padre, vecchio.
+MESSAGGERO DA CORINTO: E allora perché non ti libero io da questa paura, mio re, visto che sono venuto con buone intenzioni?
+EDIPO: E ne avresti da me una ricompensa degna.
+MESSAGGERO DA CORINTO: Ed è proprio per questo che sono venuto: per averne qualche vantaggio quando tornerai a casa.
+EDIPO: Ma non tornerò mai dai miei genitori.
+MESSAGGERO DA CORINTO: Figliolo, si vede che non sai quello che fai.
+EDIPO: Come, vecchio? Per gli dèi, spiegami.
+MESSAGGERO DA CORINTO: Se è per questo che eviti di tornare a casa.
+EDIPO: Ho paura che Febo si riveli veritiero.
+MESSAGGERO DA CORINTO: Di prenderti una contaminazione per colpa dei tuoi genitori?
+EDIPO: Proprio questo, vecchio: è questo che mi fa sempre paura.
+MESSAGGERO DA CORINTO: Ma lo sai che non hai nessuna ragione di tremare?
+EDIPO: Come no, se sono figlio di quei genitori?
+MESSAGGERO DA CORINTO: Perché Polibo non era niente per te, quanto a sangue.
+EDIPO: Che dici? Non è stato Polibo a generarmi?
+MESSAGGERO DA CORINTO: Non più di quest'uomo che hai davanti: tanto quanto.
+EDIPO: E come può chi mi ha generato valere quanto uno che non è niente?
+MESSAGGERO DA CORINTO: Non ti ha generato né lui né io.
+EDIPO: E allora perché mi chiamava figlio?
+MESSAGGERO DA CORINTO: Sappilo: un tempo ti ricevette in dono dalle mie mani.
+EDIPO: E mi amò tanto, pur avendomi avuto da mani altrui?
+MESSAGGERO DA CORINTO: Lo convinse il fatto di non avere figli.
+EDIPO: E tu mi avevi comprato, o trovato per caso, quando mi desti a lui?
+MESSAGGERO DA CORINTO: Ti avevo trovato nelle valli boscose del Citerone.
+EDIPO: E perché andavi in quei luoghi?
+MESSAGGERO DA CORINTO: Là badavo alle greggi sui monti.
+EDIPO: Eri un pastore, un bracciante che andava errando?
+MESSAGGERO DA CORINTO: E fui il tuo salvatore, figliolo, in quel tempo.
+EDIPO: E che male avevo, quando mi prendesti fra le braccia?
+MESSAGGERO DA CORINTO: Te lo possono testimoniare le tue caviglie.
+EDIPO: Ahimè, perché parli di questo male antico?
+MESSAGGERO DA CORINTO: Ti sciolsi: avevi le caviglie trafitte.
+EDIPO: Un marchio terribile mi sono portato dalle fasce.
+MESSAGGERO DA CORINTO: Tanto che da questa fortuna ti viene il nome di quello che sei.
+EDIPO: Per gli dèi, chi l'ha fatto, mia madre o mio padre? Dimmelo.
+MESSAGGERO DA CORINTO: Non lo so. Chi ti diede a me lo sa meglio di me.
+EDIPO: Allora mi avesti da un altro, non mi trovasti tu?
+MESSAGGERO DA CORINTO: No: ti diede a me un altro pastore.
+EDIPO: Chi è? Sai dirmi chi era?
+MESSAGGERO DA CORINTO: Lo dicevano uno della gente di Laio, credo.
+EDIPO: Di quello che un tempo era re di questa terra?
+MESSAGGERO DA CORINTO: Proprio lui: era pastore di quell'uomo.
+EDIPO: Ed è ancora vivo? Posso vederlo?
+MESSAGGERO DA CORINTO: Voi che siete di qui lo sapete meglio di chiunque.
+EDIPO: C'è qualcuno di voi, qui presenti, che conosca il pastore di cui parla, per averlo visto nei campi o qui? Ditelo: è il momento di scoprire la verità.
+CORO: Credo che sia proprio quello dei campi, che già prima volevi vedere. Ma chi meglio di Giocasta potrebbe dirtelo?
+EDIPO: Moglie mia, sai chi è l'uomo che poco fa abbiamo mandato a chiamare? È quello di cui parla lui?
+GIOCASTA: Che importa di chi parla? Non darci peso. Quello che è stato detto, non volerlo nemmeno ricordare: è inutile.
+EDIPO: Non può essere che io, con indizi come questi, non scopra la mia nascita.
+GIOCASTA: No, per gli dèi! Se hai a cuore la tua vita, non cercarlo. Basta che sia malata io.
+EDIPO: Coraggio: anche se risultassi schiavo da tre generazioni, figlio di una schiava figlia di schiave, la tua nascita non ne uscirebbe macchiata.
+GIOCASTA: Ti prego, dammi retta lo stesso: non farlo.
+EDIPO: Non ti darò retta: voglio sapere la verità fino in fondo.
+GIOCASTA: Eppure ti consiglio per il meglio, e so quello che dico.
+EDIPO: Ebbene, è proprio questo tuo meglio che da tempo mi tormenta.
+GIOCASTA: Infelice, che tu non sappia mai chi sei!
+EDIPO: Qualcuno vada a prendere il pastore e me lo porti qui. E lei lasciatela godere della sua ricca stirpe.
+GIOCASTA: Ahi, ahi, infelice! Questo solo posso dirti, e mai più nient'altro.
+CORO: Perché la donna se n'è andata così, Edipo, travolta da un dolore selvaggio? Ho paura che da questo silenzio scoppino dei mali.
+EDIPO: Scoppi quello che vuole! Io voglio vedere la mia origine, per quanto umile sia. Lei forse, orgogliosa com'è, da donna, si vergogna della mia bassa nascita. Ma io mi considero figlio della Fortuna, che dà il bene, e non ne sarò disonorato. È lei mia madre; e i mesi, miei fratelli, mi hanno fatto piccolo e grande. Nato così, non potrei mai diventare un altro, al punto da non scoprire la mia origine.
+
+Scena 10: Il canto del Citerone
+CORO: Se io sono un indovino e so vedere col mio giudizio, per l'Olimpo, o Citerone, domani, alla luna piena, non mancherai di sentirti esaltare da noi come patria di Edipo, e sua nutrice, e sua madre, e di essere celebrato con le nostre danze, perché porti gioia ai nostri re. Iè, Febo! Che questo ti sia gradito.
+CORO: Chi ti ha partorito, figlio, chi delle ninfe dalla lunga vita? Ti ha avuto da Pan, il padre che corre sui monti? O è stata una sposa di Lossia? A lui sono care tutte le alture dei pascoli. O forse il signore di Cillene, o il dio Bacco, che abita sulle vette dei monti, ti ha ricevuto come un dono trovato da una delle ninfe dell'Elicona, con cui gioca più spesso?
+
+Scena 11: Il pastore
+EDIPO: Se anch'io, che non l'ho mai incontrato, devo fare una congettura, anziani, mi sembra di vedere il pastore che cerchiamo da tempo. La sua età avanzata corrisponde a quella di quest'uomo, e poi quelli che lo accompagnano li riconosco: sono miei servi. Ma tu forse lo sai meglio di me, perché il pastore l'hai già visto.
+CORO: Lo riconosco, sappilo bene: era un uomo di Laio, fidato come nessun altro, da pastore.
+EDIPO: Chiedo prima a te, straniero di Corinto: è lui che dici?
+MESSAGGERO DA CORINTO: Proprio lui, quello che vedi.
+EDIPO: Ehi tu, vecchio, guardami e rispondi a tutto quello che ti chiedo. Eri di Laio, un tempo?
+PASTORE: Sì, ero suo schiavo; non comprato, ma nato e cresciuto in casa.
+EDIPO: Che lavoro facevi? Che vita?
+PASTORE: Per la maggior parte della vita sono andato dietro alle greggi.
+EDIPO: E in quali luoghi stavi, soprattutto, con le bestie?
+PASTORE: Sul Citerone, e nei luoghi vicini.
+EDIPO: E quest'uomo lo conosci? L'hai mai incontrato lì?
+PASTORE: Che cosa faceva? Di quale uomo parli?
+EDIPO: Di questo qui presente. Hai mai avuto a che fare con lui?
+PASTORE: Non tanto da poterlo dire subito, a memoria.
+MESSAGGERO DA CORINTO: E non c'è da stupirsi, padrone. Ma io gli farò tornare in mente chiaramente quello che non ricorda. So bene che si ricorda di quando, nella zona del Citerone, lui con due greggi e io con uno, stavamo vicini, quest'uomo e io, per tre intere stagioni di sei mesi, dalla primavera fino ad Arturo. E all'inverno io riportavo le mie bestie nelle stalle, e lui le sue negli ovili di Laio. Dico o non dico qualcosa che è successo davvero?
+PASTORE: Dici la verità, anche se è passato tanto tempo.
+MESSAGGERO DA CORINTO: E allora dimmi: ti ricordi che una volta mi desti un bambino, perché lo allevassi come mio?
+PASTORE: Che c'è? Perché mi fai questa domanda?
+MESSAGGERO DA CORINTO: Eccolo qui, brav'uomo, quello che allora era un bambino.
+PASTORE: Va' in malora! Vuoi stare zitto?
+EDIPO: Ah, non sgridarlo, vecchio: le tue parole meritano un rimprovero più delle sue.
+PASTORE: E in che cosa sbaglio, tu, il migliore dei padroni?
+EDIPO: Non vuoi parlare del bambino di cui lui chiede.
+PASTORE: Parla, ma non sa niente: si affanna per nulla.
+EDIPO: Con le buone non parlerai: parlerai piangendo.
+PASTORE: No, per gli dèi, non maltrattare un vecchio!
+EDIPO: Qualcuno gli leghi subito le mani dietro la schiena!
+PASTORE: Povero me, perché? Che cos'altro vuoi sapere?
+EDIPO: Il bambino di cui lui chiede, glielo hai dato tu?
+PASTORE: Gliel'ho dato. Fossi morto quel giorno!
+EDIPO: E ci arriverai, se non dici la verità.
+PASTORE: E molto più ancora, se parlo, sono perduto.
+EDIPO: Quest'uomo, a quanto pare, vuole tirarla per le lunghe.
+PASTORE: No, io no: ho già detto che gliel'ho dato.
+EDIPO: E dove l'avevi preso? Era tuo o di qualcun altro?
+PASTORE: Mio no: l'avevo ricevuto da qualcuno.
+EDIPO: Da chi, fra questi cittadini? Da quale casa?
+PASTORE: No, per gli dèi, padrone, non chiedere di più!
+EDIPO: Sei morto, se te lo devo chiedere ancora.
+PASTORE: Ebbene, era nato nella casa di Laio.
+EDIPO: Uno schiavo, o uno della sua stirpe?
+PASTORE: Ahimè, sono proprio sul punto di dire la cosa terribile.
+EDIPO: E io di sentirla. Ma devo sentirla.
+PASTORE: Si diceva che fosse figlio suo. Ma tua moglie, che è dentro, potrebbe dirti meglio di chiunque come stanno le cose.
+EDIPO: È stata lei a dartelo?
+PASTORE: Sì, mio re.
+EDIPO: Perché?
+PASTORE: Perché lo facessi morire.
+EDIPO: Lei, che l'aveva partorito? Sventurata!
+PASTORE: Per paura di oracoli maligni.
+EDIPO: Quali?
+PASTORE: Si diceva che avrebbe ucciso il padre.
+EDIPO: E allora perché l'hai dato a questo vecchio?
+PASTORE: Per pietà, padrone. Pensavo che l'avrebbe portato in un'altra terra, da dove veniva lui. E lui l'ha salvato, per i mali più grandi. Perché se tu sei quello che dice lui, sappi che sei nato sventurato.
+EDIPO: Ahi, ahi! Tutto è venuto alla luce. O luce, che io ti guardi ora per l'ultima volta, io che ora mi scopro nato da chi non dovevo, unito a chi non dovevo, assassino di chi non dovevo.
+
+Scena 12: Generazioni dei mortali
+CORO: O generazioni dei mortali, come vi conto uguali al nulla, voi che vivete! Chi, quale uomo ottiene più felicità di quanto basta a sembrare felice, e, dopo esserlo sembrato, tramontare? Con il tuo esempio davanti, il tuo destino, il tuo, infelice Edipo, non chiamo felice nessun mortale.
+CORO: Lui che, tirando la sua freccia oltre ogni misura, conquistò una felicità perfetta in tutto, o Zeus, quando distrusse la vergine dagli artigli adunchi che cantava oracoli, e si levò per la mia terra come una torre contro la morte. Da allora sei chiamato mio re, e hai ricevuto gli onori più grandi, regnando sulla grande Tebe.
+CORO: E ora, di chi si può sentire che sia più infelice? Chi vive con sciagure più selvagge, con pene più grandi, in un tale rovescio della vita? O famoso Edipo, lo stesso porto ti è bastato per entrarvi da figlio, e da padre, sposo nello stesso letto. Come, come hanno potuto i solchi di tuo padre, infelice, sopportarti in silenzio così a lungo?
+CORO: Ti ha scoperto, tuo malgrado, il Tempo che tutto vede, e condanna le nozze che non sono nozze, dove da tempo chi genera è generato. O figlio di Laio, magari, magari non ti avessi mai visto! Piango come chi versa un lamento funebre dalla bocca. Ma per dire il vero, grazie a te ho ripreso respiro, e grazie a te ho chiuso gli occhi nel sonno.
+
+Scena 13: Ciò che accadde nella reggia
+MESSAGGERO DALLA REGGIA: Voi che in questa terra siete sempre i più onorati, quali fatti sentirete, quali vedrete, quanto dolore proverete, se ancora, da gente della stessa stirpe, vi sta a cuore la casa di Labdaco! Perché credo che né l'Istro né il Fasi potrebbero lavare e purificare questa casa, tanti sono i mali che nasconde; e altri ne porterà subito alla luce, voluti, non subiti. E fra le sventure, le più dolorose sono quelle che uno si sceglie da sé.
+CORO: Già quello che sapevamo prima bastava a farci gemere. Che cosa aggiungi?
+MESSAGGERO DALLA REGGIA: La cosa più breve da dire e da sapere: la divina Giocasta è morta.
+CORO: O sventurata! Per quale causa?
+MESSAGGERO DALLA REGGIA: Per mano sua. Ma il più doloroso di quello che è accaduto vi è risparmiato: non l'avete visto. Eppure, per quanto ricordo, saprete che cosa ha sofferto quella misera. Appena entrò nell'atrio, sconvolta dall'ira, corse dritta al letto nuziale, strappandosi i capelli con tutte e due le mani. Entrata, sbatté la porta dietro di sé, e chiamava Laio, morto da tanto tempo, ricordando l'antico seme da cui lui era morto, lasciando lei, la madre, a generare coi figli di lui una stirpe sventurata. E piangeva sul letto dove, infelice, aveva generato due volte: dal marito un marito, e figli dai figli. Come poi sia morta, non lo so più: perché irruppe Edipo, gridando, e per lui non potemmo vedere fino in fondo la fine di lei; guardavamo lui, che si aggirava. Andava avanti e indietro, chiedendoci una spada, e dove trovare la moglie che non era moglie, ma doppio campo materno, di lui e dei suoi figli. E mentre era in preda alla furia, un dio gliela mostra: nessuno di noi uomini che eravamo lì. Con un urlo terribile, come se qualcuno lo guidasse, si gettò contro la porta a due battenti, scardinò i chiavistelli dai loro incastri e piombò nella stanza. Lì vedemmo la donna, appesa, impigliata nel cappio intrecciato. Appena la vede, l'infelice, con un ruggito terribile, scioglie la corda a cui era appesa. E quando la misera fu stesa a terra, quello che si vide dopo fu terribile. Le strappò dalle vesti le fibbie d'oro con cui si adornava, le sollevò e si colpì le orbite degli occhi, gridando che così non avrebbero più visto né i mali che subiva né quelli che faceva; che d'ora in poi, nella tenebra, avrebbero visto chi non dovevano vedere, e non avrebbero riconosciuto chi voleva riconoscere. Gridando così, non una volta sola ma molte, alzava le palpebre e colpiva. E le pupille insanguinate gli bagnavano il mento, e non lasciavano cadere lente gocce di sangue: tutto insieme scendeva una pioggia nera, una grandine di sangue. Questi mali sono scoppiati da due persone, non da una sola: mali mescolati, per l'uomo e per la donna. La felicità di prima era davvero, un tempo, felicità; ma oggi, in questo giorno, gemito, sventura, morte, vergogna: di tutti i mali che hanno un nome, nessuno manca.
+CORO: E ora l'infelice ha un po' di tregua dal male?
+MESSAGGERO DALLA REGGIA: Grida di aprire le porte e di mostrare a tutto il popolo di Cadmo il parricida, quello che sua madre… e dice cose empie, che non posso ripetere; grida che si caccerà da questa terra, che non resterà più in casa, maledetto dalla sua stessa maledizione. Ma ha bisogno di forza e di qualcuno che lo guidi: la sua malattia è troppo grande da sopportare. Lo vedrai anche tu: ecco, si aprono i battenti delle porte. Presto vedrai uno spettacolo tale che anche chi lo odia ne avrebbe pietà.
+CORO: O dolore terribile da vedere per gli uomini, il più terribile di tutti quelli che ho incontrato finora! Infelice, quale follia ti ha preso? Quale dio ha fatto un salto più lungo dei più lunghi sul tuo destino sventurato? Ah, ah, infelice! Non riesco nemmeno a guardarti, eppure vorrei chiederti tante cose, saperne tante, vederne tante: tale è il brivido che mi dai.
+EDIPO: Ahi, ahi, infelice me! Dove vado, sventurato, in quale terra? Dove vola la mia voce, portata via? Ah, destino mio, dove sei balzato!
+CORO: In una cosa terribile, da non sentire, da non vedere.
+
+Scena 14: Nube di tenebra
+EDIPO: O nube di tenebra, mia, orrenda, che mi assale indicibile, invincibile, spinta da un vento maligno! Ahimè! Ahimè, ancora! Come mi trafiggono insieme la fitta di queste punte e il ricordo dei mali!
+CORO: E non c'è da stupirsi che in tanti dolori tu pianga doppiamente, e doppiamente porti i tuoi mali.
+EDIPO: O amico mio, tu sei ancora il mio compagno fedele: ancora resti con me, e ti prendi cura del cieco. Ah, ah! Non mi sfuggi: anche se sono nella tenebra, riconosco bene la tua voce.
+CORO: Che cosa terribile hai fatto! Come hai osato spegnere così i tuoi occhi? Quale dio ti ha spinto?
+EDIPO: È stato Apollo, amici, Apollo, che ha compiuto i miei mali, i miei mali, queste mie sofferenze. Ma chi l'ha fatto di sua mano non è stato nessun altro: sono stato io, sventurato. Perché dovevo vedere, se vedendo non c'era niente di dolce da vedere?
+CORO: Era proprio così, come dici tu.
+EDIPO: Che cosa potrei ancora vedere, o amare, o sentirmi rivolgere con piacere, amici? Portatemi via, lontano, al più presto, portatemi via, amici, la rovina più grande, il più maledetto, e fra i mortali il più odiato dagli dèi.
+CORO: Infelice per la tua mente quanto per la tua sventura, come vorrei non averti mai conosciuto!
+EDIPO: Muoia chiunque fosse, chi, quando ero solo e abbandonato, mi sciolse dai ceppi crudeli alle caviglie, e dalla morte mi strappò e mi salvò: non mi fece nessun favore. Se fossi morto allora, non sarei un tale dolore per i miei cari e per me.
+CORO: Anch'io lo vorrei.
+EDIPO: Non sarei diventato l'assassino di mio padre, né gli uomini mi chiamerebbero lo sposo di colei da cui sono nato. Ora sono senza dèi, figlio di empi, e divido il letto, sventurato, con chi mi ha generato. E se c'è un male ancora più grande del male, è toccato a Edipo.
+
+Scena 15: Creonte e le figlie
+CORO: Non so come dire che tu abbia deciso bene: per te era meglio non esistere più che vivere cieco.
+EDIPO: Che quello che ho fatto non sia la cosa migliore, non insegnarmelo, e non darmi più consigli. Io non so con quali occhi, sceso nell'Ade, avrei potuto guardare mio padre, o la mia povera madre: a tutti e due ho fatto cose che nemmeno impiccarmi basterebbe a pagare. O forse mi sarebbe stato dolce guardare i miei figli, nati come sono nati? No, mai, non con i miei occhi. Né la città, né le mura, né le sacre immagini degli dèi, di cui io, il più sventurato, cresciuto come il più nobile a Tebe, mi sono privato da solo, ordinando io stesso a tutti di cacciare l'empio, l'uomo che gli dèi hanno mostrato impuro, e della stirpe di Laio. Dopo aver rivelato su di me una contaminazione come questa, avrei dovuto guardare costoro con occhi fermi? No, mai. E se ci fosse un modo di chiudere anche la fonte dell'udito, nelle orecchie, non avrei esitato a sbarrare questo mio misero corpo, per essere cieco e non sentire più niente: è dolce che il pensiero abiti fuori dai mali. O Citerone, perché mi hai accolto? Perché, quando mi prendesti, non mi uccidesti subito, così che non avrei mai mostrato agli uomini da dove sono nato? O Polibo, o Corinto, o antica casa che chiamavo di mio padre, avete allevato in me una bellezza che sotto nascondeva una piaga di mali! Ora mi scopro malvagio e nato da malvagi. O tre strade, valle nascosta, boschetto, stretto passaggio dove tre strade si incontrano, voi che avete bevuto il mio sangue, il sangue di mio padre, versato dalle mie mani, vi ricordate ancora che cosa ho fatto davanti a voi, e che cosa ho fatto dopo, quando sono venuto qui? O nozze, nozze, voi mi avete generato, e dopo avermi generato avete fatto germogliare di nuovo lo stesso seme, e avete mostrato padri, fratelli, figli, sangue dello stesso sangue, spose, mogli e madri, e tutto quello che di più vergognoso accade tra gli uomini. Ma non si deve dire ciò che non è bello nemmeno fare: presto, per gli dèi, nascondetemi da qualche parte, lontano, o uccidetemi, o gettatemi in mare, dove non mi vedrete mai più. Venite, degnatevi di toccare un uomo infelice. Datemi retta, non abbiate paura: i miei mali nessun mortale può portarli, tranne me.
+CORO: Ma ecco che, per quello che chiedi, arriva al momento giusto Creonte, per agire e per decidere: è rimasto lui solo, al tuo posto, a custodire questa terra.
+EDIPO: Ahimè, che cosa gli dirò? Come potrò ottenere da lui fiducia, giustamente? Con lui, prima, mi sono mostrato malvagio in tutto.
+CREONTE: Non sono venuto a deriderti, Edipo, né a rinfacciarti i mali di prima. Ma voi, se non avete più rispetto per le generazioni dei mortali, abbiate almeno rispetto per la fiamma del Sole sovrano, che nutre ogni cosa: non mostrate così, scoperta, una contaminazione come questa, che né la terra, né la pioggia sacra, né la luce possono accogliere. Portatelo subito in casa: è giusto che solo i parenti vedano e sentano i mali dei parenti.
+EDIPO: Per gli dèi, poiché hai smentito le mie paure venendo, tu, il migliore, da me, il peggiore degli uomini, fammi un favore: te lo chiedo per te, non per me.
+CREONTE: E che cosa vuoi ottenere da me, che mi preghi tanto?
+EDIPO: Gettami fuori da questa terra, al più presto, dove nessun mortale mi rivolga la parola.
+CREONTE: L'avrei già fatto, sappilo, se prima di tutto non volessi sapere dal dio che cosa si deve fare.
+EDIPO: Ma la sua parola è stata chiara del tutto: far morire il parricida, l'empio, cioè me.
+CREONTE: Così è stato detto. Ma al punto in cui siamo, è meglio sapere che cosa si deve fare.
+EDIPO: E dunque consulterete l'oracolo per un uomo così infelice?
+CREONTE: Sì: anche tu, ora, crederai al dio.
+EDIPO: E a te affido questo, e ti supplico: a lei, che è in casa, da' tu la sepoltura che vuoi; è giusto che sia tu a farlo per i tuoi. Ma questa città dei miei padri non sia mai condannata ad avermi come abitante finché sono vivo: lasciami vivere sui monti, là dove c'è il Citerone, il mio Citerone, che mia madre e mio padre, da vivi, avevano scelto come mia tomba: che io muoia per volere di loro, che volevano la mia morte. Eppure so almeno questo: né una malattia né altro potrà distruggermi; non sarei stato salvato dalla morte, se non per qualche male terribile. Ma il mio destino vada dove deve andare. Dei figli maschi, Creonte, non darti pensiero: sono uomini, e non mancheranno mai di che vivere, dovunque siano. Ma delle mie due figlie, misere, degne di pietà, che non hanno mai avuto una tavola apparecchiata lontano da me, e che di tutto quello che toccavo hanno sempre avuto la loro parte, di loro prenditi cura. E soprattutto lasciami toccarle con le mani e piangere i nostri mali. Su, mio signore, su, nobile Creonte! Se le toccassi con le mani, mi sembrerebbe di averle con me, come quando ci vedevo. Che dico? Per gli dèi, non sento forse le mie care piangere? Creonte ha avuto pietà di me e mi ha mandato le mie figlie, le mie creature più care? Dico bene?
+CREONTE: Dici bene. Sono stato io a prepararlo: sapevo quanta gioia ti danno, come sempre.
+EDIPO: Che tu sia fortunato, e che per questo viaggio un dio ti protegga meglio di me. Figlie mie, dove siete? Venite qui, venite fra queste mani, mani di vostro fratello, che hanno ridotto così gli occhi, prima luminosi, di vostro padre, l'uomo che vi ha generato; lui che, figlie mie, senza vedere e senza sapere, è diventato vostro padre là dove lui stesso era stato seminato. E piango anche per voi, perché non posso vedervi: penso a quello che resta della vostra vita amara, a come dovrete vivere fra gli uomini. A quali riunioni di cittadini andrete, a quali feste, senza tornare a casa in lacrime invece di godervi lo spettacolo? E quando arriverete all'età delle nozze, chi sarà, figlie mie, chi correrà il rischio di prendersi addosso vergogne come queste, che saranno la rovina dei miei figli e insieme vostra? Quale male manca? Vostro padre ha ucciso suo padre; ha seminato la madre che lo aveva partorito, da cui era stato seminato lui stesso, e vi ha avute dallo stesso grembo da cui era nato. Questi insulti vi sentirete dire. E allora chi vi sposerà? Nessuno, figlie mie: è chiaro che dovrete appassire sterili, senza nozze. Figlio di Meneceo, poiché sei rimasto tu solo un padre per loro, perché noi, noi due che le abbiamo generate, siamo perduti, non lasciarle andare errando, mendicanti, senza marito, loro che sono del tuo sangue, e non abbassarle al livello dei miei mali. Abbi pietà di loro: vedi come sono giovani, prive di tutto, se non per quello che dipende da te. Promettimelo, nobile Creonte, toccami con la tua mano. E a voi, figlie mie, se aveste già l'età per capire, darei molti consigli; ora pregate con me per questo: di vivere dove l'occasione vi permette, e di avere una vita migliore di quella del padre che vi ha generato.
+CREONTE: Hai pianto abbastanza. Ora entra in casa.
+EDIPO: Devo obbedire, anche se non mi è dolce.
+CREONTE: Ogni cosa è bella a suo tempo.
+EDIPO: Sai a quali condizioni vado?
+CREONTE: Le dirai, e allora, sentendole, le saprò.
+EDIPO: Che tu mi mandi via da questa terra.
+CREONTE: Mi chiedi ciò che può dare solo il dio.
+EDIPO: Ma agli dèi sono il più odioso.
+CREONTE: Allora l'avrai presto.
+EDIPO: Lo dici davvero?
+CREONTE: Quello che non penso non amo dirlo a vuoto.
+EDIPO: Allora portami via di qui, ora.
+CREONTE: Vieni, allora, e lascia le figlie.
+EDIPO: No, non portarmele via!
+CREONTE: Non voler essere padrone di tutto: ciò di cui fosti padrone non ti ha seguito per tutta la vita.
+CORO: Abitanti di Tebe, nostra patria, guardate: ecco Edipo, che conosceva il famoso enigma ed era l'uomo più potente, che ogni cittadino guardava con invidia per la sua fortuna: in quale tempesta di sventura terribile è precipitato! Perciò, voi che siete mortali, aspettando di vedere l'ultimo giorno, non chiamate felice nessun mortale prima che abbia varcato il termine della vita senza aver sofferto dolore.
